@@ -1,6 +1,6 @@
 # Feedkontroll – kontaktlinser.no
 
-Kontrollert: 2026-11-30T13:58:45.839730+00:00
+Kontrollert: 2026-12-01T21:31:53.405279+00:00
 
 Kun affiliate-feeds. Kandidater er feed-rader, ikke antall nye unike produkter. Ingen automatisk publisering eller kobling.
 
@@ -9,21 +9,21 @@ Navnelikhet er et vurderingsforslag. Pakning, variant og produktidentitet må be
 | Feed | Status | Rader | Relevante | Koblet | Til vurdering |
 |---|---|---:|---:|---:|---:|
 | Interoptik | ok | 1190 | 109 | 107 | 2 |
-| Extra Optical | ok | 2856 | 87 | 81 | 6 |
-| Lensway | ok | 1040 | 192 | 178 | 14 |
+| Extra Optical | error | — | — | — | — |
+| Lensway | ok | 1036 | 191 | 178 | 13 |
 | Lenson | ok | 193 | 193 | 178 | 15 |
-| Shopping4net | ok | 20125 | 120 | 94 | 26 |
+| Shopping4net | ok | 20045 | 120 | 94 | 26 |
 | Brilleland | ok | 920 | 77 | 75 | 2 |
-| Apotekhjem | ok | 9524 | 80 | 43 | 37 |
+| Apotekhjem | ok | 9525 | 80 | 43 | 37 |
 
-Nye rader: 0. Endrede rader: 0. Ikke lenger på kandidatlisten: 0.
+Nye rader: 0. Endrede rader: 0. Ikke lenger på kandidatlisten: 1.
 
 ## Kandidater
 
 | Feed | Produkt | Gruppe | Vurdering | Mulige eksisterende | Endring |
 |---|---|---|---|---|---|
-| Extra Optical | 1-Day Acuvue 30 stk | Kontaktlinser | Avklar feeddata – butikk allerede dekket – Feedbildet viser 1-Day Acuvue Moist med riktig antall. Tittel/beskrivelse er generiske og GTIN avviker fra egne MOIST-rader. Extra Optical er allerede koblet til Moist i samme pakning med samme pris. Behold den entydige MOIST-raden; ingen ekstra butikkrad. Endelig identitet for generisk SKU er fortsatt uavklart. | 1-Day Acuvue Moist 30-pack, 1-Day Acuvue Moist 90-pack, 1-Day Acuvue Moist Multifocal 30-pack | Uendret |
-| Extra Optical | 1-Day Acuvue 90 stk | Kontaktlinser | Avklar feeddata – butikk allerede dekket – Feedbildet viser 1-Day Acuvue Moist med riktig antall. Tittel/beskrivelse er generiske og GTIN avviker fra egne MOIST-rader. Extra Optical er allerede koblet til Moist i samme pakning med samme pris. Behold den entydige MOIST-raden; ingen ekstra butikkrad. Endelig identitet for generisk SKU er fortsatt uavklart. | 1-Day Acuvue Moist 90-pack, 1-Day Acuvue Moist 30-pack, 1-Day Acuvue Moist Multifocal 90-pack | Uendret |
+| Extra Optical | 1-Day Acuvue 30 stk | Kontaktlinser | Avklar feeddata – butikk allerede dekket – Feedbildet viser 1-Day Acuvue Moist med riktig antall. Tittel/beskrivelse er generiske og GTIN avviker fra egne MOIST-rader. Extra Optical er allerede koblet til Moist i samme pakning med samme pris. Behold den entydige MOIST-raden; ingen ekstra butikkrad. Endelig identitet for generisk SKU er fortsatt uavklart. | 1-Day Acuvue Moist 30-pack, 1-Day Acuvue Moist 90-pack, 1-Day Acuvue Moist Multifocal 30-pack | Ikke kontrollert – feedfeil |
+| Extra Optical | 1-Day Acuvue 90 stk | Kontaktlinser | Avklar feeddata – butikk allerede dekket – Feedbildet viser 1-Day Acuvue Moist med riktig antall. Tittel/beskrivelse er generiske og GTIN avviker fra egne MOIST-rader. Extra Optical er allerede koblet til Moist i samme pakning med samme pris. Behold den entydige MOIST-raden; ingen ekstra butikkrad. Endelig identitet for generisk SKU er fortsatt uavklart. | 1-Day Acuvue Moist 90-pack, 1-Day Acuvue Moist 30-pack, 1-Day Acuvue Moist Multifocal 90-pack | Ikke kontrollert – feedfeil |
 | Shopping4net | Air Optix Aqua | Kontaktlinser | Pakning avklart – utsolgt – Identitet og 6-pakning bekreftet i butikkens produkttabell (artikkelnummer LAOA). Fersk affiliate-feed 26.10 sier out_of_stock. Avventer tilgjengelig tilbud før opprettelse; ikke koblet til nyere modell eller annet produkt. |  | Uendret |
 | Lenson | everclear PRIME | Kontaktlinser | Åpen – Avklar variant/pakning | everclear PRIME 30-pack | Uendret |
 | Lensway | everclear PRIME | Kontaktlinser | Åpen – Avklar variant/pakning | everclear PRIME 30-pack | Uendret |
@@ -65,7 +65,6 @@ Nye rader: 0. Endrede rader: 0. Ikke lenger på kandidatlisten: 0.
 | Apotekhjem | Blepha Varmende Øyemaske (1 stk) | Tilbehør | Åpen – Avklar variant/pakning | MediPearl øyemaske 1 stk | Uendret |
 | Apotekhjem | Kompress øye BV Eyepad 56x70mm | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
 | Lenson | Lens Case Blue | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
-| Lensway | Lens Case Blue | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
 | Lenson | Lens Case Frog | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
 | Lensway | Lens Case Frog | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
 | Lenson | Lens Case Pig | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
@@ -76,7 +75,7 @@ Nye rader: 0. Endrede rader: 0. Ikke lenger på kandidatlisten: 0.
 | Lenson | Lenson Lens Case | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
 | Lenson | Lenson Lens Case | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
 | Apotekhjem | Linseetui | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
-| Extra Optical | Linseetui 3pak fra eo Selection - Linsecover 3pk - Grønn, Rosa, Blå | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
+| Extra Optical | Linseetui 3pak fra eo Selection - Linsecover 3pk - Grønn, Rosa, Blå | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Ikke kontrollert – feedfeil |
 | Apotekhjem | Opticlude 2738PG Silicone Midi 2738PG Øyelapper (Bil/Fly) 50 stk | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
 | Apotekhjem | Opticlude 2738PG Silicone Midi Øyelapper Frukt/Bær 50 stk | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
 | Apotekhjem | Opticlude Øyelapp Maxi 20 stk | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
@@ -116,10 +115,10 @@ Nye rader: 0. Endrede rader: 0. Ikke lenger på kandidatlisten: 0.
 | Apotekhjem | Simplex Øyesalve (5 ml) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Uendret |
 | Apotekhjem | Snøgg Øyebadeglass Plast (1 stk) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Uendret |
 | Shopping4net | SoloCare Aqua 360ml | Øyepleie – vurder variant | Åpen – Mulig eksisterende produkt | SoloCare Aqua 360 ml | Uendret |
-| Extra Optical | Systane Balance øyedråper 10ml | Øyepleie – vurder variant | Avklar feeddata – Systane-tittel og varenummer viser ulike produktnavn (Complete/Hylo-Gel/Gel Drops). Ikke koble automatisk. |  | Uendret |
+| Extra Optical | Systane Balance øyedråper 10ml | Øyepleie – vurder variant | Avklar feeddata – Systane-tittel og varenummer viser ulike produktnavn (Complete/Hylo-Gel/Gel Drops). Ikke koble automatisk. |  | Ikke kontrollert – feedfeil |
 | Apotekhjem | Systane gel drops komfort øyeg 10ml | Øyepleie – vurder variant | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
-| Extra Optical | Systane Gel Drops øyedråper | Øyepleie – vurder variant | Avklar feeddata – Systane-tittel og varenummer viser ulike produktnavn (Complete/Hylo-Gel/Gel Drops). Ikke koble automatisk. |  | Uendret |
-| Extra Optical | Systane Gel Drops øyedråper 10ml | Øyepleie – vurder variant | Avklar feeddata – Systane-tittel og varenummer viser ulike produktnavn (Complete/Hylo-Gel/Gel Drops). Ikke koble automatisk. |  | Uendret |
+| Extra Optical | Systane Gel Drops øyedråper | Øyepleie – vurder variant | Avklar feeddata – Systane-tittel og varenummer viser ulike produktnavn (Complete/Hylo-Gel/Gel Drops). Ikke koble automatisk. |  | Ikke kontrollert – feedfeil |
+| Extra Optical | Systane Gel Drops øyedråper 10ml | Øyepleie – vurder variant | Avklar feeddata – Systane-tittel og varenummer viser ulike produktnavn (Complete/Hylo-Gel/Gel Drops). Ikke koble automatisk. |  | Ikke kontrollert – feedfeil |
 | Apotekhjem | Tears Naturale Øyedråper (10 ml) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Uendret |
 | Apotekhjem | Viscotears Øyegel (3x10 g) | Øyepleie – vurder variant | Åpen – Avklar variant/pakning | Viscotears Øyegel 10 g | Uendret |
 | Apotekhjem | Viscotears Øyegel Endosebeholdere (30 x 0,6 ml) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Uendret |
