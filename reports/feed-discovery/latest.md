@@ -1,6 +1,6 @@
 # Feedkontroll – kontaktlinser.no
 
-Kontrollert: 2026-12-01T21:31:53.405279+00:00
+Kontrollert: 2026-12-03T02:40:00.072476+00:00
 
 Kun affiliate-feeds. Kandidater er feed-rader, ikke antall nye unike produkter. Ingen automatisk publisering eller kobling.
 
@@ -10,13 +10,13 @@ Navnelikhet er et vurderingsforslag. Pakning, variant og produktidentitet må be
 |---|---|---:|---:|---:|---:|
 | Interoptik | ok | 1190 | 109 | 107 | 2 |
 | Extra Optical | error | — | — | — | — |
-| Lensway | ok | 1036 | 191 | 178 | 13 |
-| Lenson | ok | 193 | 193 | 178 | 15 |
-| Shopping4net | ok | 20045 | 120 | 94 | 26 |
+| Lensway | ok | 1029 | 190 | 178 | 12 |
+| Lenson | ok | 191 | 191 | 178 | 13 |
+| Shopping4net | ok | 19991 | 120 | 94 | 26 |
 | Brilleland | ok | 920 | 77 | 75 | 2 |
-| Apotekhjem | ok | 9525 | 80 | 43 | 37 |
+| Apotekhjem | ok | 9530 | 80 | 43 | 37 |
 
-Nye rader: 0. Endrede rader: 0. Ikke lenger på kandidatlisten: 1.
+Nye rader: 0. Endrede rader: 0. Ikke lenger på kandidatlisten: 3.
 
 ## Kandidater
 
@@ -64,11 +64,8 @@ Nye rader: 0. Endrede rader: 0. Ikke lenger på kandidatlisten: 1.
 | Lensway | Soft Clean | Linsevæske | Avklar produkttype – Soft Clean står under Tilbehør uten nærmere produktbeskrivelse. Kontroller om det gjelder linsepleie eller briller. |  | Uendret |
 | Apotekhjem | Blepha Varmende Øyemaske (1 stk) | Tilbehør | Åpen – Avklar variant/pakning | MediPearl øyemaske 1 stk | Uendret |
 | Apotekhjem | Kompress øye BV Eyepad 56x70mm | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
-| Lenson | Lens Case Blue | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
 | Lenson | Lens Case Frog | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
 | Lensway | Lens Case Frog | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
-| Lenson | Lens Case Pig | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
-| Lensway | Lens Case Pig | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
 | Lenson | Lens Case Pink | Tilbehør | Åpen – Ny produktkandidat |  | Uendret |
 | Lensway | Lens Case Pink | Tilbehør | Åpen – Ny produktkandidat |  | Uendret |
 | Lenson | Lenson Lens Case | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
