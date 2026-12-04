@@ -17,8 +17,10 @@ Cloudflare dashboard required sign-in. `cloudflare-cache-rule.json` is the concr
 Cloudflare setting reference: https://developers.cloudflare.com/cache/how-to/cache-rules/settings/ . Preserve existing rules and review precedence before applying. Verify the actual `Cache-Control` response after activation, then test that a changed file has a new URL.
 
 ## Verification
-13 asset/image regression tests pass locally. Build validation passes: 227/233 products have prices; six existing missing offers remain. New tests cover actual decoded variant dimensions, no upscaling, content changes producing new names, old file retention, unknown/external source fallback and preservation of links/schema/script data.
+15 asset/image/accessibility regression tests pass locally, plus 15 workflow-gate tests. Build validation passes: 227/233 products have prices; six existing missing offers remain. New tests cover actual decoded variant dimensions, no upscaling, content changes producing new names, old file retention, unknown/external source fallback and preservation of links/schema/script data.
 CI audit builds base and candidate with the same catalog and measures the same localhost URL with three fresh profiles per variant on both mobile and desktop. It measures templates without Cloudflare edge injection, not production tracking performance. Both variants retain four-hour cache headers: the unactivated rule is not credited with savings. Raw reports and screenshots are retained as CI artifacts.
+
+SEO comparison also records two pre-existing catalog-dependent test expectation failures (Everclear now has a 5-pack). Baseline and candidate outputs match exactly; these are not presented as passing tests. Latest measured evidence and publication status are maintained in PR #56: https://github.com/Hovedkvarter/Kontaktlinser-no/pull/56 .
 
 ## Open / next step
 Review Lighthouse and visual evidence; fix findings, then present the result for publication approval. Cloudflare login and cache rule activation remain separate deployment tasks. No other websites or shared platform systems changed. Source files, cached output and audit runner are reusable within this template; merchant-specific Interoptik transforms remain explicitly scoped to their verified manifest.

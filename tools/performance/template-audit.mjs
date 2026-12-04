@@ -65,11 +65,19 @@ try{
    for(let i=0;i<10;i++){await page.evaluate(()=>window.scrollBy(0,700));await new Promise(r=>setTimeout(r,150));}
    await page.evaluate(()=>window.scrollTo(0,0));
    await page.screenshot({path:path.join(out,`after-${width}-full.png`),fullPage:true});
+   await (await page.$('.brand-grid')).screenshot({path:path.join(out,`after-${width}-brands.png`)});
+   await (await page.$('.site-footer')).screenshot({path:path.join(out,`after-${width}-footer.png`)});
    const images=await page.$$eval('.brand-card-photo img,.guide-photo-card-image img',es=>es.map(e=>({alt:e.alt,src:e.currentSrc,loaded:e.complete&&e.naturalWidth>0,w:e.naturalWidth,h:e.naturalHeight})));
    checks.push({width,images,overflow:await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),pending:await page.$$eval('.home-card-photo-template',es=>es.length)});
    await page.locator('#lens-search').fill('biofinity');
    await new Promise(r=>setTimeout(r,250));
    checks.at(-1).search=await page.$eval('#search-suggestions',e=>e.textContent);
+  }
+  variant='before';
+  for(const width of [390,1440]){
+   await page.setViewport({width,height:844,deviceScaleFactor:1});
+   await page.goto(url,{waitUntil:'networkidle0'});
+   await page.screenshot({path:path.join(out,`before-${width}-top.png`)});
   }
   await fs.writeFile(path.join(out,'visual-checks.json'),JSON.stringify({errors,checks},null,2));
  }finally{await b.close();}

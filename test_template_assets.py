@@ -67,5 +67,32 @@ class TemplateAssetTests(unittest.TestCase):
         self.assertEqual(len(choices), 1)
         self.assertEqual(choices[0][1:3], (100, 80))
 
+class SharedAccessibilityTests(unittest.TestCase):
+    def test_shared_text_colors_have_normal_text_contrast(self):
+        import re
+        import render_templates as render
+        def luminance(value):
+            values = [int(value[i:i+2], 16) / 255 for i in (0, 2, 4)]
+            return sum(w * (v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4)
+                       for w, v in zip((.2126, .7152, .0722), values))
+        muted = re.search(r'--muted: #([A-Fa-f0-9]{6})', render.SHARED_STYLE)[1]
+        illustration = re.search(r'\.pli-ev-pack\{--brand:#([a-f0-9]{6})', render.PRIVATE_LABEL_ILLUSTRATION_STYLE)[1]
+        pairs = [(muted, 'F5F9FA'), (muted, 'ECEFF3'), ('93C5FD', '0B2545')]
+        pairs += [(illustration, background) for background in ['ffffff', '69c2c0', '5798b3', '4f9ea1', '62bdbc', '5aa4be']]
+        for foreground, background in pairs:
+            low, high = sorted([luminance(foreground), luminance(background)])
+            self.assertGreaterEqual((high + .05) / (low + .05), 4.5, (foreground, background))
+
+    def test_truelens_has_one_native_image_name_and_card_specific_sizes(self):
+        import render_templates as render
+        from bs4 import BeautifulSoup
+        html = render.render_private_label_illustration('Mister Spex', 'truelens-premium-daily', '157px')
+        image = BeautifulSoup(html, 'html.parser').img
+        self.assertEqual(image['alt'], 'Illustrasjon, ikke et ekte produktbilde')
+        self.assertNotIn('role', image.attrs)
+        self.assertNotIn('aria-label', image.attrs)
+        self.assertEqual(image['sizes'], '157px')
+
+
 if __name__ == '__main__':
     unittest.main()

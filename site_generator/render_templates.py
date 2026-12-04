@@ -2127,8 +2127,8 @@ PRIVATE_LABEL_ILLUSTRATION_STYLE = """
 .pli-ev-uvicia-toric .pli-ev-t4,.pli-ev-opteyes-toric .pli-ev-t4,.pli-ev-umere-toric .pli-ev-t4,.pli-ev-vitrea-toric .pli-ev-t4{background:#1d6fa0}
 .pli-ev-opteyes-mf .pli-ev-t3,.pli-ev-vitrea-mf .pli-ev-t3{background:#65b967}
 .pli-ev-opteyes-mf .pli-ev-t7,.pli-ev-vitrea-mf .pli-ev-t7{background:#dfe94a}
-.pli-ev-pack{--brand:#123946;--micro:#123946;--accent:#123946}
-.pli-ev-pack .pli-ev-count{background:#fff;color:#123946}
+.pli-ev-pack{--brand:#08252d;--micro:#08252d;--accent:#08252d}
+.pli-ev-pack .pli-ev-count{background:#fff;color:#08252d}
 .pli-caption{display:block;font-size:.68rem;color:var(--muted);margin-top:4px;text-decoration:none}
 .pli-caption:hover{text-decoration:underline}
 /* De 3 illustrasjons-familiene er tegnet for et 560x225px (~2.49:1) design-
@@ -2353,7 +2353,7 @@ TRUELENS_ILLUSTRATIONS = {
 }
 
 
-def _pli_truelens(slug: str) -> str | None:
+def _pli_truelens(slug: str, image_sizes: str = "340px") -> str | None:
     """TrueLens (Mister Spex)-illustrasjoner -- i motsetning til de tre andre
     kjedene (rene CSS-tegnede "fake bokser", se _pli_iwear() m.fl.) er dette
     ekte rasterbilder Kai leverte 2026-09-29 (kuttet fra et samlet
@@ -2391,13 +2391,13 @@ def _pli_truelens(slug: str) -> str | None:
     return (
         '<div style="position:relative;width:100%;height:100%;">'
         + responsive_image(f"/static/private-label/{slug}.webp", "Illustrasjon, ikke et ekte produktbilde",
-                         "(min-width: 900px) 280px, 50vw",
+                         image_sizes,
                          "position:absolute;inset:0;width:100%;height:100%;object-fit:contain;")
         + '</div>'
     )
 
 
-def render_private_label_illustration(chain: str, slug: str) -> str | None:
+def render_private_label_illustration(chain: str, slug: str, image_sizes: str = "340px") -> str | None:
     """Returnerer illustrasjons-HTML for en private label-variant, eller None
     hvis vi ikke har noen. Kjeden brukes KUN til å velge riktig visuell
     familie, aldri vist i selve illustrasjonen."""
@@ -2410,7 +2410,7 @@ def render_private_label_illustration(chain: str, slug: str) -> str | None:
     if chain == "Specsavers":
         return _pli_easyvision(slug)
     if chain == "Mister Spex":
-        return _pli_truelens(slug)
+        return _pli_truelens(slug, image_sizes)
     return None
 
 
@@ -7773,7 +7773,10 @@ def render_home_page(catalog: dict, now: datetime | None = None, private_labels:
         chain = label["chain"]
         chain_counts[chain] = chain_counts.get(chain, 0) + 1
         if chain not in chain_illustration:
-            html = render_private_label_illustration(chain, label["slug"])
+            html = render_private_label_illustration(chain, label["slug"],
+                "(min-width: 1320px) 157px, (min-width: 1024px) calc((100vw - 70px) / 8), "
+                "(min-width: 800px) 124px, (min-width: 560px) calc((100vw - 60px) / 6), "
+                "calc((100vw - 50px) / 4)")
             if html:
                 chain_illustration[chain] = html
         if chain not in chain_sample_image:
