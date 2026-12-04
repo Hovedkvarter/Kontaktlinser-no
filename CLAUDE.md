@@ -5319,3 +5319,14 @@ kjøringer per variant, lik mobilprofil, nye tomme nettleserprofiler. Median
 overføring 3,70 MB -> 1,17 MB; score 92 -> 92. HTML overstyres kun i
 testnettleseren på samme URL, så dette er ikke en produksjonsgaranti.
 Publisering avventer fortsatt eiers godkjenning av resultatet.
+
+
+## Template assets and accessibility — 2026-12-04 (not published)
+
+The earlier image round was published in PR #55 after owner approval. The next
+round generalizes local card/guide display variants and resource versioning in
+`site_generator/template_assets.py`, preserving originals and SEO references.
+Builds require Pillow 13.0.0. See `docs/design/template-performance/STATUS.md`
+for scope, evidence, tests and the prepared (not active) Cloudflare cache rule.
+BestPriceLenses remains separate per owner clarification. Never apply long
+browser TTL to HTML, prices or unversioned resources.

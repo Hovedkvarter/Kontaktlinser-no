@@ -44,7 +44,7 @@ jobs:
         run: python -m unittest discover -s .github/scripts -p "test_*.py" -v
 
       - name: Installer avhengigheter
-        run: pip install requests beautifulsoup4
+        run: pip install requests beautifulsoup4 Pillow==13.0.0
 
       - name: Hent priser (feeds + scraping) og bygg katalog
         # Kun på den faste timeren (og manuell kjøring) -- IKKE på hver push.
@@ -134,6 +134,14 @@ jobs:
           cp sitemap*.xml site_generator/build/
           cp google*.html site_generator/build/ 2>/dev/null || true
           cp commission-factory*.html site_generator/build/ 2>/dev/null || true
+
+      - name: Behold tidligere versjonerte statiske filer
+        if: steps.changes.outputs.operational == 'true'
+        run: |
+          git fetch --depth=1 origin gh-pages
+          if git cat-file -e FETCH_HEAD:static/immutable 2>/dev/null; then
+            git archive FETCH_HEAD static/immutable | tar -x -C site_generator/build --skip-old-files
+          fi
 
       - name: Publiser til GitHub Pages
         # Aldri fra en pull request: kun main (push), planlagt kjøring og manuell.

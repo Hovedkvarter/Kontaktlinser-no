@@ -24,6 +24,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import parse_qsl, unquote, urlencode, urlsplit, urlunsplit
 
+from template_assets import responsive_image, GUIDE_SIZES
 from offer import compute_shipping_nok
 from price_guides import PRICE_GUIDES
 from store_history_chart import product_store_days
@@ -169,7 +170,7 @@ SHARED_STYLE = """
 button, input, select, textarea { font-family: 'Mulish', sans-serif; }
 :root {
   --ink: #0B2545; --mist: #F5F9FA; --blue: #2563EB; --blue-tint: #E8EFFE; --blue-dark: #1D4ED8;
-  --mint: #0BA36F; --mint-tint: #E4F6EE; --muted: #64748B; --muted-bg: #ECEFF3;
+  --mint: #0BA36F; --mint-tint: #E4F6EE; --muted: #526278; --muted-bg: #ECEFF3;
   --border: #DCE4EA; --card-shadow: 0 1px 2px rgba(11, 37, 69, 0.06);
   --coral: #E8637A; --coral-tint: #FCEAED; --amber: #D9A02B; --amber-tint: #FBF3E0;
   --lavender: #8B7FD6; --lavender-tint: #EEEBFA; --sky: #4F8FE8; --sky-tint: #E8F0FC;
@@ -379,13 +380,13 @@ a { color: inherit; }
 .site-footer { margin-top: 48px; background: var(--ink); color: white; }
 .footer-inner { max-width: 760px; margin: 0 auto; padding: 40px 20px 8px; display: flex; flex-wrap: wrap; gap: 32px 24px; }
 .footer-col { flex: 1 1 140px; min-width: 140px; }
-.footer-col h3 { font-family: 'Mulish', sans-serif; font-size: 0.76rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--blue); margin: 0 0 12px; }
+.footer-col h3 { font-family: 'Mulish', sans-serif; font-size: 0.76rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: #93C5FD; margin: 0 0 12px; }
 .footer-col a { display: block; font-size: 0.85rem; color: rgba(255,255,255,0.78); text-decoration: none; padding: 3px 0; }
 .footer-col a:hover { color: white; text-decoration: underline; }
 .footer-brand-list { columns: 2; column-gap: 16px; }
-.footer-disclosure { max-width: 760px; margin: 8px auto 0; padding: 20px 20px 0; font-size: 0.75rem; line-height: 1.6; color: rgba(255,255,255,0.55); border-top: 1px solid rgba(255,255,255,0.14); }
-.footer-bottom { max-width: 760px; margin: 0 auto; padding: 14px 20px 28px; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font-size: 0.76rem; color: rgba(255,255,255,0.5); }
-.footer-bottom a { color: rgba(255,255,255,0.5); text-decoration: none; }
+.footer-disclosure { max-width: 760px; margin: 8px auto 0; padding: 20px 20px 0; font-size: 0.75rem; line-height: 1.6; color: rgba(255,255,255,0.72); border-top: 1px solid rgba(255,255,255,0.14); }
+.footer-bottom { max-width: 760px; margin: 0 auto; padding: 14px 20px 28px; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font-size: 0.76rem; color: rgba(255,255,255,0.72); }
+.footer-bottom a { color: rgba(255,255,255,0.72); text-decoration: none; }
 .footer-bottom a:hover { color: white; }
 .consent-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(11, 37, 69, 0.45); display: flex; align-items: center; justify-content: center; padding: 20px; }
 .consent-overlay[hidden] { display: none; }
@@ -2072,11 +2073,11 @@ PRIVATE_LABEL_ILLUSTRATION_STYLE = """
 
 .pli-ascend-pack{width:100%;height:100%;background:#fff;border-radius:7px;overflow:hidden;position:relative}
 .pli-ascend-content{position:absolute;z-index:3;left:6.429cqw;top:6.607cqw}
-.pli-ascend-maker{font-size:1.964cqw;color:#777;margin-bottom:1.429cqw;letter-spacing:.01em}
+.pli-ascend-maker{font-size:1.964cqw;color:#526078;margin-bottom:1.429cqw;letter-spacing:.01em}
 .pli-ascend-wordmark{font-size:9.643cqw;font-weight:300;letter-spacing:-.055em;line-height:.88;color:#707174}
-.pli-ascend-variant{font-size:3.75cqw;font-weight:400;color:var(--accent);margin-top:1.429cqw;letter-spacing:-.02em}
-.pli-ascend-desc{font-size:1.429cqw;color:#8b8c8f;margin-top:.893cqw}
-.pli-ascend-qty{position:absolute;right:3.929cqw;top:3.571cqw;font-size:1.964cqw;color:#85878a;z-index:4}
+.pli-ascend-variant{background:#fff;width:fit-content;padding:0 .2em;font-size:3.75cqw;font-weight:400;color:#234570;margin-top:1.429cqw;letter-spacing:-.02em}
+.pli-ascend-desc{background:#fff;width:fit-content;padding:0 .2em;font-size:1.429cqw;color:#526078;margin-top:.893cqw}
+.pli-ascend-qty{position:absolute;right:3.929cqw;top:3.571cqw;font-size:1.964cqw;color:#526078;z-index:4}
 .pli-ascend-sweep1,.pli-ascend-sweep2{position:absolute;left:-7%;width:118%;border-radius:0 0 55% 35%/0 0 90% 80%;transform:rotate(-2deg);transform-origin:center}
 .pli-ascend-sweep1{height:16.25cqw;bottom:4.464cqw;background:#c7c8ca;z-index:1}
 .pli-ascend-sweep2{height:14.643cqw;bottom:-3.571cqw;background:var(--accent);z-index:2}
@@ -2126,6 +2127,8 @@ PRIVATE_LABEL_ILLUSTRATION_STYLE = """
 .pli-ev-uvicia-toric .pli-ev-t4,.pli-ev-opteyes-toric .pli-ev-t4,.pli-ev-umere-toric .pli-ev-t4,.pli-ev-vitrea-toric .pli-ev-t4{background:#1d6fa0}
 .pli-ev-opteyes-mf .pli-ev-t3,.pli-ev-vitrea-mf .pli-ev-t3{background:#65b967}
 .pli-ev-opteyes-mf .pli-ev-t7,.pli-ev-vitrea-mf .pli-ev-t7{background:#dfe94a}
+.pli-ev-pack{--brand:#123946;--micro:#123946;--accent:#123946}
+.pli-ev-pack .pli-ev-count{background:#fff;color:#123946}
 .pli-caption{display:block;font-size:.68rem;color:var(--muted);margin-top:4px;text-decoration:none}
 .pli-caption:hover{text-decoration:underline}
 /* De 3 illustrasjons-familiene er tegnet for et 560x225px (~2.49:1) design-
@@ -2387,10 +2390,10 @@ def _pli_truelens(slug: str) -> str | None:
         return None
     return (
         '<div style="position:relative;width:100%;height:100%;">'
-        f'<img src="/static/private-label/{slug}.webp" alt="" loading="lazy" '
-        'style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;" '
-        'role="img" aria-label="Illustrasjon, ikke et ekte produktbilde">'
-        '</div>'
+        + responsive_image(f"/static/private-label/{slug}.webp", "Illustrasjon, ikke et ekte produktbilde",
+                         "(min-width: 900px) 280px, 50vw",
+                         "position:absolute;inset:0;width:100%;height:100%;object-fit:contain;")
+        + '</div>'
     )
 
 
@@ -3174,6 +3177,9 @@ def _home_card_image(image_url: str, alt: str) -> str:
     Interoptik's width-only transform distorts the image instead of scaling it.
     No downloads, new hosting or changes to product/SEO images happen at build time.
     """
+    local = responsive_image(image_url, alt)
+    if local:
+        return local
     manifest = _REPO_ROOT / "data/home_card_images.json"
     try:
         entry = json.loads(manifest.read_text(encoding="utf-8"))["images"].get(image_url)
@@ -7745,7 +7751,7 @@ def render_home_page(catalog: dict, now: datetime | None = None, private_labels:
                           if subbrand_logo else "")
         elif sample_image:
             card_cls = "brand-card has-photo"
-            photo_html = f'<div class="brand-card-photo">{_img_tag(sample_image, subbrand)}</div>'
+            photo_html = f'<div class="brand-card-photo">{_home_card_image(sample_image, subbrand)}</div>'
             badge_html = f'<div class="brand-card-badge">{escape(subbrand[:2].upper())}</div>'
         else:
             card_cls = "brand-card"
@@ -10110,7 +10116,7 @@ def render_guide_tile(slug: str, g: dict) -> str:
     if photo:
         return f"""<a class="guide-photo-card" href="/guide/{escape(slug)}/">
   <div class="guide-photo-card-image">
-    <img src="/static/guides/{escape(photo)}.webp" alt="" width="640" height="662" loading="lazy" decoding="async">
+    {responsive_image("/static/guides/" + photo + ".webp", "", GUIDE_SIZES)}
   </div>
   <div class="guide-photo-card-body">
     <div class="guide-photo-card-title">{escape(g["title"])}</div>

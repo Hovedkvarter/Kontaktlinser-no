@@ -72,7 +72,9 @@ class ProductImageFilesTests(unittest.TestCase):
         html = render.render_home_page(catalog, private_labels=labels)
         import re
         card = re.search(r'<a class="brand-card[^>]+href="/merke/iwear/">(.*?)</a>', html, re.S).group(1)
-        self.assertIn('/static/private-label/iwear-', card)
+        from template_assets import variants
+        self.assertIn(variants('/static/private-label/iwear-oxygen.jpg')[3][0], card)
+        self.assertIn('alt="iWear"', card)
         self.assertNotIn('pli-iwear-pack', card)
         self.assertNotIn('/static/products/', card)
 

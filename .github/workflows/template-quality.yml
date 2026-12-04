@@ -1,0 +1,53 @@
+name: Template images and accessibility – before/after
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'site_generator/template_assets.py'
+      - 'tools/performance/template-audit.mjs'
+      - '.github/workflows/template-quality.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build identical catalog before and after
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          pip install requests beautifulsoup4 Pillow==13.0.0
+          git worktree add --detach "$RUNNER_TEMP/baseline" "$BASE_SHA"
+          cp site_generator/catalog_live.json "$RUNNER_TEMP/baseline/site_generator/catalog_live.json"
+          python "$RUNNER_TEMP/baseline/site_generator/generate_pages.py" "$RUNNER_TEMP/baseline/site_generator/catalog_live.json"
+          python site_generator/generate_pages.py site_generator/catalog_live.json
+          python -m unittest test_template_assets test_product_image_files
+          python test_product_seo_growth.py
+          python site_generator/validate_build.py
+      - name: Install Lighthouse
+        run: |
+          npm install --prefix "$RUNNER_TEMP/template-audit" --no-audit --no-fund lighthouse@13.7.0 puppeteer-core@26.0.0
+          cp tools/performance/template-audit.mjs "$RUNNER_TEMP/template-audit/audit.mjs"
+          echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - name: Cold mobile and desktop comparisons and preview checks
+        env:
+          PROJECT_ROOT: ${{ github.workspace }}
+          BASELINE_ROOT: ${{ runner.temp }}/baseline
+        run: node "$RUNNER_TEMP/template-audit/audit.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: template-performance-evidence
+          path: template-audit-results/
+          retention-days: 30

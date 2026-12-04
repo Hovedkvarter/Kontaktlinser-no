@@ -1,0 +1,10 @@
+{
+  "status": "Prepared, not activated. Apply only after review and publication of content-addressed assets.",
+  "description": "Kontaktlinser versioned static assets – one year browser cache",
+  "expression": "(http.host eq \"kontaktlinser.no\" and starts_with(http.request.uri.path, \"/static/immutable/\"))",
+  "action": "set_cache_settings",
+  "action_parameters": {
+    "cache": true,
+    "browser_ttl": {"mode": "override_origin", "default": 31536000}
+  }
+}
