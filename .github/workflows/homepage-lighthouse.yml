@@ -1,0 +1,35 @@
+name: Forsidebilder – kontrollert Lighthouse før og etter
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/performance/**'
+      - '.github/workflows/homepage-lighthouse.yml'
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Klargjør måleverktøy
+        run: |
+          npm install --prefix "$RUNNER_TEMP/home-audit" --no-audit --no-fund lighthouse@13.7.0 puppeteer-core@26.0.0
+          cp tools/performance/homepage-audit.mjs "$RUNNER_TEMP/home-audit/audit.mjs"
+          echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - name: Mål tre par med tom buffer og lik mobilprofil
+        env:
+          PROJECT_ROOT: ${{ github.workspace }}
+        run: node "$RUNNER_TEMP/home-audit/audit.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: homepage-lighthouse-before-after
+          path: lighthouse-results/
+          retention-days: 14
