@@ -1,6 +1,6 @@
 # Feedkontroll – kontaktlinser.no
 
-Kontrollert: 2026-12-03T02:40:00.072476+00:00
+Kontrollert: 2026-12-04T04:32:48.902411+00:00
 
 Kun affiliate-feeds. Kandidater er feed-rader, ikke antall nye unike produkter. Ingen automatisk publisering eller kobling.
 
@@ -10,13 +10,13 @@ Navnelikhet er et vurderingsforslag. Pakning, variant og produktidentitet må be
 |---|---|---:|---:|---:|---:|
 | Interoptik | ok | 1190 | 109 | 107 | 2 |
 | Extra Optical | error | — | — | — | — |
-| Lensway | ok | 1029 | 190 | 178 | 12 |
+| Lensway | ok | 1026 | 190 | 178 | 12 |
 | Lenson | ok | 191 | 191 | 178 | 13 |
-| Shopping4net | ok | 19991 | 120 | 94 | 26 |
-| Brilleland | ok | 920 | 77 | 75 | 2 |
-| Apotekhjem | ok | 9530 | 80 | 43 | 37 |
+| Shopping4net | ok | 19961 | 120 | 94 | 26 |
+| Brilleland | ok | 924 | 77 | 75 | 2 |
+| Apotekhjem | ok | 9531 | 80 | 43 | 37 |
 
-Nye rader: 0. Endrede rader: 0. Ikke lenger på kandidatlisten: 3.
+Nye rader: 0. Endrede rader: 0. Ikke lenger på kandidatlisten: 0.
 
 ## Kandidater
 
