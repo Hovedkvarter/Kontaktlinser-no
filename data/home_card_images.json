@@ -1,0 +1,186 @@
+{
+  "verified_at": "2026-12-04",
+  "scope": "Five Interoptik references currently selected on the home page. Both dimensions verified; JPEG, not WebP.",
+  "images": {
+    "https://www.interoptik.no/globalassets/from-pim/biofinity-sphere/40000591_10-biofinity_cooper.jpg": {
+      "original_dimensions": [
+        3258,
+        2173
+      ],
+      "variants": [
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/biofinity-sphere/40000591_10-biofinity_cooper.jpg?width=240&height=160",
+          "width": 240,
+          "height": 160,
+          "bytes": 3945,
+          "sha256": "ebf2f2fa046fee45842efe184d38bde73ac9e292f56a79e4e84af7ff7bf02488"
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/biofinity-sphere/40000591_10-biofinity_cooper.jpg?width=480&height=320",
+          "width": 480,
+          "height": 320,
+          "bytes": 9891,
+          "sha256": "8f3c0784d3f60cde202e3a784a5728cd4c13ea21ae3d3f0ab14581985fb11672"
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/biofinity-sphere/40000591_10-biofinity_cooper.jpg?width=720&height=480",
+          "width": 720,
+          "height": 480,
+          "bytes": 17053,
+          "sha256": "27b273bdab264434ecfbd5bd70f80db3809c05ef435a7a2f1b45126f224bb7cb"
+        }
+      ],
+      "original": {
+        "url": "https://www.interoptik.no/globalassets/from-pim/biofinity-sphere/40000591_10-biofinity_cooper.jpg",
+        "width": 3258,
+        "height": 2173,
+        "bytes": 260457,
+        "sha256": "cc95d13fd428e30cabe1cdce22f5939fc0fdbf69ffe8c7a640e309bd77132f29"
+      }
+    },
+    "https://www.interoptik.no/globalassets/from-pim/dailies-total-1-30-pack/40000316_10.jpg": {
+      "original_dimensions": [
+        3000,
+        1688
+      ],
+      "variants": [
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/dailies-total-1-30-pack/40000316_10.jpg?width=240&height=135",
+          "width": 240,
+          "height": 135,
+          "bytes": 4625,
+          "sha256": "cb79e70f5f2acfcdc9e865bdbf15b02ae11ce9297f505d6175f396e1bd8cc1a9"
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/dailies-total-1-30-pack/40000316_10.jpg?width=480&height=270",
+          "width": 480,
+          "height": 270,
+          "bytes": 11319,
+          "sha256": "9cb17f08a75180542baa74276e1df05ee515d54467db0cdbd08bc4f325e3bedb"
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/dailies-total-1-30-pack/40000316_10.jpg?width=720&height=405",
+          "width": 720,
+          "height": 405,
+          "bytes": 20012,
+          "sha256": "998a13c1768c612ea3e1be945e4e73d5f5c5a3345a22ce00d6029e68a5a0cc7a"
+        }
+      ],
+      "original": {
+        "url": "https://www.interoptik.no/globalassets/from-pim/dailies-total-1-30-pack/40000316_10.jpg",
+        "width": 3000,
+        "height": 1688,
+        "bytes": 119146,
+        "sha256": "4be12e0a30305bcbae6e88bbdf8c8e7ad09cb41ca89f04ba772e223fc18f5952"
+      }
+    },
+    "https://www.interoptik.no/globalassets/from-pim/misight-1-day-30-pack/40000561_10-misight_1day_30pk_adpromo.jpg": {
+      "original_dimensions": [
+        3000,
+        3000
+      ],
+      "variants": [
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/misight-1-day-30-pack/40000561_10-misight_1day_30pk_adpromo.jpg?width=240&height=240",
+          "width": 240,
+          "height": 240,
+          "bytes": 5361,
+          "sha256": "76f1130dfb8cfdb6eb26887904c2e806125bad6e17ec08a982d022a5e282c002"
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/misight-1-day-30-pack/40000561_10-misight_1day_30pk_adpromo.jpg?width=480&height=480",
+          "width": 480,
+          "height": 480,
+          "bytes": 14147,
+          "sha256": "5b8047da88b18e0b443512372f54d5ba83fe47106c8cff75673bfe8ee2f5467d"
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/misight-1-day-30-pack/40000561_10-misight_1day_30pk_adpromo.jpg?width=720&height=720",
+          "width": 720,
+          "height": 720,
+          "bytes": 25894,
+          "sha256": "b1768e7282d28057d68bd93c4b89626421fd5dabc4925208fbfc58d6322e1498"
+        }
+      ],
+      "original": {
+        "url": "https://www.interoptik.no/globalassets/from-pim/misight-1-day-30-pack/40000561_10-misight_1day_30pk_adpromo.jpg",
+        "width": 3000,
+        "height": 3000,
+        "bytes": 257398,
+        "sha256": "1ab19858d6841617d005d1236e703b07ec12e6d7208ee4bae10010a30100f63d"
+      }
+    },
+    "https://www.interoptik.no/globalassets/from-pim/precision1-30-pack/40000634_10.jpg": {
+      "original_dimensions": [
+        2000,
+        2000
+      ],
+      "variants": [
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/precision1-30-pack/40000634_10.jpg?width=240&height=240",
+          "width": 240,
+          "height": 240,
+          "bytes": 5031,
+          "sha256": "153b617a049199de023ba9fc70b7059cf8deab7def9bb1f08b39ad0494a4322c"
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/precision1-30-pack/40000634_10.jpg?width=480&height=480",
+          "width": 480,
+          "height": 480,
+          "bytes": 13370,
+          "sha256": "ffa764a98dd651d955dfcd3d750f75126ba0d6dc640b1ac774773e608ca16d56"
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/precision1-30-pack/40000634_10.jpg?width=720&height=720",
+          "width": 720,
+          "height": 720,
+          "bytes": 23916,
+          "sha256": "78bb3ad5e96bcdb61f791b81e894fa754b76a60b15a0f85495fa360b83bef2e0"
+        }
+      ],
+      "original": {
+        "url": "https://www.interoptik.no/globalassets/from-pim/precision1-30-pack/40000634_10.jpg",
+        "width": 2000,
+        "height": 2000,
+        "bytes": 99571,
+        "sha256": "0f4b1184780472fe7e1f32562be2cc6b77023bf4b34ded56b6251185ba9119c2"
+      }
+    },
+    "https://www.interoptik.no/globalassets/from-pim/total30-6-pack/40000708_10-original_png-total30_6_front.jpg": {
+      "original_dimensions": [
+        3850,
+        2167
+      ],
+      "variants": [
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/total30-6-pack/40000708_10-original_png-total30_6_front.jpg?width=240&height=135",
+          "width": 240,
+          "height": 135,
+          "bytes": 6513,
+          "sha256": "88523d0769555082ce420178dd98404e3d9f8d72b9f4903cfa65155f1252d534"
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/total30-6-pack/40000708_10-original_png-total30_6_front.jpg?width=480&height=270",
+          "width": 480,
+          "height": 270,
+          "bytes": 18320,
+          "sha256": "6f3550f5fa77926d42508d25e6d5bdede499a8dfe3d750ece6d6e2c895b7d2b0"
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/total30-6-pack/40000708_10-original_png-total30_6_front.jpg?width=720&height=405",
+          "width": 720,
+          "height": 405,
+          "bytes": 37060,
+          "sha256": "0206d475722b8d1699fc58fbb1a411235b5d3d98997a15287fd8ffa10221da50"
+        }
+      ],
+      "original": {
+        "url": "https://www.interoptik.no/globalassets/from-pim/total30-6-pack/40000708_10-original_png-total30_6_front.jpg",
+        "width": 3850,
+        "height": 2167,
+        "bytes": 1215744,
+        "sha256": "05ae23dd45c87148eb30b20b4cda46bdeca1d63e90075c267f06d48281809391"
+      }
+    }
+  }
+}

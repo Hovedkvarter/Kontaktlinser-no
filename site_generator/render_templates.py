@@ -3167,6 +3167,69 @@ def _img_tag(image_url: str, alt: str, css_class: str = "", loading: str = "lazy
 
 
 
+def _home_card_image(image_url: str, alt: str) -> str:
+    """Use only individually verified CDN variants; never rewrite arbitrary feeds.
+
+    The manifest preserves the original reference. Both dimensions are needed:
+    Interoptik's width-only transform distorts the image instead of scaling it.
+    No downloads, new hosting or changes to product/SEO images happen at build time.
+    """
+    manifest = _REPO_ROOT / "data/home_card_images.json"
+    try:
+        entry = json.loads(manifest.read_text(encoding="utf-8"))["images"].get(image_url)
+    except (OSError, ValueError, KeyError):
+        entry = None
+    if not entry:
+        return _img_tag(image_url, alt)
+    variants = entry["variants"]
+    fallback = variants[1]
+    srcset = ", ".join(f'{v["url"]} {v["width"]}w' for v in variants)
+    sizes = ("(min-width: 1320px) 312px, (min-width: 1024px) calc((100vw - 70px) / 4), "
+             "(min-width: 800px) 247px, (min-width: 560px) calc((100vw - 60px) / 3), "
+             "calc((100vw - 50px) / 2)")
+    return (f'<img src="{escape(fallback["url"])}" srcset="{escape(srcset)}" '
+            f'sizes="{sizes}" alt="{escape(alt)}" width="{fallback["width"]}" '
+            f'height="{fallback["height"]}" loading="lazy" decoding="async">')
+
+
+def _defer_home_card_photo(card: str) -> str:
+    """Keep the reserved photo box and links; postpone only its image subtree.
+
+    A template is inert even for the preload scanner. noscript preserves the
+    same selected image without JS. Native lazy loading alone can fetch several
+    screens ahead on mobile. The first two cards bypass this additional gate.
+    """
+    return re.sub(
+        r'(<div class="brand-card-photo">)(<picture>.*?</picture>|<img\b[^>]*>)(</div>)',
+        lambda m: m[1] + '<template class="home-card-photo-template">' + m[2]
+        + '</template><noscript>' + m[2] + '</noscript>' + m[3],
+        card, count=1, flags=re.S,
+    )
+
+
+HOME_CARD_IMAGES_SCRIPT = """<script>
+(function () {
+  var templates = document.querySelectorAll('.home-card-photo-template');
+  function reveal(template) {
+    template.replaceWith(template.content.cloneNode(true));
+  }
+  if (!('IntersectionObserver' in window)) {
+    templates.forEach(reveal);
+    return;
+  }
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var template = entry.target.querySelector('.home-card-photo-template');
+      if (template) reveal(template);
+      observer.unobserve(entry.target);
+    });
+  }, {rootMargin: '300px 0px'});
+  templates.forEach(function (template) { observer.observe(template.parentElement); });
+})();
+</script>"""
+
+
 def _is_own_illustration(url: str | None) -> bool:
     return bool(url and url.startswith("/static/product-illustrations/"))
 
@@ -7653,7 +7716,7 @@ def render_home_page(catalog: dict, now: datetime | None = None, private_labels:
         badge_class = ("brand-card-badge " + extra_cls).strip()
         sample_image = brand_sample_image.get(slug)
         card_cls = "brand-card has-photo" if sample_image else "brand-card"
-        photo_html = (f'<div class="brand-card-photo">{_img_tag(sample_image, label)}</div>'
+        photo_html = (f'<div class="brand-card-photo">{_home_card_image(sample_image, label)}</div>'
                       if sample_image else "")
         return f"""<a class="{card_cls}" href="/merke/{escape(slug)}/">
   {photo_html}
@@ -7760,7 +7823,10 @@ def render_home_page(catalog: dict, now: datetime | None = None, private_labels:
             render_private_label_chain_card(chain, count, chain_sample_image.get(chain), chain_illustration.get(chain)),
         ))
     card_items.sort(key=lambda item: item[:4])
-    brand_cards_html = "\n".join(item[4] for item in card_items)
+    brand_cards_html = "\n".join(
+        item[4] if index < 2 else _defer_home_card_photo(item[4])
+        for index, item in enumerate(card_items)
+    )
 
     def render_category_row(slug: str, category: dict) -> str:
         icon = CATEGORY_ICONS.get(slug, "")
@@ -8022,6 +8088,7 @@ def render_home_page(catalog: dict, now: datetime | None = None, private_labels:
     {brand_cards_html}
   </div>
   {pli_disclaimer_note}
+  {HOME_CARD_IMAGES_SCRIPT}
 
   <div class="kategorier-block mobile-only-block">
     <div class="section-header" style="margin-top:20px;">

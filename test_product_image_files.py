@@ -10,6 +10,48 @@ from site_generator import validate_build as validate
 
 
 class ProductImageFilesTests(unittest.TestCase):
+    def test_home_variants_preserve_ratio_and_do_not_rewrite_unknown_sources(self):
+        import json
+        from urllib.parse import parse_qs, urlsplit
+        manifest = json.loads((Path(__file__).parent / 'data/home_card_images.json').read_text())
+        for url, entry in manifest['images'].items():
+            html = render._home_card_image(url, 'Product')
+            self.assertIn('srcset=', html)
+            self.assertIn('sizes=', html)
+            self.assertNotIn('src="' + url + '"', html)
+            ow, oh = entry['original_dimensions']
+            for variant in entry['variants']:
+                query = parse_qs(urlsplit(variant['url']).query)
+                self.assertEqual(int(query['width'][0]), variant['width'])
+                self.assertEqual(int(query['height'][0]), variant['height'])
+                self.assertLessEqual(abs(variant['height'] - oh * variant['width'] / ow), 0.5)
+            # Product hero and schema selection keep their original reference.
+            self.assertIn('src="' + url + '"', render._img_tag(url, 'Product'))
+        unknown = 'https://example.org/image.jpg?token=unchanged'
+        self.assertEqual(render._home_card_image(unknown, 'Product'), render._img_tag(unknown, 'Product'))
+
+    def test_home_deferred_photos_keep_noscript_and_first_two_cards(self):
+        import json
+        from bs4 import BeautifulSoup
+        root = Path(__file__).parent
+        catalog = json.loads((root / 'site_generator/catalog_live.json').read_text())
+        html = render.render_home_page(catalog)
+        soup = BeautifulSoup(html, 'html.parser')
+        cards = soup.select('.brand-grid > .brand-card')
+        self.assertGreater(len(cards), 5)
+        for card in cards[:2]:
+            self.assertIsNone(card.find('template'))
+        deferred = soup.select('.home-card-photo-template')
+        self.assertGreater(len(deferred), 5)
+        for template in deferred:
+            fallback = template.find_next_sibling('noscript')
+            self.assertEqual(template.decode_contents(), fallback.decode_contents())
+            # No live img sibling may prefetch the supposedly deferred image.
+            self.assertFalse(template.parent.find_all('img', recursive=False))
+        picture = '<div class="brand-card-photo"><picture><source srcset="/a.webp"><img src="/a.jpg"></picture></div>'
+        self.assertIn('<template', render._defer_home_card_photo(picture))
+        self.assertIn('<noscript><picture>', render._defer_home_card_photo(picture))
+
     def test_original_is_used_until_webp_exists(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(render, '_REPO_ROOT', Path(tmp)):
             folder = Path(tmp) / 'static/products'

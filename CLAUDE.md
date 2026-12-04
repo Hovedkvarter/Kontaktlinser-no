@@ -5304,3 +5304,15 @@ titler, H1, meta description eller pakningsspesifikke SEO-tekster.
 - Tester: `python3 test_product_seo_growth.py` (14 stk, bevist med mutasjoner).
 - **Måling:** GSC-baseline for Everclear ELITE 90 og Dailies Total1 Multifocal 90 står i
   PR-beskrivelsen. Sammenlign sidenivå og query-nivå etter 3 til 4 uker.
+
+## Forsidens kortbilder – 2026-12-04 (arbeidsgren, ikke publisert)
+
+Fem individuelt verifiserte Interoptik-kilder har responsive JPEG-varianter
+på samme kildedomene i `data/home_card_images.json`. Både width og height
+må settes; width alene forvrenger bildet. Ingen generell CDN-regel eller ny
+bildehosting. Bilder fra tredje forsidekort lastes nær synsfeltet med
+IntersectionObserver, template og noscript; første to beholder native lazy.
+`/4pvl/` er bekreftet GTM/GA4 gjennom faktisk script-innhold; innlastingen er
+uendret. Se `docs/design/home-card-performance/STATUS.md` for filstørrelser,
+verifisering og Lighthouse-blokkering. Ikke publiser før sammenlignbar
+mobilmåling med tom buffer er gjennomført og eier har godkjent resultatet.
