@@ -12911,7 +12911,7 @@ def render_family_page(
         bg = _GUIDE_IMAGE.get(slug, "dag")
         return f'''<a class="guide-photo-card" href="/guide/{escape(slug)}/">
     <div class="guide-photo-card-image">
-      <img src="/static/categories/bg-{bg}-320.webp" alt="" width="320" height="143" loading="lazy" decoding="async">
+      {responsive_image("/static/categories/bg-" + bg + "-320.webp", "", "(min-width: 640px) 33vw, calc(100vw - 40px)")}
     </div>
     <div class="guide-photo-card-body">
       <div class="guide-photo-card-title">{escape(g["title"])}</div>

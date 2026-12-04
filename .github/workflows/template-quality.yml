@@ -33,7 +33,7 @@ jobs:
           python "$RUNNER_TEMP/baseline/site_generator/generate_pages.py" "$RUNNER_TEMP/baseline/site_generator/catalog_live.json"
           python site_generator/generate_pages.py site_generator/catalog_live.json
           python -m unittest test_template_assets test_product_image_files
-          python test_product_seo_growth.py
+          python tools/performance/compare-seo-baseline.py "$RUNNER_TEMP/baseline"
           python site_generator/validate_build.py
       - name: Install Lighthouse
         run: |
