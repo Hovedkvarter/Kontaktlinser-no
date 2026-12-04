@@ -171,8 +171,9 @@ class WorkflowWiring(unittest.TestCase):
                 self.assertIn('fetch-depth: 0', preview)
         else:
             text = (workflows / 'build-and-deploy.yml').read_text()
-            self.assertEqual(text.count("if: steps.changes.outputs.operational == 'true'"), 2)
+            self.assertEqual(text.count("if: steps.changes.outputs.operational == 'true'"), 3)
             self.assertEqual(text.count("if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'"), 3)
+            self.assertIn("- name: Behold tidligere versjonerte statiske filer\n        if: steps.changes.outputs.operational == 'true'", text)
             self.assertIn('python3 -m unittest test_store_price_history', text)
             self.assertIn('node --test tests/test_search.cjs', text)
             self.assertIn('python3 -m unittest test_search_rendering', text)

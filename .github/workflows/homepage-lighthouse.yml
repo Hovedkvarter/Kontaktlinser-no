@@ -9,6 +9,8 @@ permissions:
   contents: read
 jobs:
   measure:
+    # Historical PR #55 benchmark: its baseline predates deployed lazy cards.
+    if: github.head_ref == 'perf/home-card-images'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

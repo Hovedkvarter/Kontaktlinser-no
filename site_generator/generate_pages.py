@@ -40,6 +40,8 @@ def write_file(path: Path, content: str) -> None:
         from render_templates import LENS_SEARCH_JS
         from search_assets import compile_search
         content = compile_search(content, LENS_SEARCH_JS)
+        from template_assets import compile_assets
+        content = compile_assets(content)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8")
 
