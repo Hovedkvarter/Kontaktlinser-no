@@ -5314,5 +5314,8 @@ bildehosting. Bilder fra tredje forsidekort lastes nær synsfeltet med
 IntersectionObserver, template og noscript; første to beholder native lazy.
 `/4pvl/` er bekreftet GTM/GA4 gjennom faktisk script-innhold; innlastingen er
 uendret. Se `docs/design/home-card-performance/STATUS.md` for filstørrelser,
-verifisering og Lighthouse-blokkering. Ikke publiser før sammenlignbar
-mobilmåling med tom buffer er gjennomført og eier har godkjent resultatet.
+verifisering og fullført Lighthouse-labmåling via GitHub Actions: tre
+kjøringer per variant, lik mobilprofil, nye tomme nettleserprofiler. Median
+overføring 3,70 MB -> 1,17 MB; score 92 -> 92. HTML overstyres kun i
+testnettleseren på samme URL, så dette er ikke en produksjonsgaranti.
+Publisering avventer fortsatt eiers godkjenning av resultatet.

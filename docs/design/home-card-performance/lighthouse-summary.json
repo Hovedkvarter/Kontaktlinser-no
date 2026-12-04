@@ -1,0 +1,974 @@
+{
+  "url": "https://kontaktlinser.no/",
+  "method": "Frozen live HTML overridden in browser at the original URL; same live subresources; no consent interaction; empty profile/cache per run. Document network latency is excluded in both variants; not a production timing guarantee.",
+  "hashes": {
+    "before": "ea7ccd32e721a810a0cbd2cf25a7ceb3ad7ec404a46c39f9bab036fddb5eabbf",
+    "after": "03a488f00c75125dee97d4bc7c551b1eb075dab5247e38fcda876f07452bf1f0"
+  },
+  "records": [
+    {
+      "variant": "before",
+      "n": 1,
+      "score": 88,
+      "settings": {
+        "output": [
+          "json",
+          "html"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "mobile",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 412,
+          "height": 823,
+          "deviceScaleFactor": 1.75,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "node",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance"
+        ],
+        "skipAudits": null
+      },
+      "browserVersion": "Chrome/158.0.8127.88",
+      "lighthouseVersion": "13.7.0",
+      "lcp": 2356.648,
+      "fcp": 2356.648,
+      "tbt": 331,
+      "cls": 0.006833261981776018,
+      "transferBytes": 3703644,
+      "imageBytes": 2873455,
+      "images": [
+        {
+          "url": "https://kontaktlinser.no/static/logo.webp",
+          "bytes": 8414
+        },
+        {
+          "url": "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==",
+          "bytes": 0
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/acuvue-oasys-6pk.webp",
+          "bytes": 21330
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/dailies-total-1-30-pack/40000316_10.jpg",
+          "bytes": 119576
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/biofinity-sphere/40000591_10-biofinity_cooper.jpg",
+          "bytes": 260827
+        },
+        {
+          "url": "https://kontaktlinser.no/static/private-label/iwear-oxygen.jpg",
+          "bytes": 221056
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/soflens-59-6pk.webp",
+          "bytes": 26070
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/biotrue-oneday-30pk.webp",
+          "bytes": 20026
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/clariti-1day-30pk-hq.jpg",
+          "bytes": 31497
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/air-optix-colors-2pk-hq.jpg",
+          "bytes": 41600
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/myday-30pk-hq.jpg",
+          "bytes": 30839
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/purevision2-6pk.webp",
+          "bytes": 18935
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/precision1-30-pack/40000634_10.jpg",
+          "bytes": 99826
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/proclear-sphere-6pk.webp",
+          "bytes": 23250
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/live-30pk-hq.jpg",
+          "bytes": 27975
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/biomedics-55-evolution-6pk.webp",
+          "bytes": 27789
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/ultra-6pk-hq.jpg",
+          "bytes": 47236
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/avaira-vitality-6pk-hq.jpg",
+          "bytes": 39643
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/total30-6-pack/40000708_10-original_png-total30_6_front.jpg",
+          "bytes": 1217193
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/precision7-12pk.webp",
+          "bytes": 26523
+        },
+        {
+          "url": "https://kontaktlinser.no/static/product-illustrations/freshlook-oneday-30pk.svg",
+          "bytes": 1501
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/everclear-adm-30pk-hq.jpg",
+          "bytes": 32523
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/miru-1day-upside-30pk-verified.jpg",
+          "bytes": 18043
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/clearlii-daily-30pk.webp",
+          "bytes": 23722
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/adore-bi-tone-2pk-hq.jpg",
+          "bytes": 30737
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/clear-1-day-30pk-hq.jpg",
+          "bytes": 36231
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/daysoft-silk-32pk-hq.jpg",
+          "bytes": 43847
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/swati-coloured-lenses-1month-2pk-hq.jpg",
+          "bytes": 66727
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/misight-1-day-30-pack/40000561_10-misight_1day_30pk_adpromo.jpg",
+          "bytes": 257776
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/queens-trilogy-2pk-hq.jpg",
+          "bytes": 44608
+        },
+        {
+          "url": "https://kontaktlinser.no/static/private-label/truelens-premium-daily.webp",
+          "bytes": 8135
+        }
+      ],
+      "failed": [],
+      "scripts": [
+        "https://kontaktlinser.no/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
+        "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+        "https://kontaktlinser.no/4pvl/",
+        "https://kontaktlinser.no/4pvl/aUjVTEJJ_45EgwxWgcer2MccezJ4QooRDDaAPlmOMrpfoATZ",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-5RZFVNQM&gtg_health=1"
+      ],
+      "runWarnings": []
+    },
+    {
+      "variant": "after",
+      "n": 1,
+      "score": 90,
+      "settings": {
+        "output": [
+          "json",
+          "html"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "mobile",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 412,
+          "height": 823,
+          "deviceScaleFactor": 1.75,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "node",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance"
+        ],
+        "skipAudits": null
+      },
+      "browserVersion": "Chrome/158.0.8127.88",
+      "lighthouseVersion": "13.7.0",
+      "lcp": 2313.4629999999997,
+      "fcp": 2313.4629999999997,
+      "tbt": 258,
+      "cls": 0.006833261981776018,
+      "transferBytes": 1169642,
+      "imageBytes": 327164,
+      "images": [
+        {
+          "url": "https://kontaktlinser.no/static/logo.webp",
+          "bytes": 8379
+        },
+        {
+          "url": "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==",
+          "bytes": 0
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/acuvue-oasys-6pk.webp",
+          "bytes": 21323
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/dailies-total-1-30-pack/40000316_10.jpg?width=480&height=270",
+          "bytes": 11629
+        },
+        {
+          "url": "https://kontaktlinser.no/static/private-label/truelens-premium-daily.webp",
+          "bytes": 8132
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/biofinity-sphere/40000591_10-biofinity_cooper.jpg?width=480&height=320",
+          "bytes": 9988
+        },
+        {
+          "url": "https://kontaktlinser.no/static/private-label/iwear-oxygen.jpg",
+          "bytes": 221068
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/soflens-59-6pk.webp",
+          "bytes": 26076
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/biotrue-oneday-30pk.webp",
+          "bytes": 20032
+        },
+        {
+          "url": "https://kontaktlinser.no/4pvl/td?id=G-ELJYYBLS6H&v=3&t=t&pid=1160438556&gtm=45g92e6c21v9260977827za20kzb9263709993zd9263709993xf4&seq=1&exp=115616986~115938465~115938468~120213116~120385422~123785233~124324574~124324582&dl=kontaktlinser.no%2F&tdp=G-ELJYYBLS6H;260977827;1;6;0&frm=0&rtg=263709993&slo=2&hlo=2&lst=1&pcid=263709993&bt=2&ct=0&jsp=17&z=0",
+          "bytes": 537
+        }
+      ],
+      "failed": [],
+      "scripts": [
+        "https://kontaktlinser.no/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
+        "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+        "https://kontaktlinser.no/4pvl/",
+        "https://kontaktlinser.no/4pvl/aUjVTEJJ_45EgwxWgcer2MccezJ4QooRDDaAPlmOMrpfoATZ",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-5RZFVNQM&gtg_health=1"
+      ],
+      "runWarnings": []
+    },
+    {
+      "variant": "after",
+      "n": 2,
+      "score": 92,
+      "settings": {
+        "output": [
+          "json",
+          "html"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "mobile",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 412,
+          "height": 823,
+          "deviceScaleFactor": 1.75,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "node",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance"
+        ],
+        "skipAudits": null
+      },
+      "browserVersion": "Chrome/158.0.8127.88",
+      "lighthouseVersion": "13.7.0",
+      "lcp": 2322.342,
+      "fcp": 2322.342,
+      "tbt": 212,
+      "cls": 0.006833261981776018,
+      "transferBytes": 1169275,
+      "imageBytes": 326590,
+      "images": [
+        {
+          "url": "https://kontaktlinser.no/static/logo.webp",
+          "bytes": 8378
+        },
+        {
+          "url": "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==",
+          "bytes": 0
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/acuvue-oasys-6pk.webp",
+          "bytes": 21324
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/dailies-total-1-30-pack/40000316_10.jpg?width=480&height=270",
+          "bytes": 11631
+        },
+        {
+          "url": "https://kontaktlinser.no/static/private-label/truelens-premium-daily.webp",
+          "bytes": 8123
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/biofinity-sphere/40000591_10-biofinity_cooper.jpg?width=480&height=320",
+          "bytes": 9989
+        },
+        {
+          "url": "https://kontaktlinser.no/static/private-label/iwear-oxygen.jpg",
+          "bytes": 221053
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/soflens-59-6pk.webp",
+          "bytes": 26067
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/biotrue-oneday-30pk.webp",
+          "bytes": 20025
+        }
+      ],
+      "failed": [],
+      "scripts": [
+        "https://kontaktlinser.no/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
+        "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+        "https://kontaktlinser.no/4pvl/",
+        "https://kontaktlinser.no/4pvl/aUjVTEJJ_45EgwxWgcer2MccezJ4QooRDDaAPlmOMrpeoYIXBNk",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-5RZFVNQM&gtg_health=1"
+      ],
+      "runWarnings": []
+    },
+    {
+      "variant": "before",
+      "n": 2,
+      "score": 92,
+      "settings": {
+        "output": [
+          "json",
+          "html"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "mobile",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 412,
+          "height": 823,
+          "deviceScaleFactor": 1.75,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "node",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance"
+        ],
+        "skipAudits": null
+      },
+      "browserVersion": "Chrome/158.0.8127.88",
+      "lighthouseVersion": "13.7.0",
+      "lcp": 2315.373,
+      "fcp": 2315.373,
+      "tbt": 221,
+      "cls": 0.006833261981776018,
+      "transferBytes": 3703623,
+      "imageBytes": 2873393,
+      "images": [
+        {
+          "url": "https://kontaktlinser.no/static/logo.webp",
+          "bytes": 8378
+        },
+        {
+          "url": "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==",
+          "bytes": 0
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/acuvue-oasys-6pk.webp",
+          "bytes": 21325
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/dailies-total-1-30-pack/40000316_10.jpg",
+          "bytes": 119363
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/biofinity-sphere/40000591_10-biofinity_cooper.jpg",
+          "bytes": 260853
+        },
+        {
+          "url": "https://kontaktlinser.no/static/private-label/iwear-oxygen.jpg",
+          "bytes": 221079
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/soflens-59-6pk.webp",
+          "bytes": 26071
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/biotrue-oneday-30pk.webp",
+          "bytes": 20025
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/clariti-1day-30pk-hq.jpg",
+          "bytes": 31491
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/air-optix-colors-2pk-hq.jpg",
+          "bytes": 41614
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/myday-30pk-hq.jpg",
+          "bytes": 30841
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/purevision2-6pk.webp",
+          "bytes": 18933
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/precision1-30-pack/40000634_10.jpg",
+          "bytes": 99769
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/proclear-sphere-6pk.webp",
+          "bytes": 23242
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/live-30pk-hq.jpg",
+          "bytes": 27968
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/biomedics-55-evolution-6pk.webp",
+          "bytes": 27787
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/ultra-6pk-hq.jpg",
+          "bytes": 47227
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/avaira-vitality-6pk-hq.jpg",
+          "bytes": 39641
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/total30-6-pack/40000708_10-original_png-total30_6_front.jpg",
+          "bytes": 1217417
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/precision7-12pk.webp",
+          "bytes": 26527
+        },
+        {
+          "url": "https://kontaktlinser.no/static/product-illustrations/freshlook-oneday-30pk.svg",
+          "bytes": 1502
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/everclear-adm-30pk-hq.jpg",
+          "bytes": 32534
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/miru-1day-upside-30pk-verified.jpg",
+          "bytes": 18046
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/clearlii-daily-30pk.webp",
+          "bytes": 23715
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/adore-bi-tone-2pk-hq.jpg",
+          "bytes": 30735
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/clear-1-day-30pk-hq.jpg",
+          "bytes": 36220
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/daysoft-silk-32pk-hq.jpg",
+          "bytes": 43848
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/swati-coloured-lenses-1month-2pk-hq.jpg",
+          "bytes": 66732
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/misight-1-day-30-pack/40000561_10-misight_1day_30pk_adpromo.jpg",
+          "bytes": 257768
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/queens-trilogy-2pk-hq.jpg",
+          "bytes": 44611
+        },
+        {
+          "url": "https://kontaktlinser.no/static/private-label/truelens-premium-daily.webp",
+          "bytes": 8131
+        }
+      ],
+      "failed": [],
+      "scripts": [
+        "https://kontaktlinser.no/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
+        "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+        "https://kontaktlinser.no/4pvl/",
+        "https://kontaktlinser.no/4pvl/aUjVTEJJ_45EgwxWgcer2MccezJ4QooRDDaAPlmOMrpfoATZ",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-5RZFVNQM&gtg_health=1"
+      ],
+      "runWarnings": []
+    },
+    {
+      "variant": "before",
+      "n": 3,
+      "score": 92,
+      "settings": {
+        "output": [
+          "json",
+          "html"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "mobile",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 412,
+          "height": 823,
+          "deviceScaleFactor": 1.75,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "node",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance"
+        ],
+        "skipAudits": null
+      },
+      "browserVersion": "Chrome/158.0.8127.88",
+      "lighthouseVersion": "13.7.0",
+      "lcp": 2333.234,
+      "fcp": 2333.234,
+      "tbt": 204.5,
+      "cls": 0.006833261981776018,
+      "transferBytes": 3703642,
+      "imageBytes": 2873409,
+      "images": [
+        {
+          "url": "https://kontaktlinser.no/static/logo.webp",
+          "bytes": 8377
+        },
+        {
+          "url": "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==",
+          "bytes": 0
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/acuvue-oasys-6pk.webp",
+          "bytes": 21329
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/dailies-total-1-30-pack/40000316_10.jpg",
+          "bytes": 119363
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/biofinity-sphere/40000591_10-biofinity_cooper.jpg",
+          "bytes": 261050
+        },
+        {
+          "url": "https://kontaktlinser.no/static/private-label/iwear-oxygen.jpg",
+          "bytes": 221084
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/soflens-59-6pk.webp",
+          "bytes": 26076
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/biotrue-oneday-30pk.webp",
+          "bytes": 20025
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/clariti-1day-30pk-hq.jpg",
+          "bytes": 31487
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/air-optix-colors-2pk-hq.jpg",
+          "bytes": 41598
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/myday-30pk-hq.jpg",
+          "bytes": 30837
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/purevision2-6pk.webp",
+          "bytes": 18931
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/precision1-30-pack/40000634_10.jpg",
+          "bytes": 99795
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/proclear-sphere-6pk.webp",
+          "bytes": 23244
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/live-30pk-hq.jpg",
+          "bytes": 27973
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/biomedics-55-evolution-6pk.webp",
+          "bytes": 27781
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/ultra-6pk-hq.jpg",
+          "bytes": 47233
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/avaira-vitality-6pk-hq.jpg",
+          "bytes": 39643
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/total30-6-pack/40000708_10-original_png-total30_6_front.jpg",
+          "bytes": 1217203
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/precision7-12pk.webp",
+          "bytes": 26521
+        },
+        {
+          "url": "https://kontaktlinser.no/static/product-illustrations/freshlook-oneday-30pk.svg",
+          "bytes": 1498
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/everclear-adm-30pk-hq.jpg",
+          "bytes": 32530
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/miru-1day-upside-30pk-verified.jpg",
+          "bytes": 18047
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/clearlii-daily-30pk.webp",
+          "bytes": 23720
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/adore-bi-tone-2pk-hq.jpg",
+          "bytes": 30733
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/clear-1-day-30pk-hq.jpg",
+          "bytes": 36230
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/daysoft-silk-32pk-hq.jpg",
+          "bytes": 43848
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/swati-coloured-lenses-1month-2pk-hq.jpg",
+          "bytes": 66734
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/misight-1-day-30-pack/40000561_10-misight_1day_30pk_adpromo.jpg",
+          "bytes": 257777
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/queens-trilogy-2pk-hq.jpg",
+          "bytes": 44613
+        },
+        {
+          "url": "https://kontaktlinser.no/static/private-label/truelens-premium-daily.webp",
+          "bytes": 8129
+        }
+      ],
+      "failed": [],
+      "scripts": [
+        "https://kontaktlinser.no/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
+        "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+        "https://kontaktlinser.no/4pvl/",
+        "https://kontaktlinser.no/4pvl/aUjVTEJJ_45EgwxWgcer2MccezJ4QooRDDaAPlmOMrpfoATZ",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-5RZFVNQM&gtg_health=1"
+      ],
+      "runWarnings": []
+    },
+    {
+      "variant": "after",
+      "n": 3,
+      "score": 93,
+      "settings": {
+        "output": [
+          "json",
+          "html"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "mobile",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 412,
+          "height": 823,
+          "deviceScaleFactor": 1.75,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "node",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance"
+        ],
+        "skipAudits": null
+      },
+      "browserVersion": "Chrome/158.0.8127.88",
+      "lighthouseVersion": "13.7.0",
+      "lcp": 2314.8205,
+      "fcp": 2314.8205,
+      "tbt": 173,
+      "cls": 0.006833261981776018,
+      "transferBytes": 1169115,
+      "imageBytes": 326606,
+      "images": [
+        {
+          "url": "https://kontaktlinser.no/static/logo.webp",
+          "bytes": 8373
+        },
+        {
+          "url": "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==",
+          "bytes": 0
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/acuvue-oasys-6pk.webp",
+          "bytes": 21322
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/dailies-total-1-30-pack/40000316_10.jpg?width=480&height=270",
+          "bytes": 11632
+        },
+        {
+          "url": "https://kontaktlinser.no/static/private-label/truelens-premium-daily.webp",
+          "bytes": 8132
+        },
+        {
+          "url": "https://www.interoptik.no/globalassets/from-pim/biofinity-sphere/40000591_10-biofinity_cooper.jpg?width=480&height=320",
+          "bytes": 9989
+        },
+        {
+          "url": "https://kontaktlinser.no/static/private-label/iwear-oxygen.jpg",
+          "bytes": 221061
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/soflens-59-6pk.webp",
+          "bytes": 26070
+        },
+        {
+          "url": "https://kontaktlinser.no/static/products/biotrue-oneday-30pk.webp",
+          "bytes": 20027
+        }
+      ],
+      "failed": [],
+      "scripts": [
+        "https://kontaktlinser.no/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
+        "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+        "https://kontaktlinser.no/4pvl/",
+        "https://kontaktlinser.no/4pvl/aUjVTEJJ_45EgwxWgcer2MccezJ4QooRDDaAPlmOMrpfoATZ",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-5RZFVNQM&gtg_health=1"
+      ],
+      "runWarnings": []
+    }
+  ]
+}
