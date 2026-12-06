@@ -25,6 +25,24 @@ COSMETIC = re.compile(r'øyekrem|øyesmink|eye cream|eye makeup|mascara|eyeliner
 LENS_BRANDS = re.compile(r'\b(?:acuvue|biofinity|biomedics|dailies|air optix|proclear|purevision|soflens|clariti|myday|misight|avaira|miru|iwear|everclear|freshlook|clearcolor|supra 55|precision1|precision7)\b',re.I)
 
 
+class FeedValidationError(ValueError):
+    """Public diagnostic: messages are fixed strings, never provider payloads."""
+
+
+def error_summary(error):
+    if isinstance(error, FeedValidationError):
+        return f'ValueError: {error}'
+    if isinstance(error, requests.HTTPError):
+        status = error.response.status_code if error.response is not None else 'unknown'
+        return f'HTTPError: HTTP {status}'
+    if isinstance(error, requests.Timeout):
+        return 'Timeout: Feed request timed out'
+    if isinstance(error, requests.ConnectionError):
+        return 'ConnectionError: Could not connect to feed provider'
+    # Arbitrary exception messages can include credentials or response bodies.
+    return type(error).__name__ + ': Unexpected failure (raw details withheld)'
+
+
 def read_json(path, default=None):
     return json.loads(path.read_text()) if path.exists() else default
 
@@ -48,7 +66,7 @@ def td_url(cfg, endpoint='productsUnlimited.json'):
 
 
 def get(url):
-    # Exception text can contain the access token: callers record only its class/status.
+    # Exception text can contain access tokens: error_summary only exposes safe diagnostics.
     response = requests.get(url, headers=HEADERS, timeout=(15, 120))
     response.raise_for_status()
     return response
@@ -56,7 +74,7 @@ def get(url):
 
 def validate_td(data):
     if not isinstance(data, dict) or not isinstance(data.get('products'), list) or not data['products']:
-        raise ValueError('Full feed missing products or empty; not a successful scan')
+        raise FeedValidationError('Full feed missing products or empty; not a successful scan')
     return data['products']
 
 
@@ -68,7 +86,7 @@ def load_source(key, cfg, cache, offline=False):
         if is_td:
             stamp = get(td_url(cfg, 'productsUnlimited/lastUpdated.json')).json()
             if not stamp.get('lastUpdatedTime'):
-                raise ValueError('Missing feed version')
+                raise FeedValidationError('Missing feed version')
             reuse = path.exists() and read_json(stamp_path) == stamp
             if not reuse:
                 response = get(td_url(cfg))
@@ -84,10 +102,10 @@ def load_source(key, cfg, cache, offline=False):
             response = get(cfg['feed_url'])
             # Do not overwrite a usable cache with an HTML error page returned as 200.
             if not {'id','title','link'}.issubset(csv.DictReader(io.StringIO(response.text)).fieldnames or []):
-                raise ValueError('Unexpected CSV schema')
+                raise FeedValidationError('Unexpected CSV schema')
             path.write_text(response.text, encoding='utf-8')
         else:
-            raise ValueError('No supported live feed URL')
+            raise FeedValidationError('No supported live feed URL')
     if is_td:
         products=validate_td(read_json(path))
         rows=[]
@@ -103,16 +121,16 @@ def load_source(key, cfg, cache, offline=False):
     else:
         reader=csv.DictReader(io.StringIO(path.read_text(encoding='utf-8-sig')))
         if not {'id','title','link'}.issubset(reader.fieldnames or []):
-            raise ValueError('Unexpected CSV schema')
+            raise FeedValidationError('Unexpected CSV schema')
         rows=[dict(sku=r['id'],name=r['title'],category=r.get('product_type',''),description=r.get('description',''),
             brand=r.get('brand',''),price=r.get('sale_price') or r.get('price'),currency='NOK',
             availability=r.get('availability',''),url=r.get('link',''),image_url=r.get('image_link',''),gtin=r.get('gtin','')) for r in reader]
     if not rows or any(not r['sku'] or not r['name'] for r in rows):
-        raise ValueError('Empty feed or missing row identifiers')
+        raise FeedValidationError('Empty feed or missing row identifiers')
     unique={}
     for r in rows:
         if r['sku'] in unique and unique[r['sku']] != r:
-            raise ValueError('Conflicting duplicate SKU')
+            raise FeedValidationError('Conflicting duplicate SKU')
         unique[r['sku']]=r
     return list(unique.values())
 
@@ -182,12 +200,19 @@ def audit(config, matching, products, previous, decisions, cache, offline=False)
         source={'key':key,'name':cfg.get('display_name',key),'network':cfg['network'],'status':'ok'}
         prior=next((s for s in previous.get('sources',[]) if s['key']==key),{})
         previous_count=prior.get('last_success_rows',prior.get('rows',0))
+        pause_reason = decisions.get('$paused_sources', {}).get(key)
+        if pause_reason:
+            source.update(status='paused', reason=pause_reason, last_success_rows=previous_count)
+            candidates.extend(dict(r, observation='Ikke kontrollert – feed pauset')
+                              for r in old.values() if r['source']==key)
+            sources.append(source)
+            continue
         try:
             rows=load_source(key,cfg,cache,offline)
             if previous_count and len(rows)<previous_count*0.5:
-                raise ValueError('Feed row count collapsed below 50%')
+                raise FeedValidationError('Feed row count collapsed below 50%')
         except Exception as error:
-            source.update(status='error',last_success_rows=previous_count,error=type(error).__name__+(f' HTTP {error.response.status_code}' if isinstance(error,requests.HTTPError) else ''))
+            source.update(status='error',last_success_rows=previous_count,error=error_summary(error))
             # Preserve candidates during outages instead of falsely marking them removed.
             candidates.extend(dict(r,observation='Ikke kontrollert – feedfeil') for r in old.values() if r['source']==key)
             sources.append(source);continue
@@ -222,7 +247,7 @@ def audit(config, matching, products, previous, decisions, cache, offline=False)
         sources.append(source)
     ok={s['key'] for s in sources if s['status']=='ok'}
     resolved=[{'key':key,'name':row['name'],'reason':'Koblet eller ikke lenger relevant/til stede i feed'} for key,row in old.items() if row['source'] in ok and key not in seen]
-    return dict(checked_at=now,complete=all(s['status']=='ok' for s in sources),sources=sources,
+    return dict(checked_at=now,complete=all(s['status'] in {'ok', 'paused'} for s in sources),sources=sources,
         candidates=sorted(candidates,key=lambda r:(r['group'],r['name'].casefold(),r['source'])),resolved=resolved)
 
 
@@ -234,6 +259,12 @@ def markdown(report):
         '', '| Feed | Status | Rader | Relevante | Koblet | Til vurdering |','|---|---|---:|---:|---:|---:|']
     for s in report['sources']:
         lines.append('| '+' | '.join(esc(s.get(k,'—')) for k in ['name','status','rows','relevant','mapped','candidates'])+' |')
+    details = [s for s in report['sources'] if s['status'] in {'error', 'paused'}]
+    if details:
+        lines += ['', '## Feedstatus og feilforklaringer', '']
+        for source in details:
+            lines.append(f"- {esc(source['name'])} ({esc(source['status'])}): "
+                         + esc(source.get('error') or source.get('reason', '')))
     changes=Counter(r['observation'] for r in report['candidates'])
     lines+=['',f"Nye rader: {changes['Ny']}. Endrede rader: {changes['Endret']}. Ikke lenger på kandidatlisten: {len(report['resolved'])}."]
     lines+=['','## Kandidater','', '| Feed | Produkt | Gruppe | Vurdering | Mulige eksisterende | Endring |','|---|---|---|---|---|---|']

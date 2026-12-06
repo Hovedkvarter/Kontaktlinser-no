@@ -1,4 +1,7 @@
 {
+  "$paused_sources": {
+    "extraoptical": "Programmet er fortsatt inaktivt. Pauset av eier 2026-12-06; gjenopptas etter bekreftet aktivering."
+  },
   "extraoptical:1-DAY ACUVUE 30 stk": {
     "fingerprint": "8f8d3768e05b634f",
     "status": "Avklar feeddata – butikk allerede dekket",

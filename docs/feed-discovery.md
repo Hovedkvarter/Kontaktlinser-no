@@ -59,3 +59,20 @@ python feed_discovery.py
 ```
 
 Et allerede nedlastet feedsett kan behandles uten nettverk med `--offline --cache /sti/til/cache`. Dette er for utvikling og analyse; den automatiske rutinen bruker ikke offline-modus.
+
+
+## Feedkontroll: Extra Optical pauset og trygg feilforklaring (2026-12-06)
+
+OBSERVERT: kjøring 47647880956 hadde seks vellykkede feeder og ValueError for
+Extra Optical. Rå feiltekst var ikke lagret; eksakt leverandørfeil er derfor ukjent.
+VEDTATT: eier bekrefter inaktivt program og godkjenner pause i feedkontrollen.
+IMPLEMENTERT: `$paused_sources` i feed_discovery_review.json styrer pause bare
+for discovery. Pauset kilde hentes ikke; historiske kandidater beholdes og merkes
+pauset. `complete` betyr at alle ikke-pausede kilder bestod. Andre kildefeil gir
+fortsatt feilstatus. JSON og Markdown viser faste valideringsforklaringer,
+HTTP-status eller trygg nettverksforklaring; rå exception-/URL-tekst publiseres ikke.
+11 lokale discovery-tester bestod, inkludert pauseisolering, kandidatbevaring,
+konkrete feilforklaringer og fravær av tilgangsnøkler i feiltekster.
+Prisimport, produktkoblinger, affiliate-ruting og nettstedsgenerator er uendret.
+Neste steg: ordinær planlagt discovery-kjøring bekrefter driftsresultatet.
+Gjenopptak: fjern kun extraoptical fra `$paused_sources` etter bekreftet aktivering.

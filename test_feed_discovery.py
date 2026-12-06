@@ -8,6 +8,34 @@ class DiscoveryTests(unittest.TestCase):
     def row(self, name='Precision1 30p', **kwargs):
         return dict(sku='sku', name=name, category='Kontaktlinser > Dagslinser', description='',brand='',price='100 NOK',currency='NOK',availability='in_stock',url='https://example.com/p',image_url='',gtin='',**kwargs)
 
+    def test_pause_skips_only_selected_feed_and_preserves_history(self):
+        cfg = {k: {'default_source': 'affiliate_feed', 'network': k}
+               for k in ['extraoptical', 'other']}
+        old = {'key': 'extraoptical:sku', 'source': 'extraoptical',
+               'name': 'X', 'group': 'Tilbehør', 'first_seen': 'old'}
+        with patch.object(fd, 'load_source', return_value=[self.row()]) as fetch:
+            report = fd.audit(cfg, {}, [], {'candidates': [old]},
+                              {'$paused_sources': {'extraoptical': 'Inactive'}}, Path('.'))
+        self.assertEqual(fetch.call_count, 1)
+        self.assertEqual(fetch.call_args.args[0], 'other')
+        self.assertTrue(report['complete'])
+        self.assertEqual(report['sources'][0]['status'], 'paused')
+        self.assertFalse(report['resolved'])
+        self.assertEqual(next(x for x in report['candidates'] if x['source']=='extraoptical')['first_seen'], 'old')
+
+    def test_diagnostic_reaches_json_and_markdown_without_credentials(self):
+        config = {'store': {'default_source': 'affiliate_feed', 'network': 'n'}}
+        with patch.object(fd, 'load_source', side_effect=fd.FeedValidationError('Unexpected CSV schema')):
+            report = fd.audit(config, {}, [], {}, {}, Path('.'))
+        self.assertFalse(report['complete'])
+        self.assertIn('Unexpected CSV schema', report['sources'][0]['error'])
+        self.assertIn('Unexpected CSV schema', fd.markdown(report))
+        secret = 'https://provider.test/feed?token=SECRET'
+        for error in [ValueError(secret), fd.requests.ConnectionError(secret), fd.requests.Timeout(secret)]:
+            self.assertNotIn('SECRET', fd.error_summary(error))
+        response = fd.requests.Response(); response.status_code = 403
+        self.assertEqual(fd.error_summary(fd.requests.HTTPError(secret, response=response)), 'HTTPError: HTTP 403')
+
     def test_relevance_excludes_cosmetics_pets_and_false_brand_hits(self):
         for name,cat in [('Libresse Dailies','Apotek > Intim'),('Ardell Lash Glue','Skjønnhet > Kosmetikk > Øyne'),('Aptus Eye Drops','Dyrehelse')]:
             r=self.row(name);r['category']=cat
