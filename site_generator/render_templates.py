@@ -7876,7 +7876,7 @@ def render_home_page(catalog: dict, now: datetime | None = None, private_labels:
 {GTM_HEAD}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="impact-site-verification" value="e517b416-310f-4363-8388-91750ce0ec22">
+<meta name="impact-site-verification" value="a39b9340-b97c-45f6-a136-c64674bc780d">
 <title>Kontaktlinser – Sammenlign priser og finn din linse | Kontaktlinser.no</title>
 <meta name="description" content="Sammenlign priser på kontaktlinser fra norske nettbutikker. Vi viser alltid billigste tilgjengelige tilbud.">
 <link rel="canonical" href="{BASE_URL}/">
