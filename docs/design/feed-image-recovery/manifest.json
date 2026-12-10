@@ -1,0 +1,269 @@
+{
+  "date": "2026-12-10",
+  "images": [
+    {
+      "id": "biofinity-6pk",
+      "file": "/static/products/biofinity-6pk-feed-20261210.jpg",
+      "source": "affiliate_feed",
+      "source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/5/9/8/6/8/biofinity-1362x795.jpg",
+      "retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/5/9/8/6/8/biofinity-1362x795.jpg",
+      "sha256": "ac7045095b453397acbfde698580d7ce5e9a2af43b47e81dec917cf374336f49",
+      "width": 900,
+      "height": 525
+    },
+    {
+      "id": "air-optix-hydraglyde-6pk",
+      "file": "/static/products/air-optix-hydraglyde-6pk-feed-20261210.jpg",
+      "source": "affiliate_feed",
+      "source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/7/5/0/3/8/air-optix-hydraglyde-1362x795.jpg",
+      "retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/7/5/0/3/8/air-optix-hydraglyde-1362x795.jpg",
+      "sha256": "40981cd9fd3b90beb2f276d03588f5f24675ee01c0dae777ec475d7df6f44bf5",
+      "width": 900,
+      "height": 525
+    },
+    {
+      "id": "air-optix-hydraglyde-multifocal-6pk",
+      "file": "/static/products/air-optix-hydraglyde-multifocal-6pk-feed-20261210.jpg",
+      "source": "affiliate_feed",
+      "source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/8/2/8/6/1/air-optix-hydraglyde-multifocal-1362x795.jpg",
+      "retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/8/2/8/6/1/air-optix-hydraglyde-multifocal-1362x795.jpg",
+      "sha256": "4d25164266e7fc34ddecad45cedc9551cc6be5bbe1037014f8c27ee26a250ca8",
+      "width": 900,
+      "height": 525
+    },
+    {
+      "id": "air-optix-hydraglyde-astigmatism-6pk",
+      "file": "/static/products/air-optix-hydraglyde-astigmatism-6pk-feed-20261210.jpg",
+      "source": "affiliate_feed",
+      "source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/0/4/0/1/1/air-optix-hydraglyde-for-astigmatism-1362x795.jpg",
+      "retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/0/4/0/1/1/air-optix-hydraglyde-for-astigmatism-1362x795.jpg",
+      "sha256": "daaefecd5c28988c93c527fadf1f7ad2a68f3fd3bafdd9ae7ad72e0fc76f6d2f",
+      "width": 900,
+      "height": 525
+    },
+    {
+      "id": "dailies-total1-30pk",
+      "file": "/static/products/dailies-total1-30pk-feed-20261210.jpg",
+      "source": "affiliate_feed",
+      "source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/2/6/1/2/7/new-lw-dt1-30-image-original.jpg",
+      "retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/2/6/1/2/7/new-lw-dt1-30-image-original.jpg",
+      "sha256": "88574b36ae93f3e12dba0bcf9095c7fcee336c746b0e384c9b729ad0b2d280a5",
+      "width": 900,
+      "height": 525
+    },
+    {
+      "id": "dailies-total1-multifocal-30pk",
+      "file": "/static/products/dailies-total1-multifocal-30pk-feed-20261210.jpg",
+      "source": "affiliate_feed",
+      "source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/5/9/6/9/9/lw-dt1-mf-30-image-original.jpg",
+      "retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/5/9/6/9/9/lw-dt1-mf-30-image-original.jpg",
+      "sha256": "bdca3b1769e9f7045adcdcaaf8effa7eb9c90fce830a6d20291179f741c9a543",
+      "width": 900,
+      "height": 525
+    },
+    {
+      "id": "dailies-total1-astigmatism-30pk",
+      "file": "/static/products/dailies-total1-astigmatism-30pk-feed-20261210.jpg",
+      "source": "affiliate_feed",
+      "source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/4/3/8/2/0/dailies-total1-for-astigmatism-30-lw-original-image-1.jpg",
+      "retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/4/3/8/2/0/dailies-total1-for-astigmatism-30-lw-original-image-1.jpg",
+      "sha256": "5937bb6d8bb1b6c6222c895dd30cf2a749b15a005b922c50951e426b4e681d0f",
+      "width": 900,
+      "height": 525
+    },
+    {
+      "id": "dailies-aquacomfort-plus-30pk",
+      "file": "/static/products/dailies-aquacomfort-plus-30pk-feed-20261210.jpg",
+      "source": "affiliate_feed",
+      "source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/8/7/7/9/5/dailies-aquacomfort-plus-1362x795.jpg",
+      "retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/8/7/7/9/5/dailies-aquacomfort-plus-1362x795.jpg",
+      "sha256": "e9984fd4a5e55da82c7d9b2a5da18736344c668aaa749ebc175d1703f1a3ac8e",
+      "width": 900,
+      "height": 525
+    },
+    {
+      "id": "total30-6pk",
+      "file": "/static/products/total30-6pk-feed-20261210.jpg",
+      "source": "affiliate_feed",
+      "source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/6/6/3/1/6/lw-total30-original-image.jpg",
+      "retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/6/6/3/1/6/lw-total30-original-image.jpg",
+      "sha256": "30ab0a69857fef9df29f5c134d768bcd82154d89f8dc95ebe7642c2b6d6f8da6",
+      "width": 900,
+      "height": 525
+    },
+    {
+      "id": "precision1-30pk",
+      "file": "/static/products/precision1-30pk-feed-20261210.jpg",
+      "source": "affiliate_feed",
+      "source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/2/1/9/9/3/lw-precision-1-30-image-original.jpg",
+      "retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/2/1/9/9/3/lw-precision-1-30-image-original.jpg",
+      "sha256": "a77adaa561d34b86ffabc5cfe85f04ad8ffc6cbd0687eadf693898778bcc01c6",
+      "width": 900,
+      "height": 525
+    },
+    {
+      "id": "precision1-astigmatism-30pk",
+      "file": "/static/products/precision1-astigmatism-30pk-feed-20261210.jpg",
+      "source": "affiliate_feed",
+      "source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/8/9/1/5/8/lw-precision-1-for-astig-30-image-original.jpg",
+      "retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/8/9/1/5/8/lw-precision-1-for-astig-30-image-original.jpg",
+      "sha256": "e0fb811425d077c0b8283ee2883a41d38f674bae49454bb075e832f762b14610",
+      "width": 900,
+      "height": 525
+    },
+    {
+      "id": "air-optix-night-day-aqua-6pk",
+      "file": "/static/products/air-optix-night-day-aqua-6pk-feed-20261210.jpg",
+      "source": "affiliate_feed",
+      "source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/4/9/5/5/7/air-optix-night-day-aqua-1362x795.jpg",
+      "retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/4/9/5/5/7/air-optix-night-day-aqua-1362x795.jpg",
+      "sha256": "59760ab4e873a7f762f1c470dbce180a994a78acc22a9258bfa4eb3ce028fc16",
+      "width": 900,
+      "height": 525
+    },
+    {
+      "id": "total30-astigmatism-6pk",
+      "file": "/static/products/total30-astigmatism-6pk-feed-20261210.jpg",
+      "source": "affiliate_feed",
+      "source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/8/8/1/5/7/total30-for-astigmatism-lw-orignal-image-1.jpg",
+      "retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/8/8/1/5/7/total30-for-astigmatism-lw-orignal-image-1.jpg",
+      "sha256": "12c3a24cf419cd77e0b312930230fff39f02768b82b62455a3a080823c88987a",
+      "width": 900,
+      "height": 525
+    },
+    {
+      "id": "dailies-aquacomfort-plus-90pk",
+      "file": "/static/products/dailies-aquacomfort-plus-90pk-feed-20261210.jpg",
+      "source": "affiliate_feed",
+      "source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/4/6/6/7/6/dailies-aquacomfort-plus-1362x795.jpg",
+      "retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/4/6/6/7/6/dailies-aquacomfort-plus-1362x795.jpg",
+      "sha256": "c45ebf1ac6ba073544e30bc8faea42cfa31f1a8b6914c0da047ec844304a26a9",
+      "width": 900,
+      "height": 525
+    },
+    {
+      "id": "dailies-total1-90pk",
+      "file": "/static/products/dailies-total1-90pk-feed-20261210.jpg",
+      "source": "affiliate_feed",
+      "source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/8/0/4/9/8/dailies-total-1-1362x795.jpg",
+      "retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/8/0/4/9/8/dailies-total-1-1362x795.jpg",
+      "sha256": "a8efd28ff80cd129d6826bfc7e6e0d505d585a63e0d9c8c9ecc87a89e35e4036",
+      "width": 900,
+      "height": 525
+    },
+    {
+      "id": "dailies-total1-astigmatism-90pk",
+      "file": "/static/products/dailies-total1-astigmatism-90pk-feed-20261210.jpg",
+      "source": "affiliate_feed",
+      "source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/2/5/7/8/3/dailies-total1-for-astigmatism-90-lw-original-image-1.jpg",
+      "retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/2/5/7/8/3/dailies-total1-for-astigmatism-90-lw-original-image-1.jpg",
+      "sha256": "305267726f45540c4e82216df04474c6cbda8035c4b37e7113f63479c515ec62",
+      "width": 900,
+      "height": 525
+    },
+    {
+      "id": "dailies-total1-multifocal-90pk",
+      "file": "/static/products/dailies-total1-multifocal-90pk-feed-20261210.jpg",
+      "source": "affiliate_feed",
+      "source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/1/4/3/4/0/lw-dt1-mf-90-image-original.jpg",
+      "retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/1/4/3/4/0/lw-dt1-mf-90-image-original.jpg",
+      "sha256": "eca2b0ec9a73fb64a98667beea239d3c25f3ca9ce78e57ffa9748515c444278c",
+      "width": 900,
+      "height": 525
+    },
+    {
+      "id": "precision1-90pk",
+      "file": "/static/products/precision1-90pk-feed-20261210.jpg",
+      "source": "affiliate_feed",
+      "source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/4/1/2/7/0/lo-precision-1-90-image-original.jpg",
+      "retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/4/1/2/7/0/lo-precision-1-90-image-original.jpg",
+      "sha256": "82552a55a77fe49be78517d228a41affe1f2523d4f920228cd508b5bc1824e8e",
+      "width": 900,
+      "height": 525
+    },
+    {
+      "id": "precision1-astigmatism-90pk",
+      "file": "/static/products/precision1-astigmatism-90pk-feed-20261210.jpg",
+      "source": "affiliate_feed",
+      "source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/2/6/8/7/9/lw-precision-1-for-astig-90-image-original.jpg",
+      "retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/2/6/8/7/9/lw-precision-1-for-astig-90-image-original.jpg",
+      "sha256": "9b1b6a8db62a5e48af4fb087309dd031ebfedfefd53af6161d978b12e248c67b",
+      "width": 900,
+      "height": 525
+    },
+    {
+      "id": "acuvue-moist-multifocal-30pk",
+      "file": "/static/products/acuvue-moist-multifocal-30pk-feed-20261210.jpg",
+      "source": "affiliate_feed",
+      "source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/0/5/9/1/0/1-day-acuvue-moist-multifocal-1362x795.jpg",
+      "retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/0/5/9/1/0/1-day-acuvue-moist-multifocal-1362x795.jpg",
+      "sha256": "0a7afee4015e65dddc5695af3132c51562b8bd04b44c0e81beeb58deb75716cb",
+      "width": 900,
+      "height": 525
+    },
+    {
+      "id": "acuvue-moist-multifocal-90pk",
+      "file": "/static/products/acuvue-moist-multifocal-90pk-feed-20261210.jpg",
+      "source": "affiliate_feed",
+      "source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/1/3/7/7/9/1-day-acuvue-moist-multifocal-1362x795.jpg",
+      "retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/1/3/7/7/9/1-day-acuvue-moist-multifocal-1362x795.jpg",
+      "sha256": "9f4cab8c5fe7ce072a1087dc46d2fc7e998ad3301109cff762d214a5b0e9842a",
+      "width": 900,
+      "height": 525
+    },
+    {
+      "id": "dailies-aquacomfort-plus-multifocal-30pk",
+      "file": "/static/products/dailies-aquacomfort-plus-multifocal-30pk-feed-20261210.jpg",
+      "source": "affiliate_feed",
+      "source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/5/1/2/1/1/dailies-aquacomfort-plus-multifocal-1362x795.jpg",
+      "retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/5/1/2/1/1/dailies-aquacomfort-plus-multifocal-1362x795.jpg",
+      "sha256": "d6e19e670d7f9821307e10332282c99b9c35938981adaf3b7053fe413d715ae6",
+      "width": 900,
+      "height": 525
+    },
+    {
+      "id": "dailies-aquacomfort-plus-toric-30pk",
+      "file": "/static/products/dailies-aquacomfort-plus-toric-30pk-feed-20261210.jpg",
+      "source": "affiliate_feed",
+      "source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/9/4/2/0/6/dailies-aquacomfort-plus-toric-1362x795.jpg",
+      "retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/9/4/2/0/6/dailies-aquacomfort-plus-toric-1362x795.jpg",
+      "sha256": "9933abe28530c1aa7623ceb25b3b37e7035647a9d4811c76d0b12d182def17c0",
+      "width": 900,
+      "height": 525
+    },
+    {
+      "id": "dailies-aquacomfort-plus-toric-90pk",
+      "file": "/static/products/dailies-aquacomfort-plus-toric-90pk-feed-20261210.jpg",
+      "source": "affiliate_feed",
+      "source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/6/2/2/2/2/dailies-aquacomfort-plus-toric-1362x795.jpg",
+      "retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/6/2/2/2/2/dailies-aquacomfort-plus-toric-1362x795.jpg",
+      "sha256": "942475119fca3caf569e4af37b753c4bf6e8323b9decbcc2e3ee27c3f0d049c0",
+      "width": 900,
+      "height": 525
+    },
+    {
+      "id": "dailies-all-day-comfort-30pk",
+      "file": "/static/products/dailies-all-day-comfort-30pk-feed-20261210.jpg",
+      "source": "affiliate_feed",
+      "source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/3/8/9/4/8/focus-dailies-1362x795.jpg",
+      "retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/3/8/9/4/8/focus-dailies-1362x795.jpg",
+      "sha256": "3adcd8bfa6822e40fc175be2b6e54f1e8e057c67beff0e218995233415f52f51",
+      "width": 900,
+      "height": 525
+    }
+  ],
+  "unresolved": [
+    "biofinity-xr-6pk",
+    "biotrue-oneday-presbyopia-90pk",
+    "miru-1day-upside-astigmatism-30pk",
+    "miru-1day-upside-multifocal-30pk",
+    "miru-1day-flatpack-astigmatism-30pk",
+    "miru-1day-flatpack-multifocal-30pk",
+    "myday-misight-1day-30pk",
+    "misight-1day-30pk",
+    "miru-1month-6pk",
+    "miru-1month-toric-6pk",
+    "miru-1month-multifocal-6pk",
+    "miru-1day-flatpack-30pk"
+  ]
+}

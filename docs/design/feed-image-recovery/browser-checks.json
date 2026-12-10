@@ -1,0 +1,154 @@
+[
+  {
+    "label": "product",
+    "width": 390,
+    "overflow": false,
+    "images": [
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/305267726f45540c4e82216d.jpg",
+        "width": 900
+      }
+    ],
+    "errors": []
+  },
+  {
+    "label": "product",
+    "width": 1440,
+    "overflow": false,
+    "images": [
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/305267726f45540c4e82216d.jpg",
+        "width": 900
+      }
+    ],
+    "errors": []
+  },
+  {
+    "label": "brand",
+    "width": 390,
+    "overflow": false,
+    "images": [
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/e9984fd4a5e55da82c7d9b2a.jpg",
+        "width": 900
+      },
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/88574b36ae93f3e12dba0bcf.jpg",
+        "width": 900
+      },
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/e9984fd4a5e55da82c7d9b2a.jpg",
+        "width": 900
+      },
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/3adcd8bfa6822e40fc175be2.jpg",
+        "width": 900
+      },
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/88574b36ae93f3e12dba0bcf.jpg",
+        "width": 900
+      },
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/9933abe28530c1aa7623ceb2.jpg",
+        "width": 900
+      },
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/d6e19e670d7f9821307e1033.jpg",
+        "width": 900
+      },
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/5937bb6d8bb1b6c6222c895d.jpg",
+        "width": 900
+      },
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/bdca3b1769e9f7045adcdcaa.jpg",
+        "width": 900
+      },
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/c45ebf1ac6ba073544e30bc8.jpg",
+        "width": 900
+      },
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/a8efd28ff80cd129d6826bfc.jpg",
+        "width": 900
+      },
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/942475119fca3caf569e4af3.jpg",
+        "width": 900
+      },
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/eca2b0ec9a73fb64a98667be.jpg",
+        "width": 900
+      },
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/305267726f45540c4e82216d.jpg",
+        "width": 900
+      }
+    ],
+    "errors": []
+  },
+  {
+    "label": "brand",
+    "width": 1440,
+    "overflow": false,
+    "images": [
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/e9984fd4a5e55da82c7d9b2a.jpg",
+        "width": 900
+      },
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/88574b36ae93f3e12dba0bcf.jpg",
+        "width": 900
+      },
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/e9984fd4a5e55da82c7d9b2a.jpg",
+        "width": 900
+      },
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/3adcd8bfa6822e40fc175be2.jpg",
+        "width": 900
+      },
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/88574b36ae93f3e12dba0bcf.jpg",
+        "width": 900
+      },
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/9933abe28530c1aa7623ceb2.jpg",
+        "width": 900
+      },
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/d6e19e670d7f9821307e1033.jpg",
+        "width": 900
+      },
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/5937bb6d8bb1b6c6222c895d.jpg",
+        "width": 900
+      },
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/bdca3b1769e9f7045adcdcaa.jpg",
+        "width": 900
+      },
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/c45ebf1ac6ba073544e30bc8.jpg",
+        "width": 900
+      },
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/a8efd28ff80cd129d6826bfc.jpg",
+        "width": 900
+      },
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/942475119fca3caf569e4af3.jpg",
+        "width": 900
+      },
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/eca2b0ec9a73fb64a98667be.jpg",
+        "width": 900
+      },
+      {
+        "src": "http://127.0.0.1:8765/static/immutable/305267726f45540c4e82216d.jpg",
+        "width": 900
+      }
+    ],
+    "errors": []
+  }
+]
