@@ -21,7 +21,7 @@ def create(output):
     html = rt.render_product_page(product, catalog['categories'],
         products_by_id={p['id']: p for p in catalog['products']},
         price_history=json.loads((ROOT / 'site_generator/price_history.json').read_text()).get(product['id'], []),
-        now=now, annual_cost_preview=True)
+        now=now, show_annual_cost=True)
     soup = BeautifulSoup(html, 'html.parser')
     meta = soup.new_tag('meta', attrs={'name':'robots','content':'noindex,nofollow'})
     soup.head.append(meta)

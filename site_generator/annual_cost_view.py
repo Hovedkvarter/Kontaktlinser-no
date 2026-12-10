@@ -11,7 +11,7 @@ from pathlib import Path
 from annual_cost import AnnualOffer, LensPlan, annual_cost
 
 STATIC = Path(__file__).resolve().parents[1] / 'static'
-REPLACEMENTS = {'Dagslinse': 'daily', '14-dagerslinse': 'fortnightly',
+REPLACEMENTS = {'Ukelinse': 'weekly', 'Ukelinse (7 dager)': 'weekly', '3 måneder': 'quarterly', '6-månederslinse': 'half_yearly', 'Dagslinse': 'daily', '14-dagerslinse': 'fortnightly',
                 'Månedslinse': 'monthly', 'Månedslinse (godkjent for kontinuerlig bruk)': 'monthly'}
 
 
@@ -81,7 +81,7 @@ def result_copy(result, pack_size, mode, days, replacement):
                 rows=[{'retailer': row['retailer'], 'total': money(row['total'])} for row in result['rows']])
 
 
-def render_annual_cost(product, offers, pack_size, checked_label):
+def render_annual_cost(product, offers, pack_size, checked_label, comparison_product=None):
     replacement = REPLACEMENTS.get(dict(product.get('specs', [])).get('Brukstid'))
     if not replacement or not pack_size:
         return ''
@@ -108,15 +108,19 @@ def render_annual_cost(product, offers, pack_size, checked_label):
     css = (STATIC / 'annual-cost.css').read_text()
     version = hashlib.sha256((STATIC / 'annual-cost.js').read_bytes()).hexdigest()[:12]
     care_note = 'Linsevæske, etui og synsundersøkelse er ikke inkludert.' if replacement != 'daily' else 'Synsundersøkelse er ikke inkludert.'
+    product_note = f'<p class="annual-cost-basis">Beregnet for {escape(comparison_product)}.</p>' if comparison_product else ''
     interval_note = ('Månedslinser beregnes med 12 linser per øye. Færre bruksdager forlenger ikke bytteintervallet.' if replacement == 'monthly'
                      else '14-dagerslinser beregnes med 27 linser per øye over 365 dager.' if replacement == 'fortnightly'
+                     else 'Ukelinser beregnes med 53 linser per øye over 365 dager.' if replacement == 'weekly'
+                     else 'Tremånederslinser beregnes med fire linser per øye i året.' if replacement == 'quarterly'
+                     else 'Seksmånederslinser beregnes med to linser per øye i året.' if replacement == 'half_yearly'
                      else 'Året regnes som 365 dager. Ved deltid fordeles bruksdagene over året og rundes opp til hele dager.')
     return f'''<style>{css}</style>
 <section class="annual-cost" aria-labelledby="annual-cost-title" data-annual-cost>
   <div class="annual-cost-result" aria-live="polite" aria-atomic="true">
     <div class="annual-cost-intro"><h2 id="annual-cost-title">Hva koster linsene i året?</h2>
       <p class="annual-cost-assumption">{field('usage_summary')}</p>
-      <p class="annual-cost-basis">{field('basis')} Basert på dagens priser.</p></div>
+      <p class="annual-cost-basis">{field('basis')} Basert på dagens priser.</p>{product_note}</div>
     <div class="annual-cost-numbers">
       <div class="annual-cost-total"><p class="annual-cost-label">Beregnet årskjøp fra</p>
         <p class="annual-cost-price">{field('price')}</p><p class="annual-cost-caption">Sammenlign på Kontaktlinser.no</p></div>

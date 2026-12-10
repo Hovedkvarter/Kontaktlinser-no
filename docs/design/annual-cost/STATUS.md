@@ -66,3 +66,14 @@ regnegrunnlag vises under «Tilpass og se beregningen». Kort forutsetning om
 beregningskjernen eller aktivering. Samme 15 tester og nettleserkontroller på
 1440/390/320 px bestått på ny variant; ingen overflow eller JS-feil.
 Fortsatt forhåndsvisning, avventer visuell godkjenning før publisering.
+
+## Godkjent utrulling 10.12.2026
+Eier godkjente premiumvarianten og ba om utrulling på alle kontaktlinser,
+inkludert egne merkevarer og hele linsetemplaten. Standardvisning aktivert i
+ordinær produktmal og private-label-mal. Private label bruker eksisterende
+bekreftet produktkobling, og boksen navngir sammenligningsproduktet eksplisitt.
+Uke-, tre- og seksmånederslinser støttes via katalogens konkrete Brukstid.
+Lokalt kontrollert: 165 linseprodukter, 161 med gyldige tilbud og boks;
+fire uten gyldig prisgrunnlag får ingen oppdiktet beregning. Alle 92 koblede
+private-label-sider har boks. 16 tester bestått; årskostnadstest lagt i CI.
+UK/USA-adaptere undersøkes separat; norsk publisering beviser ikke utrulling der.

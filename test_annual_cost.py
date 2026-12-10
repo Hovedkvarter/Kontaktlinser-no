@@ -16,6 +16,10 @@ class AnnualCostTests(unittest.TestCase):
         self.assertEqual(annual_quantity(LensPlan(90, 'daily'), shared=True)['packs'], 9)
         self.assertEqual(annual_quantity(LensPlan(90, 'daily'), eyes=1)['packs'], 5)
 
+    def test_other_replacement_intervals(self):
+        for replacement, expected in [('weekly',106),('quarterly',8),('half_yearly',4)]:
+            self.assertEqual(annual_quantity(LensPlan(2,replacement))['used'],expected)
+
     def test_part_time_dailies_and_calendar_replacement(self):
         self.assertEqual(annual_quantity(LensPlan(30, 'daily'), days_per_week=3)['used'], 314)
         self.assertEqual(annual_quantity(LensPlan(6, 'monthly'), days_per_week=3)['packs'], 4)
@@ -61,13 +65,27 @@ class AnnualCostTests(unittest.TestCase):
         self.assertEqual(render_annual_cost({'specs':[]}, [], 90, '10.12.2026'), '')
         self.assertEqual(render_annual_cost({'specs':[['Brukstid','Dagslinse']]}, [], 90, '10.12.2026'), '')
 
+    def test_private_label_uses_verified_product_and_preserves_links(self):
+        from render_templates import render_private_label_page
+        from bs4 import BeautifulSoup
+        c = json.loads(Path('site_generator/catalog_live.json').read_text())
+        label = next(l for l in json.loads(Path('private_labels.json').read_text())['labels'] if l['slug']=='iwear-oxygen')
+        p = next(p for p in c['products'] if p['id']==label['real_product_id'])
+        now = datetime.fromisoformat(max(o['checked_at'] for o in p['offers']))
+        old = BeautifulSoup(render_private_label_page(label,p,c['categories'],now=now,show_annual_cost=False),'html.parser')
+        new = BeautifulSoup(render_private_label_page(label,p,c['categories'],now=now),'html.parser')
+        widget = new.select_one('[data-annual-cost]')
+        self.assertIn('Beregnet for '+p['name'],widget.text)
+        self.assertEqual([a.get('href') for a in old.select('a')],[a.get('href') for a in new.select('a')])
+        self.assertEqual(str(old.select_one('link[rel="canonical"]')),str(new.select_one('link[rel="canonical"]')))
+
     def test_opt_in_preserves_product_seo_and_offer_links(self):
         from bs4 import BeautifulSoup
         c = json.loads(Path('site_generator/catalog_live.json').read_text())
         p = next(p for p in c['products'] if p['id']=='dailies-total1-90pk')
         now = datetime.fromisoformat(max(o['checked_at'] for o in p['offers']))
-        old = BeautifulSoup(render_product_page(p,c['categories'],now=now), 'html.parser')
-        new = BeautifulSoup(render_product_page(p,c['categories'],now=now,annual_cost_preview=True), 'html.parser')
+        old = BeautifulSoup(render_product_page(p,c['categories'],now=now,show_annual_cost=False), 'html.parser')
+        new = BeautifulSoup(render_product_page(p,c['categories'],now=now,show_annual_cost=True), 'html.parser')
         self.assertIsNone(old.select_one('[data-annual-cost]'))
         self.assertIsNotNone(new.select_one('[data-annual-cost]'))
         for selector in ['title','h1','link[rel="canonical"]','meta[name="description"]']:

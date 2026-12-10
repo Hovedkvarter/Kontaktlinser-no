@@ -5565,13 +5565,13 @@ def _kz_accordion(summary: str, inner_html: str, kz_id: str | None = None) -> st
   </details>'''
 
 
-def render_product_page(product: dict, categories: dict, products_by_id: dict | None = None, price_history: list[dict] | None = None, now: datetime | None = None, aliases: list[dict] | None = None, family: dict | None = None, clickouts: dict | None = None, annual_cost_preview: bool = False) -> str:
+def render_product_page(product: dict, categories: dict, products_by_id: dict | None = None, price_history: list[dict] | None = None, now: datetime | None = None, aliases: list[dict] | None = None, family: dict | None = None, clickouts: dict | None = None, show_annual_cost: bool = True) -> str:
     now = now or datetime.now(timezone.utc)
     offers = reconcile_product(product["offers"], now)
     best = next((o for o in offers if o["is_lowest"]), None)
     image_url = _product_image(product)
     annual_cost_html = ""
-    if annual_cost_preview:
+    if show_annual_cost:
         from annual_cost_view import render_annual_cost
         pack = _pack_size_from_id(product["id"])
         annual_cost_html = render_annual_cost(product, offers, pack[1] if pack else None,
@@ -12434,7 +12434,7 @@ def render_private_label_brand_page(chain: str, labels: list[dict], products_by_
 </body>
 </html>"""
 
-def render_private_label_page(label: dict, real_product: dict, categories: dict, now: datetime | None = None, family: dict | None = None, clickouts: dict | None = None, price_history: list[dict] | None = None) -> str:
+def render_private_label_page(label: dict, real_product: dict, categories: dict, now: datetime | None = None, family: dict | None = None, clickouts: dict | None = None, price_history: list[dict] | None = None, show_annual_cost: bool = True) -> str:
     """En del optikerkjeder pakker om ekte kontaktlinser under sitt eget
     merkenavn (f.eks. Synsam sin "EyeQ 24" er egentlig Biofinity fra
     CooperVision). private_labels.json holder KUN høy-sikkerhet-koblinger,
@@ -12445,6 +12445,12 @@ def render_private_label_page(label: dict, real_product: dict, categories: dict,
     faktiske tilbud, siden det er nøyaktig samme fysiske vare."""
     now = now or datetime.now(timezone.utc)
     offers = reconcile_product(real_product["offers"], now)
+    annual_cost_html = ""
+    if show_annual_cost:
+        from annual_cost_view import render_annual_cost
+        pack = _pack_size_from_id(real_product["id"])
+        annual_cost_html = render_annual_cost(real_product, offers, pack[1] if pack else None,
+            oslo_date(now.isoformat()).strftime("%d.%m.%Y"), comparison_product=real_product["name"])
     best = next((o for o in offers if o["is_lowest"]), None)
     ship_chip_html = _ship_chip_boxed_html("ship-chip") if offers else ""
     offers_block, ex_best = render_price_list(offers, real_product["name"], real_product["id"], clickouts,
@@ -12685,6 +12691,7 @@ def render_private_label_page(label: dict, real_product: dict, categories: dict,
     {qty_html}
   </div>
   {offers_block}
+  {annual_cost_html}
   {price_history_html}
   {qty_multi_html}
   <p style="margin-top:16px;"><a href="{escape(real_href)}" style="color:var(--blue);font-weight:600;text-decoration:none;">Se full produktside for {escape(real_name)} →</a></p>

@@ -10,7 +10,7 @@ from math import ceil
 @dataclass(frozen=True)
 class LensPlan:
     pack_size: int
-    replacement: str  # daily, fortnightly, monthly
+    replacement: str  # daily, weekly, fortnightly, monthly, quarterly, half_yearly
 
 
 @dataclass(frozen=True)
@@ -32,6 +32,12 @@ def annual_quantity(plan: LensPlan, eyes: int = 2, shared: bool = False,
         raise ValueError('Days per week must be 1–7')
     if plan.replacement == 'daily':
         per_eye = ceil(365 * days_per_week / 7)
+    elif plan.replacement == 'weekly':
+        per_eye = ceil(365 / 7)
+    elif plan.replacement == 'quarterly':
+        per_eye = 4
+    elif plan.replacement == 'half_yearly':
+        per_eye = 2
     elif plan.replacement == 'monthly':
         per_eye = 12
     elif plan.replacement == 'fortnightly':
