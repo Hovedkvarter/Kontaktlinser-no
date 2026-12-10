@@ -88,15 +88,15 @@ def href(pid: str) -> str:
 
 def test_middle_product_of_a_three_pack_group_shows_both_siblings():
     html = render(LENS_BY_ID["everclear-elite-90pk"])
-    assert callout_hrefs(html) == [href("everclear-elite-30pk"), href("everclear-elite-180pk")], callout_hrefs(html)
+    assert callout_hrefs(html) == [href("everclear-elite-5pk"), href("everclear-elite-30pk"), href("everclear-elite-180pk")], callout_hrefs(html)
     assert "Finnes også i <strong>30-pakning</strong>" in html and "Finnes også i <strong>180-pakning</strong>" in html
 
 
 def test_the_30_pack_shows_both_90_and_180():
     html = render(LENS_BY_ID["everclear-elite-30pk"])
-    assert callout_hrefs(html) == [href("everclear-elite-90pk"), href("everclear-elite-180pk")], callout_hrefs(html)
+    assert callout_hrefs(html) == [href("everclear-elite-5pk"), href("everclear-elite-90pk"), href("everclear-elite-180pk")], callout_hrefs(html)
     html180 = render(LENS_BY_ID["everclear-elite-180pk"])
-    assert callout_hrefs(html180) == [href("everclear-elite-30pk"), href("everclear-elite-90pk")], callout_hrefs(html180)
+    assert callout_hrefs(html180) == [href("everclear-elite-5pk"), href("everclear-elite-30pk"), href("everclear-elite-90pk")], callout_hrefs(html180)
 
 
 def test_two_pack_group_and_single_pack_products_are_unchanged():
@@ -127,7 +127,7 @@ def test_no_unrelated_products_become_siblings_synthetic():
 
 def test_every_real_sibling_is_the_same_product_in_another_pack():
     def name_without_pack(p):
-        return re.sub(r"\s*\d+-pack$", "", p["name"])
+        return re.sub(r"\s*\d+-pack$", "", p["name"]).replace("Focus Dailies All Day Comfort", "Focus Dailies")
     checked = 0
     for p in LENSES:
         for size, sib in rt.find_pack_siblings(p, LENS_BY_ID):

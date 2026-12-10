@@ -122,6 +122,11 @@ jobs:
           git pull --rebase origin main
           git push
 
+      - name: Test produktidentitet og pakningspriser
+        run: |
+          python3 test_product_page_cleanup.py
+          python3 test_product_seo_growth.py
+
       - name: Valider bygget
         run: python3 site_generator/validate_build.py
 

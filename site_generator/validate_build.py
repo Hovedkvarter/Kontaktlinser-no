@@ -24,6 +24,7 @@ Advarer (exit code 0, men logger) hvis:
 """
 
 import json
+from product_page_cleanup import ALIAS_PATHS
 import re
 import sys
 from pathlib import Path
@@ -38,7 +39,7 @@ MAX_MISSING_RATIO = 0.3  # stopp utrulling hvis >30% av produktene har 0 tilbud
 # Sider som bevisst IKKE trenger noen innkommende lenke fra en annen side:
 # forsiden ER selve inngangspunktet, og 404-siden skal aldri lenkes til
 # (den nås kun når noe annet allerede har feilet).
-ORPHAN_EXEMPT_PATHS = {"/", "/404.html"}
+ORPHAN_EXEMPT_PATHS = {"/", "/404.html"} | set(ALIAS_PATHS)
 
 
 def extract_json_ld(html: str) -> dict | None:
@@ -237,6 +238,13 @@ def main() -> int:
             continue
 
         html = page_path.read_text(encoding="utf-8")
+        url_path = '/' + str(page_path.parent.relative_to(BUILD_DIR)) + '/'
+        if url_path in ALIAS_PATHS:
+            target = ALIAS_PATHS[url_path]
+            if f'<link rel="canonical" href="{BASE_URL}{target}">' not in html or f'content="0;url={target}"' not in html:
+                errors.append(f"UGYLDIG PRODUKTALIAS: {url_path}")
+            if not (BUILD_DIR / target.strip('/') / 'index.html').exists():
+                errors.append(f"MANGLER ALIASMÅL: {target}")
 
         try:
             extract_json_ld(html)

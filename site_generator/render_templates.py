@@ -5577,6 +5577,9 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
         annual_cost_html = render_annual_cost(product, offers, pack[1] if pack else None,
                                                oslo_date(now.isoformat()).strftime("%d.%m.%Y"))
 
+    from product_page_cleanup import render_pack_comparison, PACK_STYLE
+    pack_comparison = render_pack_comparison(product, products_by_id, now, reconcile_product,
+                                              find_pack_siblings, _pack_size_from_id)
     pack_size_callout = ""
     parsed = _pack_size_from_id(product["id"])
     siblings: list[tuple[int, dict]] = []
@@ -5609,6 +5612,9 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
         # En rad per andre pakningsstørrelse, stigende. Med ett søsken er
         # markup identisk med før.
         pack_size_callout = "\n".join(callout_rows)
+
+    if pack_comparison:
+        pack_size_callout = ""
 
     # Alternativ stavemåte (kun familier med eksplisitt "alt_name" i
     # product_families.json, i dag bare Dailies Total1): én nøytral setning i
@@ -5865,7 +5871,9 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
     # ingen fjernet informasjon, kun omorganisert under "kunnskaps-bruddet".
     kz_specs_html = _kz_accordion("Produktspesifikasjoner", specs_html)
     kz_faq_html = _kz_accordion(f'Vanlige spørsmål om {product["name"]}', product_faq_html)
-    kz_sources_html = _kz_accordion("Kilder og dokumentasjon", methodology_html + related_html)
+    sources = ''.join(f'<p><a href="{escape(x["url"])}">{escape(x["label"])}</a></p>'
+                      for x in product.get("spec_sources", []))
+    kz_sources_html = _kz_accordion("Kilder og dokumentasjon", sources + methodology_html + related_html)
 
     return f"""<!DOCTYPE html>
 <html lang="nb">
@@ -5881,6 +5889,7 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
 {schema_json_html}
 {product_faq_schema}
 <style>{SHARED_STYLE}
+{PACK_STYLE if pack_comparison else ""}
 .hero-card {{ background: white; border: 1px solid var(--border); border-radius: 20px; padding: 20px; margin-bottom: 20px; }}
 .hero-card .hero-copy h1 {{ font-size: 1.6rem; }}
 .hero-subtitle {{ margin: 2px 0 0; font-size: 0.92rem; color: var(--muted); font-weight: 500; }}
@@ -6143,6 +6152,7 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
   </div>
   {offers_block}
   <noscript><style>.offers-show-more{{display:none}}.offers.is-collapsed .offers-list .offer-card{{display:flex}}</style></noscript>
+  {pack_comparison}
   {annual_cost_html}
   {price_history_html}
   {qty_multi_html}
