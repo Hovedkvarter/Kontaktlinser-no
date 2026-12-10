@@ -56,3 +56,13 @@ må også skille ukjent frakt fra null frakt. Begge tilfeller har regresjonstest
 Eier vurderer plassering, tekst og standardvalg i forhåndsvisningen. Deretter
 kan aktivering og eventuell utrulling til øvrige linsetemplater godkjennes.
 Ingen merge, Actions-dispatch eller produksjonspublisering er utført.
+
+## Visuell revisjon 2 – 10.12.2026
+Etter eierens gjennomgang er boksen strammet inn: overskrift/forutsetninger,
+årspris og besparelse i én rad på desktop, to prisfelt ved siden av hverandre
+på mobil. Fjernet overlinje og datobadge. Hele esker, butikkdetaljer og
+regnegrunnlag vises under «Tilpass og se beregningen». Kort forutsetning om
+øyne/bruksdager, frakt og dagens priser er fortsatt synlig. Ingen endring i
+beregningskjernen eller aktivering. Samme 15 tester og nettleserkontroller på
+1440/390/320 px bestått på ny variant; ingen overflow eller JS-feil.
+Fortsatt forhåndsvisning, avventer visuell godkjenning før publisering.

@@ -14,7 +14,7 @@
         el.textContent = result[el.dataset.annualField];
       });
       const saving = root.querySelector('.annual-cost-saving');
-      saving.style.borderColor = result.saving ? '' : '#d8e3ed';
+      saving.querySelector('.annual-cost-price').style.color = result.saving ? '' : '#526982';
       const body = root.querySelector('tbody');
       body.replaceChildren(...result.rows.map(row => {
         const tr = document.createElement('tr');

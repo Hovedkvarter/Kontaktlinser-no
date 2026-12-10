@@ -57,9 +57,10 @@ def result_copy(result, pack_size, mode, days, replacement):
     if replacement != 'daily':
         frequency = 'regelmessig bruk'
     description = f'{usage.capitalize()} · {frequency} · {result["packs"]} esker à {pack_size} linser'
+    usage_summary = f'{usage.capitalize()} · {frequency}'
     basis = 'Med frakt ved ett samlet kjøp.' if result['include_shipping'] else 'Uten frakt.'
     if not result['rows']:
-        return dict(price='Ingen sammenlignbar pris', saving='', description=description,
+        return dict(price='Ingen sammenlignbar pris', saving='', saving_amount='—', saving_label='Prisforskjell', comparison_short='Ingen sammenlignbar pris', usage_summary=usage_summary, description=description,
                     store='Ingen tilgjengelige tilbud med kjent totalpris.', basis=basis,
                     calculation='', leftover='', comparison='', rows=[])
     low, high = result['rows'][0], result['rows'][-1]
@@ -68,7 +69,11 @@ def result_copy(result, pack_size, mode, days, replacement):
                   if saving else 'Ingen prisforskjell mellom butikkene.' if result['stores'] > 1
                   else 'Kun én sammenlignbar butikk – ingen besparelse beregnet.')
     prescription = 'Hele esker regnes separat per øye.' if mode == 'different' else 'Eskene kan deles mellom øynene.' if mode == 'same' else 'Hele esker til ett øye.'
-    return dict(price=money(result['lowest']), saving=saving, description=description,
+    return dict(price=money(result['lowest']), saving=saving,
+                saving_amount=money(result['saving']) if result['saving'] else '—',
+                saving_label='Du kan spare' if saving else 'Prisforskjell',
+                comparison_short='mot dyreste sammenlignede butikk' if saving else 'Ingen beregnet besparelse',
+                usage_summary=usage_summary, description=description,
                 store=f'Lavest hos {low["retailer"]} · {result["stores"]} butikker sammenlignet', basis=basis,
                 calculation=f'{result["used"]} linser i beregnet årsforbruk. {prescription}',
                 leftover=f'{result["packs"]} esker gir {result["purchased"]} linser, hvorav {result["leftover"]} er til overs etter perioden.',
@@ -108,15 +113,16 @@ def render_annual_cost(product, offers, pack_size, checked_label):
                      else 'Året regnes som 365 dager. Ved deltid fordeles bruksdagene over året og rundes opp til hele dager.')
     return f'''<style>{css}</style>
 <section class="annual-cost" aria-labelledby="annual-cost-title" data-annual-cost>
-  <div class="annual-cost-top"><div><p class="annual-cost-kicker">PLANLEGG LINSEKJØPET</p>
-    <h2 id="annual-cost-title">Hva koster linsene i året?</h2></div>
-    <span class="annual-cost-tag">Beregnet fra dagens priser</span></div>
   <div class="annual-cost-result" aria-live="polite" aria-atomic="true">
-    <p class="annual-cost-assumption">{field('description')}</p>
-    <div class="annual-cost-numbers"><div><p class="annual-cost-label">Beregnet årskjøp fra</p>
-      <p class="annual-cost-price">{field('price')}</p><p class="annual-cost-store">{field('store')}</p></div>
-      <div class="annual-cost-saving" style="border-color:{"#0ba36f" if initial["saving"] else "#d8e3ed"}"><strong>{field('saving')}</strong><p>{field('comparison')}</p></div></div>
-    <p class="annual-cost-basis">{field('basis')} Samme produkt og pakningsstørrelse.</p>
+    <div class="annual-cost-intro"><h2 id="annual-cost-title">Hva koster linsene i året?</h2>
+      <p class="annual-cost-assumption">{field('usage_summary')}</p>
+      <p class="annual-cost-basis">{field('basis')} Basert på dagens priser.</p></div>
+    <div class="annual-cost-numbers">
+      <div class="annual-cost-total"><p class="annual-cost-label">Beregnet årskjøp fra</p>
+        <p class="annual-cost-price">{field('price')}</p><p class="annual-cost-caption">Sammenlign på Kontaktlinser.no</p></div>
+      <div class="annual-cost-saving"><p class="annual-cost-label">{field('saving_label')}</p>
+        <p class="annual-cost-price">{field('saving_amount')}</p><p class="annual-cost-caption">{field('comparison_short')}</p></div>
+    </div>
   </div>
   <details class="annual-cost-details"><summary>Tilpass og se beregningen <span aria-hidden="true">＋</span></summary>
     <div class="annual-cost-controls" hidden>
@@ -127,7 +133,7 @@ def render_annual_cost(product, offers, pack_size, checked_label):
       {days_html}
       <label>Frakt<select data-annual-shipping><option value="0">Uten frakt</option><option value="1">Med frakt – ett samlet kjøp</option></select></label>
     </div>
-    <div class="annual-cost-explanation"><p>{field('calculation')} {field('leftover')}</p>
+    <div class="annual-cost-explanation"><p><strong>{field('description')}</strong></p><p>{field('store')}. {field('comparison')}</p><p>{field('calculation')} {field('leftover')}</p>
       <p>{interval_note} Velg «samme linseverdier» bare når alle verdiene på linsene er like for begge øyne.</p></div>
     <table class="annual-cost-table"><caption>Pris for beregnet årskjøp hos hver butikk</caption><thead><tr><th scope="col">Butikk</th><th scope="col">Årskjøp</th></tr></thead><tbody>{rows}</tbody></table>
     <p class="annual-cost-note">Estimat beregnet {escape(checked_label)} fra registrerte eskepriser. Priser kan endre seg. Mengderabatter, abonnement og personlige rabattkoder er ikke beregnet. Lagerstatus gjelder produktet; kontroller din styrke og ønsket antall hos butikken. {care_note}</p>
