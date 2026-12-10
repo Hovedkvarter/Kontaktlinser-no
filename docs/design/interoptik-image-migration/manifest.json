@@ -1,0 +1,139 @@
+{
+  "images": [
+    {
+      "id": "miru-1month-6pk",
+      "file": "/static/products/miru-1month-6pk-interoptik-local-20261210.jpg",
+      "source": "retailer_asset",
+      "source_url": "https://www.interoptik.no/kontaktlinser/miru-1-month-6-pack/MNMNMIRUSPSPN006",
+      "retrieved_url": "https://static-grandvision.imgix.net/no-interoptik/miru_1month_6_front.png",
+      "sha256": "20da80e9bee8f267af808fe47b072f3f0b1493e54679fe557c9063b2a36d824e",
+      "width": 2048,
+      "height": 1153,
+      "reviewed": "2026-12-10",
+      "authorization": "User explicitly requested retrieval from new Interoptik URLs and local storage; original bytes preserved."
+    },
+    {
+      "id": "miru-1month-toric-6pk",
+      "file": "/static/products/miru-1month-toric-6pk-interoptik-local-20261210.jpg",
+      "source": "retailer_asset",
+      "source_url": "https://www.interoptik.no/kontaktlinser/miru-1-month-for-astigmatism-6-pack/MNMNMI1MTOTON006",
+      "retrieved_url": "https://static-grandvision.imgix.net/no-interoptik/miru_1month_astigmatism_6_right.png",
+      "sha256": "69427ea434e5213242cd2101a1c17febd05c77659fc2348e976499f21510429a",
+      "width": 2048,
+      "height": 1153,
+      "reviewed": "2026-12-10",
+      "authorization": "User explicitly requested retrieval from new Interoptik URLs and local storage; original bytes preserved."
+    },
+    {
+      "id": "miru-1month-multifocal-6pk",
+      "file": "/static/products/miru-1month-multifocal-6pk-interoptik-local-20261210.jpg",
+      "source": "retailer_asset",
+      "source_url": "https://www.interoptik.no/kontaktlinser/miru-1-month-multifocal-6-pack/MNMNMI1MMFMFN006",
+      "retrieved_url": "https://static-grandvision.imgix.net/no-interoptik/miru_1month_multifocal_6_front.png",
+      "sha256": "bf5ce71ebe5624ff10a186c19f89296fdeba00e0a2b5da91e9e9c202c30e27c7",
+      "width": 2048,
+      "height": 1153,
+      "reviewed": "2026-12-10",
+      "authorization": "User explicitly requested retrieval from new Interoptik URLs and local storage; original bytes preserved."
+    },
+    {
+      "id": "miru-1day-flatpack-30pk",
+      "file": "/static/products/miru-1day-flatpack-30pk-interoptik-local-20261210.png",
+      "source": "retailer_asset",
+      "source_url": "https://www.interoptik.no/kontaktlinser/miru-1-day-flat-pack-30-pack/MNMNM1DFPSSPN030",
+      "retrieved_url": "https://static-grandvision.imgix.net/no-interoptik/miru_flat_30_front.png",
+      "sha256": "5f5e1bc3f622bdf5edef7c6ef99b3c5a047bd3ef3f253b251b9b7d9e8d46e782",
+      "width": 923,
+      "height": 494,
+      "reviewed": "2026-12-10",
+      "authorization": "User explicitly requested retrieval from new Interoptik URLs and local storage; original bytes preserved."
+    },
+    {
+      "id": "miru-1day-flatpack-astigmatism-30pk",
+      "file": "/static/products/miru-1day-flatpack-astigmatism-30pk-interoptik-local-20261210.png",
+      "source": "retailer_asset",
+      "source_url": "https://www.interoptik.no/kontaktlinser/miru-1-day-flat-pack-for-astigmatism-30-pack/MNMNMI1DFATON030",
+      "retrieved_url": "https://static-grandvision.imgix.net/no-interoptik/miru_flat_astigmatism_30_front.png",
+      "sha256": "c45d02c7136c9f1c85aa2167342fd0dfb8625f3bb0fa5b3627539e361e3b0920",
+      "width": 923,
+      "height": 493,
+      "reviewed": "2026-12-10",
+      "authorization": "User explicitly requested retrieval from new Interoptik URLs and local storage; original bytes preserved."
+    },
+    {
+      "id": "miru-1day-flatpack-multifocal-30pk",
+      "file": "/static/products/miru-1day-flatpack-multifocal-30pk-interoptik-local-20261210.jpg",
+      "source": "retailer_asset",
+      "source_url": "https://www.interoptik.no/kontaktlinser/miru-1-day-flat-pack-multifocal-30-pack/MNMNM1DFMFMFN030",
+      "retrieved_url": "https://static-grandvision.imgix.net/no-interoptik/miru_flat_multifocal_30_front.png",
+      "sha256": "c85cd4235727501469aa8f6dacabc07846b21aaa4c47b6fd4813ff9e053cc371",
+      "width": 2048,
+      "height": 1365,
+      "reviewed": "2026-12-10",
+      "authorization": "User explicitly requested retrieval from new Interoptik URLs and local storage; original bytes preserved."
+    },
+    {
+      "id": "miru-1day-upside-astigmatism-30pk",
+      "file": "/static/products/miru-1day-upside-astigmatism-30pk-interoptik-local-20261210.jpg",
+      "source": "retailer_asset",
+      "source_url": "https://www.interoptik.no/kontaktlinser/miru-1-day-upside-toric-30-pack/MNMNM1DUPTTON030",
+      "retrieved_url": "https://static-grandvision.imgix.net/no-interoptik/miru_upside_astigmatism_30_right.png",
+      "sha256": "60c59b38d217c5a7aae73db3ef50650685762dc911a730a4c88ab1f93ed20d20",
+      "width": 2048,
+      "height": 1366,
+      "reviewed": "2026-12-10",
+      "authorization": "User explicitly requested retrieval from new Interoptik URLs and local storage; original bytes preserved."
+    },
+    {
+      "id": "miru-1day-upside-multifocal-30pk",
+      "file": "/static/products/miru-1day-upside-multifocal-30pk-interoptik-local-20261210.jpg",
+      "source": "retailer_asset",
+      "source_url": "https://www.interoptik.no/kontaktlinser/miru-1-day-upside-multifocal-30-pack/MNMNM1DUPMSPN030",
+      "retrieved_url": "https://static-grandvision.imgix.net/no-interoptik/miru_upside_multifocal_30_front.png",
+      "sha256": "c5778e337e65afaca2444a790956c61eba17cadbe385bcee1193f658f7247503",
+      "width": 2048,
+      "height": 1366,
+      "reviewed": "2026-12-10",
+      "authorization": "User explicitly requested retrieval from new Interoptik URLs and local storage; original bytes preserved."
+    },
+    {
+      "id": "biofinity-xr-6pk",
+      "file": "/static/products/biofinity-xr-6pk-interoptik-local-20261210.jpg",
+      "source": "retailer_asset",
+      "source_url": "https://www.interoptik.no/kontaktlinser/biofinity-xr-6-pack/CVCVBFXRA06",
+      "retrieved_url": "https://static-grandvision.imgix.net/no-interoptik/biofinity_xr_6_front.png",
+      "sha256": "595ae2541b6e7bf013c775fb853eb2f97400ed814f75439d6cf63e0e4269b2bd",
+      "width": 2014,
+      "height": 1343,
+      "reviewed": "2026-12-10",
+      "authorization": "User explicitly requested retrieval from new Interoptik URLs and local storage; original bytes preserved."
+    },
+    {
+      "id": "myday-misight-1day-30pk",
+      "file": "/static/products/myday-misight-1day-30pk-interoptik-local-20261210.png",
+      "source": "retailer_asset",
+      "source_url": "https://www.interoptik.no/kontaktlinser/myday-misight-1-day-30-pack/CVCVMDMS1DSPN030",
+      "retrieved_url": "https://static-grandvision.imgix.net/no-interoptik/myday_misight_30_front.png",
+      "sha256": "c8fe523667ffdc4a6ce86499c797b6139f9819deff3b5933e4547010ae4ef87e",
+      "width": 3000,
+      "height": 3000,
+      "reviewed": "2026-12-10",
+      "authorization": "User explicitly requested retrieval from new Interoptik URLs and local storage; original bytes preserved."
+    },
+    {
+      "id": "misight-1day-30pk",
+      "file": "/static/products/misight-1day-30pk-interoptik-local-20261210.png",
+      "source": "retailer_asset",
+      "source_url": "https://www.interoptik.no/kontaktlinser/misight-1-day-30-pack/CVCVMSS030",
+      "retrieved_url": "https://static-grandvision.imgix.net/no-interoptik/misight_oneday_30_front.png",
+      "sha256": "617fb6aceb11ddcf181ab80e6d79d11e80fe5d94ffa14d3e4b82c060b38172dc",
+      "width": 3000,
+      "height": 3000,
+      "reviewed": "2026-12-10",
+      "authorization": "User explicitly requested retrieval from new Interoptik URLs and local storage; original bytes preserved."
+    }
+  ],
+  "unresolved": [
+    "biotrue-oneday-presbyopia-90pk"
+  ]
+}
