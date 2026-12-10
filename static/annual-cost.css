@@ -1,0 +1,41 @@
+.annual-cost { margin: 24px 0; padding: 24px; border: 1px solid var(--border, #d8e3ed); border-radius: 18px; background: white; color: var(--ink, #0b2545); font-family: 'Mulish', sans-serif; }
+.annual-cost *, .annual-cost *::before, .annual-cost *::after { box-sizing: border-box; }
+.annual-cost-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.annual-cost .annual-cost-kicker { color: #536b87; font-size: .68rem; letter-spacing: .09em; font-weight: 800; margin: 0 0 7px; }
+.annual-cost h2 { font-size: 1.25rem; line-height: 1.35; margin: 0; }
+.annual-cost-tag { border-radius: 30px; padding: 7px 11px; font-size: .72rem; background: #eff4ff; color: #2855b3; white-space: nowrap; }
+.annual-cost .annual-cost-assumption { margin: 14px 0 18px; color: #536b87; font-size: .86rem; }
+.annual-cost-numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: center; }
+.annual-cost .annual-cost-label { margin: 0 0 5px; font-size: .8rem; color: #536b87; }
+.annual-cost .annual-cost-price { margin: 0; font-size: clamp(1.8rem, 3.4vw, 2.4rem); font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.annual-cost .annual-cost-store { margin: 8px 0 0; color: #536b87; font-size: .8rem; }
+.annual-cost-saving { border-left: 3px solid #0ba36f; padding: 10px 0 10px 18px; }
+.annual-cost-saving strong { color: #06734c; font-size: 1.08rem; }
+.annual-cost-saving p { font-size: .8rem; line-height: 1.6; margin: 6px 0 0; color: #536b87; }
+.annual-cost .annual-cost-basis { margin: 17px 0; font-size: .76rem; color: #536b87; }
+.annual-cost-details { border-top: 1px solid var(--border, #d8e3ed); }
+.annual-cost-details summary { cursor: pointer; min-height: 44px; padding-top: 15px; display: flex; justify-content: space-between; gap: 12px; list-style: none; font-weight: 700; font-size: .86rem; }
+.annual-cost-details summary::-webkit-details-marker { display: none; }
+.annual-cost-details[open] summary > span { transform: rotate(45deg); }
+.annual-cost-controls { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 14px; margin: 18px 0; }
+.annual-cost [hidden] { display: none !important; }
+.annual-cost-controls label { display: flex; flex-direction: column; gap: 7px; font-size: .76rem; font-weight: 700; min-width: 0; }
+.annual-cost-controls select { width: 100%; min-height: 46px; padding: 9px; color: inherit; background: white; border: 1px solid #aebed0; border-radius: 8px; font: inherit; }
+.annual-cost :focus-visible { outline: 3px solid #2563eb; outline-offset: 4px; }
+.annual-cost-explanation p, .annual-cost .annual-cost-note { font-size: .78rem; line-height: 1.65; color: #536b87; margin: 10px 0; }
+.annual-cost-table { width: 100%; border-collapse: collapse; font-size: .83rem; margin: 20px 0 16px; }
+.annual-cost-table caption { text-align: left; font-weight: 700; padding-bottom: 10px; }
+.annual-cost-table th, .annual-cost-table td { text-align: left; padding: 10px; border-bottom: 1px solid #e4ebf2; }
+.annual-cost-table thead { background: #f5f9fa; }
+.annual-cost-table td, .annual-cost-table th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.annual-cost-table tbody th { font-weight: 500; }
+@media(max-width: 640px) {
+ .annual-cost { padding: 18px; border-radius: 14px; }
+ .annual-cost-top { align-items: flex-start; flex-direction: column; gap: 10px; }
+ .annual-cost h2 { font-size: 1.12rem; }
+ .annual-cost-tag { font-size: .68rem; }
+ .annual-cost-numbers { grid-template-columns: 1fr; gap: 17px; }
+ .annual-cost-controls { grid-template-columns: 1fr; }
+ .annual-cost .annual-cost-assumption { line-height: 1.6; margin-top: 12px; }
+ .annual-cost-saving { padding: 5px 0 5px 12px; }
+}

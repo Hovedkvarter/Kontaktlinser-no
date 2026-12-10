@@ -5565,11 +5565,17 @@ def _kz_accordion(summary: str, inner_html: str, kz_id: str | None = None) -> st
   </details>'''
 
 
-def render_product_page(product: dict, categories: dict, products_by_id: dict | None = None, price_history: list[dict] | None = None, now: datetime | None = None, aliases: list[dict] | None = None, family: dict | None = None, clickouts: dict | None = None) -> str:
+def render_product_page(product: dict, categories: dict, products_by_id: dict | None = None, price_history: list[dict] | None = None, now: datetime | None = None, aliases: list[dict] | None = None, family: dict | None = None, clickouts: dict | None = None, annual_cost_preview: bool = False) -> str:
     now = now or datetime.now(timezone.utc)
     offers = reconcile_product(product["offers"], now)
     best = next((o for o in offers if o["is_lowest"]), None)
     image_url = _product_image(product)
+    annual_cost_html = ""
+    if annual_cost_preview:
+        from annual_cost_view import render_annual_cost
+        pack = _pack_size_from_id(product["id"])
+        annual_cost_html = render_annual_cost(product, offers, pack[1] if pack else None,
+                                               oslo_date(now.isoformat()).strftime("%d.%m.%Y"))
 
     pack_size_callout = ""
     parsed = _pack_size_from_id(product["id"])
@@ -6137,6 +6143,7 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
   </div>
   {offers_block}
   <noscript><style>.offers-show-more{{display:none}}.offers.is-collapsed .offers-list .offer-card{{display:flex}}</style></noscript>
+  {annual_cost_html}
   {price_history_html}
   {qty_multi_html}
   {disclosure_html}
