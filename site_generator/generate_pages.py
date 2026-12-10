@@ -15,6 +15,7 @@ Output-struktur (matcher URL-skjemaet fra informasjonsarkitekturen):
 """
 
 import json
+from product_page_cleanup import PRODUCT_ALIASES, ALIAS_PATHS, alias_page
 import shutil
 import sys
 from datetime import datetime, timezone
@@ -37,6 +38,9 @@ PRODUCT_FAMILIES_PATH = Path(__file__).parent.parent / "product_families.json"
 
 def write_file(path: Path, content: str) -> None:
     if path.suffix == ".html":
+        for old_path, target in ALIAS_PATHS.items():
+            content = content.replace(f'href="{old_path}"', f'href="{target}"')
+            content = content.replace(f'href="https://kontaktlinser.no{old_path}"', f'href="https://kontaktlinser.no{target}"')
         from render_templates import LENS_SEARCH_JS
         from search_assets import compile_search
         content = compile_search(content, LENS_SEARCH_JS)
@@ -158,10 +162,12 @@ def build(catalog_path: Path = CATALOG_PATH, now: datetime | None = None,
     # category_slug -- og skal IKKE inn i de kontaktlinse-spesifikke løkkene
     # under (kategori-/merkesider leser categories[p["category_slug"]] og
     # ville krasjet på et produkt uten det feltet). Skilt ut her én gang.
-    lens_products = [p for p in catalog["products"] if "category_slug" in p]
+    lens_products = [p for p in catalog["products"] if "category_slug" in p and p["id"] not in PRODUCT_ALIASES]
     solution_products = [p for p in catalog["products"] if "category_slug" not in p]
 
     private_labels = json.loads(PRIVATE_LABELS_PATH.read_text(encoding="utf-8"))["labels"] if PRIVATE_LABELS_PATH.exists() else []
+
+    private_labels = [{**label, "real_product_id": PRODUCT_ALIASES.get(label["real_product_id"], label["real_product_id"])} for label in private_labels]
 
     # Motsatt retning av private_labels.json sin vanlige bruk: her grupperer vi
     # etter det EKTE produktet, slik at produktsiden kan vise "selges også som"
@@ -292,7 +298,10 @@ def build(catalog_path: Path = CATALOG_PATH, now: datetime | None = None,
 
     save_history(price_history)
 
-    public_catalog = build_public_catalog(lens_products, solution_products, now)
+    # Retain stable public IDs and all original offer data, including the alias ID.
+    public_catalog = build_public_catalog([p for p in catalog["products"] if "category_slug" in p], solution_products, now)
+    for old_path, target in ALIAS_PATHS.items():
+        write_file(BUILD_DIR / old_path.strip('/') / 'index.html', alias_page(target))
     write_file(BUILD_DIR / "data" / "catalog.json", json.dumps(public_catalog, indent=2, ensure_ascii=False))
     print(f"  data     -> /data/catalog.json ({len(public_catalog['products'])} produkter)")
 
@@ -461,7 +470,7 @@ def update_site_content(catalog: dict, now: datetime) -> None:
     sider får ny dato kun når den ferdige HTML-en faktisk har endret seg --
     ikke "i dag" ved hvert bygg."""
     today = now.date().isoformat()
-    lens_products = [p for p in catalog["products"] if "category_slug" in p]
+    lens_products = [p for p in catalog["products"] if "category_slug" in p and p["id"] not in PRODUCT_ALIASES]
     solution_products = [p for p in catalog["products"] if "category_slug" not in p]
     solution_categories = sorted({p["solution_category"] for p in solution_products})
     private_labels = json.loads(PRIVATE_LABELS_PATH.read_text(encoding="utf-8"))["labels"] if PRIVATE_LABELS_PATH.exists() else []

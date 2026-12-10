@@ -4498,8 +4498,8 @@
       "id": "dailies-aquacomfort-plus-90pk",
       "slug": "dailies-aquacomfort-plus-90-pack",
       "name": "Dailies AquaComfort Plus 90-pack",
-      "description": "Dagslinse fra Alcon.",
-      "long_description": "Dailies AquaComfort Plus er Alcons rimeligere hydrogel-dagslinse i nelfilcon A, med 69 % vanninnhold. Et budsjettvennlig alternativ til de nyere silikonhydrogel-dagslinsene.",
+      "description": "Sfærisk dagslinse fra Alcon i nelfilcon A. Sammenlign 90-pakningen og pris per linse.",
+      "long_description": "Dailies AquaComfort Plus 90-pack inneholder 90 sfæriske dagslinser fra Alcon. Materialet er nelfilcon A (hydrogel), med 69 % vanninnhold, basiskurve 8,7 mm og diameter 14,0 mm. Samme sfæriske modell finnes også i andre pakningsstørrelser. Sammenlign pris per linse og frakt før du velger pakning. AquaComfort Plus Toric og Multifocal er andre varianter og skal ikke regnes som identiske alternativer. Bruk modellen og parameterne du har fått tilpasset.",
       "brand_slug": "dailies",
       "brand_label": "Dailies",
       "category_slug": "dagslinser",
@@ -4557,6 +4557,12 @@
         {
           "retailer": "coptikk",
           "slug": "linsebutikk/dagslinser/dailies-aquacomfort-plus-90-linser"
+        }
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon: DAILIES AquaComfort Plus – produktspesifikasjoner",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-aquacomfort-plus/"
         }
       ]
     },
@@ -4737,9 +4743,9 @@
     {
       "id": "focus-dailies-90pk",
       "slug": "focus-dailies-90-pack",
-      "name": "Focus Dailies 90-pack",
-      "description": "Dagslinse fra Alcon.",
-      "long_description": "Focus Dailies All Day Comfort er Alcons fulle offisielle navn på denne linsen -- \"Focus Dailies\" og \"Dailies All Day Comfort\" er begge forkortede versjoner av SAMME navn, trykt sammen på samme eske (bekreftet mot Alcons eget produktbilde 2026-08-27). Nelfilcon A-hydrogel med 69 % vanninnhold -- en av Alcons eldre, rimeligere dagslinser, budsjettvennlig alternativ til de nyere vanngradient-linsene fra samme produsent.",
+      "name": "Focus Dailies All Day Comfort 90-pack",
+      "description": "Focus Dailies All Day Comfort fra Alcon. Sammenlign priser på 90 linser.",
+      "long_description": "Focus Dailies All Day Comfort er en sfærisk dagslinse fra Alcon. Focus Dailies og Dailies All Day Comfort er alternative navn på samme linse, og tilbudene på denne siden gjelder 90-pakningen. Linsen er laget av nelfilcon A (hydrogel) med 69 % vanninnhold. Kontroller produktnavn og linseparametere mot linsene du har fått tilpasset; AquaComfort Plus og Total1 er andre modeller.",
       "brand_slug": "dailies",
       "brand_label": "Dailies",
       "category_slug": "dagslinser",
@@ -4795,7 +4801,13 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://www.interoptik.no/globalassets/from-pim/dailies-all-day-comfort-90-pack/40000585_20.jpg",
       "image_retrieved_url": "https://www.interoptik.no/globalassets/from-pim/dailies-all-day-comfort-90-pack/40000585_20.jpg",
-      "image_reviewed_at": "2026-10-13"
+      "image_reviewed_at": "2026-10-13",
+      "spec_sources": [
+        {
+          "label": "Brilleland: Focus Dailies All Day Comfort 90",
+          "url": "https://www.brilleland.no/kontaktlinser/dailies/dailies-all-day-comfort-90-pack/"
+        }
+      ]
     },
     {
       "id": "myday-90pk",
@@ -5600,7 +5612,7 @@
       "slug": "dailies-total1-180-pack",
       "name": "Dailies Total1 180-pack",
       "description": "Dagslinse fra Alcon med vanngradient.",
-      "long_description": "Dailies Total1 er Alcons dagslinse med en vanngradient-design: en tørrere kjerne (delefilcon A) omgitt av et nesten rent vann-lag ytterst, ment å redusere friksjon mot øyelokket. Storpakning for deg som vet du kommer til å bruke linsen lenge.",
+      "long_description": "Dailies Total1 180-pack inneholder 180 sfæriske dagslinser fra Alcon. Sammenlign denne pakningen med 30 og 90 linser av samme modell før du bestiller: en større pakning gir ikke nødvendigvis lavere pris per linse. Pakningssammenligningen viser dagens produktpris uten frakt; antall pakninger og fraktgrenser kan endre totalen. Total1 for Astigmatism og Total1 Multifocal er egne varianter. Velg alltid den modellen og styrken du har fått tilpasset.",
       "brand_slug": "dailies",
       "brand_label": "Dailies",
       "category_slug": "dagslinser",
@@ -8331,7 +8343,7 @@
       "slug": "everclear-ultimate1-30-pack",
       "name": "everclear ULTIMATE1 30-pack",
       "description": "Sfærisk dagslinse i silikonhydrogel fra Menicon. Pakningen inneholder 30 linser.",
-      "long_description": "everclear ULTIMATE1 er en sfærisk dagslinse i silikonhydrogel fra Menicon. Denne pakningen inneholder 30 linser. Her sammenligner du tilbud fra Lensway og Lenson på samme pakningsstørrelse. ULTIMATE1 for Astigmatism er en egen torisk variant med egen produktside. Velg pakning og linseparametere som samsvarer med linsene du har fått tilpasset.",
+      "long_description": "everclear ULTIMATE1 er en sfærisk dagslinse i silikonhydrogel fra Menicon. Denne pakningen inneholder 30 linser. Modellen er oppgitt med materialet midafilcon A, 56 % vanninnhold, basiskurve 8,4 mm og diameter 14,2 mm. Alternativet med 90 linser består av 3 esker à 30 av samme sfæriske modell. Sammenlign enhetspris og frakt før du velger. ULTIMATE1 for Astigmatism er en egen torisk variant. Kontroller parameterne mot linsene du har fått tilpasset.",
       "brand_slug": "everclear",
       "brand_label": "everclear",
       "category_slug": "dagslinser",
@@ -8355,6 +8367,22 @@
         [
           "Pakningsstørrelse",
           "30 linser"
+        ],
+        [
+          "Materiale",
+          "Midafilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "56 %"
+        ],
+        [
+          "Basiskurve",
+          "8,4 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
         ]
       ],
       "scrape_targets": [],
@@ -8363,7 +8391,13 @@
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/1/3/8/7/8/everclear-ultimate1-image-original.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/1/3/8/7/8/everclear-ultimate1-image-original.jpg",
       "image_reviewed_at": "2026-11-09",
-      "product_source_url": "https://www.lensway.no/everclear-ultimate1-lens-10916"
+      "product_source_url": "https://www.lensway.no/everclear-ultimate1-lens-10916",
+      "spec_sources": [
+        {
+          "label": "Vision Direct: everclear ULTIMATE1 30 – produktspesifikasjoner",
+          "url": "https://www.visiondirect.ie/everclear-ultimate-1"
+        }
+      ]
     },
     {
       "id": "everclear-ultimate1-90pk",
