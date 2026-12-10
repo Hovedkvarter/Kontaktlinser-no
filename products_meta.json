@@ -497,7 +497,12 @@
           "retailer": "coptikk",
           "slug": "linsebutikk/dognlinser/biofinity-6-linser"
         }
-      ]
+      ],
+      "manual_image": "/static/products/biofinity-6pk-feed-20261210.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/5/9/8/6/8/biofinity-1362x795.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/5/9/8/6/8/biofinity-1362x795.jpg",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "acuvue-moist-30pk",
@@ -1969,7 +1974,12 @@
           "retailer": "coptikk",
           "slug": "linsebutikk/dognlinser/air-optix-plus-hydraglyde-6-linser"
         }
-      ]
+      ],
+      "manual_image": "/static/products/air-optix-hydraglyde-6pk-feed-20261210.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/7/5/0/3/8/air-optix-hydraglyde-1362x795.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/7/5/0/3/8/air-optix-hydraglyde-1362x795.jpg",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "air-optix-hydraglyde-multifocal-6pk",
@@ -2024,7 +2034,12 @@
           "retailer": "coptikk",
           "slug": "linsebutikk/dognlinser/air-optix-plus-hydraglyde-multifocal-6-linser"
         }
-      ]
+      ],
+      "manual_image": "/static/products/air-optix-hydraglyde-multifocal-6pk-feed-20261210.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/8/2/8/6/1/air-optix-hydraglyde-multifocal-1362x795.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/8/2/8/6/1/air-optix-hydraglyde-multifocal-1362x795.jpg",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "air-optix-hydraglyde-astigmatism-6pk",
@@ -2091,7 +2106,12 @@
           "retailer": "coptikk",
           "slug": "linsebutikk/dognlinser/air-optix-plus-hydraglyde-astigmatism-6-linser"
         }
-      ]
+      ],
+      "manual_image": "/static/products/air-optix-hydraglyde-astigmatism-6pk-feed-20261210.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/0/4/0/1/1/air-optix-hydraglyde-for-astigmatism-1362x795.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/0/4/0/1/1/air-optix-hydraglyde-for-astigmatism-1362x795.jpg",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "dailies-total1-30pk",
@@ -2158,7 +2178,12 @@
           "retailer": "coptikk",
           "slug": "linsebutikk/dagslinser/dailies-total-1-30-linser"
         }
-      ]
+      ],
+      "manual_image": "/static/products/dailies-total1-30pk-feed-20261210.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/2/6/1/2/7/new-lw-dt1-30-image-original.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/2/6/1/2/7/new-lw-dt1-30-image-original.jpg",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "dailies-total1-multifocal-30pk",
@@ -2221,7 +2246,12 @@
           "retailer": "coptikk",
           "slug": "linsebutikk/dagslinser/dailies-total-1-multifocal-30-linser"
         }
-      ]
+      ],
+      "manual_image": "/static/products/dailies-total1-multifocal-30pk-feed-20261210.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/5/9/6/9/9/lw-dt1-mf-30-image-original.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/5/9/6/9/9/lw-dt1-mf-30-image-original.jpg",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "dailies-total1-astigmatism-30pk",
@@ -2280,7 +2310,12 @@
           "retailer": "coptikk",
           "slug": "linsebutikk/dagslinser/dailies-total-1-for-astigmatism-30-linser"
         }
-      ]
+      ],
+      "manual_image": "/static/products/dailies-total1-astigmatism-30pk-feed-20261210.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/4/3/8/2/0/dailies-total1-for-astigmatism-30-lw-original-image-1.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/4/3/8/2/0/dailies-total1-for-astigmatism-30-lw-original-image-1.jpg",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "dailies-aquacomfort-plus-30pk",
@@ -2351,7 +2386,12 @@
           "retailer": "coptikk",
           "slug": "linsebutikk/dagslinser/dailies-aquacomfort-plus-30-linser"
         }
-      ]
+      ],
+      "manual_image": "/static/products/dailies-aquacomfort-plus-30pk-feed-20261210.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/8/7/7/9/5/dailies-aquacomfort-plus-1362x795.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/8/7/7/9/5/dailies-aquacomfort-plus-1362x795.jpg",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "total30-6pk",
@@ -2402,7 +2442,12 @@
           "retailer": "coptikk",
           "slug": "linsebutikk/manedslinser/total-30-6-linser"
         }
-      ]
+      ],
+      "manual_image": "/static/products/total30-6pk-feed-20261210.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/6/6/3/1/6/lw-total30-original-image.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/6/6/3/1/6/lw-total30-original-image.jpg",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "precision1-30pk",
@@ -2465,7 +2510,12 @@
           "retailer": "coptikk",
           "slug": "linsebutikk/dagslinser/precision-1-30-linser"
         }
-      ]
+      ],
+      "manual_image": "/static/products/precision1-30pk-feed-20261210.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/2/1/9/9/3/lw-precision-1-30-image-original.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/2/1/9/9/3/lw-precision-1-30-image-original.jpg",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "precision1-astigmatism-30pk",
@@ -2520,7 +2570,12 @@
           "retailer": "coptikk",
           "slug": "linsebutikk/dagslinser/precision-1-for-astigmatism-30-linser"
         }
-      ]
+      ],
+      "manual_image": "/static/products/precision1-astigmatism-30pk-feed-20261210.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/8/9/1/5/8/lw-precision-1-for-astig-30-image-original.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/8/9/1/5/8/lw-precision-1-for-astig-30-image-original.jpg",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "soflens-59-6pk",
@@ -2995,7 +3050,12 @@
           "retailer": "coptikk",
           "slug": "linsebutikk/dognlinser/air-optix-night-and-day-6-linser"
         }
-      ]
+      ],
+      "manual_image": "/static/products/air-optix-night-day-aqua-6pk-feed-20261210.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/4/9/5/5/7/air-optix-night-day-aqua-1362x795.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/4/9/5/5/7/air-optix-night-day-aqua-1362x795.jpg",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "purevision-6pk",
@@ -3754,7 +3814,12 @@
           "retailer": "coptikk",
           "slug": "linsebutikk/manedslinser/total-30-for-astigmatism-6-linser"
         }
-      ]
+      ],
+      "manual_image": "/static/products/total30-astigmatism-6pk-feed-20261210.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/8/8/1/5/7/total30-for-astigmatism-lw-orignal-image-1.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/8/8/1/5/7/total30-for-astigmatism-lw-orignal-image-1.jpg",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "precision7-12pk",
@@ -4558,7 +4623,12 @@
           "retailer": "coptikk",
           "slug": "linsebutikk/dagslinser/dailies-aquacomfort-plus-90-linser"
         }
-      ]
+      ],
+      "manual_image": "/static/products/dailies-aquacomfort-plus-90pk-feed-20261210.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/4/6/6/7/6/dailies-aquacomfort-plus-1362x795.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/4/6/6/7/6/dailies-aquacomfort-plus-1362x795.jpg",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "dailies-total1-90pk",
@@ -4620,7 +4690,12 @@
           "retailer": "coptikk",
           "slug": "linsebutikk/dagslinser/dailies-total-1-90-linser"
         }
-      ]
+      ],
+      "manual_image": "/static/products/dailies-total1-90pk-feed-20261210.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/8/0/4/9/8/dailies-total-1-1362x795.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/8/0/4/9/8/dailies-total-1-1362x795.jpg",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "dailies-total1-astigmatism-90pk",
@@ -4674,7 +4749,12 @@
           "retailer": "coptikk",
           "slug": "linsebutikk/dagslinser/dailies-total-1-for-astigmatism-90-linser"
         }
-      ]
+      ],
+      "manual_image": "/static/products/dailies-total1-astigmatism-90pk-feed-20261210.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/2/5/7/8/3/dailies-total1-for-astigmatism-90-lw-original-image-1.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/2/5/7/8/3/dailies-total1-for-astigmatism-90-lw-original-image-1.jpg",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "dailies-total1-multifocal-90pk",
@@ -4732,7 +4812,12 @@
           "retailer": "coptikk",
           "slug": "linsebutikk/dagslinser/dailies-total-1-multifocal-90-linser"
         }
-      ]
+      ],
+      "manual_image": "/static/products/dailies-total1-multifocal-90pk-feed-20261210.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/1/4/3/4/0/lw-dt1-mf-90-image-original.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/1/4/3/4/0/lw-dt1-mf-90-image-original.jpg",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "focus-dailies-90pk",
@@ -4916,7 +5001,12 @@
           "retailer": "coptikk",
           "slug": "linsebutikk/dagslinser/precision-1-90-linser"
         }
-      ]
+      ],
+      "manual_image": "/static/products/precision1-90pk-feed-20261210.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/4/1/2/7/0/lo-precision-1-90-image-original.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/4/1/2/7/0/lo-precision-1-90-image-original.jpg",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "precision1-astigmatism-90pk",
@@ -4966,7 +5056,12 @@
           "retailer": "coptikk",
           "slug": "linsebutikk/dagslinser/precision-1-for-astigmatism-90-linser"
         }
-      ]
+      ],
+      "manual_image": "/static/products/precision1-astigmatism-90pk-feed-20261210.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/2/6/8/7/9/lw-precision-1-for-astig-90-image-original.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/2/6/8/7/9/lw-precision-1-for-astig-90-image-original.jpg",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "soflens-daily-disposable-90pk",
@@ -5102,7 +5197,12 @@
           "retailer": "coptikk",
           "slug": "linsebutikk/dagslinser/1-day-acuvue-moist-multifocal-30-linser"
         }
-      ]
+      ],
+      "manual_image": "/static/products/acuvue-moist-multifocal-30pk-feed-20261210.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/0/5/9/1/0/1-day-acuvue-moist-multifocal-1362x795.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/0/5/9/1/0/1-day-acuvue-moist-multifocal-1362x795.jpg",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "acuvue-moist-multifocal-90pk",
@@ -5144,7 +5244,12 @@
           "retailer": "coptikk",
           "slug": "linsebutikk/dagslinser/1-day-acuvue-moist-multifocal-90-linser"
         }
-      ]
+      ],
+      "manual_image": "/static/products/acuvue-moist-multifocal-90pk-feed-20261210.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/1/3/7/7/9/1-day-acuvue-moist-multifocal-1362x795.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/1/3/7/7/9/1-day-acuvue-moist-multifocal-1362x795.jpg",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "acuvue-oasys-1day-astigmatism-30pk",
@@ -5454,7 +5559,12 @@
           "retailer": "coptikk",
           "slug": "linsebutikk/dagslinser/dailies-aquacomfort-plus-multifocal-30-linser"
         }
-      ]
+      ],
+      "manual_image": "/static/products/dailies-aquacomfort-plus-multifocal-30pk-feed-20261210.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/5/1/2/1/1/dailies-aquacomfort-plus-multifocal-1362x795.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/5/1/2/1/1/dailies-aquacomfort-plus-multifocal-1362x795.jpg",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "dailies-aquacomfort-plus-multifocal-90pk",
@@ -5547,7 +5657,12 @@
           "retailer": "coptikk",
           "slug": "linsebutikk/dagslinser/dailies-aquacomfort-plus-toric-30-linser"
         }
-      ]
+      ],
+      "manual_image": "/static/products/dailies-aquacomfort-plus-toric-30pk-feed-20261210.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/9/4/2/0/6/dailies-aquacomfort-plus-toric-1362x795.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/9/4/2/0/6/dailies-aquacomfort-plus-toric-1362x795.jpg",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "dailies-aquacomfort-plus-toric-90pk",
@@ -5593,7 +5708,12 @@
           "retailer": "coptikk",
           "slug": "linsebutikk/dagslinser/dailies-aquacomfort-plus-toric-90-linser"
         }
-      ]
+      ],
+      "manual_image": "/static/products/dailies-aquacomfort-plus-toric-90pk-feed-20261210.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/6/2/2/2/2/dailies-aquacomfort-plus-toric-1362x795.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/6/2/2/2/2/dailies-aquacomfort-plus-toric-1362x795.jpg",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "dailies-total1-180pk",
@@ -6259,7 +6379,12 @@
           "retailer": "lensway",
           "slug": "focus-dailies-lens-245"
         }
-      ]
+      ],
+      "manual_image": "/static/products/dailies-all-day-comfort-30pk-feed-20261210.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/3/8/9/4/8/focus-dailies-1362x795.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/3/8/9/4/8/focus-dailies-1362x795.jpg",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "dailies-all-day-comfort-90pk",
