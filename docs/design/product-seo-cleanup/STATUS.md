@@ -65,10 +65,14 @@ Forhåndsvisning før publisering. Ingen ny prisimport eller affiliate-endring.
   testnettleseren. Dette er ikke en test av Interoptiks eller andre butikkers
   aktuelle tilgjengelighet.
 
-## FORSLAG / ÅPENT
-Ingen merge eller publisering før bruker har sett resultatet. Google-valgt
-canonical kunne ikke hentes pga. GSC Wizard-abonnementet. Kontroller canonical
-og Search Console etter en senere godkjent utrulling. Få avklart Interoptik
-før eventuelle permanente lenke-/bildebytter. Bildediagnosen er separat fra
-SEO-endringene. Ny modul kan gjenbrukes via eksplisitt aktivering etter egen
-kontroll; ingen automatisk utrulling til andre land er gjort her.
+## UTRULLING OG ÅPENT
+Brukeren godkjente videreføring og publisering med «gjør SEO greia».
+Arbeidsgrenen er kombinert med main etter bilde-rettingene i PR #59 og #60.
+Alle 36 lokale produktbilder og eksisterende tilbud er bevart. 32 målrettede
+tester på kombinasjonen består. Publiseringsresultat dokumenteres i PR #58.
+
+Cloudflare-301 er fortsatt ikke aktivert: ingen Cloudflare-tilgang i denne
+økten. HTML-videresending og canonical er klargjort som fallback. Aktiver
+CSV-regelen separat og verifiser HTTP-status. Google-valgt canonical kunne
+ikke hentes på grunn av GSC Wizard-abonnementet; følg opp i Search Console.
+Ingen automatisk utrulling av pakningsmodulen til andre land i denne runden.
