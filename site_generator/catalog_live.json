@@ -2825,7 +2825,12 @@
             "fee_nok": 50
           }
         }
-      ]
+      ],
+      "manual_image": "/static/products/biofinity-xr-6pk-interoptik-local-20261210.jpg",
+      "image_source": "retailer_asset",
+      "image_source_url": "https://www.interoptik.no/kontaktlinser/biofinity-xr-6-pack/CVCVBFXRA06",
+      "image_retrieved_url": "https://static-grandvision.imgix.net/no-interoptik/biofinity_xr_6_front.png",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "avaira-vitality-6pk",
@@ -15390,7 +15395,12 @@
             "fee_nok": 59
           }
         }
-      ]
+      ],
+      "manual_image": "/static/products/miru-1day-upside-astigmatism-30pk-interoptik-local-20261210.jpg",
+      "image_source": "retailer_asset",
+      "image_source_url": "https://www.interoptik.no/kontaktlinser/miru-1-day-upside-toric-30-pack/MNMNM1DUPTTON030",
+      "image_retrieved_url": "https://static-grandvision.imgix.net/no-interoptik/miru_upside_astigmatism_30_right.png",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "miru-1day-upside-multifocal-30pk",
@@ -15468,7 +15478,12 @@
             "fee_nok": 59
           }
         }
-      ]
+      ],
+      "manual_image": "/static/products/miru-1day-upside-multifocal-30pk-interoptik-local-20261210.jpg",
+      "image_source": "retailer_asset",
+      "image_source_url": "https://www.interoptik.no/kontaktlinser/miru-1-day-upside-multifocal-30-pack/MNMNM1DUPMSPN030",
+      "image_retrieved_url": "https://static-grandvision.imgix.net/no-interoptik/miru_upside_multifocal_30_front.png",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "miru-1day-flatpack-astigmatism-30pk",
@@ -15546,7 +15561,12 @@
             "fee_nok": 59
           }
         }
-      ]
+      ],
+      "manual_image": "/static/products/miru-1day-flatpack-astigmatism-30pk-interoptik-local-20261210.png",
+      "image_source": "retailer_asset",
+      "image_source_url": "https://www.interoptik.no/kontaktlinser/miru-1-day-flat-pack-for-astigmatism-30-pack/MNMNMI1DFATON030",
+      "image_retrieved_url": "https://static-grandvision.imgix.net/no-interoptik/miru_flat_astigmatism_30_front.png",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "miru-1day-flatpack-multifocal-30pk",
@@ -15624,7 +15644,12 @@
             "fee_nok": 59
           }
         }
-      ]
+      ],
+      "manual_image": "/static/products/miru-1day-flatpack-multifocal-30pk-interoptik-local-20261210.jpg",
+      "image_source": "retailer_asset",
+      "image_source_url": "https://www.interoptik.no/kontaktlinser/miru-1-day-flat-pack-multifocal-30-pack/MNMNM1DFMFMFN030",
+      "image_retrieved_url": "https://static-grandvision.imgix.net/no-interoptik/miru_flat_multifocal_30_front.png",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "myday-misight-1day-30pk",
@@ -15686,7 +15711,12 @@
             "fee_nok": 39
           }
         }
-      ]
+      ],
+      "manual_image": "/static/products/myday-misight-1day-30pk-interoptik-local-20261210.png",
+      "image_source": "retailer_asset",
+      "image_source_url": "https://www.interoptik.no/kontaktlinser/myday-misight-1-day-30-pack/CVCVMDMS1DSPN030",
+      "image_retrieved_url": "https://static-grandvision.imgix.net/no-interoptik/myday_misight_30_front.png",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "myday-misight-1day-90pk",
@@ -18079,7 +18109,12 @@
             "fee_nok": 59
           }
         }
-      ]
+      ],
+      "manual_image": "/static/products/misight-1day-30pk-interoptik-local-20261210.png",
+      "image_source": "retailer_asset",
+      "image_source_url": "https://www.interoptik.no/kontaktlinser/misight-1-day-30-pack/CVCVMSS030",
+      "image_retrieved_url": "https://static-grandvision.imgix.net/no-interoptik/misight_oneday_30_front.png",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "miru-1month-6pk",
@@ -18157,7 +18192,12 @@
             "fee_nok": 59
           }
         }
-      ]
+      ],
+      "manual_image": "/static/products/miru-1month-6pk-interoptik-local-20261210.jpg",
+      "image_source": "retailer_asset",
+      "image_source_url": "https://www.interoptik.no/kontaktlinser/miru-1-month-6-pack/MNMNMIRUSPSPN006",
+      "image_retrieved_url": "https://static-grandvision.imgix.net/no-interoptik/miru_1month_6_front.png",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "miru-1month-toric-6pk",
@@ -18235,7 +18275,12 @@
             "fee_nok": 59
           }
         }
-      ]
+      ],
+      "manual_image": "/static/products/miru-1month-toric-6pk-interoptik-local-20261210.jpg",
+      "image_source": "retailer_asset",
+      "image_source_url": "https://www.interoptik.no/kontaktlinser/miru-1-month-for-astigmatism-6-pack/MNMNMI1MTOTON006",
+      "image_retrieved_url": "https://static-grandvision.imgix.net/no-interoptik/miru_1month_astigmatism_6_right.png",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "miru-1month-multifocal-6pk",
@@ -18313,7 +18358,12 @@
             "fee_nok": 59
           }
         }
-      ]
+      ],
+      "manual_image": "/static/products/miru-1month-multifocal-6pk-interoptik-local-20261210.jpg",
+      "image_source": "retailer_asset",
+      "image_source_url": "https://www.interoptik.no/kontaktlinser/miru-1-month-multifocal-6-pack/MNMNMI1MMFMFN006",
+      "image_retrieved_url": "https://static-grandvision.imgix.net/no-interoptik/miru_1month_multifocal_6_front.png",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "miru-1day-flatpack-30pk",
@@ -18391,7 +18441,12 @@
             "fee_nok": 59
           }
         }
-      ]
+      ],
+      "manual_image": "/static/products/miru-1day-flatpack-30pk-interoptik-local-20261210.png",
+      "image_source": "retailer_asset",
+      "image_source_url": "https://www.interoptik.no/kontaktlinser/miru-1-day-flat-pack-30-pack/MNMNM1DFPSSPN030",
+      "image_retrieved_url": "https://static-grandvision.imgix.net/no-interoptik/miru_flat_30_front.png",
+      "image_reviewed_at": "2026-12-10"
     },
     {
       "id": "everclear-adm-5pk",
