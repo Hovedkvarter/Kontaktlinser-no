@@ -1,0 +1,47 @@
+.annual-cost { margin: 24px 0; padding: 28px 30px 0; border: 1px solid #dce5ef; border-radius: 20px; background: #fff; color: var(--ink, #0b2545); font-family: 'Mulish', sans-serif; box-shadow: 0 3px 15px rgba(11,37,69,.025); }
+.annual-cost *, .annual-cost *::before, .annual-cost *::after { box-sizing: border-box; }
+.annual-cost-result { display: grid; grid-template-columns: 1fr 1.6fr; gap: 34px; align-items: center; padding-bottom: 25px; }
+.annual-cost h2 { max-width: 310px; font-size: 1.35rem; line-height: 1.35; letter-spacing: -.025em; margin: 0; font-weight: 800; }
+.annual-cost .annual-cost-assumption { margin: 12px 0 5px; color: #526982; font-size: .8rem; line-height: 1.6; }
+.annual-cost .annual-cost-basis { margin: 0; color: #526982; font-size: .74rem; line-height: 1.6; }
+.annual-cost-numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; }
+.annual-cost-saving { border-left: 1px solid #dce5ef; padding-left: 26px; }
+.annual-cost .annual-cost-label { margin: 0 0 10px; font-size: .8rem; color: #526982; font-weight: 600; }
+.annual-cost .annual-cost-price { margin: 0; font-size: clamp(1.4rem, 2.65vw, 2.3rem); letter-spacing: -.045em; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.annual-cost-saving .annual-cost-price { color: #06734c; }
+.annual-cost .annual-cost-caption { margin: 9px 0 0; font-size: .71rem; color: #526982; line-height: 1.55; max-width: 225px; }
+.annual-cost-details { border-top: 1px solid var(--border, #d8e3ed); }
+.annual-cost-details summary { cursor: pointer; min-height: 44px; padding-top: 15px; display: flex; justify-content: space-between; gap: 12px; list-style: none; font-weight: 700; font-size: .86rem; }
+.annual-cost-details summary::-webkit-details-marker { display: none; }
+.annual-cost-details[open] summary > span { transform: rotate(45deg); }
+.annual-cost-controls { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 14px; margin: 18px 0; }
+.annual-cost [hidden] { display: none !important; }
+.annual-cost-controls label { display: flex; flex-direction: column; gap: 7px; font-size: .76rem; font-weight: 700; min-width: 0; }
+.annual-cost-controls select { width: 100%; min-height: 46px; padding: 9px; color: inherit; background: white; border: 1px solid #aebed0; border-radius: 8px; font: inherit; }
+.annual-cost :focus-visible { outline: 3px solid #2563eb; outline-offset: 4px; }
+.annual-cost-explanation p, .annual-cost .annual-cost-note { font-size: .78rem; line-height: 1.65; color: #536b87; margin: 10px 0; }
+.annual-cost-table { width: 100%; border-collapse: collapse; font-size: .83rem; margin: 20px 0 16px; }
+.annual-cost-table caption { text-align: left; font-weight: 700; padding-bottom: 10px; }
+.annual-cost-table th, .annual-cost-table td { text-align: left; padding: 10px; border-bottom: 1px solid #e4ebf2; }
+.annual-cost-table thead { background: #f5f9fa; }
+.annual-cost-table td, .annual-cost-table th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.annual-cost-table tbody th { font-weight: 500; }
+@media(max-width: 1000px) {
+ .annual-cost-result { grid-template-columns: 1fr; gap: 22px; }
+ .annual-cost h2 { max-width: none; }
+ .annual-cost-numbers { max-width: 680px; }
+}
+@media(max-width: 640px) {
+ .annual-cost { padding: 20px 18px 0; border-radius: 16px; }
+ .annual-cost h2 { font-size: 1.14rem; }
+ .annual-cost-result { gap: 22px; padding-bottom: 22px; }
+ .annual-cost .annual-cost-assumption { margin-top: 9px; font-size: .74rem; }
+ .annual-cost .annual-cost-basis { font-size: .7rem; }
+ .annual-cost-numbers { gap: 14px; }
+ .annual-cost-saving { padding-left: 14px; }
+ .annual-cost .annual-cost-label { font-size: .72rem; margin-bottom: 8px; }
+ .annual-cost .annual-cost-price { font-size: clamp(1.16rem, 5.7vw, 1.8rem); }
+ .annual-cost .annual-cost-caption { font-size: .67rem; margin-top: 8px; }
+ .annual-cost-controls { grid-template-columns: 1fr; }
+}
+.annual-cost-details summary { padding: 17px 0; min-height: 56px; align-items: center; }

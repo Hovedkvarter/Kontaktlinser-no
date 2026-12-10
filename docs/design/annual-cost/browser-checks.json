@@ -1,0 +1,48 @@
+{
+  "screens": [
+    {
+      "width": 1440,
+      "overflow": false,
+      "expandedOverflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "expandedOverflow": false
+    },
+    {
+      "width": 320,
+      "overflow": false,
+      "expandedOverflow": false
+    }
+  ],
+  "interactions": [
+    {
+      "width": 1440,
+      "shared": true,
+      "oneEye": true,
+      "partTime": true,
+      "shipping": true
+    },
+    {
+      "width": 390,
+      "shared": true,
+      "oneEye": true,
+      "partTime": true,
+      "shipping": true
+    },
+    {
+      "width": 320,
+      "shared": true,
+      "oneEye": true,
+      "partTime": true,
+      "shipping": true
+    }
+  ],
+  "errors": [],
+  "noJavaScript": {
+    "defaultPrice": true,
+    "expandableCalculation": true,
+    "noDeadControls": true
+  }
+}
