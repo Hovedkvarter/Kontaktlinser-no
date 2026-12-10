@@ -2182,6 +2182,83 @@ a { color: inherit; }
     
   </div>
   <noscript><style>.offers-show-more{display:none}.offers.is-collapsed .offers-list .offer-card{display:flex}</style></noscript>
+  <style>.annual-cost { margin: 24px 0; padding: 28px 30px 0; border: 1px solid #dce5ef; border-radius: 20px; background: #fff; color: var(--ink, #0b2545); font-family: 'Mulish', sans-serif; box-shadow: 0 3px 15px rgba(11,37,69,.025); }
+.annual-cost *, .annual-cost *::before, .annual-cost *::after { box-sizing: border-box; }
+.annual-cost-result { display: grid; grid-template-columns: 1fr 1.6fr; gap: 34px; align-items: center; padding-bottom: 25px; }
+.annual-cost h2 { max-width: 310px; font-size: 1.35rem; line-height: 1.35; letter-spacing: -.025em; margin: 0; font-weight: 800; }
+.annual-cost .annual-cost-assumption { margin: 12px 0 5px; color: #526982; font-size: .8rem; line-height: 1.6; }
+.annual-cost .annual-cost-basis { margin: 0; color: #526982; font-size: .74rem; line-height: 1.6; }
+.annual-cost-numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; }
+.annual-cost-saving { border-left: 1px solid #dce5ef; padding-left: 26px; }
+.annual-cost .annual-cost-label { margin: 0 0 10px; font-size: .8rem; color: #526982; font-weight: 600; }
+.annual-cost .annual-cost-price { margin: 0; font-size: clamp(1.4rem, 2.65vw, 2.3rem); letter-spacing: -.045em; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.annual-cost-saving .annual-cost-price { color: #06734c; }
+.annual-cost .annual-cost-caption { margin: 9px 0 0; font-size: .71rem; color: #526982; line-height: 1.55; max-width: 225px; }
+.annual-cost-details { border-top: 1px solid var(--border, #d8e3ed); }
+.annual-cost-details summary { cursor: pointer; min-height: 44px; padding-top: 15px; display: flex; justify-content: space-between; gap: 12px; list-style: none; font-weight: 700; font-size: .86rem; }
+.annual-cost-details summary::-webkit-details-marker { display: none; }
+.annual-cost-details[open] summary > span { transform: rotate(45deg); }
+.annual-cost-controls { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 14px; margin: 18px 0; }
+.annual-cost [hidden] { display: none !important; }
+.annual-cost-controls label { display: flex; flex-direction: column; gap: 7px; font-size: .76rem; font-weight: 700; min-width: 0; }
+.annual-cost-controls select { width: 100%; min-height: 46px; padding: 9px; color: inherit; background: white; border: 1px solid #aebed0; border-radius: 8px; font: inherit; }
+.annual-cost :focus-visible { outline: 3px solid #2563eb; outline-offset: 4px; }
+.annual-cost-explanation p, .annual-cost .annual-cost-note { font-size: .78rem; line-height: 1.65; color: #536b87; margin: 10px 0; }
+.annual-cost-table { width: 100%; border-collapse: collapse; font-size: .83rem; margin: 20px 0 16px; }
+.annual-cost-table caption { text-align: left; font-weight: 700; padding-bottom: 10px; }
+.annual-cost-table th, .annual-cost-table td { text-align: left; padding: 10px; border-bottom: 1px solid #e4ebf2; }
+.annual-cost-table thead { background: #f5f9fa; }
+.annual-cost-table td, .annual-cost-table th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.annual-cost-table tbody th { font-weight: 500; }
+@media(max-width: 1000px) {
+ .annual-cost-result { grid-template-columns: 1fr; gap: 22px; }
+ .annual-cost h2 { max-width: none; }
+ .annual-cost-numbers { max-width: 680px; }
+}
+@media(max-width: 640px) {
+ .annual-cost { padding: 20px 18px 0; border-radius: 16px; }
+ .annual-cost h2 { font-size: 1.14rem; }
+ .annual-cost-result { gap: 22px; padding-bottom: 22px; }
+ .annual-cost .annual-cost-assumption { margin-top: 9px; font-size: .74rem; }
+ .annual-cost .annual-cost-basis { font-size: .7rem; }
+ .annual-cost-numbers { gap: 14px; }
+ .annual-cost-saving { padding-left: 14px; }
+ .annual-cost .annual-cost-label { font-size: .72rem; margin-bottom: 8px; }
+ .annual-cost .annual-cost-price { font-size: clamp(1.16rem, 5.7vw, 1.8rem); }
+ .annual-cost .annual-cost-caption { font-size: .67rem; margin-top: 8px; }
+ .annual-cost-controls { grid-template-columns: 1fr; }
+}
+.annual-cost-details summary { padding: 17px 0; min-height: 56px; align-items: center; }
+</style>
+<section class="annual-cost" aria-labelledby="annual-cost-title" data-annual-cost>
+  <div class="annual-cost-result" aria-live="polite" aria-atomic="true">
+    <div class="annual-cost-intro"><h2 id="annual-cost-title">Hva koster linsene i året?</h2>
+      <p class="annual-cost-assumption"><span data-annual-field="usage_summary">Begge øyne · regelmessig bruk</span></p>
+      <p class="annual-cost-basis"><span data-annual-field="basis">Uten frakt.</span> Basert på dagens priser.</p></div>
+    <div class="annual-cost-numbers">
+      <div class="annual-cost-total"><p class="annual-cost-label">Beregnet årskjøp fra</p>
+        <p class="annual-cost-price"><span data-annual-field="price">1 580 kr</span></p><p class="annual-cost-caption">Sammenlign på Kontaktlinser.no</p></div>
+      <div class="annual-cost-saving"><p class="annual-cost-label"><span data-annual-field="saving_label">Du kan spare</span></p>
+        <p class="annual-cost-price"><span data-annual-field="saving_amount">256 kr</span></p><p class="annual-cost-caption"><span data-annual-field="comparison_short">mot dyreste sammenlignede butikk</span></p></div>
+    </div>
+  </div>
+  <details class="annual-cost-details"><summary>Tilpass og se beregningen <span aria-hidden="true">＋</span></summary>
+    <div class="annual-cost-controls" hidden>
+      <label>Øyne og styrke<select data-annual-mode>
+        <option value="different">Begge øyne – ulik styrke / egne esker</option>
+        <option value="same">Begge øyne – samme linseverdier</option>
+        <option value="one">Ett øye</option></select></label>
+      
+      <label>Frakt<select data-annual-shipping><option value="0">Uten frakt</option><option value="1">Med frakt – ett samlet kjøp</option></select></label>
+    </div>
+    <div class="annual-cost-explanation"><p><strong><span data-annual-field="description">Begge øyne · regelmessig bruk · 4 esker à 6 linser</span></strong></p><p><span data-annual-field="store">Lavest hos Brilleland · 2 butikker sammenlignet</span>. <span data-annual-field="comparison">mot dyreste sammenlignede butikk: Interoptik (1 836 kr).</span></p><p><span data-annual-field="calculation">24 linser i beregnet årsforbruk. Hele esker regnes separat per øye.</span> <span data-annual-field="leftover">4 esker gir 24 linser, hvorav 0 er til overs etter perioden.</span></p>
+      <p>Månedslinser beregnes med 12 linser per øye. Færre bruksdager forlenger ikke bytteintervallet. Velg «samme linseverdier» bare når alle verdiene på linsene er like for begge øyne.</p></div>
+    <table class="annual-cost-table"><caption>Pris for beregnet årskjøp hos hver butikk</caption><thead><tr><th scope="col">Butikk</th><th scope="col">Årskjøp</th></tr></thead><tbody><tr><th scope="row">Brilleland</th><td>1 580 kr</td></tr><tr><th scope="row">Interoptik</th><td>1 836 kr</td></tr></tbody></table>
+    <p class="annual-cost-note">Estimat beregnet 10.12.2026 fra registrerte eskepriser. Priser kan endre seg. Mengderabatter, abonnement og personlige rabattkoder er ikke beregnet. Lagerstatus gjelder produktet; kontroller din styrke og ønsket antall hos butikken. Linsevæske, etui og synsundersøkelse er ikke inkludert.</p>
+    <p class="annual-cost-note">Frakt beregnes for ett samlet kjøp. Butikker med ukjent frakt utelates når frakt er valgt. Beregningen er uavhengig av antallsvalget i butikklisten over.</p>
+  </details>
+  <script type="application/json" data-annual-data>{"different-7-0":{"price":"1 580 kr","saving":"Du kan spare 256 kr","saving_amount":"256 kr","saving_label":"Du kan spare","comparison_short":"mot dyreste sammenlignede butikk","usage_summary":"Begge øyne · regelmessig bruk","description":"Begge øyne · regelmessig bruk · 4 esker à 6 linser","store":"Lavest hos Brilleland · 2 butikker sammenlignet","basis":"Uten frakt.","calculation":"24 linser i beregnet årsforbruk. Hele esker regnes separat per øye.","leftover":"4 esker gir 24 linser, hvorav 0 er til overs etter perioden.","comparison":"mot dyreste sammenlignede butikk: Interoptik (1 836 kr).","rows":[{"retailer":"Brilleland","total":"1 580 kr"},{"retailer":"Interoptik","total":"1 836 kr"}]},"different-7-1":{"price":"1 580 kr","saving":"Du kan spare 256 kr","saving_amount":"256 kr","saving_label":"Du kan spare","comparison_short":"mot dyreste sammenlignede butikk","usage_summary":"Begge øyne · regelmessig bruk","description":"Begge øyne · regelmessig bruk · 4 esker à 6 linser","store":"Lavest hos Brilleland · 2 butikker sammenlignet","basis":"Med frakt ved ett samlet kjøp.","calculation":"24 linser i beregnet årsforbruk. Hele esker regnes separat per øye.","leftover":"4 esker gir 24 linser, hvorav 0 er til overs etter perioden.","comparison":"mot dyreste sammenlignede butikk: Interoptik (1 836 kr).","rows":[{"retailer":"Brilleland","total":"1 580 kr"},{"retailer":"Interoptik","total":"1 836 kr"}]},"same-7-0":{"price":"1 580 kr","saving":"Du kan spare 256 kr","saving_amount":"256 kr","saving_label":"Du kan spare","comparison_short":"mot dyreste sammenlignede butikk","usage_summary":"Begge øyne · regelmessig bruk","description":"Begge øyne · regelmessig bruk · 4 esker à 6 linser","store":"Lavest hos Brilleland · 2 butikker sammenlignet","basis":"Uten frakt.","calculation":"24 linser i beregnet årsforbruk. Eskene kan deles mellom øynene.","leftover":"4 esker gir 24 linser, hvorav 0 er til overs etter perioden.","comparison":"mot dyreste sammenlignede butikk: Interoptik (1 836 kr).","rows":[{"retailer":"Brilleland","total":"1 580 kr"},{"retailer":"Interoptik","total":"1 836 kr"}]},"same-7-1":{"price":"1 580 kr","saving":"Du kan spare 256 kr","saving_amount":"256 kr","saving_label":"Du kan spare","comparison_short":"mot dyreste sammenlignede butikk","usage_summary":"Begge øyne · regelmessig bruk","description":"Begge øyne · regelmessig bruk · 4 esker à 6 linser","store":"Lavest hos Brilleland · 2 butikker sammenlignet","basis":"Med frakt ved ett samlet kjøp.","calculation":"24 linser i beregnet årsforbruk. Eskene kan deles mellom øynene.","leftover":"4 esker gir 24 linser, hvorav 0 er til overs etter perioden.","comparison":"mot dyreste sammenlignede butikk: Interoptik (1 836 kr).","rows":[{"retailer":"Brilleland","total":"1 580 kr"},{"retailer":"Interoptik","total":"1 836 kr"}]},"one-7-0":{"price":"790 kr","saving":"Du kan spare 128 kr","saving_amount":"128 kr","saving_label":"Du kan spare","comparison_short":"mot dyreste sammenlignede butikk","usage_summary":"Ett øye · regelmessig bruk","description":"Ett øye · regelmessig bruk · 2 esker à 6 linser","store":"Lavest hos Brilleland · 2 butikker sammenlignet","basis":"Uten frakt.","calculation":"12 linser i beregnet årsforbruk. Hele esker til ett øye.","leftover":"2 esker gir 12 linser, hvorav 0 er til overs etter perioden.","comparison":"mot dyreste sammenlignede butikk: Interoptik (918 kr).","rows":[{"retailer":"Brilleland","total":"790 kr"},{"retailer":"Interoptik","total":"918 kr"}]},"one-7-1":{"price":"849 kr","saving":"Du kan spare 69 kr","saving_amount":"69 kr","saving_label":"Du kan spare","comparison_short":"mot dyreste sammenlignede butikk","usage_summary":"Ett øye · regelmessig bruk","description":"Ett øye · regelmessig bruk · 2 esker à 6 linser","store":"Lavest hos Brilleland · 2 butikker sammenlignet","basis":"Med frakt ved ett samlet kjøp.","calculation":"12 linser i beregnet årsforbruk. Hele esker til ett øye.","leftover":"2 esker gir 12 linser, hvorav 0 er til overs etter perioden.","comparison":"mot dyreste sammenlignede butikk: Interoptik (918 kr).","rows":[{"retailer":"Brilleland","total":"849 kr"},{"retailer":"Interoptik","total":"918 kr"}]}}</script>
+</section><script src="/static/annual-cost.js?v=4922bef644cb" defer></script>
   <div class="price-intel">
   <div class="price-intel-head">
     <div class="price-intel-head-text">
