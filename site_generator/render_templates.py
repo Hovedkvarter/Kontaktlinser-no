@@ -1876,7 +1876,8 @@ LEGACY_REDIRECTS = {
 }
 
 
-def render_footer() -> str:
+def render_footer(*, homepage: bool = False) -> str:
+    seasonal_link = '<a href="/black-friday-kontaktlinser/">Black Friday på kontaktlinser</a>' if homepage else ''
     year = datetime.now(timezone.utc).year
     category_links = "\n    ".join(
         f'<a href="/kontaktlinser/{slug}/">{escape(label)}</a>' for slug, label in FOOTER_CATEGORIES
@@ -1901,7 +1902,7 @@ def render_footer() -> str:
       <a href="/guider/">Alle guider</a>
       <a href="/guide/manedslinser-vs-dagslinser/">Månedslinser vs. dagslinser</a>
       <a href="/guide/hvordan-velge-kontaktlinser/">Hvordan velge kontaktlinser</a>
-      <a href="/private-label/">Optikerkjedenes egne merker</a>
+      <a href="/private-label/">Optikerkjedenes egne merker</a>{seasonal_link}
     </div>
     <div class="footer-col">
       <h3>Metodikk</h3>
@@ -8081,7 +8082,7 @@ def render_home_page(catalog: dict, now: datetime | None = None, private_labels:
             <div class="search-suggestions" id="search-suggestions"></div>
           </div>
         </div>
-        <p class="budget-entry"><a href="/billige-linser-pa-nett/">Billige linser på nett – se produkter og kjøpetips</a> · <a href="/black-friday-kontaktlinser/">Black Friday på kontaktlinser</a></p>
+        <p class="budget-entry"><a href="/billige-linser-pa-nett/">Billige linser på nett – se produkter og kjøpetips</a></p>
         <div class="trust-card">
           <div class="trust-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.2 7.8-7 9-3.8-1.2-7-4-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
           <div>
@@ -8170,7 +8171,7 @@ def render_home_page(catalog: dict, now: datetime | None = None, private_labels:
   // TOPBAR_HTML, se LENS_SEARCH_JS -- unngår at IIFE-en kjører to ganger på
   // samme side og dobbeltbinder event-lyttere på forsidens eget søkefelt).
 </script>
-{render_footer()}
+{render_footer(homepage=True)}
 {CONSENT_BANNER_HTML}
 {CONSENT_SCRIPT}
 </body>
