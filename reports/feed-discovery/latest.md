@@ -1,6 +1,6 @@
 # Feedkontroll – kontaktlinser.no
 
-Kontrollert: 2026-12-17T10:05:24.359328+00:00
+Kontrollert: 2026-12-18T09:51:02.463160+00:00
 
 Kun affiliate-feeds. Kandidater er feed-rader, ikke antall nye unike produkter. Ingen automatisk publisering eller kobling.
 
@@ -12,15 +12,15 @@ Navnelikhet er et vurderingsforslag. Pakning, variant og produktidentitet må be
 | Extra Optical | paused | — | — | — | — |
 | Lensway | ok | 1059 | 191 | 178 | 13 |
 | Lenson | ok | 192 | 192 | 178 | 14 |
-| Shopping4net | ok | 19118 | 121 | 94 | 27 |
+| Shopping4net | ok | 19156 | 121 | 94 | 27 |
 | Brilleland | ok | 907 | 77 | 75 | 2 |
-| Apotekhjem | ok | 9504 | 80 | 43 | 37 |
+| Apotekhjem | ok | 9497 | 80 | 43 | 37 |
 
 ## Feedstatus og feilforklaringer
 
 - Extra Optical (paused): Programmet er fortsatt inaktivt. Pauset av eier 2026-12-06; gjenopptas etter bekreftet aktivering.
 
-Nye rader: 0. Endrede rader: 0. Ikke lenger på kandidatlisten: 0.
+Nye rader: 0. Endrede rader: 2. Ikke lenger på kandidatlisten: 0.
 
 ## Kandidater
 
@@ -77,7 +77,7 @@ Nye rader: 0. Endrede rader: 0. Ikke lenger på kandidatlisten: 0.
 | Lenson | Lenson Lens Case | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
 | Lenson | Lenson Lens Case | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
 | Lenson | Lenson Lens Case | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
-| Apotekhjem | Linseetui | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
+| Apotekhjem | Linseetui | Tilbehør | Åpen – Ny produktkandidat |  | Endret |
 | Extra Optical | Linseetui 3pak fra eo Selection - Linsecover 3pk - Grønn, Rosa, Blå | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Ikke kontrollert – feed pauset |
 | Apotekhjem | Opticlude 2738PG Silicone Midi 2738PG Øyelapper (Bil/Fly) 50 stk | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
 | Apotekhjem | Opticlude 2738PG Silicone Midi Øyelapper Frukt/Bær 50 stk | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
@@ -110,7 +110,7 @@ Nye rader: 0. Endrede rader: 0. Ikke lenger på kandidatlisten: 0.
 | Apotekhjem | Lecrolyn Sine Øyedråper 40mg/ml | Øyepleie – vurder variant | Vurder sortiment – Legemiddel-/spesialprodukt-kandidat. Produktkategori, pakning og egnethet for katalogen må vurderes separat. |  | Uendret |
 | Apotekhjem | Livostin Øyedråper 0,5mg/ml 4 ml | Øyepleie – vurder variant | Vurder sortiment – Legemiddel-/spesialprodukt-kandidat. Produktkategori, pakning og egnethet for katalogen må vurderes separat. |  | Uendret |
 | Apotekhjem | Lomudal Øyedråper 20mg/ml | Øyepleie – vurder variant | Vurder sortiment – Legemiddel-/spesialprodukt-kandidat. Produktkategori, pakning og egnethet for katalogen må vurderes separat. |  | Uendret |
-| Apotekhjem | NaCl 5% øyedråper sterile | Øyepleie – vurder variant | Vurder sortiment – Legemiddel-/spesialprodukt-kandidat. Produktkategori, pakning og egnethet for katalogen må vurderes separat. |  | Uendret |
+| Apotekhjem | NaCl 5% øyedråper sterile | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Endret |
 | Apotekhjem | Oftagel øyegel 2,5mg/g - usikker leveringstid | Øyepleie – vurder variant | Vurder sortiment – Legemiddel-/spesialprodukt-kandidat. Produktkategori, pakning og egnethet for katalogen må vurderes separat. |  | Uendret |
 | Apotekhjem | Oftagel øyegel 2,5mg/g endos 30x0,5 G | Øyepleie – vurder variant | Vurder sortiment – Legemiddel-/spesialprodukt-kandidat. Produktkategori, pakning og egnethet for katalogen må vurderes separat. |  | Uendret |
 | Shopping4net | OptiGuard Dr. Källmarks Ögondroppar 10 ml | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Uendret |
