@@ -27,6 +27,7 @@ from urllib.parse import parse_qsl, unquote, urlencode, urlsplit, urlunsplit
 from template_assets import responsive_image, GUIDE_SIZES
 from offer import compute_shipping_nok
 from price_guides import PRICE_GUIDES
+from lens_news import home_news, HOME_STYLE
 from store_history_chart import product_store_days
 
 # New content gets a new URL so browsers/CDNs cannot reuse an older chart.
@@ -1418,6 +1419,7 @@ def _topbar_html(show_search: bool = True) -> str:
         <a class="mega-menu-link mega-see-all" href="/guider/">Se alle guider →</a>
       </div>
     </div>
+    <a class="nav-trigger" href="/nyheter/">Nyheter</a>
   </nav>
   {search_html}
 </div>
@@ -7902,7 +7904,7 @@ def render_home_page(catalog: dict, now: datetime | None = None, private_labels:
 {home_faq_schema}
 {FONT_LINKS}
 <link rel="preload" as="image" type="image/webp" media="(min-width: 1024px)" fetchpriority="high" imagesrcset="/static/hero/eye-560.webp 560w, /static/hero/eye-840.webp 840w, /static/hero/eye-1120.webp 1120w" imagesizes="(min-width: 1200px) 540px, 42vw">
-<style>{SHARED_STYLE}
+<style>{SHARED_STYLE}{HOME_STYLE}
 {PRIVATE_LABEL_ILLUSTRATION_STYLE}
 .hero-panel {{ padding: 0; }}
 .hero {{
@@ -8127,6 +8129,7 @@ def render_home_page(catalog: dict, now: datetime | None = None, private_labels:
     </div>
   </div>
 
+  {home_news()}
   <div class="section-header">
     <h2>Guider om kontaktlinser</h2>
   </div>

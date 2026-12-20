@@ -24,6 +24,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))  # for generate_sitemap.py, price_history.py
 
 from render_templates import render_product_page, render_category_page, render_home_page, render_guide_page, render_guides_index_page, render_brand_page, render_privacy_page, render_about_page, render_404_page, render_solution_product_page, render_solution_category_page, render_private_label_page, render_private_label_index_page, render_private_label_brand_page, render_manufacturer_page, render_illustration_disclaimer_page, render_terms_page, render_family_page, render_pricing_methodology_page, render_product_matching_page, render_editorial_principles_page, render_affiliate_disclosure_page, render_report_error_page, PRIVATE_LABEL_SUBBRANDS, MANUFACTURERS, BRAND_TO_MANUFACTURER, reconcile_product, _pack_size_from_id, build_search_index, GUIDE_CONTENT, oslo_date, _product_image
+import lens_news
 from budget_landing import render_budget_landing
 from black_friday import render_black_friday
 from price_history import load_history, record_price, save_history
@@ -421,6 +422,8 @@ def build(catalog_path: Path = CATALOG_PATH, now: datetime | None = None,
 
     write_file(BUILD_DIR / "guider" / "index.html", render_guides_index_page())
     print("  guider   -> /guider/")
+    for path in lens_news.PAGES:
+        write_file(BUILD_DIR / path.strip("/") / "index.html", lens_news.render(path))
 
     write_file(BUILD_DIR / "personvern" / "index.html", render_privacy_page())
     print("  personvern -> /personvern/")
@@ -475,7 +478,7 @@ def update_site_content(catalog: dict, now: datetime) -> None:
     solution_categories = sorted({p["solution_category"] for p in solution_products})
     private_labels = json.loads(PRIVATE_LABELS_PATH.read_text(encoding="utf-8"))["labels"] if PRIVATE_LABELS_PATH.exists() else []
 
-    static_paths = [
+    static_paths = list(lens_news.PAGES) + [
         "/", "/billige-linser-pa-nett/", "/black-friday-kontaktlinser/", "/personvern/", "/om-oss/", "/slik-sammenligner-vi-priser/", "/slik-matcher-vi-produkter/",
         "/redaksjonelle-prinsipper/", "/affiliate-og-finansiering/", "/meld-feil/", "/om-produktillustrasjoner/", "/vilkar/",
     ] + [f"/{cat_slug}/" for cat_slug in solution_categories] + (["/private-label/"] if private_labels else [])
