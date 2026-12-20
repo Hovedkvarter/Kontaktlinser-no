@@ -44,7 +44,13 @@ class ContactLensReviewTests(unittest.TestCase):
         self.assertEqual(self.match['adtraction']['MyDay 1 day Sphere 30 stk'], 'myday-30pk')
         self.assertEqual(self.match['adtraction']['Proclear 1 day 30 stk'], 'proclear-1day-30pk')
         self.assertIn('Extra Optical', render.DIRECT_LINK_RETAILERS)
-        raw = self.catalog['myday-30pk']['offers']
+        # The paused retailer need not be present in today's live catalog.
+        raw = list(self.catalog['myday-30pk']['offers'])
+        if not any(o['retailer'] == 'Extra Optical' for o in raw):
+            raw.append(dict(retailer='Extra Optical', source='affiliate_feed',
+                            price_nok=100, shipping_nok=0, in_stock=True,
+                            checked_at='2026-12-01T00:00:00+00:00',
+                            url='https://example.invalid/?url=https://extraoptical.no/myday-1-day-sphere-30-stk'))
         offers = render.reconcile_product(raw, datetime.fromisoformat(max(o['checked_at'] for o in raw)))
         offer = next(o for o in offers if o['retailer'] == 'Extra Optical')
         self.assertTrue(offer['url'].startswith('https://extraoptical.no/myday-1-day-sphere-30-stk?'))
@@ -61,7 +67,24 @@ class ContactLensReviewTests(unittest.TestCase):
     def test_prime_family_does_not_mix_ultimate_replacement_schedules(self):
         families = json.loads((ROOT / 'product_families.json').read_text())['families']
         prime = next(f for f in families if f['slug'] == 'everclear-prime')
-        self.assertEqual(set(prime['member_ids']), {'everclear-prime-30pk', 'everclear-prime-astigmatism-30pk'})
+        self.assertEqual(set(prime['member_ids']), {
+            'everclear-prime-30pk', 'everclear-prime-astigmatism-30pk',
+            'everclear-prime-90pk', 'everclear-prime-astigmatism-90pk'})
+        for sku, pid in {
+            "10918": "everclear-ultimate30-3pk",
+            "10923": "everclear-prime-90pk",
+            "10924": "everclear-prime-astigmatism-90pk",
+            "10926": "everclear-ultimate1-180pk",
+            "10927": "everclear-ultimate1-astigmatism-90pk",
+            "10928": "everclear-ultimate30-6pk",
+            "10929": "everclear-ultimate30-astigmatism-6pk"
+        }.items():
+            for network in ('tradedoubler_lensway', 'tradedoubler_lenson'):
+                self.assertEqual(self.match[network][sku], pid)
+            specs = dict(self.products[pid]['specs'])
+            self.assertEqual(specs['Pakningsstørrelse'], pid.split('-')[-1][:-2] + ' linser')
+            self.assertEqual(specs['Brukstid'], 'Månedslinse' if 'ultimate30-' in pid else 'Dagslinse')
+            self.assertEqual(specs['Linsetype'], 'Torisk' if 'astigmatism' in pid else 'Sfærisk')
 
 
 if __name__ == '__main__':

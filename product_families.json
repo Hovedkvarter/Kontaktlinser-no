@@ -301,7 +301,9 @@
       "name": "everclear PRIME",
       "member_ids": [
         "everclear-prime-30pk",
-        "everclear-prime-astigmatism-30pk"
+        "everclear-prime-astigmatism-30pk",
+        "everclear-prime-90pk",
+        "everclear-prime-astigmatism-90pk"
       ]
     },
     {
@@ -310,7 +312,19 @@
       "member_ids": [
         "everclear-ultimate1-30pk",
         "everclear-ultimate1-90pk",
-        "everclear-ultimate1-astigmatism-30pk"
+        "everclear-ultimate1-astigmatism-30pk",
+        "everclear-ultimate1-180pk",
+        "everclear-ultimate1-astigmatism-90pk"
+      ]
+    },
+    {
+      "slug": "everclear-ultimate30",
+      "name": "everclear ULTIMATE30",
+      "member_ids": [
+        "everclear-ultimate30-astigmatism-3pk",
+        "everclear-ultimate30-3pk",
+        "everclear-ultimate30-6pk",
+        "everclear-ultimate30-astigmatism-6pk"
       ]
     }
   ]
