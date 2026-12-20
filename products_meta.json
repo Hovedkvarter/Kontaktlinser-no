@@ -8876,6 +8876,179 @@
         ]
       ],
       "scrape_targets": []
+    },
+    {
+      "id": "air-optix-aqua-6pk",
+      "slug": "air-optix-aqua-6-pack",
+      "name": "Air Optix Aqua 6-pack",
+      "description": "Air Optix Aqua fra Alcon er en månedslinse med seks linser i esken.",
+      "long_description": "Se etter «Aqua» på esken. Air Optix plus HydraGlyde og Air Optix Night & Day Aqua er andre modeller med egne priser. Utvalget av styrker er begrenset. Sjekk at butikken har din styrke før du bestiller.",
+      "brand_slug": "air-optix",
+      "brand_label": "Air Optix",
+      "category_slug": "manedslinser",
+      "specs": [
+        [
+          "Pakningsstørrelse",
+          "6 linser"
+        ],
+        [
+          "Brukstid",
+          "Månedslinse"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Materiale",
+          "Lotrafilcon B"
+        ],
+        [
+          "Væskeinnhold",
+          "33 %"
+        ]
+      ],
+      "scrape_targets": [],
+      "illustration_image": "/static/product-illustrations/air-optix-aqua-6pk.svg",
+      "illustration_source": "own_illustration",
+      "excluded_image_urls": [
+        "http://www.shopping4net.com/Common/PCCs/Products/Grpx/L4Net/Img-LAOA_1.jpg",
+        "https://www.shopping4net.com/Common/PCCs/Products/Grpx/L4Net/Img-LAOA_1.jpg"
+      ]
+    },
+    {
+      "id": "freshlook-colorblends-2pk",
+      "slug": "freshlook-colorblends-2-pack",
+      "name": "FreshLook ColorBlends 2-pack",
+      "description": "FreshLook ColorBlends fra Alcon er fargede månedslinser. Prisen gjelder to linser.",
+      "long_description": "ColorBlends er en annen modell enn FreshLook ONE-DAY. Utvalget av farger og styrker er begrenset. Velg farge og styrke i butikken for å se hvilke kombinasjoner som er tilgjengelige.",
+      "brand_slug": "freshlook",
+      "brand_label": "FreshLook",
+      "category_slug": "fargede-linser",
+      "specs": [
+        [
+          "Pakningsstørrelse",
+          "2 linser"
+        ],
+        [
+          "Brukstid",
+          "Månedslinse"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Linsetype",
+          "Farget"
+        ],
+        [
+          "Materiale",
+          "Phemfilcon A"
+        ],
+        [
+          "Væskeinnhold",
+          "55 %"
+        ]
+      ],
+      "scrape_targets": [],
+      "manual_image": "/static/products/freshlook-colorblends-2pk-feed-20261220.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "http://www.shopping4net.com/Common/PCCs/Products/Grpx/L4Net/Img-CL_1.jpg",
+      "image_retrieved_url": "https://www.shopping4net.com/Common/PCCs/Products/Grpx/L4Net/Img-CL_1.jpg",
+      "image_reviewed_at": "2026-12-20"
+    },
+    {
+      "id": "supra-55-uv-tint-1pk",
+      "slug": "supra-55-uv-tint-1-pack",
+      "name": "Supra 55 UV Tint 1-pack",
+      "description": "Supra 55 UV Tint fra Starlens er en farget månedslinse som selges enkeltvis.",
+      "long_description": "Prisen gjelder én linse. Trenger du én til hvert øye, må du regne med to pakker. Sjekk basiskurve, styrke og farge for hvert øye. Butikken opplyser at fargen kan variere noe mellom produksjonspartier.",
+      "brand_slug": "starlens",
+      "brand_label": "Starlens",
+      "category_slug": "fargede-linser",
+      "specs": [
+        [
+          "Pakningsstørrelse",
+          "1 linse"
+        ],
+        [
+          "Brukstid",
+          "Månedslinse"
+        ],
+        [
+          "Basiskurve",
+          "8,6 / 8,8 / 8,9 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Linsetype",
+          "Farget"
+        ],
+        [
+          "Materiale",
+          "Ocufilcon D"
+        ],
+        [
+          "Væskeinnhold",
+          "55 %"
+        ]
+      ],
+      "scrape_targets": [],
+      "manual_image": "/static/products/supra-55-uv-tint-1pk-feed-20261220.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "http://www.shopping4net.com/Common/PCCs/Products/Grpx/L4Net/Img-LB1_1.jpg",
+      "image_retrieved_url": "https://www.shopping4net.com/Common/PCCs/Products/Grpx/L4Net/Img-LB1_1.jpg",
+      "image_reviewed_at": "2026-12-20"
+    },
+    {
+      "id": "swati-coloured-lenses-1day-10pk",
+      "slug": "swati-coloured-lenses-1-day-10-pack",
+      "name": "SWATI Coloured Lenses 1-day 10-pack",
+      "description": "SWATI Coloured Lenses 1-day er fargede dagslinser med ti linser per eske.",
+      "long_description": "Med én linse per øye holder ti linser til fem dagers bruk når begge øynene har samme styrke. Velg farge hos forhandleren. Bildet viser et fargeeksempel. Prisene her gjelder dagslinsene, og SWATIs måneds- og halvårslinser har egne produktsider.",
+      "brand_slug": "swati",
+      "brand_label": "SWATI",
+      "category_slug": "fargede-linser",
+      "specs": [
+        [
+          "Pakningsstørrelse",
+          "10 linser"
+        ],
+        [
+          "Brukstid",
+          "Dagslinse"
+        ],
+        [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Linsetype",
+          "Farget"
+        ]
+      ],
+      "scrape_targets": [],
+      "manual_image": "/static/products/swati-coloured-lenses-1day-10pk-feed-20261220.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/202/img2/prod/6/1/0/3/1/7350100166728-01-front.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/202/img2/prod/6/1/0/3/1/7350100166728-01-front.jpg",
+      "image_reviewed_at": "2026-12-20"
     }
   ]
 }

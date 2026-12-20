@@ -61,8 +61,20 @@ class ContactLensReviewTests(unittest.TestCase):
             self.assertNotIn(sku, self.match['adtraction'])
         for sku in ['40000719', '40000720']:
             self.assertNotIn(sku, self.match['adtraction_interoptik'])
-        for sku in ['LAOA', 'CL', 'LB1']:
-            self.assertNotIn(sku, self.match['tradedoubler'])
+
+    def test_verified_packs_match_model_and_replacement(self):
+        for network, sku, pid, count, wear in [
+            ('tradedoubler', 'LAOA', 'air-optix-aqua-6pk', '6 linser', 'Månedslinse'),
+            ('tradedoubler', 'CL', 'freshlook-colorblends-2pk', '2 linser', 'Månedslinse'),
+            ('tradedoubler', 'LB1', 'supra-55-uv-tint-1pk', '1 linse', 'Månedslinse'),
+            ('tradedoubler_lenson', '10975', 'swati-coloured-lenses-1day-10pk', '10 linser', 'Dagslinse'),
+            ('tradedoubler_lensway', '10975', 'swati-coloured-lenses-1day-10pk', '10 linser', 'Dagslinse'),
+        ]:
+            self.assertEqual(self.match[network][sku], pid)
+            specs = dict(self.products[pid]['specs'])
+            self.assertEqual(specs['Pakningsstørrelse'], count)
+            self.assertEqual(specs['Brukstid'], wear)
+            self.assertEqual(self.catalog[pid]['specs'], self.products[pid]['specs'])
 
     def test_prime_family_does_not_mix_ultimate_replacement_schedules(self):
         families = json.loads((ROOT / 'product_families.json').read_text())['families']

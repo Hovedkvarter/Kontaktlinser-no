@@ -16,4 +16,14 @@ Fire linser mistet alle tilbud. Siste måling var fra Extra Optical 1. desember.
 
 117 faste pakninger med måling den 20. august, september, oktober, november og desember 2026. Laveste viste produktpris uten frakt. Ingen kjedenavn. Fjern focus-dailies-30pk og dailies-all-day-comfort-90pk fra beregningen som dubletter. De daterte prisene i tabellen er bevart med intern produktlenke. August er 100. Del summen for den aktuelle datoen på augustsummen 62 174,10 kr og multipliser med 100. Ikke erstatt manglende observasjoner med 0 eller endre historiske rapporter ved dagsbygg.
 
-Neste måledato er 20. januar. Bruk samme utvalg. Ved hull må dekning og eventuell ny basis forklares før publisering. Ingen automatisk redaksjonell publisering. Kontroller norsk tilgjengelighet før MyDay Toric Multifocal omtales som lansert i Norge. SWATI og tre Shopping4net-kandidater krever ytterligere bekreftelse. Ikke tolk nye treff som nye varer uten kontroll av lager, modell og pakning.
+Neste måledato er 20. januar. Bruk samme utvalg. Ved hull må dekning og eventuell ny basis forklares før publisering. Ingen automatisk redaksjonell publisering. Kontroller norsk tilgjengelighet før MyDay Toric Multifocal omtales som lansert i Norge.
+
+## Oppfølging av fire kandidater – PR #65
+
+Ny henting 20.12.2026 (50662110145) bekreftet fem aktive tilbud. Alle fire pakningene er kontrollert mot butikkene og koblet i eksisterende import. Ingen endring i ruting, daglig jobb eller priskilde.
+
+- Shopping4net LAOA er Air Optix Aqua 6, ikke HydraGlyde. Bruk merket egen illustrasjon fordi leverandørbildet viser begge. CL er FreshLook ColorBlends 2, ikke ONE-DAY. Begge har begrenset utvalg av styrker.
+- Shopping4net LB1 er Starlens Supra 55 UV Tint 1 ifølge tittel, bilde og produktnummer selv om URL-en nevner Biomedics.
+- Lensway og Lenson viser 10 stk. for SWATI 10975, dagslinse med fargevalg. Ikke koblet til en bestemt farge, måneds- eller halvårslinsen.
+
+Kontroll 50662429138 bestod med 19 tester og forhåndsvisning ved 390, 1024 og 1440 px. Lokalt kontrollert pris, årskostnad, canonical, bilder og sitemap. Neste steg er å kontrollere Pages etter merge og følge med på begrenset vareutvalg og neste prisimport. Bytt gjerne Aqua-illustrasjonen når et entydig lisensiert bilde foreligger.
