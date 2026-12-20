@@ -862,6 +862,21 @@ a { color: inherit; }
 .own-illustration-note { flex: 0 0 auto; margin: 0; padding: 0 8px 6px; font-family: 'Mulish', sans-serif; font-size: 0.68rem; font-weight: 400; line-height: 1.4; color: var(--muted); text-align: center; }
 .own-illustration-note a { color: var(--blue); }
 
+.lens-news{line-height:1.6;margin:24px 0 40px;min-width:0}
+.lens-news .tab{overflow:auto;max-width:100%;margin:14px 0}
+.lens-news table{border-collapse:collapse;width:100%;text-align:left;font-size:.9rem;background:#fff}
+.lens-news th,.lens-news td{padding:10px 8px;border-bottom:1px solid var(--border)}
+.lens-news th{background:#edf3ff}
+.lens-news small{font-size:.74rem;font-weight:800;color:#164bb4;letter-spacing:.05em}
+.lens-news .mini,.lens-news .grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.lens-news .mini a,.lens-news .card{display:block;padding:20px;border-radius:18px;background:white;color:var(--ink);text-decoration:none;border:1px solid var(--border)}
+.lens-news .mini b{display:block;margin:6px 0}
+.lens-news .mini a:hover,.lens-news .card:hover{border-color:var(--blue)}
+.lens-news h3{margin:24px 0 4px}
+.lens-news .muted{color:#486282;font-size:.9rem}
+@media(min-width:750px){.lens-news .mini{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.lens-news td,.lens-news th{font-size:.8rem;padding:8px 4px}}
+
 
 .pli-eyeq-box{position:relative;width:100%;height:100%;background:#fff;border-radius:7px;overflow:hidden}
 .pli-eyeq-qbox{display:grid;grid-template-columns:58% 42%;align-items:stretch}
@@ -1300,6 +1315,7 @@ a { color: inherit; }
         <a class="mega-menu-link mega-see-all" href="/guider/">Se alle guider →</a>
       </div>
     </div>
+    <a class="nav-trigger" href="/nyheter/">Nyheter</a>
   </nav>
   
 </div>
@@ -2239,6 +2255,19 @@ a { color: inherit; }
     </div>
   </div>
 
+  <section class="lens-news news-home"><div class="section-header"><h2>Aktuelt om kontaktlinser</h2><a href="/nyheter/">Alle nyheter →</a></div><div class="mini">
+<a href="/nyheter/kontaktlinseindeksen-desember-2026/"><small>PRISER</small><b>Hva har skjedd med linseprisene siden august?</b>Se indeksen →</a>
+<a href="/nyheter/myday-toric-multifocal/"><small>NYE LINSER</small><b>CooperVision presenterer MyDay Toric Multifocal</b>Les saken →</a>
+<a href="/guide/dailies-total1-vs-precision1/"><small>GUIDE</small><b>Dailies Total1 og Precision1 sammenlignet</b>Se forskjellene →</a></div>
+<h3>Største prosentvise prisfall i utvalget</h3><p class="muted">20. november til 20. desember 2026 · Laveste registrerte pris per pakning i kroner uten frakt.</p>
+<div class="tab" tabindex="0"><table><thead>
+<tr><th>Pakning</th><th>Nov.</th><th>Des.</th><th>Endring</th></tr></thead><tbody>
+<tr><td><a href="/kontaktlinser/biomedics/biomedics-55-evolution-6-pack/">Biomedics 55 Evolution 6-pack</a></td><td>206,00</td><td>195,00</td><td>-5,3 %</td></tr>
+<tr><td><a href="/kontaktlinser/live/live-90-pack/">Live 90-pack</a></td><td>499,00</td><td>484,00</td><td>-3,0 %</td></tr>
+<tr><td><a href="/kontaktlinser/precision7/precision7-27-pack/">Precision7 27-pack</a></td><td>949,00</td><td>934,00</td><td>-1,6 %</td></tr>
+<tr><td><a href="/kontaktlinser/biomedics/biomedics-toric-6-pack/">Biomedics Toric 6-pack</a></td><td>429,00</td><td>424,00</td><td>-1,2 %</td></tr>
+<tr><td><a href="/kontaktlinser/precision7/precision7-12-pack/">Precision7 12-pack</a></td><td>429,00</td><td>424,00</td><td>-1,2 %</td></tr></tbody></table></div><a href="/nyheter/kontaktlinseindeksen-desember-2026/">Se alle prisfall og metoden →</a>
+</section>
   <div class="section-header">
     <h2>Guider om kontaktlinser</h2>
   </div>
