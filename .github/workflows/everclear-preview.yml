@@ -20,6 +20,8 @@ jobs:
         shell: python
         run: |
           import contextlib, io, json, pathlib, urllib.parse
+          import sys
+          sys.path.insert(0, str(pathlib.Path.cwd()))
           from build_catalog import build_catalog, collect_feed_offers
           def load(path):
               return json.loads(pathlib.Path(path).read_text())
