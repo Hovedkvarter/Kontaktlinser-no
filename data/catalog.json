@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "generated_at": "2026-12-20T15:29:59Z",
+  "generated_at": "2026-12-20T18:29:02Z",
   "currency": "NOK",
   "products": [
     {
@@ -7619,6 +7619,95 @@
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-10929)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Feverclear-ultimate30-for-astigmatism-lens-10929)",
           "checked_at": "2026-12-20T15:07:27.640479+00:00"
+        }
+      ]
+    },
+    {
+      "id": "air-optix-aqua-6pk",
+      "name": "Air Optix Aqua 6-pack",
+      "brand": "Air Optix",
+      "category": "manedslinser",
+      "pack_size": 6,
+      "attributes": {
+        "manufacturer": "Alcon"
+      },
+      "offers": [
+        {
+          "merchant": "Shopping4net",
+          "price": 429,
+          "shipping": 39,
+          "total_price": 468,
+          "availability": "in_stock",
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LAOA)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FMaanedslinser%2FAir-Optix-Aqua-6p.htm%3FsClickID%3DTradeDoubler-1-3)",
+          "checked_at": "2026-12-20T18:18:58.170804+00:00"
+        }
+      ]
+    },
+    {
+      "id": "freshlook-colorblends-2pk",
+      "name": "FreshLook ColorBlends 2-pack",
+      "brand": "FreshLook",
+      "category": "fargede-linser",
+      "pack_size": 2,
+      "attributes": {
+        "manufacturer": "Alcon"
+      },
+      "offers": [
+        {
+          "merchant": "Shopping4net",
+          "price": 329,
+          "shipping": 39,
+          "total_price": 368,
+          "availability": "in_stock",
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-CL)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FFargede-linser%2FFreshLook-ColorBlends.htm%3FsClickID%3DTradeDoubler-1-3)",
+          "checked_at": "2026-12-20T18:18:57.318534+00:00"
+        }
+      ]
+    },
+    {
+      "id": "supra-55-uv-tint-1pk",
+      "name": "Supra 55 UV Tint 1-pack",
+      "brand": "Starlens",
+      "category": "fargede-linser",
+      "pack_size": 1,
+      "attributes": {},
+      "offers": [
+        {
+          "merchant": "Shopping4net",
+          "price": 299,
+          "shipping": 39,
+          "total_price": 338,
+          "availability": "in_stock",
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LB1)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FFargede-linser%2FBiomedics-55-Evolution-Color-1p.htm%3FsClickID%3DTradeDoubler-1-3)",
+          "checked_at": "2026-12-20T18:18:48.062781+00:00"
+        }
+      ]
+    },
+    {
+      "id": "swati-coloured-lenses-1day-10pk",
+      "name": "SWATI Coloured Lenses 1-day 10-pack",
+      "brand": "SWATI",
+      "category": "fargede-linser",
+      "pack_size": 10,
+      "attributes": {},
+      "offers": [
+        {
+          "merchant": "Lenson",
+          "price": 322,
+          "shipping": 50,
+          "total_price": 372,
+          "availability": "in_stock",
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-10975)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fswati-coloured-lenses-1-day-lens-10975)",
+          "checked_at": "2026-12-20T18:18:45.125838+00:00"
+        },
+        {
+          "merchant": "Lensway",
+          "price": 339,
+          "shipping": 50,
+          "total_price": 389,
+          "availability": "in_stock",
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-10975)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fswati-cosmetics-coloured-lenses-1-day-lens-10975)",
+          "checked_at": "2026-12-20T18:18:35.855828+00:00"
         }
       ]
     },
