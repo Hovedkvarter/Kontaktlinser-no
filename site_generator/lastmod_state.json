@@ -1,7 +1,7 @@
 {
  "/": {
   "lastmod": "2026-12-20",
-  "sig": "984fe3aee249a3d410067bbb701d43a6965fd027"
+  "sig": "64df0836a56cd6bf018ad3d37c6731ce38c29619"
  },
  "/affiliate-og-finansiering/": {
   "lastmod": "2026-12-20",
@@ -114,6 +114,10 @@
  "/kontaktlinser/adore/adore-dare-2-pack/": {
   "lastmod": "2026-12-20",
   "sig": "02b0f5b90310a3786a54b758e4c140e797050729"
+ },
+ "/kontaktlinser/air-optix/air-optix-aqua-6-pack/": {
+  "lastmod": "2026-12-20",
+  "sig": "cf5d55f0f67e2b647969f877242afe002b1a1be9"
  },
  "/kontaktlinser/air-optix/air-optix-colors-2-pack/": {
   "lastmod": "2026-12-20",
@@ -465,7 +469,11 @@
  },
  "/kontaktlinser/fargede-linser/": {
   "lastmod": "2026-12-20",
-  "sig": "9f47d36ea1188db793f9713dbcbd1e9758bd96a5"
+  "sig": "d0e3305a6080ddcc7309d6ee7b3b7ff7a398da23"
+ },
+ "/kontaktlinser/freshlook/freshlook-colorblends-2-pack/": {
+  "lastmod": "2026-12-20",
+  "sig": "d6d2773fe29d838df677e0aa4f24048ee4241b01"
  },
  "/kontaktlinser/freshlook/freshlook-oneday-30-pack/": {
   "lastmod": "2026-12-20",
@@ -481,7 +489,7 @@
  },
  "/kontaktlinser/manedslinser/": {
   "lastmod": "2026-12-20",
-  "sig": "8a8ddfeae991f756ec95bea30c52bbdfde9be8b3"
+  "sig": "5de798fe82beed869b73cf87bba7078b13792e70"
  },
  "/kontaktlinser/miru/miru-1day-flatpack-30-pack/": {
   "lastmod": "2026-12-20",
@@ -679,6 +687,14 @@
   "lastmod": "2026-12-20",
   "sig": "7bca3b8392b6730203c3e82f01a327a9bfcb2771"
  },
+ "/kontaktlinser/starlens/supra-55-uv-tint-1-pack/": {
+  "lastmod": "2026-12-20",
+  "sig": "7c9ba67f477bf0f81fc8c8480897db81fcd47122"
+ },
+ "/kontaktlinser/swati/swati-coloured-lenses-1-day-10-pack/": {
+  "lastmod": "2026-12-20",
+  "sig": "7d955ff440a67ffa28df339861423bf5ed29cbfa"
+ },
  "/kontaktlinser/swati/swati-coloured-lenses-1-month-2-pack/": {
   "lastmod": "2026-12-20",
   "sig": "aaf333b2cddaa452fe87df6c4e13f41b846a3646"
@@ -837,7 +853,7 @@
  },
  "/merke/air-optix/": {
   "lastmod": "2026-12-20",
-  "sig": "6e9aaa82e0e28896dbdfaa4f5d8b1c3d6ff58eb9"
+  "sig": "699d3de6b9c8a6f8f283ee62e929fd94122f6983"
  },
  "/merke/ascend/": {
   "lastmod": "2026-12-20",
@@ -897,7 +913,7 @@
  },
  "/merke/freshlook/": {
   "lastmod": "2026-12-20",
-  "sig": "588b170a0218d6a9718bf84a086a348911bcce56"
+  "sig": "2a6d14864431cbdd5e77a372c1846e6f2610a116"
  },
  "/merke/iwear/": {
   "lastmod": "2026-12-20",
@@ -943,9 +959,13 @@
   "lastmod": "2026-12-20",
   "sig": "b0086aac3cc3dd22575d2ee356e532ed27f78af5"
  },
+ "/merke/starlens/": {
+  "lastmod": "2026-12-20",
+  "sig": "c57955cf482bd0898a38b390e30b876c43855562"
+ },
  "/merke/swati/": {
   "lastmod": "2026-12-20",
-  "sig": "c5a54ed599c9f03c819f28d265e99056029e7f1c"
+  "sig": "cb9dc53735673070886952d26215ae08d0f8b0a5"
  },
  "/merke/total30/": {
   "lastmod": "2026-12-20",
@@ -1505,7 +1525,7 @@
  },
  "/produsent/alcon/": {
   "lastmod": "2026-12-20",
-  "sig": "42bbc966dd4f338177075238859761d930c5824e"
+  "sig": "41f57ab5433c7cd0a5ceed4489ef77ff9455f57d"
  },
  "/produsent/bausch-lomb/": {
   "lastmod": "2026-12-20",
