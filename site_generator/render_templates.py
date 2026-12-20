@@ -4281,6 +4281,9 @@ def render_price_list(offers: list[dict], product_name: str, product_id: str, cl
     esker"-overskriften. None/av som standard, så linsevæske-/
     øyedråpe- og private label-alias-sidene (som fortsatt bruker den
     enkle `show_ship_chip`/`chip`-mekanismen under) er uendret."""
+    if not offers:
+        return ('<div class="offers" id="tilbud"><h2>Ingen aktive tilbud</h2>'
+                '<p>Vi viser priser her når en butikk har varen tilgjengelig igjen.</p></div>', None)
     ordered = order_by_product_price(offers)
     ex_best = next((o for o in ordered if o["in_stock"]), None)
 
@@ -4620,7 +4623,7 @@ def _render_price_history_chart(history: list[dict], show_heading: bool = True, 
     <p class="price-history-summary">Laveste produktpris (uten frakt) siste {n} dager: {_fmt_kr(real_min)}.</p>""" if show_heading else ""
     return f"""<div class="price-history">
     {heading_html}
-    <svg viewBox="0 0 {width} {height}" class="price-history-chart" role="img" aria-label="Prisutvikling siste {n} dager, fra {_fmt_kr(real_min)} til {_fmt_kr(real_max)}">
+    <svg viewBox="0 0 {width} {height}" class="price-history-chart" role="img" aria-label="Prisutvikling for {n} målinger, fra {_fmt_kr(real_min)} til {_fmt_kr(real_max)}">
       <defs>
         <linearGradient id="{gradient_id}" x1="0" y1="{pad_top}" x2="0" y2="{baseline_y}" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stop-color="#F0740F" stop-opacity="0.38" />
@@ -5161,6 +5164,18 @@ def render_price_intelligence(history: list[dict], product_name: str, unit_singu
          på Kort fortalt-boksen er IKKE implementert -- en relativ "i
          dag"-påstand på en statisk side blir usann i intervallet mellom
          to daglige bygg, akkurat samme feilklasse."""
+    # An empty offer list differs from callers without an offer context.
+    if offers is not None and not any(o["in_stock"] for o in offers):
+        if not history:
+            return ""
+        last = history[-1]
+        stamp = datetime.fromisoformat(last["date"]).strftime("%d.%m.%Y")
+        chart = _render_price_history_chart(history, show_heading=False)
+        return f"""<section class="price-intel" aria-label="Historiske priser">
+          <h2>Prisutvikling</h2>
+          <p>Sist registrert {stamp} · <strong>{_fmt_kr(last["price"])}</strong> uten frakt.</p>
+          {chart}
+        </section>"""
     if len(history) < 7:
         return ""
 
