@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "generated_at": "2026-12-20T15:16:15Z",
+  "generated_at": "2026-12-20T15:24:27Z",
   "currency": "NOK",
   "products": [
     {
@@ -7423,6 +7423,202 @@
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-10925)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Feverclear-ultimate1-lens-10925)",
           "checked_at": "2026-12-20T01:29:42.987585+00:00"
+        }
+      ]
+    },
+    {
+      "id": "everclear-ultimate30-3pk",
+      "name": "everclear ULTIMATE30 3-pack",
+      "brand": "everclear",
+      "category": "manedslinser",
+      "pack_size": 3,
+      "attributes": {},
+      "offers": [
+        {
+          "merchant": "Lensway",
+          "price": 159.0,
+          "shipping": 50,
+          "total_price": 209.0,
+          "availability": "in_stock",
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-10918)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Feverclear-ultimate30-lens-10918)",
+          "checked_at": "2026-12-20T15:07:25.617744+00:00"
+        },
+        {
+          "merchant": "Lenson",
+          "price": 186.0,
+          "shipping": 50,
+          "total_price": 236.0,
+          "availability": "in_stock",
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-10918)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Feverclear-ultimate30-lens-10918)",
+          "checked_at": "2026-12-20T15:07:27.640472+00:00"
+        }
+      ]
+    },
+    {
+      "id": "everclear-prime-90pk",
+      "name": "everclear PRIME 90-pack",
+      "brand": "everclear",
+      "category": "dagslinser",
+      "pack_size": 90,
+      "attributes": {},
+      "offers": [
+        {
+          "merchant": "Lensway",
+          "price": 449.0,
+          "shipping": 50,
+          "total_price": 499.0,
+          "availability": "in_stock",
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-10923)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Feverclear-prime-lens-10923)",
+          "checked_at": "2026-12-20T15:07:25.617779+00:00"
+        },
+        {
+          "merchant": "Lenson",
+          "price": 552.0,
+          "shipping": 50,
+          "total_price": 602.0,
+          "availability": "in_stock",
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-10923)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Feverclear-prime-lens-10923)",
+          "checked_at": "2026-12-20T15:07:27.640394+00:00"
+        }
+      ]
+    },
+    {
+      "id": "everclear-prime-astigmatism-90pk",
+      "name": "everclear PRIME for Astigmatism 90-pack",
+      "brand": "everclear",
+      "category": "toriske-linser",
+      "pack_size": 90,
+      "attributes": {},
+      "offers": [
+        {
+          "merchant": "Lensway",
+          "price": 689.0,
+          "shipping": 50,
+          "total_price": 739.0,
+          "availability": "in_stock",
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-10924)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Feverclear-prime-for-astigmatism-lens-10924)",
+          "checked_at": "2026-12-20T15:07:25.617787+00:00"
+        },
+        {
+          "merchant": "Lenson",
+          "price": 849.0,
+          "shipping": 50,
+          "total_price": 899.0,
+          "availability": "in_stock",
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-10924)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Feverclear-prime-for-astigmatism-lens-10924)",
+          "checked_at": "2026-12-20T15:07:27.640432+00:00"
+        }
+      ]
+    },
+    {
+      "id": "everclear-ultimate1-180pk",
+      "name": "everclear ULTIMATE1 180-pack",
+      "brand": "everclear",
+      "category": "dagslinser",
+      "pack_size": 180,
+      "attributes": {},
+      "offers": [
+        {
+          "merchant": "Lensway",
+          "price": 1099.0,
+          "shipping": 50,
+          "total_price": 1149.0,
+          "availability": "in_stock",
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-10926)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Feverclear-ultimate1-lens-10926)",
+          "checked_at": "2026-12-20T15:07:25.617666+00:00"
+        },
+        {
+          "merchant": "Lenson",
+          "price": 1317.0,
+          "shipping": 0.0,
+          "total_price": 1317.0,
+          "availability": "in_stock",
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-10926)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Feverclear-ultimate1-lens-10926)",
+          "checked_at": "2026-12-20T15:07:27.640446+00:00"
+        }
+      ]
+    },
+    {
+      "id": "everclear-ultimate1-astigmatism-90pk",
+      "name": "everclear ULTIMATE1 for Astigmatism 90-pack",
+      "brand": "everclear",
+      "category": "toriske-linser",
+      "pack_size": 90,
+      "attributes": {},
+      "offers": [
+        {
+          "merchant": "Lensway",
+          "price": 829.0,
+          "shipping": 50,
+          "total_price": 879.0,
+          "availability": "in_stock",
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-10927)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Feverclear-ultimate1-for-astigmatism-lens-10927)",
+          "checked_at": "2026-12-20T15:07:25.617717+00:00"
+        },
+        {
+          "merchant": "Lenson",
+          "price": 1019.0,
+          "shipping": 50,
+          "total_price": 1069.0,
+          "availability": "in_stock",
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-10927)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Feverclear-ultimate1-for-astigmatism-lens-10927)",
+          "checked_at": "2026-12-20T15:07:27.640456+00:00"
+        }
+      ]
+    },
+    {
+      "id": "everclear-ultimate30-6pk",
+      "name": "everclear ULTIMATE30 6-pack",
+      "brand": "everclear",
+      "category": "manedslinser",
+      "pack_size": 6,
+      "attributes": {},
+      "offers": [
+        {
+          "merchant": "Lensway",
+          "price": 265.0,
+          "shipping": 50,
+          "total_price": 315.0,
+          "availability": "in_stock",
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-10928)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Feverclear-ultimate30-lens-10928)",
+          "checked_at": "2026-12-20T15:07:25.617734+00:00"
+        },
+        {
+          "merchant": "Lenson",
+          "price": 322.0,
+          "shipping": 50,
+          "total_price": 372.0,
+          "availability": "in_stock",
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-10928)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Feverclear-ultimate30-lens-10928)",
+          "checked_at": "2026-12-20T15:07:27.640464+00:00"
+        }
+      ]
+    },
+    {
+      "id": "everclear-ultimate30-astigmatism-6pk",
+      "name": "everclear ULTIMATE30 for Astigmatism 6-pack",
+      "brand": "everclear",
+      "category": "toriske-linser",
+      "pack_size": 6,
+      "attributes": {},
+      "offers": [
+        {
+          "merchant": "Lensway",
+          "price": 299.0,
+          "shipping": 50,
+          "total_price": 349.0,
+          "availability": "in_stock",
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-10929)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Feverclear-ultimate30-for-astigmatism-lens-10929)",
+          "checked_at": "2026-12-20T15:07:25.617751+00:00"
+        },
+        {
+          "merchant": "Lenson",
+          "price": 373.0,
+          "shipping": 50,
+          "total_price": 423.0,
+          "availability": "in_stock",
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-10929)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Feverclear-ultimate30-for-astigmatism-lens-10929)",
+          "checked_at": "2026-12-20T15:07:27.640479+00:00"
         }
       ]
     },
