@@ -1,7 +1,7 @@
 {
  "/": {
-  "lastmod": "2026-12-14",
-  "sig": "d53772655fd3ae6781ffa988301a34a819178aea"
+  "lastmod": "2026-12-20",
+  "sig": "306da50064d8ab4e30f705256a5ad1bac4593424"
  },
  "/affiliate-og-finansiering/": {
   "lastmod": "2026-12-04",
@@ -272,8 +272,8 @@
   "sig": "16cedf299ff6685bcb6612a4cef246db987ab0f3"
  },
  "/kontaktlinser/dagslinser/": {
-  "lastmod": "2026-12-19",
-  "sig": "aec0279d69ff5086e37ad91284a60f7456aed385"
+  "lastmod": "2026-12-20",
+  "sig": "fc552817d05b270356b603d331a937e644e3bcce"
  },
  "/kontaktlinser/dailies/dailies-all-day-comfort-30-pack/": {
   "lastmod": "2026-12-20",
@@ -405,27 +405,55 @@
  },
  "/kontaktlinser/everclear/everclear-prime-30-pack/": {
   "lastmod": "2026-12-20",
-  "sig": "b332bc48f4d7a210276424115259e614478fd713"
+  "sig": "4882220e7bf850152df952d147b138addfeee3ef"
+ },
+ "/kontaktlinser/everclear/everclear-prime-90-pack/": {
+  "lastmod": "2026-12-20",
+  "sig": "b86fbe984cf2b2c984605237ebdf34799410cf54"
  },
  "/kontaktlinser/everclear/everclear-prime-astigmatism-30-pack/": {
   "lastmod": "2026-12-20",
-  "sig": "6423592bf2db483882b393310b01ec2cc1fbe92b"
+  "sig": "743caa706847ac2a83c251d3429c529c92be462c"
+ },
+ "/kontaktlinser/everclear/everclear-prime-astigmatism-90-pack/": {
+  "lastmod": "2026-12-20",
+  "sig": "c52b450be4253e79f9a96062e86969d320fe5814"
+ },
+ "/kontaktlinser/everclear/everclear-ultimate1-180-pack/": {
+  "lastmod": "2026-12-20",
+  "sig": "98921d342682a1b217d4f1b05be696b2ff4468fd"
  },
  "/kontaktlinser/everclear/everclear-ultimate1-30-pack/": {
   "lastmod": "2026-12-20",
-  "sig": "1d60773420fbe5a42cf3253c6c4eab7baa70637c"
+  "sig": "fb84d0ab80bb0972ebb25c0ebaef7b8243cf191e"
  },
  "/kontaktlinser/everclear/everclear-ultimate1-90-pack/": {
   "lastmod": "2026-12-20",
-  "sig": "cdd7d62b3616fe0013c9b9a9e3e9b9e8d5abf6e7"
+  "sig": "0925328ca9e527b5441dff56ca841510ec90dfc9"
  },
  "/kontaktlinser/everclear/everclear-ultimate1-astigmatism-30-pack/": {
   "lastmod": "2026-12-20",
-  "sig": "97ced6d72904e6888384aedaaac6700b304cb9cf"
+  "sig": "3da08ff951ef839197b0fbaa3c743f3ca35e7d22"
+ },
+ "/kontaktlinser/everclear/everclear-ultimate1-astigmatism-90-pack/": {
+  "lastmod": "2026-12-20",
+  "sig": "12052b49445dd2955f82483256a45dff80323423"
+ },
+ "/kontaktlinser/everclear/everclear-ultimate30-3-pack/": {
+  "lastmod": "2026-12-20",
+  "sig": "ddb279502f27fcf0ad3e6a9f0f5d51db507b6db1"
+ },
+ "/kontaktlinser/everclear/everclear-ultimate30-6-pack/": {
+  "lastmod": "2026-12-20",
+  "sig": "ef0d9de6d5704611d346700df772b010ab55b5ae"
  },
  "/kontaktlinser/everclear/everclear-ultimate30-astigmatism-3-pack/": {
   "lastmod": "2026-12-20",
-  "sig": "96263a1725cb9e5171a43b0425a1b42b543973d4"
+  "sig": "0693d21768b61884b05fe43c80d771aa03db5fa3"
+ },
+ "/kontaktlinser/everclear/everclear-ultimate30-astigmatism-6-pack/": {
+  "lastmod": "2026-12-20",
+  "sig": "f70064a3d4855033052914887cf13a2527ab4107"
  },
  "/kontaktlinser/eyexpert/eyexpert-natural-30-pack/": {
   "lastmod": "2026-12-20",
@@ -448,8 +476,8 @@
   "sig": "e8a3c793501ba3915dfe03c50df3757bf2f73f0e"
  },
  "/kontaktlinser/manedslinser/": {
-  "lastmod": "2026-12-19",
-  "sig": "6fec80f791194068e446d109d161446f75bd825a"
+  "lastmod": "2026-12-20",
+  "sig": "54821fc0880e8eea11eaba093f20e321fbb5741b"
  },
  "/kontaktlinser/miru/miru-1day-flatpack-30-pack/": {
   "lastmod": "2026-12-20",
@@ -656,8 +684,8 @@
   "sig": "369e36f9844f02363dffc1eb3000b8c12714cc7b"
  },
  "/kontaktlinser/toriske-linser/": {
-  "lastmod": "2026-12-19",
-  "sig": "aeeea4c537df1aef13d3d71fb91cc970195e9fb8"
+  "lastmod": "2026-12-20",
+  "sig": "3282e3b37a1af223f2001128d1e1f21f3190f048"
  },
  "/kontaktlinser/total30/total30-6-pack/": {
   "lastmod": "2026-12-20",
@@ -853,7 +881,7 @@
  },
  "/merke/everclear/": {
   "lastmod": "2026-12-20",
-  "sig": "3aa8769c61bca6d2f42b9957b89772c99dd75652"
+  "sig": "084e323d5675136042ddf1798572b9790636eefc"
  },
  "/merke/eyeq/": {
   "lastmod": "2026-12-20",
@@ -1585,11 +1613,15 @@
  },
  "/serie/everclear-prime/": {
   "lastmod": "2026-12-20",
-  "sig": "834fd3baed2568b5b0b3fbd67f72efad0574363c"
+  "sig": "e44e36ee5677aa6f7629db6e3728094326e1ff35"
  },
  "/serie/everclear-ultimate1/": {
   "lastmod": "2026-12-20",
-  "sig": "7a93fb9bffe7de9c8b2bba7f40c90a871822b6b3"
+  "sig": "efb1097d4838b8ee9d531c5ed23883548c2476e0"
+ },
+ "/serie/everclear-ultimate30/": {
+  "lastmod": "2026-12-20",
+  "sig": "db1bee905c043e8139f0e5abc8477351f285febe"
  },
  "/serie/eyeq-24/": {
   "lastmod": "2026-12-20",

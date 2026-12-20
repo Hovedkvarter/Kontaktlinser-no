@@ -134173,5 +134173,54 @@
       "price": 559.0,
       "store": "Lensway"
     }
+  ],
+  "everclear-ultimate30-3pk": [
+    {
+      "date": "2026-12-20",
+      "price": 159.0,
+      "store": "Lensway"
+    }
+  ],
+  "everclear-prime-90pk": [
+    {
+      "date": "2026-12-20",
+      "price": 449.0,
+      "store": "Lensway"
+    }
+  ],
+  "everclear-prime-astigmatism-90pk": [
+    {
+      "date": "2026-12-20",
+      "price": 689.0,
+      "store": "Lensway"
+    }
+  ],
+  "everclear-ultimate1-180pk": [
+    {
+      "date": "2026-12-20",
+      "price": 1099.0,
+      "store": "Lensway"
+    }
+  ],
+  "everclear-ultimate1-astigmatism-90pk": [
+    {
+      "date": "2026-12-20",
+      "price": 829.0,
+      "store": "Lensway"
+    }
+  ],
+  "everclear-ultimate30-6pk": [
+    {
+      "date": "2026-12-20",
+      "price": 265.0,
+      "store": "Lensway"
+    }
+  ],
+  "everclear-ultimate30-astigmatism-6pk": [
+    {
+      "date": "2026-12-20",
+      "price": 299.0,
+      "store": "Lensway"
+    }
   ]
 }
