@@ -1,0 +1,66 @@
+name: Bekreft fire pakninger i eksisterende feeder
+on:
+  pull_request:
+    paths: ['.github/workflows/four-preview.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.head_ref == 'codex/fire-linsepakninger'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 Pillow
+      - name: Kontroller kun de tre godkjente feedene og lag katalogutdrag
+        shell: python
+        run: |
+          import contextlib, io, json, pathlib, urllib.parse
+          import sys
+          sys.path.insert(0, str(pathlib.Path.cwd()))
+          from build_catalog import build_catalog, collect_feed_offers
+          def load(path):
+              return json.loads(pathlib.Path(path).read_text())
+          config = load('sources_config.json')
+          from PIL import Image
+          import requests
+          nets=['tradedoubler','tradedoubler_lensway','tradedoubler_lenson']
+          sources={k:v for k,v in config.items() if isinstance(v,dict) and v.get('network') in nets}
+          m={'LAOA':'air-optix-aqua-6pk','CL':'freshlook-colorblends-2pk','LB1':'supra-55-uv-tint-1pk','10975':'swati-coloured-lenses-1day-10pk'}
+          selected={n:({s:m[s] for s in ['CL','LB1','LAOA']} if n==nets[0] else {'10975':m['10975']}) for n in nets}
+          assert len(sources)==3
+          try:
+              with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                  rows=collect_feed_offers(sources,selected)
+                  meta=load('products_meta.json')
+                  meta['products']=[dict(meta['products'][0],id=i,manual_image=None,scrape_targets=[]) for i in m.values()]
+                  items=build_catalog(meta,rows)['products']
+          except Exception:
+              raise RuntimeError('Feed unavailable') from None
+          data={}
+          for item in items:
+              pid=item['id']
+              data[pid]=item['offers']
+              for i,o in enumerate(item['offers']):
+                  assert o['source']=='affiliate_feed' and o['image_source']=='affiliate_feed'
+                  assert urllib.parse.urlsplit(o['url']).hostname=='pdt.tradedoubler.com'
+                  img=o['image_url'].replace('http://','https://')
+                  assert urllib.parse.urlsplit(img).hostname in ['www.shopping4net.com','lwg-res.cloudinary.com']
+                  print(pid,o['retailer'],o['price_nok'],o['in_stock'])
+                  try:
+                      pic=Image.open(io.BytesIO(requests.get(img,timeout=15).content))
+                      pic.convert('RGB').save(pid+str(i)+'.jpg',quality=95)
+                  except Exception:
+                      print('image missing',pid)
+          pathlib.Path('verified.json').write_text(json.dumps(data,ensure_ascii=False))
+      - uses: actions/upload-artifact@v4
+        with:
+          name: four-public-offers
+          path: |
+            verified.json
+            *pk?.jpg
+          retention-days: 1
