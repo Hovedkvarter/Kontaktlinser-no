@@ -45,7 +45,13 @@ jobs:
                       assert tab.locator('h1').count()==1
                       assert tab.locator('nav a[href="/nyheter/"]').count()==1
                       assert tab.evaluate('document.documentElement.scrollWidth<=innerWidth'),(path,w)
-                      tab.add_style_tag(content='#consent-banner,.consent-banner{display:none!important}')
+                      if path == '/nyheter/':
+                          tab.locator('#consent-reject').click(timeout=5000)
+                          tab.locator('#consent-reject').wait_for(state='hidden')
+                      if w==390 and path=='/nyheter/':
+                          tab.locator('#topbar-menu-toggle').click()
+                          assert tab.locator('nav a[href="/nyheter/"]').is_visible()
+                          tab.locator('#topbar-menu-toggle').click()
                       tab.screenshot(path='shots/'+path.strip('/').split('/')[-1]+str(w)+'.png')
                   tab.close()
               browser.close()
