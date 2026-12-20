@@ -44,7 +44,13 @@ class ContactLensReviewTests(unittest.TestCase):
         self.assertEqual(self.match['adtraction']['MyDay 1 day Sphere 30 stk'], 'myday-30pk')
         self.assertEqual(self.match['adtraction']['Proclear 1 day 30 stk'], 'proclear-1day-30pk')
         self.assertIn('Extra Optical', render.DIRECT_LINK_RETAILERS)
-        raw = self.catalog['myday-30pk']['offers']
+        # The paused retailer need not be present in today's live catalog.
+        raw = list(self.catalog['myday-30pk']['offers'])
+        if not any(o['retailer'] == 'Extra Optical' for o in raw):
+            raw.append(dict(retailer='Extra Optical', source='affiliate_feed',
+                            price_nok=100, shipping_nok=0, in_stock=True,
+                            checked_at='2026-12-01T00:00:00+00:00',
+                            url='https://example.invalid/?url=https://extraoptical.no/myday-1-day-sphere-30-stk'))
         offers = render.reconcile_product(raw, datetime.fromisoformat(max(o['checked_at'] for o in raw)))
         offer = next(o for o in offers if o['retailer'] == 'Extra Optical')
         self.assertTrue(offer['url'].startswith('https://extraoptical.no/myday-1-day-sphere-30-stk?'))
