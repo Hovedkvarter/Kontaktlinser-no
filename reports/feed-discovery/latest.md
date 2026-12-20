@@ -1,6 +1,6 @@
 # Feedkontroll – kontaktlinser.no
 
-Kontrollert: 2026-12-20T09:33:48.329914+00:00
+Kontrollert: 2026-12-20T18:28:32.286168+00:00
 
 Kun affiliate-feeds. Kandidater er feed-rader, ikke antall nye unike produkter. Ingen automatisk publisering eller kobling.
 
@@ -10,9 +10,9 @@ Navnelikhet er et vurderingsforslag. Pakning, variant og produktidentitet må be
 |---|---|---:|---:|---:|---:|
 | Interoptik | ok | 1174 | 109 | 107 | 2 |
 | Extra Optical | paused | — | — | — | — |
-| Lensway | ok | 1054 | 191 | 178 | 13 |
-| Lenson | ok | 192 | 192 | 178 | 14 |
-| Shopping4net | ok | 19256 | 121 | 94 | 27 |
+| Lensway | ok | 1054 | 191 | 186 | 5 |
+| Lenson | ok | 192 | 192 | 186 | 6 |
+| Shopping4net | ok | 19256 | 121 | 97 | 24 |
 | Brilleland | ok | 907 | 77 | 75 | 2 |
 | Apotekhjem | ok | 9495 | 80 | 43 | 37 |
 
@@ -20,7 +20,7 @@ Navnelikhet er et vurderingsforslag. Pakning, variant og produktidentitet må be
 
 - Extra Optical (paused): Programmet er fortsatt inaktivt. Pauset av eier 2026-12-06; gjenopptas etter bekreftet aktivering.
 
-Nye rader: 0. Endrede rader: 0. Ikke lenger på kandidatlisten: 0.
+Nye rader: 0. Endrede rader: 0. Ikke lenger på kandidatlisten: 19.
 
 ## Kandidater
 
@@ -28,25 +28,6 @@ Nye rader: 0. Endrede rader: 0. Ikke lenger på kandidatlisten: 0.
 |---|---|---|---|---|---|
 | Extra Optical | 1-Day Acuvue 30 stk | Kontaktlinser | Avklar feeddata – butikk allerede dekket – Feedbildet viser 1-Day Acuvue Moist med riktig antall. Tittel/beskrivelse er generiske og GTIN avviker fra egne MOIST-rader. Extra Optical er allerede koblet til Moist i samme pakning med samme pris. Behold den entydige MOIST-raden; ingen ekstra butikkrad. Endelig identitet for generisk SKU er fortsatt uavklart. | 1-Day Acuvue Moist 30-pack, 1-Day Acuvue Moist 90-pack, 1-Day Acuvue Moist Multifocal 30-pack | Ikke kontrollert – feed pauset |
 | Extra Optical | 1-Day Acuvue 90 stk | Kontaktlinser | Avklar feeddata – butikk allerede dekket – Feedbildet viser 1-Day Acuvue Moist med riktig antall. Tittel/beskrivelse er generiske og GTIN avviker fra egne MOIST-rader. Extra Optical er allerede koblet til Moist i samme pakning med samme pris. Behold den entydige MOIST-raden; ingen ekstra butikkrad. Endelig identitet for generisk SKU er fortsatt uavklart. | 1-Day Acuvue Moist 90-pack, 1-Day Acuvue Moist 30-pack, 1-Day Acuvue Moist Multifocal 90-pack | Ikke kontrollert – feed pauset |
-| Shopping4net | Air Optix Aqua | Kontaktlinser | Pakning avklart – utsolgt – Identitet og 6-pakning bekreftet i butikkens produkttabell (artikkelnummer LAOA). Fersk affiliate-feed 26.10 sier out_of_stock. Avventer tilgjengelig tilbud før opprettelse; ikke koblet til nyere modell eller annet produkt. |  | Uendret |
-| Lenson | everclear PRIME | Kontaktlinser | Åpen – Avklar variant/pakning | everclear PRIME 30-pack | Uendret |
-| Lensway | everclear PRIME | Kontaktlinser | Åpen – Avklar variant/pakning | everclear PRIME 30-pack | Uendret |
-| Lenson | everclear PRIME for Astigmatism | Kontaktlinser | Åpen – Avklar variant/pakning | everclear PRIME for Astigmatism 30-pack, everclear ULTIMATE1 for Astigmatism 30-pack, everclear ULTIMATE30 for Astigmatism 3-pack | Uendret |
-| Lensway | everclear PRIME for Astigmatism | Kontaktlinser | Åpen – Avklar variant/pakning | everclear PRIME for Astigmatism 30-pack, everclear ULTIMATE1 for Astigmatism 30-pack, everclear ULTIMATE30 for Astigmatism 3-pack | Uendret |
-| Lenson | everclear ULTIMATE1 | Kontaktlinser | Åpen – Avklar variant/pakning | everclear ULTIMATE1 30-pack, everclear ULTIMATE1 90-pack, everclear ELITE 180-pack | Uendret |
-| Lensway | everclear ULTIMATE1 | Kontaktlinser | Åpen – Avklar variant/pakning | everclear ULTIMATE1 30-pack, everclear ULTIMATE1 90-pack, everclear ELITE 180-pack | Uendret |
-| Lenson | everclear ULTIMATE1 for Astigmatism | Kontaktlinser | Åpen – Avklar variant/pakning | everclear ULTIMATE1 for Astigmatism 30-pack, everclear ULTIMATE30 for Astigmatism 3-pack, everclear PRIME for Astigmatism 30-pack | Uendret |
-| Lensway | everclear ULTIMATE1 for Astigmatism | Kontaktlinser | Åpen – Avklar variant/pakning | everclear ULTIMATE1 for Astigmatism 30-pack, everclear ULTIMATE30 for Astigmatism 3-pack, everclear PRIME for Astigmatism 30-pack | Uendret |
-| Lenson | everclear ULTIMATE30 | Kontaktlinser | Åpen – Avklar variant/pakning | everclear ULTIMATE1 30-pack, everclear ULTIMATE1 90-pack, everclear ELITE 30-pack | Uendret |
-| Lenson | everclear ULTIMATE30 | Kontaktlinser | Åpen – Avklar variant/pakning | everclear ULTIMATE1 30-pack, everclear ULTIMATE1 90-pack, everclear ELITE 30-pack | Uendret |
-| Lensway | everclear ULTIMATE30 | Kontaktlinser | Åpen – Avklar variant/pakning | everclear ULTIMATE1 30-pack, everclear ULTIMATE1 90-pack, everclear ELITE 30-pack | Uendret |
-| Lensway | everclear ULTIMATE30 | Kontaktlinser | Åpen – Avklar variant/pakning | everclear ULTIMATE1 30-pack, everclear ULTIMATE1 90-pack, everclear ELITE 30-pack | Uendret |
-| Lenson | everclear ULTIMATE30 for Astigmatism | Kontaktlinser | Åpen – Avklar variant/pakning | everclear ULTIMATE30 for Astigmatism 3-pack, everclear ULTIMATE1 for Astigmatism 30-pack, everclear PRIME for Astigmatism 30-pack | Uendret |
-| Lensway | everclear ULTIMATE30 for Astigmatism | Kontaktlinser | Åpen – Avklar variant/pakning | everclear ULTIMATE30 for Astigmatism 3-pack, everclear ULTIMATE1 for Astigmatism 30-pack, everclear PRIME for Astigmatism 30-pack | Uendret |
-| Shopping4net | FreshLook ColorBlends | Kontaktlinser | Pakning avklart – utsolgt – Identitet og 2-pakning bekreftet i butikkens produkttabell (artikkelnummer CL). Fersk affiliate-feed 26.10 sier out_of_stock. Avventer tilgjengelig tilbud før opprettelse; ikke koblet til nyere modell eller annet produkt. |  | Uendret |
-| Shopping4net | Supra 55 UV Tint | Kontaktlinser | Pakning avklart – utsolgt – Identitet og 1-pakning bekreftet i butikkens produkttabell (artikkelnummer LB1). Fersk affiliate-feed 26.10 sier out_of_stock. Avventer tilgjengelig tilbud før opprettelse; ikke koblet til nyere modell eller annet produkt. |  | Uendret |
-| Lenson | SWATI Coloured Lenses 1-day | Kontaktlinser | Avklar pakning/farge – ikke publisert – Visuelt feedbilde viser 10 blistere og Aquamarine, men feedtekst og strukturerte felter oppgir ikke pakningsantall eller fargevariant. Ikke nok til endelig matching. Ingen kobling til måneds-/halvårslinser. | SWATI Coloured Lenses 1 month 2-pack, SWATI Coloured Lenses 6 months 2-pack | Uendret |
-| Lensway | SWATI Cosmetics - Coloured Lenses 1-day | Kontaktlinser | Avklar pakning/farge – ikke publisert – Visuelt feedbilde viser 10 blistere og Aquamarine, men feedtekst og strukturerte felter oppgir ikke pakningsantall eller fargevariant. Ikke nok til endelig matching. Ingen kobling til måneds-/halvårslinser. | SWATI Coloured Lenses 1 month 2-pack | Uendret |
 | Brilleland | Total30 Multifocal 6 pack | Kontaktlinser | Allerede dekket – Dokumentert addisjonsvariant, dekket av SKU 40000718. Ikke et nytt produkt. Se docs/brilleland-feed-audit.json. | TOTAL30 Multifocal 6-pack | Uendret |
 | Brilleland | Total30 Multifocal 6 pack | Kontaktlinser | Allerede dekket – Dokumentert addisjonsvariant, dekket av SKU 40000718. Ikke et nytt produkt. Se docs/brilleland-feed-audit.json. | TOTAL30 Multifocal 6-pack | Uendret |
 | Interoptik | Total30 Multifocal 6 pack | Kontaktlinser | Allerede dekket – Kontrollert mot fersk feed 26.10: samme navn, pakning, måladresse og pris som 40000718. Tidligere dokumentert addisjonsvariant, se docs/interoptik-feed-2026-10-13.md. Behold én butikkrad gjennom 40000718. | TOTAL30 Multifocal 6-pack | Uendret |
