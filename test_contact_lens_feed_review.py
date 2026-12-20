@@ -61,7 +61,24 @@ class ContactLensReviewTests(unittest.TestCase):
     def test_prime_family_does_not_mix_ultimate_replacement_schedules(self):
         families = json.loads((ROOT / 'product_families.json').read_text())['families']
         prime = next(f for f in families if f['slug'] == 'everclear-prime')
-        self.assertEqual(set(prime['member_ids']), {'everclear-prime-30pk', 'everclear-prime-astigmatism-30pk'})
+        self.assertEqual(set(prime['member_ids']), {
+            'everclear-prime-30pk', 'everclear-prime-astigmatism-30pk',
+            'everclear-prime-90pk', 'everclear-prime-astigmatism-90pk'})
+        for sku, pid in {
+            "10918": "everclear-ultimate30-3pk",
+            "10923": "everclear-prime-90pk",
+            "10924": "everclear-prime-astigmatism-90pk",
+            "10926": "everclear-ultimate1-180pk",
+            "10927": "everclear-ultimate1-astigmatism-90pk",
+            "10928": "everclear-ultimate30-6pk",
+            "10929": "everclear-ultimate30-astigmatism-6pk"
+        }.items():
+            for network in ('tradedoubler_lensway', 'tradedoubler_lenson'):
+                self.assertEqual(self.match[network][sku], pid)
+            specs = dict(self.products[pid]['specs'])
+            self.assertEqual(specs['Pakningsstørrelse'], pid.split('-')[-1][:-2] + ' linser')
+            self.assertEqual(specs['Brukstid'], 'Månedslinse' if 'ultimate30-' in pid else 'Dagslinse')
+            self.assertEqual(specs['Linsetype'], 'Torisk' if 'astigmatism' in pid else 'Sfærisk')
 
 
 if __name__ == '__main__':

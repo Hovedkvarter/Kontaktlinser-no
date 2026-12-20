@@ -1,0 +1,55 @@
+name: Bekreft everclear-pakninger i eksisterende feeder
+on:
+  pull_request:
+    paths: ['.github/workflows/everclear-preview.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.head_ref == 'codex/everclear-dec20'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 Pillow
+      - name: Kontroller kun de to godkjente feedene og lag katalogutdrag
+        shell: python
+        run: |
+          import contextlib, io, json, pathlib, urllib.parse
+          from build_catalog import build_catalog, collect_feed_offers
+          def load(path):
+              return json.loads(pathlib.Path(path).read_text())
+          config = load('sources_config.json')
+          nets = ['tradedoubler_lensway','tradedoubler_lenson']
+          sources = {k:v for k,v in config.items() if isinstance(v,dict) and v.get('network') in nets}
+          skus = '10918 10923 10924 10926 10927 10928 10929'.split()
+          matches = load('product_matching.json')
+          ids = {matches[nets[0]][k]: k for k in skus}
+          selected = {n:{k:matches[n][k] for k in skus} for n in nets}
+          meta = load('products_meta.json')
+          meta['products'] = [p for p in meta['products'] if p['id'] in ids]
+          assert len(sources)==2 and len(meta['products'])==7
+          try:
+              with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                  items = build_catalog(meta, collect_feed_offers(sources, selected))['products']
+          except Exception:
+              raise RuntimeError('Feed unavailable') from None
+          for item in items:
+              offers = item['offers']
+              assert len(offers)==2 and {o['retailer'] for o in offers}=={'Lensway','Lenson'}
+              for o in offers:
+                  assert o['source']=='affiliate_feed' and o['image_source']=='affiliate_feed' and o['in_stock'] and o['price_nok']>0
+                  assert urllib.parse.urlsplit(o['url']).hostname=='pdt.tradedoubler.com'
+                  assert ids[item['id']] in urllib.parse.unquote(o['url'])
+                  assert urllib.parse.urlsplit(o['image_url']).hostname=='lwg-res.cloudinary.com'
+              print(item['id'],len(offers))
+          pathlib.Path('verified.json').write_text(json.dumps(items,ensure_ascii=False))
+      - uses: actions/upload-artifact@v4
+        with:
+          name: everclear-public-catalogue
+          path: verified.json
+          retention-days: 1

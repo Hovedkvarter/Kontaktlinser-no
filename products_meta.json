@@ -8621,6 +8621,261 @@
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/0/1/9/6/1/everclear-ultimate1-3x30-pack.jpg",
       "image_reviewed_at": "2026-11-09",
       "product_source_url": "https://www.lensway.no/everclear-ultimate1-lens-10925"
+    },
+    {
+      "id": "everclear-ultimate30-3pk",
+      "slug": "everclear-ultimate30-3-pack",
+      "name": "everclear ULTIMATE30 3-pack",
+      "description": "everclear ULTIMATE30 fra Menicon er en sfærisk månedslinse i silikonhydrogel. Sammenlign priser på 3 linser.",
+      "long_description": "everclear ULTIMATE30 leveres her som 3 linser. Dette er den sfæriske varianten. Den toriske utgaven har «for Astigmatism» i navnet. En pakning dekker tre måneder for ett øye ved månedlig bytte. Sammenlign to slike pakninger med sekspakningen og ta med frakt.",
+      "brand_slug": "everclear",
+      "brand_label": "everclear",
+      "category_slug": "manedslinser",
+      "specs": [
+        [
+          "Produsent",
+          "Menicon"
+        ],
+        [
+          "Brukstid",
+          "Månedslinse"
+        ],
+        [
+          "Linsetype",
+          "Sfærisk"
+        ],
+        [
+          "Materialtype",
+          "Silikonhydrogel"
+        ],
+        [
+          "Pakningsstørrelse",
+          "3 linser"
+        ]
+      ],
+      "scrape_targets": []
+    },
+    {
+      "id": "everclear-prime-90pk",
+      "slug": "everclear-prime-90-pack",
+      "name": "everclear PRIME 90-pack",
+      "description": "everclear PRIME fra Menicon er en sfærisk dagslinse i hydrogel. Sammenlign priser på 90 linser.",
+      "long_description": "everclear PRIME leveres her som 3 × 30 linser. Dette er den sfæriske varianten. Den toriske utgaven har «for Astigmatism» i navnet. Ved daglig bruk dekker 90 linser 90 dager for ett øye. Sammenlign med tre pakninger à 30 linser med samme styrke.",
+      "brand_slug": "everclear",
+      "brand_label": "everclear",
+      "category_slug": "dagslinser",
+      "specs": [
+        [
+          "Produsent",
+          "Menicon"
+        ],
+        [
+          "Brukstid",
+          "Dagslinse"
+        ],
+        [
+          "Linsetype",
+          "Sfærisk"
+        ],
+        [
+          "Materialtype",
+          "Hydrogel"
+        ],
+        [
+          "Pakningsstørrelse",
+          "90 linser"
+        ],
+        [
+          "Pakningsformat",
+          "3 × 30 linser"
+        ]
+      ],
+      "scrape_targets": []
+    },
+    {
+      "id": "everclear-prime-astigmatism-90pk",
+      "slug": "everclear-prime-astigmatism-90-pack",
+      "name": "everclear PRIME for Astigmatism 90-pack",
+      "description": "everclear PRIME for Astigmatism fra Menicon er en torisk dagslinse i hydrogel. Sammenlign priser på 90 linser.",
+      "long_description": "everclear PRIME for Astigmatism leveres her som 3 × 30 linser. Se etter «for Astigmatism» på esken, og kontroller både sylinder og akse i tillegg til styrken. Ved daglig bruk dekker 90 linser 90 dager for ett øye. Sammenlign med tre pakninger à 30 linser med samme styrke.",
+      "brand_slug": "everclear",
+      "brand_label": "everclear",
+      "category_slug": "toriske-linser",
+      "specs": [
+        [
+          "Produsent",
+          "Menicon"
+        ],
+        [
+          "Brukstid",
+          "Dagslinse"
+        ],
+        [
+          "Linsetype",
+          "Torisk"
+        ],
+        [
+          "Materialtype",
+          "Hydrogel"
+        ],
+        [
+          "Pakningsstørrelse",
+          "90 linser"
+        ],
+        [
+          "Pakningsformat",
+          "3 × 30 linser"
+        ]
+      ],
+      "scrape_targets": []
+    },
+    {
+      "id": "everclear-ultimate1-180pk",
+      "slug": "everclear-ultimate1-180-pack",
+      "name": "everclear ULTIMATE1 180-pack",
+      "description": "everclear ULTIMATE1 fra Menicon er en sfærisk dagslinse i silikonhydrogel. Sammenlign priser på 180 linser.",
+      "long_description": "everclear ULTIMATE1 leveres her som 6 × 30 linser. Dette er den sfæriske varianten. Den toriske utgaven har «for Astigmatism» i navnet. Ved daglig bruk dekker 180 linser 180 dager for ett øye. Sammenlign med seks pakninger à 30 linser med samme styrke.",
+      "brand_slug": "everclear",
+      "brand_label": "everclear",
+      "category_slug": "dagslinser",
+      "specs": [
+        [
+          "Produsent",
+          "Menicon"
+        ],
+        [
+          "Brukstid",
+          "Dagslinse"
+        ],
+        [
+          "Linsetype",
+          "Sfærisk"
+        ],
+        [
+          "Materialtype",
+          "Silikonhydrogel"
+        ],
+        [
+          "Pakningsstørrelse",
+          "180 linser"
+        ],
+        [
+          "Pakningsformat",
+          "6 × 30 linser"
+        ]
+      ],
+      "scrape_targets": []
+    },
+    {
+      "id": "everclear-ultimate1-astigmatism-90pk",
+      "slug": "everclear-ultimate1-astigmatism-90-pack",
+      "name": "everclear ULTIMATE1 for Astigmatism 90-pack",
+      "description": "everclear ULTIMATE1 for Astigmatism fra Menicon er en torisk dagslinse i silikonhydrogel. Sammenlign priser på 90 linser.",
+      "long_description": "everclear ULTIMATE1 for Astigmatism leveres her som 3 × 30 linser. Se etter «for Astigmatism» på esken, og kontroller både sylinder og akse i tillegg til styrken. Ved daglig bruk dekker 90 linser 90 dager for ett øye. Sammenlign med tre pakninger à 30 linser med samme styrke.",
+      "brand_slug": "everclear",
+      "brand_label": "everclear",
+      "category_slug": "toriske-linser",
+      "specs": [
+        [
+          "Produsent",
+          "Menicon"
+        ],
+        [
+          "Brukstid",
+          "Dagslinse"
+        ],
+        [
+          "Linsetype",
+          "Torisk"
+        ],
+        [
+          "Materialtype",
+          "Silikonhydrogel"
+        ],
+        [
+          "Pakningsstørrelse",
+          "90 linser"
+        ],
+        [
+          "Pakningsformat",
+          "3 × 30 linser"
+        ]
+      ],
+      "scrape_targets": []
+    },
+    {
+      "id": "everclear-ultimate30-6pk",
+      "slug": "everclear-ultimate30-6-pack",
+      "name": "everclear ULTIMATE30 6-pack",
+      "description": "everclear ULTIMATE30 fra Menicon er en sfærisk månedslinse i silikonhydrogel. Sammenlign priser på 6 linser.",
+      "long_description": "everclear ULTIMATE30 leveres her som 2 × 3 linser. Dette er den sfæriske varianten. Den toriske utgaven har «for Astigmatism» i navnet. Ved månedlig bytte dekker seks linser seks måneder for ett øye. Sammenlign prisen med to pakninger à tre linser.",
+      "brand_slug": "everclear",
+      "brand_label": "everclear",
+      "category_slug": "manedslinser",
+      "specs": [
+        [
+          "Produsent",
+          "Menicon"
+        ],
+        [
+          "Brukstid",
+          "Månedslinse"
+        ],
+        [
+          "Linsetype",
+          "Sfærisk"
+        ],
+        [
+          "Materialtype",
+          "Silikonhydrogel"
+        ],
+        [
+          "Pakningsstørrelse",
+          "6 linser"
+        ],
+        [
+          "Pakningsformat",
+          "2 × 3 linser"
+        ]
+      ],
+      "scrape_targets": []
+    },
+    {
+      "id": "everclear-ultimate30-astigmatism-6pk",
+      "slug": "everclear-ultimate30-astigmatism-6-pack",
+      "name": "everclear ULTIMATE30 for Astigmatism 6-pack",
+      "description": "everclear ULTIMATE30 for Astigmatism fra Menicon er en torisk månedslinse i silikonhydrogel. Sammenlign priser på 6 linser.",
+      "long_description": "everclear ULTIMATE30 for Astigmatism leveres her som 2 × 3 linser. Se etter «for Astigmatism» på esken, og kontroller både sylinder og akse i tillegg til styrken. Ved månedlig bytte dekker seks linser seks måneder for ett øye. Sammenlign prisen med to pakninger à tre linser.",
+      "brand_slug": "everclear",
+      "brand_label": "everclear",
+      "category_slug": "toriske-linser",
+      "specs": [
+        [
+          "Produsent",
+          "Menicon"
+        ],
+        [
+          "Brukstid",
+          "Månedslinse"
+        ],
+        [
+          "Linsetype",
+          "Torisk"
+        ],
+        [
+          "Materialtype",
+          "Silikonhydrogel"
+        ],
+        [
+          "Pakningsstørrelse",
+          "6 linser"
+        ],
+        [
+          "Pakningsformat",
+          "2 × 3 linser"
+        ]
+      ],
+      "scrape_targets": []
     }
   ]
 }
