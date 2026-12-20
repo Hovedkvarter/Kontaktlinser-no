@@ -28,9 +28,9 @@
   },
   "shopping4net:LAOA": {
     "fingerprint": "da0bb595a688b856",
-    "status": "Pakning avklart – utsolgt",
-    "family": "Air Optix Aqua",
-    "note": "Identitet og 6-pakning bekreftet i butikkens produkttabell (artikkelnummer LAOA). Fersk affiliate-feed 26.10 sier out_of_stock. Avventer tilgjengelig tilbud før opprettelse; ikke koblet til nyere modell eller annet produkt."
+    "status": "Koblet",
+    "family": "Air Optix Aqua 6-pack",
+    "note": "20.12.2026. LAOA gjelder Aqua uten HydraGlyde. Begrenset styrkeutvalg."
   },
   "shopping4net:LBXR": {
     "fingerprint": "9fe72d3c72dc5ab0",
@@ -100,9 +100,9 @@
   },
   "shopping4net:CL": {
     "fingerprint": "b0a015a4fd44100f",
-    "status": "Pakning avklart – utsolgt",
-    "family": "FreshLook ColorBlends",
-    "note": "Identitet og 2-pakning bekreftet i butikkens produkttabell (artikkelnummer CL). Fersk affiliate-feed 26.10 sier out_of_stock. Avventer tilgjengelig tilbud før opprettelse; ikke koblet til nyere modell eller annet produkt."
+    "status": "Koblet",
+    "family": "FreshLook ColorBlends 2-pack",
+    "note": "20.12.2026. CL gjelder ColorBlends, ikke ONE-DAY. Begrenset utvalg."
   },
   "lenson:7824": {
     "fingerprint": "22f586994963fa8e",
@@ -154,9 +154,9 @@
   },
   "shopping4net:LB1": {
     "fingerprint": "0ebf439e49cc77f4",
-    "status": "Pakning avklart – utsolgt",
-    "family": "Supra 55 UV Tint",
-    "note": "Identitet og 1-pakning bekreftet i butikkens produkttabell (artikkelnummer LB1). Fersk affiliate-feed 26.10 sier out_of_stock. Avventer tilgjengelig tilbud før opprettelse; ikke koblet til nyere modell eller annet produkt."
+    "status": "Koblet",
+    "family": "Supra 55 UV Tint 1-pack",
+    "note": "20.12.2026. LB1 er Starlens Supra 55 UV Tint, enkeltlinse, selv om adressen nevner Biomedics."
   },
   "brilleland:40000719": {
     "fingerprint": "ad63e8554761b990",
@@ -1444,14 +1444,14 @@
   },
   "lensway:10975": {
     "fingerprint": "2df8f9c64657ddff",
-    "status": "Avklar pakning/farge – ikke publisert",
-    "family": "SWATI Coloured Lenses 1-day",
-    "note": "Visuelt feedbilde viser 10 blistere og Aquamarine, men feedtekst og strukturerte felter oppgir ikke pakningsantall eller fargevariant. Ikke nok til endelig matching. Ingen kobling til måneds-/halvårslinser."
+    "status": "Koblet",
+    "family": "SWATI Coloured Lenses 1-day 10-pack",
+    "note": "20.12.2026. 10975 er dagslinser med 10 per eske. Farge velges hos butikk."
   },
   "lenson:10975": {
     "fingerprint": "955e32eb864ce58a",
-    "status": "Avklar pakning/farge – ikke publisert",
-    "family": "SWATI Coloured Lenses 1-day",
-    "note": "Visuelt feedbilde viser 10 blistere og Aquamarine, men feedtekst og strukturerte felter oppgir ikke pakningsantall eller fargevariant. Ikke nok til endelig matching. Ingen kobling til måneds-/halvårslinser."
+    "status": "Koblet",
+    "family": "SWATI Coloured Lenses 1-day 10-pack",
+    "note": "20.12.2026. 10975 er dagslinser med 10 per eske. Farge velges hos butikk."
   }
 }

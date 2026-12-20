@@ -20017,6 +20017,283 @@
       ]
     },
     {
+      "id": "air-optix-aqua-6pk",
+      "slug": "air-optix-aqua-6-pack",
+      "name": "Air Optix Aqua 6-pack",
+      "description": "Air Optix Aqua fra Alcon er en månedslinse med seks linser i esken.",
+      "long_description": "Se etter «Aqua» på esken. Air Optix plus HydraGlyde og Air Optix Night & Day Aqua er andre modeller med egne priser. Utvalget av styrker er begrenset. Sjekk at butikken har din styrke før du bestiller.",
+      "brand_slug": "air-optix",
+      "brand_label": "Air Optix",
+      "category_slug": "manedslinser",
+      "specs": [
+        [
+          "Pakningsstørrelse",
+          "6 linser"
+        ],
+        [
+          "Brukstid",
+          "Månedslinse"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Materiale",
+          "Lotrafilcon B"
+        ],
+        [
+          "Væskeinnhold",
+          "33 %"
+        ]
+      ],
+      "illustration_image": "/static/product-illustrations/air-optix-aqua-6pk.svg",
+      "illustration_source": "own_illustration",
+      "excluded_image_urls": [
+        "http://www.shopping4net.com/Common/PCCs/Products/Grpx/L4Net/Img-LAOA_1.jpg",
+        "https://www.shopping4net.com/Common/PCCs/Products/Grpx/L4Net/Img-LAOA_1.jpg"
+      ],
+      "offers": [
+        {
+          "retailer": "Shopping4net",
+          "brand": "air-optix",
+          "source": "affiliate_feed",
+          "network": "tradedoubler",
+          "price_nok": 429,
+          "shipping_nok": 39,
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LAOA)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FMaanedslinser%2FAir-Optix-Aqua-6p.htm%3FsClickID%3DTradeDoubler-1-3)",
+          "in_stock": true,
+          "checked_at": "2026-12-20T18:18:58.170804+00:00",
+          "is_stale": false,
+          "is_lowest": false,
+          "image_url": "http://www.shopping4net.com/Common/PCCs/Products/Grpx/L4Net/Img-LAOA_1.jpg",
+          "image_source": "affiliate_feed",
+          "product_id": "air-optix-aqua-6pk",
+          "shipping_policy": {
+            "free_over": 700,
+            "fee_nok": 39
+          }
+        }
+      ]
+    },
+    {
+      "id": "freshlook-colorblends-2pk",
+      "slug": "freshlook-colorblends-2-pack",
+      "name": "FreshLook ColorBlends 2-pack",
+      "description": "FreshLook ColorBlends fra Alcon er fargede månedslinser. Prisen gjelder to linser.",
+      "long_description": "ColorBlends er en annen modell enn FreshLook ONE-DAY. Utvalget av farger og styrker er begrenset. Velg farge og styrke i butikken for å se hvilke kombinasjoner som er tilgjengelige.",
+      "brand_slug": "freshlook",
+      "brand_label": "FreshLook",
+      "category_slug": "fargede-linser",
+      "specs": [
+        [
+          "Pakningsstørrelse",
+          "2 linser"
+        ],
+        [
+          "Brukstid",
+          "Månedslinse"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Linsetype",
+          "Farget"
+        ],
+        [
+          "Materiale",
+          "Phemfilcon A"
+        ],
+        [
+          "Væskeinnhold",
+          "55 %"
+        ]
+      ],
+      "manual_image": "/static/products/freshlook-colorblends-2pk-feed-20261220.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "http://www.shopping4net.com/Common/PCCs/Products/Grpx/L4Net/Img-CL_1.jpg",
+      "image_retrieved_url": "https://www.shopping4net.com/Common/PCCs/Products/Grpx/L4Net/Img-CL_1.jpg",
+      "image_reviewed_at": "2026-12-20",
+      "offers": [
+        {
+          "retailer": "Shopping4net",
+          "brand": "freshlook",
+          "source": "affiliate_feed",
+          "network": "tradedoubler",
+          "price_nok": 329,
+          "shipping_nok": 39,
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-CL)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FFargede-linser%2FFreshLook-ColorBlends.htm%3FsClickID%3DTradeDoubler-1-3)",
+          "in_stock": true,
+          "checked_at": "2026-12-20T18:18:57.318534+00:00",
+          "is_stale": false,
+          "is_lowest": false,
+          "image_url": "http://www.shopping4net.com/Common/PCCs/Products/Grpx/L4Net/Img-CL_1.jpg",
+          "image_source": "affiliate_feed",
+          "product_id": "freshlook-colorblends-2pk",
+          "shipping_policy": {
+            "free_over": 700,
+            "fee_nok": 39
+          }
+        }
+      ]
+    },
+    {
+      "id": "supra-55-uv-tint-1pk",
+      "slug": "supra-55-uv-tint-1-pack",
+      "name": "Supra 55 UV Tint 1-pack",
+      "description": "Supra 55 UV Tint fra Starlens er en farget månedslinse som selges enkeltvis.",
+      "long_description": "Prisen gjelder én linse. Trenger du én til hvert øye, må du regne med to pakker. Sjekk basiskurve, styrke og farge for hvert øye. Butikken opplyser at fargen kan variere noe mellom produksjonspartier.",
+      "brand_slug": "starlens",
+      "brand_label": "Starlens",
+      "category_slug": "fargede-linser",
+      "specs": [
+        [
+          "Pakningsstørrelse",
+          "1 linse"
+        ],
+        [
+          "Brukstid",
+          "Månedslinse"
+        ],
+        [
+          "Basiskurve",
+          "8,6 / 8,8 / 8,9 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Linsetype",
+          "Farget"
+        ],
+        [
+          "Materiale",
+          "Ocufilcon D"
+        ],
+        [
+          "Væskeinnhold",
+          "55 %"
+        ]
+      ],
+      "manual_image": "/static/products/supra-55-uv-tint-1pk-feed-20261220.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "http://www.shopping4net.com/Common/PCCs/Products/Grpx/L4Net/Img-LB1_1.jpg",
+      "image_retrieved_url": "https://www.shopping4net.com/Common/PCCs/Products/Grpx/L4Net/Img-LB1_1.jpg",
+      "image_reviewed_at": "2026-12-20",
+      "offers": [
+        {
+          "retailer": "Shopping4net",
+          "brand": "starlens",
+          "source": "affiliate_feed",
+          "network": "tradedoubler",
+          "price_nok": 299,
+          "shipping_nok": 39,
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LB1)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FFargede-linser%2FBiomedics-55-Evolution-Color-1p.htm%3FsClickID%3DTradeDoubler-1-3)",
+          "in_stock": true,
+          "checked_at": "2026-12-20T18:18:48.062781+00:00",
+          "is_stale": false,
+          "is_lowest": false,
+          "image_url": "http://www.shopping4net.com/Common/PCCs/Products/Grpx/L4Net/Img-LB1_1.jpg",
+          "image_source": "affiliate_feed",
+          "product_id": "supra-55-uv-tint-1pk",
+          "shipping_policy": {
+            "free_over": 700,
+            "fee_nok": 39
+          }
+        }
+      ]
+    },
+    {
+      "id": "swati-coloured-lenses-1day-10pk",
+      "slug": "swati-coloured-lenses-1-day-10-pack",
+      "name": "SWATI Coloured Lenses 1-day 10-pack",
+      "description": "SWATI Coloured Lenses 1-day er fargede dagslinser med ti linser per eske.",
+      "long_description": "Med én linse per øye holder ti linser til fem dagers bruk når begge øynene har samme styrke. Velg farge hos forhandleren. Bildet viser et fargeeksempel. Prisene her gjelder dagslinsene, og SWATIs måneds- og halvårslinser har egne produktsider.",
+      "brand_slug": "swati",
+      "brand_label": "SWATI",
+      "category_slug": "fargede-linser",
+      "specs": [
+        [
+          "Pakningsstørrelse",
+          "10 linser"
+        ],
+        [
+          "Brukstid",
+          "Dagslinse"
+        ],
+        [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Linsetype",
+          "Farget"
+        ]
+      ],
+      "manual_image": "/static/products/swati-coloured-lenses-1day-10pk-feed-20261220.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/202/img2/prod/6/1/0/3/1/7350100166728-01-front.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/202/img2/prod/6/1/0/3/1/7350100166728-01-front.jpg",
+      "image_reviewed_at": "2026-12-20",
+      "offers": [
+        {
+          "retailer": "Lensway",
+          "brand": "swati",
+          "source": "affiliate_feed",
+          "network": "tradedoubler",
+          "price_nok": 339,
+          "shipping_nok": 50,
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-10975)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fswati-cosmetics-coloured-lenses-1-day-lens-10975)",
+          "in_stock": true,
+          "checked_at": "2026-12-20T18:18:35.855828+00:00",
+          "is_stale": false,
+          "is_lowest": false,
+          "image_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/7/6/0/1/5/aquamarine-swati-lens-packaging.png",
+          "image_source": "affiliate_feed",
+          "product_id": "swati-coloured-lenses-1day-10pk",
+          "shipping_policy": {
+            "free_over": 1199,
+            "fee_nok": 50
+          }
+        },
+        {
+          "retailer": "Lenson",
+          "brand": "swati",
+          "source": "affiliate_feed",
+          "network": "tradedoubler",
+          "price_nok": 322,
+          "shipping_nok": 50,
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-10975)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fswati-coloured-lenses-1-day-lens-10975)",
+          "in_stock": true,
+          "checked_at": "2026-12-20T18:18:45.125838+00:00",
+          "is_stale": false,
+          "is_lowest": false,
+          "image_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/202/img2/prod/6/1/0/3/1/7350100166728-01-front.jpg",
+          "image_source": "affiliate_feed",
+          "product_id": "swati-coloured-lenses-1day-10pk",
+          "shipping_policy": {
+            "free_over": 1199,
+            "fee_nok": 50
+          }
+        }
+      ]
+    },
+    {
       "id": "renu-multipurpose-60ml",
       "slug": "renu-multi-purpose-60-ml",
       "name": "ReNu Multi-Purpose 60 ml",
