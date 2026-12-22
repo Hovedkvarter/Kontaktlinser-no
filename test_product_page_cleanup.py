@@ -51,4 +51,355 @@ class CleanupTests(unittest.TestCase):
         self.assertIn('https://www.visiondirect.ie/everclear-ultimate-1',h)
         self.assertLess(h.index('<section class="pack-comparison"'),h.index('<section class="annual-cost'))
 
+
+    def test_offer_shipping_unknown_free_paid_and_threshold(self):
+        def member(price, policy, fee):
+            row = dict(price_nok=price, shipping_policy=policy, shipping_nok=fee)
+            return json.loads('{"price": 1' + rt._schema_shipping(row) + '}')
+
+        for policy in (None, {}, {'free_over': 400}, {'fee_nok': None}):
+            self.assertNotIn('shippingDetails', member(100, policy, 0))
+        policy = {'free_over': 400, 'fee_nok': 49}
+        for price, fee in [(399, 49), (400, 0), (401, 0)]:
+            self.assertEqual(member(price, policy, fee)['shippingDetails']['shippingRate']['value'], fee)
+        self.assertNotIn('shippingDetails', member(399, policy, 0))
+        self.assertEqual(member(100, {'fee_nok': 0}, 0)['shippingDetails']['shippingRate']['value'], 0)
+        unknown = dict(price_nok=10, shipping_policy=None, in_stock=True)
+        known = dict(price_nok=20, shipping_policy=policy, in_stock=True)
+        self.assertEqual(rt._savings_eligible_offers([unknown, known], True), [known])
+
+    def test_unknown_shipping_is_omitted_from_rendered_offers(self):
+        from bs4 import BeautifulSoup
+        for pid in ['clearlii-daily-30pk', 'renu-multipurpose-360ml']:
+            product = copy.deepcopy(P[pid])
+            product['offers'] = [dict(next(o for q in P.values() for o in q['offers']),
+                retailer='Testbutikk', shipping_policy=None, shipping_nok=0,
+                in_stock=True, is_stale=False, checked_at=NOW.isoformat(),
+                product_id=pid, price_nok=115)]
+            if 'solution_category' in product:
+                html = rt.render_solution_product_page(product, NOW)
+            else:
+                html = rt.render_product_page(product,C['categories'],P,[],NOW)
+            self.assertIn('Frakt beregnes i kassen', html)
+            nodes = BeautifulSoup(html, 'html.parser').select('script[type="application/ld+json"]')
+            offers = [o for node in nodes for obj in json.loads(node.string).get('@graph', [])
+                      if obj.get('@type') == 'Product' for o in obj['offers']['offers']]
+            self.assertEqual([o['price'] for o in offers], [115])
+            self.assertNotIn('shippingDetails', offers[0])
+
+    def test_article_date_is_per_path_and_required(self):
+        from datetime import date
+        from unittest.mock import patch
+        import lens_news
+        paths = set(lens_news.PAGES) - {'/nyheter/'}
+        self.assertEqual(paths, set(lens_news.PUBLICATION_DATES))
+        for path in paths:
+            stamp = lens_news.PUBLICATION_DATES[path].isoformat()
+            html = lens_news.render(path)
+            self.assertIn(f'<time datetime="{stamp}">', html)
+            self.assertIn(f'"datePublished": "{stamp}"', html)
+        path = '/nyheter/myday-toric-multifocal/'
+        with patch.dict(lens_news.PUBLICATION_DATES, {path: date(2027, 1, 5)}):
+            html = lens_news.render(path)
+            self.assertIn('5. januar 2027', html)
+            self.assertIn('"datePublished": "2027-01-05"', html)
+            self.assertNotIn('datePublished', lens_news.render('/nyheter/'))
+
+    def test_dailies_total1_model_specific_facts(self):
+        meta = {p['id']: p for p in json.loads(Path('products_meta.json').read_text())['products']}
+        cases = [
+            ('', (30, 90, 180), '8,5', '14,1', '156', 'Sfærisk', 'dailies-total1/'),
+            ('astigmatism-', (30, 90), '8,6', '14,5', '127', 'Torisk', 'dailies-total1-astigmatism/'),
+            ('multifocal-', (30, 90), '8,5', '14,1', '156', 'Multifokal', 'dailies-total1-multifocal/'),
+        ]
+        for design, sizes, bc, dia, oxygen, lens_type, source_suffix in cases:
+            for size in sizes:
+                pid = f'dailies-total1-{design}{size}pk'
+                with self.subTest(product=pid):
+                    product = P[pid]
+                    specs = dict(product['specs'])
+                    self.assertEqual(product['specs'], meta[pid]['specs'])
+                    self.assertEqual(product['spec_sources'], meta[pid]['spec_sources'])
+                    self.assertEqual(specs['Basiskurve'], bc + ' mm')
+                    self.assertEqual(specs['Diameter'], dia + ' mm')
+                    self.assertEqual(specs['Dk/t'], oxygen + ' ved −3,00 D')
+                    self.assertEqual(specs['Linsetype'], lens_type)
+                    self.assertEqual('Addisjon' in specs, design == 'multifocal-')
+                    self.assertTrue(product['spec_sources'][1]['url'].endswith(source_suffix))
+                    html = rt.render_product_page(product, C['categories'], P, [], NOW)
+                    self.assertIn(specs['Dk/t'], html)
+                    for source in product['spec_sources']:
+                        self.assertIn(source['url'], html)
+
+    def test_acuvue_biofinity_model_specific_facts(self):
+        from bs4 import BeautifulSoup
+        meta = {p['id']: p for p in json.loads(Path('products_meta.json').read_text())['products']}
+        expected = {'acuvue-moist-30pk': ('8,5 / 9,0 mm',
+                               '14,2 mm',
+                               '25,5 ved −3,00 D',
+                               'https://www.jnjvisionpro.com/en-no/products/1-day-acuvue-moist/'),
+         'acuvue-moist-90pk': ('8,5 / 9,0 mm',
+                               '14,2 mm',
+                               '25,5 ved −3,00 D',
+                               'https://www.jnjvisionpro.com/en-no/products/1-day-acuvue-moist/'),
+         'acuvue-moist-astigmatism-30pk': ('8,5 mm',
+                                           '14,5 mm',
+                                           '23,8 ved −3,00 D',
+                                           'https://www.jnjvisionpro.com/en-no/products/1-day-acuvue-moist-astigmatism/'),
+         'acuvue-moist-astigmatism-90pk': ('8,5 mm',
+                                           '14,5 mm',
+                                           '23,8 ved −3,00 D',
+                                           'https://www.jnjvisionpro.com/en-no/products/1-day-acuvue-moist-astigmatism/'),
+         'acuvue-moist-multifocal-30pk': ('8,4 mm',
+                                          '14,3 mm',
+                                          '25,5 (produsentens referanseverdi)',
+                                          'https://www.jnjvisionpro.com/en-no/products/1-day-acuvue-moist-multifocal/'),
+         'acuvue-moist-multifocal-90pk': ('8,4 mm',
+                                          '14,3 mm',
+                                          '25,5 (produsentens referanseverdi)',
+                                          'https://www.jnjvisionpro.com/en-no/products/1-day-acuvue-moist-multifocal/'),
+         'acuvue-oasys-1day-astigmatism-30pk': ('8,5 mm',
+                                                '14,3 mm',
+                                                '129 ved −3,00 D',
+                                                'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-1-day-astigmatism/'),
+         'acuvue-oasys-1day-astigmatism-90pk': ('8,5 mm',
+                                                '14,3 mm',
+                                                '129 ved −3,00 D',
+                                                'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-1-day-astigmatism/'),
+         'acuvue-oasys-1day-hydraluxe-180pk': ('8,5 / 9,0 mm',
+                                               '14,3 mm',
+                                               '121 ved −3,00 D',
+                                               'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-1-day-hydraluxe/'),
+         'acuvue-oasys-1day-hydraluxe-30pk': ('8,5 / 9,0 mm',
+                                              '14,3 mm',
+                                              '121 ved −3,00 D',
+                                              'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-1-day-hydraluxe/'),
+         'acuvue-oasys-1day-hydraluxe-90pk': ('8,5 / 9,0 mm',
+                                              '14,3 mm',
+                                              '121 ved −3,00 D',
+                                              'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-1-day-hydraluxe/'),
+         'acuvue-oasys-6pk': ('8,4 / 8,8 mm',
+                              '14,0 mm',
+                              '147 ved −3,00 D',
+                              'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-2-week/'),
+         'acuvue-oasys-astigmatism-6pk': ('8,6 mm',
+                                          '14,5 mm',
+                                          '129 (produsentens referanseverdi)',
+                                          'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-2-week-astigmatism/'),
+         'acuvue-oasys-max-1day-30pk': ('8,5 / 9,0 mm',
+                                        '14,3 mm',
+                                        '121 ved −3,00 D',
+                                        'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-max-1-day/'),
+         'acuvue-oasys-max-1day-90pk': ('8,5 / 9,0 mm',
+                                        '14,3 mm',
+                                        '121 ved −3,00 D',
+                                        'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-max-1-day/'),
+         'acuvue-oasys-max-1day-astigmatism-30pk': ('8,5 mm',
+                                                    '14,3 mm',
+                                                    '129 ved −3,00 D',
+                                                    'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-max-1-day-for-astigmatism/'),
+         'acuvue-oasys-max-1day-multifocal-30pk': ('8,4 mm',
+                                                   '14,3 mm',
+                                                   '147 (produsentens referanseverdi)',
+                                                   'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-max-1-day-multifocal/'),
+         'acuvue-oasys-max-1day-multifocal-90pk': ('8,4 mm',
+                                                   '14,3 mm',
+                                                   '147 (produsentens referanseverdi)',
+                                                   'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-max-1-day-multifocal/'),
+         'acuvue-oasys-max-1day-multifocal-astigmatism-30pk': ('8,5 mm',
+                                                               '14,3 mm',
+                                                               '129 ved −3,00 D',
+                                                               'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-max-1-day-multifocal-for-astigmatism/'),
+         'acuvue-oasys-multifocal-6pk': ('8,4 mm',
+                                         '14,3 mm',
+                                         '147 (produsentens referanseverdi)',
+                                         'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-multifocal/'),
+         'acuvue-vita-6pk': ('8,4 / 8,8 mm',
+                             '14,0 mm',
+                             '147 ved −3,00 D',
+                             'https://www.jnjvisionpro.com/en-gb/products/acuvue-vita/'),
+         'biofinity-6pk': ('8,6 mm',
+                           '14,0 mm',
+                           '171 ved −3,00 D',
+                           'https://coopervision.no/practitioner/kontaktlinser/biofinity-kontaktlinser'),
+         'biofinity-energys-6pk': ('8,6 mm',
+                                   '14,0 mm',
+                                   '171 ved −3,00 D',
+                                   'https://coopervision.no/practitioner/kontaktlinser/biofinity-energys'),
+         'biofinity-multifocal-3pk': ('8,6 mm',
+                                      '14,0 mm',
+                                      '142 ved −3,00 D (N-linse, ADD +1,00 D)',
+                                      'https://coopervision.no/practitioner/kontaktlinser/biofinity-multifocal'),
+         'biofinity-multifocal-6pk': ('8,6 mm',
+                                      '14,0 mm',
+                                      '142 ved −3,00 D (N-linse, ADD +1,00 D)',
+                                      'https://coopervision.no/practitioner/kontaktlinser/biofinity-multifocal'),
+         'biofinity-multifocal-toric-3pk': ('8,7 mm',
+                                            '14,5 mm',
+                                            '116 ved −3,00 D',
+                                            'https://coopervision.no/practitioner/our-products/biofinity-familien/biofinity-toric-multifocal'),
+         'biofinity-toric-3pk': ('8,7 mm',
+                                 '14,5 mm',
+                                 '116 ved −3,00 D',
+                                 'https://coopervision.no/practitioner/kontaktlinser/biofinity-toric'),
+         'biofinity-toric-6pk': ('8,7 mm',
+                                 '14,5 mm',
+                                 '116 ved −3,00 D',
+                                 'https://coopervision.no/practitioner/kontaktlinser/biofinity-toric'),
+         'biofinity-xr-3pk': ('8,6 mm',
+                              '14,0 mm',
+                              '171 (referanseverdi; varierer med styrke)',
+                              'https://coopervision.no/practitioner/kontaktlinser/biofinity-kontaktlinser'),
+         'biofinity-xr-6pk': ('8,6 mm',
+                              '14,0 mm',
+                              '171 (referanseverdi; varierer med styrke)',
+                              'https://coopervision.no/practitioner/kontaktlinser/biofinity-kontaktlinser'),
+         'biofinity-xr-toric-3pk': ('8,7 mm',
+                                    '14,5 mm',
+                                    '116 (referanseverdi; varierer med styrke)',
+                                    'https://coopervision.no/practitioner/kontaktlinser/biofinity-toric'),
+         'biofinity-xr-toric-6pk': ('8,7 mm',
+                                    '14,5 mm',
+                                    '116 (referanseverdi; varierer med styrke)',
+                                    'https://coopervision.no/practitioner/kontaktlinser/biofinity-toric')}
+        for pid, (bc, dia, oxygen, url) in expected.items():
+            with self.subTest(product=pid):
+                product = P[pid]
+                specs = dict(product['specs'])
+                self.assertEqual(product['specs'], meta[pid]['specs'])
+                self.assertEqual(product['spec_sources'], meta[pid]['spec_sources'])
+                self.assertEqual((specs['Basiskurve'], specs['Diameter'], specs['Dk/t']), (bc, dia, oxygen))
+                self.assertEqual(product['spec_sources'][0]['url'], url)
+                page = BeautifulSoup(rt.render_product_page(product, C['categories'], P, [], NOW), 'html.parser')
+                self.assertIn(oxygen, page.get_text())
+                for source in product['spec_sources']:
+                    self.assertTrue(page.find('a', href=source['url']))
+                graph = [node for tag in page.select('script[type="application/ld+json"]')
+                         for node in json.loads(tag.string).get('@graph', [])]
+                schema_product = next((node for node in graph if node.get('@type') == 'Product'), None)
+                if schema_product is None:
+                    self.assertFalse(any(o.get('in_stock') and not o.get('is_stale') for o in product['offers']))
+                    continue  # No offer: existing template intentionally omits Product schema.
+                schema_specs = {prop['name']: prop['value'] for prop in schema_product['additionalProperty']}
+                self.assertEqual(schema_specs['Dk/t'], oxygen)
+                self.assertEqual(schema_specs['Basiskurve'], bc)
+
+    def test_myday_clariti_air_optix_model_specific_facts(self):
+        import re
+        from bs4 import BeautifulSoup
+        meta = {p['id']: p for p in json.loads(Path('products_meta.json').read_text())['products']}
+        expected = {
+            'myday': ('8,4', '14,2', '100', '54'),
+            'myday-toric': ('8,6', '14,5', '80', '54'),
+            'myday-multifocal': ('8,4', '14,2', '100', '54'),
+            'myday-misight-1day': ('8,4', '14,2', '100', '54'),
+            'misight-1day': ('8,7', '14,2', '28', '60'),
+            'clariti-1day': ('8,6', '14,1', '86', '56'),
+            'clariti-1day-toric': ('8,6', '14,3', '57', '56'),
+            'clariti-1day-multifocal': ('8,6', '14,1', '86', '56'),
+            'clariti-1day-multifocal-3add': ('8,6', '14,1', '86', '56'),
+            'air-optix-colors': ('8,6', '14,2', '138', '33'),
+            'air-optix-hydraglyde': ('8,6', '14,2', '138', '33'),
+            'air-optix-hydraglyde-multifocal': ('8,6', '14,2', '138', '33'),
+            'air-optix-hydraglyde-astigmatism': ('8,7', '14,5', '108', '33'),
+            'air-optix-night-day-aqua': ('8,4 / 8,6', '13,8', '175', '24'),
+            'air-optix-aqua': ('8,6', '14,2', '138', '33'),
+        }
+        count = 0
+        for pid, product in P.items():
+            model = re.sub(r'-[0-9]+pk$', '', pid)
+            if model not in expected:
+                continue
+            count += 1
+            with self.subTest(product=pid):
+                bc, dia, dk, water = expected[model]
+                specs = dict(product['specs'])
+                self.assertEqual(product['specs'], meta[pid]['specs'])
+                self.assertEqual(product['spec_sources'], meta[pid]['spec_sources'])
+                self.assertEqual(specs['Basiskurve'], bc + ' mm')
+                self.assertEqual(specs['Diameter'], dia + ' mm')
+                self.assertEqual(specs['Dk/t'], dk + ' ved −3,00 D')
+                self.assertEqual(specs['Vanninnhold'], water + ' %')
+                self.assertTrue(product['spec_sources'])
+                page = BeautifulSoup(rt.render_product_page(product, C['categories'], P, [], NOW), 'html.parser')
+                self.assertIn(specs['Dk/t'], page.get_text())
+                for source in product['spec_sources']:
+                    self.assertTrue(page.find('a', href=source['url']))
+                graph = [node for tag in page.select('script[type="application/ld+json"]')
+                         for node in json.loads(tag.string).get('@graph', [])]
+                schema = next((node for node in graph if node.get('@type') == 'Product'), None)
+                if schema is None:
+                    self.assertFalse(any(o.get('in_stock') and not o.get('is_stale') for o in product['offers']))
+                    continue
+                props = {prop['name']: prop['value'] for prop in schema['additionalProperty']}
+                for name in ('Dk/t', 'Basiskurve', 'Diameter', 'Vanninnhold'):
+                    self.assertEqual(props[name], specs[name])
+        self.assertEqual(count, 19)
+        self.assertEqual(dict(P['clariti-1day-multifocal-30pk']['specs'])['Addisjon'], 'Lav / høy')
+        self.assertEqual(dict(P['clariti-1day-multifocal-3add-30pk']['specs'])['Addisjon'], 'Lav / middels / høy')
+
+    def test_proclear_avaira_live_model_specific_facts(self):
+        import re
+        from bs4 import BeautifulSoup
+        meta = {p['id']: p for p in json.loads(Path('products_meta.json').read_text())['products']}
+        expected = {
+            'avaira-vitality': ('Fanfilcon A', '55', '8,4', '14,2', '112'),
+            'avaira-vitality-toric': ('Fanfilcon A', '55', '8,5', '14,5', '90'),
+            'live': ('Somofilcon A', '56', '8,6', '14,0', '86'),
+            'proclear-1day': ('Omafilcon A', '60', '8,7', '14,2', '28'),
+            'proclear-1day-multifocal': ('Omafilcon A', '60', '8,7', '14,2', '28'),
+            'proclear-sphere': ('Omafilcon B', '62', '8,2 / 8,6', '14,2', '36'),
+            'proclear-toric': ('Omafilcon B', '62', '8,4 / 8,8', '14,4', '16 / 19,4 / 23,7'),
+            'proclear-toric-xr': ('Omafilcon B', '62', '8,4 / 8,8', '14,4', '10,4 / 13,9'),
+            'proclear-multifocal': ('Omafilcon B', '62', '8,7', '14,4', '14'),
+            'proclear-multifocal-xr': ('Omafilcon B', '62', '8,7', '14,4', '14,0–16,7'),
+            'proclear-multifocal-toric': ('Omafilcon B', '62', '8,4 / 8,8', '14,4', '14,5–17,7'),
+        }
+        count = 0
+        for pid, product in P.items():
+            model = re.sub(r'-[0-9]+pk$', '', pid)
+            if model not in expected:
+                continue
+            count += 1
+            with self.subTest(product=pid):
+                material, water, bc, dia, dk = expected[model]
+                specs = dict(product['specs'])
+                self.assertEqual(product['specs'], meta[pid]['specs'])
+                self.assertEqual(product['spec_sources'], meta[pid]['spec_sources'])
+                self.assertTrue(specs['Materiale'].startswith(material + ' ('))
+                self.assertEqual(specs['Vanninnhold'], water + ' %')
+                self.assertEqual(specs['Basiskurve'], bc + ' mm')
+                self.assertEqual(specs['Diameter'], dia + ' mm')
+                self.assertTrue(specs['Dk/t'].startswith(dk + ' ved −3,00 D'))
+                self.assertTrue(product['spec_sources'])
+                page = BeautifulSoup(rt.render_product_page(product, C['categories'], P, [], NOW), 'html.parser')
+                self.assertIn(specs['Dk/t'], page.get_text())
+                for source in product['spec_sources']:
+                    self.assertTrue(page.find('a', href=source['url']))
+                graph = [node for tag in page.select('script[type="application/ld+json"]')
+                         for node in json.loads(tag.string).get('@graph', [])]
+                schema = next((node for node in graph if node.get('@type') == 'Product'), None)
+                if schema is None:
+                    self.assertFalse(any(o.get('in_stock') and not o.get('is_stale') for o in product['offers']))
+                    continue
+                props = {prop['name']: prop['value'] for prop in schema['additionalProperty']}
+                for name in ('Materiale', 'Dk/t', 'Basiskurve', 'Diameter', 'Vanninnhold'):
+                    self.assertEqual(props[name], specs[name])
+        self.assertEqual(count, 15)
+        self.assertNotIn('Sylinder', dict(P['proclear-multifocal-xr-3pk']['specs']))
+        self.assertIn('Sylinder', dict(P['proclear-multifocal-toric-3pk']['specs']))
+
+    def test_precision1_model_specific_facts(self):
+        for size in (30, 90):
+            for design, bc, dia, oxygen in [('', '8,3', '14,2', '100'), ('astigmatism-', '8,5', '14,5', '90')]:
+                product = P[f'precision1-{design}{size}pk']
+                specs = dict(product['specs'])
+                self.assertEqual(specs['Basiskurve'], bc + ' mm')
+                self.assertEqual(specs['Diameter'], dia + ' mm')
+                self.assertEqual(specs['Dk/t'], oxygen + ' ved −3,00 D')
+                html = rt.render_product_page(product,C['categories'],P,[],NOW)
+                self.assertIn(specs['Dk/t'], html)
+                for source in product['spec_sources']:
+                    self.assertIn(source['url'], html)
+
 if __name__=='__main__':unittest.main()

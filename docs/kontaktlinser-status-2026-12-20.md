@@ -27,3 +27,37 @@ Ny henting 20.12.2026 (50662110145) bekreftet fem aktive tilbud. Alle fire pakni
 - Lensway og Lenson viser 10 stk. for SWATI 10975, dagslinse med fargevalg. Ikke koblet til en bestemt farge, måneds- eller halvårslinsen.
 
 Kontroll 50662429138 bestod med 19 tester og forhåndsvisning ved 390, 1024 og 1440 px. Lokalt kontrollert pris, årskostnad, canonical, bilder og sitemap. Neste steg er å kontrollere Pages etter merge og følge med på begrenset vareutvalg og neste prisimport. Bytt gjerne Aqua-illustrasjonen når et entydig lisensiert bilde foreligger.
+
+## 22. desember – Gullstandard, fase 2, første endringsforslag
+
+Observert i fase 1: 47 sider oppga null i Offer når frakt var ukjent. Artikkelmalen hadde fast dato. Begge Precision1 for Astigmatism-pakninger hadde sfærisk BC.
+
+Implementert i gren: frakt utelates i JSON-LD når ukjent i alle tre malene. Beholder kjent null og kjent betalt frakt. Synlig artikkeldato og datePublished bruker samme dato per artikkel. Tre opprinnelige datoer beholdes. Fire Precision1-pakninger har modellspesifikke fakta, måleforutsetning for Dk/t og kilder. BC for torisk er 8,5 mm og sfærisk 8,3 mm. Dokumentasjon hos Alcon Norge og Alcon Professional USA er lenket i produktene. Ingen endring i feed, tilbud, affiliate eller publiseringsjobber.
+
+Lokalt kontrollert mot 22.12-katalogen: 47 ukjent, 174 kjent null, 574 betalt frakt i publiserbare Offer på ordinære produkt- og pleiesider. 22 tester bestod. Ikke publisert ved opprettelse av PR.
+
+Neste steg: kontroller GitHub-bygg, visuell forhåndsvisning og godkjenning før produksjon. Fortsett kildekontroll for flere modeller og datoavgrensning ved hull i prishistorikken. Synlige spørsmål og svar beholdes der nyttige. Ingen satsing på FAQPage eller særskilt AI-merking.
+
+
+## 22. desember – Dailies Total1, utvidet kildekontroll
+
+Syv eksisterende oppføringer (sfærisk 30/90/180, multifokal 30/90, torisk 30/90) har modellspesifikke verdier for materiale, vanninnhold, BC, diameter og Dk/t ved −3,00 D. Alcon Norge og Alcon Professional USA lenkes per modell. BC/diameter/Dk/t: sfærisk og multifokal 8,5/14,1/156; torisk 8,6/14,5/127. Norske styrke- og sylinderkombinasjoner er ikke verifisert; amerikansk sortiment overføres ikke. 180-pakningen er en eksisterende katalogoppføring, ikke en ny produsentbekreftet pakningsstørrelse. Ingen medisinsk anbefaling.
+
+Begge katalogfiler oppdatert; alle andre felt, tilbud, URL-er, priser og sporing bevart. 23 lokale regresjonstester bestått og 795 Offer kontrollert. Lokalt bygg generert; full validering har manglende lokale bildefiler, og Chromium-binær mangler. Full GitHub-validering og visuell sluttkontroll før publisering. Neste: øvrige modellserier og prisintelligens, uten å endre historiske prisrapporter eller dagsjobben.
+
+
+## 22. desember – Acuvue og Biofinity
+
+Forrige GitHub-bygg #840 bestod (Dailies Total1). 32 ytterligere linsepakninger (21 Acuvue og 11 Biofinity, 20 modeller) er kildekontrollert i eksisterende produktdata og live-katalog. Biofinity XR 3- og 6-pakning hadde feilaktige toriske mål 8,7/14,5 mm; korrigert til 8,6/14,0 mm fra CooperVision Norge. Dk/t i XR oppgis som produsentens referanseverdi, ikke som måling på den faktiske styrken. Biofinity multifocal 142 med N-linse/ADD +1,00 ved −3 D. Acuvue Oasys multifocal 14-dagers modell har styrkeområde −9 til +6 D, ikke −10 til +6. For Acuvue Moist oppgir norsk produsentside 41 % vann, mens pakningsvedlegget og andre produsentmarkeder oppgir 58 %; beholdt 58 % med dokumentert avvik og lenke. Vita UV-klasse spriker mellom UK/Canada; vis kun at filter finnes. Vita bygger på UK/Canada-kilder (norsk fagproduktside kunne ikke verifiseres). Utelat uavklarte modellområder/parameterkombinasjoner og lenk til full produsenttabell. Ingen påstand om norsk lagerført reseptkombinasjon, utskiftbarhet eller medisinsk egnethet. Ingen endring i URL-er, tilbud, prisdata, affiliate, lagerstatus eller dagsjobb.
+
+24 lokale regresjonstester bestått. 32 produktsider kontrollert for canonical, lenker utenfor spesifikasjoner og uendret JSON-LD bortsett fra egenskaper. 795 Offer kontrollert. Lokal bygging bestod; full visuell kontroll og full validering med alle bilder gjenstår i et komplett arbeidsmiljø. Fullt sett etter fase 2: 43 av 176 linseoppføringer med denne gjennomgangens modellkilder. Neste: MyDay/Clariti og øvrige serier; deretter prisintelligens og felles markedstester. Ingen merge eller publisering.
+
+
+## 22. desember – MyDay, Clariti, MiSight og Air Optix
+
+GitHub-bygg #841 for forrige leveranse bestod. 19 nye pakningssider (15 modellidentiteter) dokumentert: 4 MyDay, 5 Clariti, 3 MiSight inkl. MyDay MiSight, 6 Air Optix samt Clariti 3-add. Totalt 62 av 176 linseoppføringer i denne gjennomgangen. MyDay toric: norsk nettside avviker fra norsk teknisk PDF og britisk modellside; BC 8,6 mm, Dk/t 80 ved −3 D benyttes og avviket oppgis synlig ved kildene. Clariti multifocal original og 3-add har ulik addisjon og styrkeområde. Original MiSight og MyDay MiSight har ulike materialer og Dk/t. Air Optix Colors: Alcon UK oppgir lotrafilcon B (33 %); bruker den tekniske UK-kilden, ikke avvikende amerikansk materialbetegnelse. HydraGlyde multifocal og torisk Dk/t fra Alcon Canada og produsentens australske produktguide, ikke generell familiedata. Aqua eldre modell dokumentert separat fra HydraGlyde med arkivert pakningsvedlegg og parameteroversikt. Brukstid for Night & Day angis som månedslinse, uten generelt løfte om kontinuerlig bruk. Styrkeområder beskriver modell, ikke norsk lagerført kombinasjon. 25 lokale regresjonstester bestod. Ingen endringer i øvrige produktfelt, pris, URL, sporing, tilbud eller dagsjobb. Visuell sluttkontroll før publisering gjenstår; neste gruppe: Proclear, Avaira, Live, Dailies AquaComfort Plus og Total30. Ingen merge eller publisering.
+
+
+## 22. desember – Proclear, Avaira Vitality og Live
+
+GitHub-bygg 51102320285 for MyDay/Clariti/MiSight/Air Optix er grønt inkl. full validering. Repositorytilgang bekreftet: admin/push, PR mergeable, automatisk Pages-publisering på push til main; PR-bygg kan ikke endre produksjon. 15 ytterligere linseoppføringer (11 modeller: 11 Proclear-pakninger, 2 Avaira Vitality, 2 Live), totalt 77/176. Avaira Vitality korrigert fra enfilcon A/46 % til fanfilcon A/55 % og modellspesifikke BC/Dk/t. Proclear månedslinser: omafilcon B/62 %, ikke omafilcon A/60 % (som beholdes for dagslinser). Ny teknisk tabell rev. 01/2026 benyttes, også Dk/t med produksjons-/designavhengige målinger. Avvik mot norske generelle produktsider synlig dokumentert. XR multifocal: nyere teknisk tabell er internt inkonsistent (torisk design uten sylinder og avvikende BC); 8,7 mm og multifokal design fra norsk modellside og 2024-tabell, nyere Dk/t med referansebetingelser. Styrkeområder er modellområder og ikke lagerførte kombinasjoner. Alle 26 lokale regresjonstester består. Data i begge kataloger synkronisert uten endringer i andre felter. Full visuell sluttkontroll og godkjenning før merge; neste Dailies AquaComfort Plus/Total30. Ingen publisering.

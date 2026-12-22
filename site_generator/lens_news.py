@@ -1,4 +1,5 @@
 """Dated editorial snapshots. Never rewrite old prices during daily builds."""
+from datetime import date
 from pathlib import Path
 import json
 from html import escape
@@ -10,6 +11,14 @@ PAGES = {
     '/nyheter/myday-toric-multifocal/': ('MyDay Toric Multifocal er presentert i USA', 'CooperVision presenterer en ny dagslinse for astigmatisme og alderssyn. Hva vet vi om tilgjengeligheten i Norge?'),
     '/guide/dailies-total1-vs-precision1/': ('Dailies Total1 eller Precision1 – hva er forskjellen?', 'Sammenlign mål, materialer og pris per linse for 30 og 90 dagslinser fra Alcon.'),
 }
+
+
+PUBLICATION_DATES = {
+    '/nyheter/kontaktlinseindeksen-desember-2026/': date(2026, 12, 20),
+    '/nyheter/myday-toric-multifocal/': date(2026, 12, 20),
+    '/guide/dailies-total1-vs-precision1/': date(2026, 12, 20),
+}
+MONTHS = "januar februar mars april mai juni juli august september oktober november desember".split()
 
 
 def fragment(name):
@@ -29,8 +38,14 @@ def render(path):
     crumbs = 'Nyheter' if index else '<a href="/nyheter/">Nyheter</a> › ' + escape(title)
     schema = {'@context': 'https://schema.org', '@type': 'CollectionPage' if index else 'Article',
               'name': title, 'url': url, 'inLanguage': 'nb-NO', 'description': description}
+    body = fragment(name)
     if not index:
-        schema.update(headline=title, datePublished='2026-12-20',
+        # The visible date and Article metadata share the same source.
+        published = PUBLICATION_DATES[path]
+        stamp = published.isoformat()
+        label = f"{published.day}. {MONTHS[published.month - 1]} {published.year}"
+        body = f'<small><time datetime="{stamp}">{label}</time> · </small>' + body
+        schema.update(headline=title, datePublished=stamp,
                       author={'@type': 'Organization', 'name': 'Kontaktlinser.no', 'url': site.BASE_URL + '/'})
     full_title = title + ' | Kontaktlinser.no'
     return f'''<!doctype html>
@@ -46,7 +61,7 @@ def render(path):
 </head><body>{site.TOPBAR_HTML}
 <main class="wrap {'wrap-wide' if index else ''}">
 <p class="breadcrumb"><a href="/">Hjem</a> › {crumbs}</p>
-<div class="lens-news {'news-list' if index else 'news-story'}">{fragment(name)}</div>
+<div class="lens-news {'news-list' if index else 'news-story'}">{body}</div>
 </main>{site.render_footer()}{site.CONSENT_BANNER_HTML}{site.CONSENT_SCRIPT}</body></html>'''
 
 

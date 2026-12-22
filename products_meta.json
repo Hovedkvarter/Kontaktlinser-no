@@ -308,8 +308,12 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "Johnson & Johnson"
+        ],
+        [
           "Materiale",
-          "Senofilcon A (silikonhydrogel)"
+          "Senofilcon A med HYDRACLEAR PLUS"
         ],
         [
           "Vanninnhold",
@@ -324,8 +328,12 @@
           "14,0 mm"
         ],
         [
-          "Styrkeområde",
-          "-12,00 til +8,00"
+          "Dk/t",
+          "147 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
         ],
         [
           "Brukstid",
@@ -336,9 +344,15 @@
           "Sfærisk"
         ],
         [
-          "UV-filter",
-          "Ja"
+          "Styrkeområde (modell)",
+          "−12,00 til +8,00 D"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Johnson & Johnson Vision – Norge, modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-2-week/"
+        }
       ],
       "scrape_targets": [
         {
@@ -384,8 +398,12 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "Johnson & Johnson"
+        ],
+        [
           "Materiale",
-          "Senofilcon C (silikonhydrogel)"
+          "Senofilcon C med HydraMax"
         ],
         [
           "Vanninnhold",
@@ -400,8 +418,12 @@
           "14,0 mm"
         ],
         [
-          "Styrkeområde",
-          "-12,00 til +8,00"
+          "Dk/t",
+          "147 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Ja"
         ],
         [
           "Brukstid",
@@ -410,7 +432,21 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (UK)",
+          "−12,00 til +8,00 D"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Johnson & Johnson Vision – Storbritannia, tekniske modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-gb/products/acuvue-vita/"
+        },
+        {
+          "label": "Johnson & Johnson Vision – Canada, tekniske modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-ca/products/acuvue-vita/"
+        }
       ],
       "scrape_targets": [
         {
@@ -439,6 +475,10 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Comfilcon A (silikonhydrogel)"
         ],
@@ -455,8 +495,12 @@
           "14,0 mm"
         ],
         [
-          "Styrkeområde",
-          "-12,00 til +8,00"
+          "Dk/t",
+          "171 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -465,7 +509,21 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +8,00 D"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – tekniske modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/biofinity-kontaktlinser"
+        },
+        {
+          "label": "CooperVision Norge – produktspesifikasjoner (PDF) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/2024-02/coopervision-product-specifications-norway_12.pdf#page=4"
+        }
       ],
       "scrape_targets": [
         {
@@ -515,6 +573,10 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Johnson & Johnson"
+        ],
+        [
           "Materiale",
           "Etafilcon A med LACREON-teknologi"
         ],
@@ -531,8 +593,12 @@
           "14,2 mm"
         ],
         [
-          "Styrkeområde",
-          "-12,00 til +6,00"
+          "Dk/t",
+          "25,5 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
         ],
         [
           "Brukstid",
@@ -541,7 +607,25 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +6,00 D"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Johnson & Johnson Vision – Norge, modellspesifikasjoner (vanninnhold avviker fra pakningsvedlegget) (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-no/products/1-day-acuvue-moist/"
+        },
+        {
+          "label": "Johnson & Johnson – pakningsvedlegg for MOIST-familien (58 % vann) (kontrollert 22.12.2026)",
+          "url": "https://assets.contentstack.io/v3/assets/bltc6e7ece114c6734f/blt6445715ee41080cc/Marque%201-DAY%20ACUVUE%20MOIST%20notice%20d%E2%80%99accompagnement.pdf#page=3"
+        },
+        {
+          "label": "Johnson & Johnson Vision – Canada (58 % vann) (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-ca/products/1-day-acuvue-moist/"
+        }
       ],
       "scrape_targets": [
         {
@@ -583,8 +667,12 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Johnson & Johnson"
+        ],
+        [
           "Materiale",
-          "Senofilcon A med TearStable-teknologi"
+          "Senofilcon A med TearStable"
         ],
         [
           "Vanninnhold",
@@ -599,8 +687,12 @@
           "14,3 mm"
         ],
         [
-          "Styrkeområde",
-          "-12,00 til +8,00"
+          "Dk/t",
+          "121 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
         ],
         [
           "Brukstid",
@@ -611,9 +703,15 @@
           "Sfærisk"
         ],
         [
-          "UV-filter",
-          "Ja"
+          "Styrkeområde (modell)",
+          "−12,00 til +8,00 D"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Johnson & Johnson Vision – Norge, modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-max-1-day/"
+        }
       ],
       "scrape_targets": [
         {
@@ -659,8 +757,12 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Johnson & Johnson"
+        ],
+        [
           "Materiale",
-          "Senofilcon A med HydraLuxe-teknologi"
+          "Senofilcon A med HydraLuxe"
         ],
         [
           "Vanninnhold",
@@ -675,8 +777,12 @@
           "14,3 mm"
         ],
         [
-          "Styrkeområde",
-          "-12,00 til +8,00"
+          "Dk/t",
+          "121 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
         ],
         [
           "Brukstid",
@@ -687,9 +793,15 @@
           "Sfærisk"
         ],
         [
-          "UV-filter",
-          "Ja"
+          "Styrkeområde (modell)",
+          "−12,00 til +8,00 D"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Johnson & Johnson Vision – Norge, modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-1-day-hydraluxe/"
+        }
       ],
       "scrape_targets": [
         {
@@ -735,8 +847,12 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Johnson & Johnson"
+        ],
+        [
           "Materiale",
-          "Senofilcon A (silikonhydrogel)"
+          "Senofilcon A med HYDRACLEAR PLUS"
         ],
         [
           "Vanninnhold",
@@ -751,16 +867,12 @@
           "14,5 mm"
         ],
         [
-          "Styrkeområde",
-          "-9,00 til +6,00"
+          "Dk/t",
+          "129 (produsentens referanseverdi)"
         ],
         [
-          "Sylinder",
-          "-0,75 til -2,75"
-        ],
-        [
-          "Akse",
-          "10–180°"
+          "UV-filter",
+          "Klasse 1"
         ],
         [
           "Brukstid",
@@ -769,7 +881,25 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−9,00 til +6,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 til −2,75 D (trinn på 0,50 D)"
+        ],
+        [
+          "Akse",
+          "10–180° (trinn på 10°)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Johnson & Johnson Vision – Norge, modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-2-week-astigmatism/"
+        }
       ],
       "scrape_targets": [
         {
@@ -815,6 +945,10 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Johnson & Johnson"
+        ],
+        [
           "Materiale",
           "Etafilcon A med LACREON-teknologi"
         ],
@@ -831,16 +965,12 @@
           "14,5 mm"
         ],
         [
-          "Styrkeområde",
-          "-9,00 til +4,00"
+          "Dk/t",
+          "23,8 ved −3,00 D"
         ],
         [
-          "Sylinder",
-          "-0,75 til -2,25"
-        ],
-        [
-          "Akse",
-          "10–180°"
+          "UV-filter",
+          "Klasse 2"
         ],
         [
           "Brukstid",
@@ -849,7 +979,29 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−9,00 til +4,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 til −2,25 D (kombinasjoner varierer)"
+        ],
+        [
+          "Akse",
+          "Avhenger av styrke og sylinder; se produsentens tabell"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Johnson & Johnson Vision – Norge, parameterkombinasjoner (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-no/products/1-day-acuvue-moist-astigmatism/"
+        },
+        {
+          "label": "Johnson & Johnson Vision – USA, Dk/t ved −3,00 D (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-us/products/1-day-acuvue-moist-astigmatism/"
+        }
       ],
       "scrape_targets": [
         {
@@ -891,6 +1043,10 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Comfilcon A (silikonhydrogel)"
         ],
@@ -907,16 +1063,12 @@
           "14,5 mm"
         ],
         [
-          "Styrkeområde",
-          "-10,00 til +8,00"
+          "Dk/t",
+          "116 ved −3,00 D"
         ],
         [
-          "Sylinder",
-          "-0,75 til -2,25"
-        ],
-        [
-          "Akse",
-          "10–180°"
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -925,7 +1077,29 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +8,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 / −2,25 D"
+        ],
+        [
+          "Akse",
+          "10–180° (trinn på 10°)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – tekniske modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/biofinity-toric"
+        },
+        {
+          "label": "CooperVision Norge – produktspesifikasjoner (PDF) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/2024-02/coopervision-product-specifications-norway_12.pdf#page=4"
+        }
       ],
       "scrape_targets": [
         {
@@ -971,6 +1145,10 @@
       "category_slug": "fargede-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Lotrafilcon B (silikonhydrogel)"
         ],
@@ -987,6 +1165,10 @@
           "14,2 mm"
         ],
         [
+          "Dk/t",
+          "138 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Månedslinse"
         ],
@@ -994,6 +1176,12 @@
           "Linsetype",
           "Farget, med og uten styrke"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Storbritannia – teknisk modellspesifikasjon (Lotrafilcon B) (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/uk/professional/contact-lenses/monthly/air-optix-colors/"
+        }
       ],
       "scrape_targets": [
         {
@@ -1149,8 +1337,12 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Johnson & Johnson"
+        ],
+        [
           "Materiale",
-          "Senofilcon A (silikonhydrogel)"
+          "Senofilcon A med HYDRACLEAR PLUS"
         ],
         [
           "Vanninnhold",
@@ -1165,12 +1357,12 @@
           "14,3 mm"
         ],
         [
-          "Styrkeområde",
-          "-10,00 til +6,00"
+          "Dk/t",
+          "147 (produsentens referanseverdi)"
         ],
         [
-          "Addisjon",
-          "Lav / middels / høy"
+          "UV-filter",
+          "Klasse 1"
         ],
         [
           "Brukstid",
@@ -1179,7 +1371,21 @@
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−9,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "Lav / middels / høy (se produsentens tabell)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Johnson & Johnson Vision – Norge, modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-multifocal/"
+        }
       ],
       "scrape_targets": [
         {
@@ -1213,6 +1419,10 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Comfilcon A (silikonhydrogel)"
         ],
@@ -1229,12 +1439,12 @@
           "14,0 mm"
         ],
         [
-          "Styrkeområde",
-          "-10,00 til +6,00"
+          "Dk/t",
+          "142 ved −3,00 D (N-linse, ADD +1,00 D)"
         ],
         [
-          "Addisjon",
-          "+1,00 til +2,50"
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -1243,7 +1453,29 @@
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +6,00 D (se produsentens tabell)"
+        ],
+        [
+          "Addisjon",
+          "+1,00 / +1,50 / +2,00 / +2,50 D"
+        ],
+        [
+          "Optisk design",
+          "D eller N"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – tekniske modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/biofinity-multifocal"
+        },
+        {
+          "label": "CooperVision Norge – produktspesifikasjoner (PDF) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/2024-02/coopervision-product-specifications-norway_12.pdf#page=5"
+        }
       ],
       "scrape_targets": [
         {
@@ -1281,6 +1513,10 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Comfilcon A (silikonhydrogel)"
         ],
@@ -1297,13 +1533,35 @@
           "14,0 mm"
         ],
         [
+          "Dk/t",
+          "171 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
+        ],
+        [
           "Brukstid",
           "Månedslinse"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +8,00 D"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – tekniske modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/biofinity-energys"
+        },
+        {
+          "label": "CooperVision Norge – produktspesifikasjoner (PDF) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/2024-02/coopervision-product-specifications-norway_12.pdf#page=4"
+        }
       ],
       "scrape_targets": [
         {
@@ -1349,6 +1607,10 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Comfilcon A (silikonhydrogel)"
         ],
@@ -1358,11 +1620,19 @@
         ],
         [
           "Basiskurve",
-          "8,7 mm"
+          "8,6 mm"
         ],
         [
           "Diameter",
-          "14,5 mm"
+          "14,0 mm"
+        ],
+        [
+          "Dk/t",
+          "171 (referanseverdi; varierer med styrke)"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -1372,6 +1642,16 @@
           "Linsetype",
           "Sfærisk"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – tekniske modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/biofinity-kontaktlinser"
+        },
+        {
+          "label": "CooperVision Norge – produktspesifikasjoner (PDF) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/2024-02/coopervision-product-specifications-norway_12.pdf#page=4"
+        }
       ],
       "scrape_targets": [
         {
@@ -1396,20 +1676,32 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
-          "Enfilcon A (silikonhydrogel)"
+          "Fanfilcon A (silikonhydrogel)"
         ],
         [
           "Vanninnhold",
-          "46 %"
+          "55 %"
         ],
         [
           "Basiskurve",
-          "8,4 / 8,5 mm"
+          "8,4 mm"
         ],
         [
           "Diameter",
           "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "112 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
         ],
         [
           "Brukstid",
@@ -1418,7 +1710,21 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +8,00 D"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=6"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/avaira-linser"
+        }
       ],
       "scrape_targets": [
         {
@@ -1468,12 +1774,32 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
-          "Enfilcon A (silikonhydrogel)"
+          "Fanfilcon A (silikonhydrogel)"
         ],
         [
           "Vanninnhold",
-          "46 %"
+          "55 %"
+        ],
+        [
+          "Basiskurve",
+          "8,5 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "90 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
         ],
         [
           "Brukstid",
@@ -1482,7 +1808,29 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +8,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 / −2,25 D"
+        ],
+        [
+          "Akse",
+          "10–180° (trinn på 10°)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=7"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/avaira-toric"
+        }
       ],
       "scrape_targets": [
         {
@@ -1528,6 +1876,10 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Stenfilcon A (silikonhydrogel)"
         ],
@@ -1544,13 +1896,35 @@
           "14,2 mm"
         ],
         [
+          "Dk/t",
+          "100 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +8,00 D"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – produktspesifikasjoner (PDF) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=1"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/myday"
+        }
       ],
       "scrape_targets": [
         {
@@ -1600,6 +1974,10 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Stenfilcon A (silikonhydrogel)"
         ],
@@ -1608,13 +1986,47 @@
           "54 %"
         ],
         [
+          "Basiskurve",
+          "8,4 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "100 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +8,00 D"
+        ],
+        [
+          "Addisjon",
+          "Lav / middels / høy"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – produktspesifikasjoner (PDF) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=1"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/our-products/myday-familien/myday-multifocal"
+        }
       ],
       "scrape_targets": [
         {
@@ -1647,6 +2059,10 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Stenfilcon A (silikonhydrogel)"
         ],
@@ -1655,13 +2071,55 @@
           "54 %"
         ],
         [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "80 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +8,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 / −2,25 D"
+        ],
+        [
+          "Akse",
+          "10–180° (trinn på 10°)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – produktspesifikasjoner (PDF) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=1"
+        },
+        {
+          "label": "CooperVision Norge – nettsiden avviker fra teknisk PDF (8,6 mm og Dk/t 80 brukes) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/myday-toric"
+        },
+        {
+          "label": "CooperVision Storbritannia – bekrefter 8,6 mm og Dk/t 80 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.co.uk/practitioner/contact-lenses/myday-toric"
+        }
       ],
       "scrape_targets": [
         {
@@ -1702,20 +2160,32 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
-          "Omafilcon A (hydrogel, PC Technology)"
+          "Omafilcon B (hydrogel, PC Technology)"
         ],
         [
           "Vanninnhold",
-          "60 %"
+          "62 %"
         ],
         [
           "Basiskurve",
-          "8,7 mm"
+          "8,2 / 8,6 mm"
         ],
         [
           "Diameter",
           "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "36 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -1724,7 +2194,21 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−20,00 til +20,00 D (avhenger av basiskurve; ikke 0,00 D)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=7"
+        },
+        {
+          "label": "CooperVision Norge – modellside oppgir 42 Dk/t; teknisk PDF 36 brukes (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/proclear"
+        }
       ],
       "scrape_targets": [
         {
@@ -1758,12 +2242,32 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
-          "Omafilcon A (hydrogel, PC Technology)"
+          "Omafilcon B (hydrogel, PC Technology)"
         ],
         [
           "Vanninnhold",
-          "60 %"
+          "62 %"
+        ],
+        [
+          "Basiskurve",
+          "8,4 / 8,8 mm"
+        ],
+        [
+          "Diameter",
+          "14,4 mm"
+        ],
+        [
+          "Dk/t",
+          "16 / 19,4 / 23,7 ved −3,00 D (avhenger av produksjon og basiskurve)"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -1772,7 +2276,29 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−8,00 til +6,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 / −2,25 D"
+        ],
+        [
+          "Akse",
+          "10–180° (trinn på 10°)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=7"
+        },
+        {
+          "label": "CooperVision Norge – generell modellside avviker; teknisk PDF viser modellvariantene (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/proclear-toric"
+        }
       ],
       "scrape_targets": [
         {
@@ -1810,6 +2336,10 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Somofilcon A (silikonhydrogel)"
         ],
@@ -1826,13 +2356,31 @@
           "14,1 mm"
         ],
         [
+          "Dk/t",
+          "86 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +8,00 D (ikke 0,00 D)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – produktspesifikasjoner (PDF) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=2"
+        }
       ],
       "scrape_targets": [
         {
@@ -1878,6 +2426,10 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Somofilcon A (silikonhydrogel)"
         ],
@@ -1886,13 +2438,47 @@
           "56 %"
         ],
         [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,3 mm"
+        ],
+        [
+          "Dk/t",
+          "57 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−9,00 til +4,00 D"
+        ],
+        [
+          "Sylinder og akse",
+          "Se produsentens tabell; kombinasjoner varierer"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – produktspesifikasjoner (PDF) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=2"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/clariti-1-day-toric"
+        }
       ],
       "scrape_targets": [
         {
@@ -1929,6 +2515,10 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Lotrafilcon B (silikonhydrogel)"
         ],
@@ -1945,13 +2535,27 @@
           "14,2 mm"
         ],
         [
+          "Dk/t",
+          "138 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Månedslinse"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +8,00 D"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon USA – teknisk modellspesifikasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/professional/contact-lenses/monthly/air-optix-plus-hydraglyde/"
+        }
       ],
       "scrape_targets": [
         {
@@ -1997,6 +2601,10 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Lotrafilcon B (silikonhydrogel)"
         ],
@@ -2005,13 +2613,43 @@
           "33 %"
         ],
         [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "138 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Månedslinse"
         ],
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "Lav / middels / høy"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Canada – modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/ca/professional/contact-lenses/monthly/air-optix-plus-hydraglyde-multifocal/"
+        },
+        {
+          "label": "Alcon – produktguide 2021 (PDF), Australia (kontrollert 22.12.2026)",
+          "url": "https://www.optometry.org.au/wp-content/uploads/States/WA/ECOWA/Alcon-Product-Guide-2021.pdf#page=16"
+        }
       ],
       "scrape_targets": [
         {
@@ -2057,6 +2695,10 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Lotrafilcon B (silikonhydrogel)"
         ],
@@ -2073,12 +2715,8 @@
           "14,5 mm"
         ],
         [
-          "Sylinder",
-          "-0,75 til -2,25"
-        ],
-        [
-          "Akse",
-          "10–180°"
+          "Dk/t",
+          "108 ved −3,00 D"
         ],
         [
           "Brukstid",
@@ -2087,7 +2725,29 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +6,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 / −2,25 D"
+        ],
+        [
+          "Akse",
+          "10–180° (trinn på 10°)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Canada – modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/ca/professional/contact-lenses/monthly/air-optix-plus-hydraglyde-for-astigmatism/"
+        },
+        {
+          "label": "Alcon – produktguide 2021 (PDF), Australia (kontrollert 22.12.2026)",
+          "url": "https://www.optometry.org.au/wp-content/uploads/States/WA/ECOWA/Alcon-Product-Guide-2021.pdf#page=16"
+        }
       ],
       "scrape_targets": [
         {
@@ -2129,6 +2789,10 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Delefilcon A med vanngradient"
         ],
@@ -2145,6 +2809,10 @@
           "14,1 mm"
         ],
         [
+          "Dk/t",
+          "156 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
@@ -2152,6 +2820,16 @@
           "Linsetype",
           "Sfærisk"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – DAILIES TOTAL1",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/dailies-total1/"
+        },
+        {
+          "label": "Alcon USA – tekniske modellspesifikasjoner, kontrollert 22.12.2026",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-total1/"
+        }
       ],
       "scrape_targets": [
         {
@@ -2201,6 +2879,10 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Delefilcon A med vanngradient"
         ],
@@ -2209,8 +2891,16 @@
           "33 % i kjernen, opp mot 100 % på overflaten"
         ],
         [
-          "Addisjon",
-          "Lav / middels / høy"
+          "Basiskurve",
+          "8,5 mm"
+        ],
+        [
+          "Diameter",
+          "14,1 mm"
+        ],
+        [
+          "Dk/t",
+          "156 ved −3,00 D"
         ],
         [
           "Brukstid",
@@ -2219,7 +2909,21 @@
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Addisjon",
+          "Lav / middels / høy"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – DAILIES TOTAL1 Multifocal",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/dailies-total1-multifocal/"
+        },
+        {
+          "label": "Alcon USA – tekniske modellspesifikasjoner, kontrollert 22.12.2026",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-total1-multifocal/"
+        }
       ],
       "scrape_targets": [
         {
@@ -2269,12 +2973,28 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Delefilcon A med vanngradient"
         ],
         [
           "Vanninnhold",
           "33 % i kjernen, opp mot 100 % på overflaten"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "127 ved −3,00 D"
         ],
         [
           "Brukstid",
@@ -2284,6 +3004,16 @@
           "Linsetype",
           "Torisk"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – DAILIES TOTAL1 for Astigmatism",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/dailies-total1-for-astigmatism/"
+        },
+        {
+          "label": "Alcon USA – tekniske modellspesifikasjoner, kontrollert 22.12.2026",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-total1-astigmatism/"
+        }
       ],
       "scrape_targets": [
         {
@@ -2465,8 +3195,12 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
-          "Verofilcon A med SmartSurface-teknologi"
+          "Verofilcon A med SMARTSURFACE-teknologi"
         ],
         [
           "Vanninnhold",
@@ -2481,6 +3215,14 @@
           "14,2 mm"
         ],
         [
+          "Dk/t",
+          "100 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
@@ -2488,6 +3230,16 @@
           "Linsetype",
           "Sfærisk"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – PRECISION1",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/precision1/"
+        },
+        {
+          "label": "Alcon USA – tekniske spesifikasjoner, kontrollert 22.12.2026",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/precision1/"
+        }
       ],
       "scrape_targets": [
         {
@@ -2533,12 +3285,32 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
-          "Verofilcon A med SmartSurface-teknologi"
+          "Verofilcon A med SMARTSURFACE-teknologi"
+        ],
+        [
+          "Vanninnhold",
+          "51 % i kjernen, over 80 % på overflaten"
         ],
         [
           "Basiskurve",
-          "8,3 mm"
+          "8,5 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "90 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
         ],
         [
           "Brukstid",
@@ -2548,6 +3320,16 @@
           "Linsetype",
           "Torisk"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – PRECISION1 for Astigmatism",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/precision1-for-astigmatism/"
+        },
+        {
+          "label": "Alcon USA – tekniske spesifikasjoner, kontrollert 22.12.2026",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/precision1-for-astigmatism/"
+        }
       ],
       "scrape_targets": [
         {
@@ -3009,6 +3791,10 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Lotrafilcon A (silikonhydrogel)"
         ],
@@ -3025,13 +3811,27 @@
           "13,8 mm"
         ],
         [
+          "Dk/t",
+          "175 ved −3,00 D"
+        ],
+        [
           "Brukstid",
-          "Månedslinse (godkjent for kontinuerlig bruk)"
+          "Månedslinse"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +6,00 D"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon USA – teknisk modellspesifikasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/professional/contact-lenses/monthly/air-optix-night-day-aqua/"
+        }
       ],
       "scrape_targets": [
         {
@@ -4124,6 +4924,10 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Johnson & Johnson"
+        ],
+        [
           "Materiale",
           "Etafilcon A med LACREON-teknologi"
         ],
@@ -4140,8 +4944,12 @@
           "14,2 mm"
         ],
         [
-          "Styrkeområde",
-          "-12,00 til +6,00"
+          "Dk/t",
+          "25,5 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
         ],
         [
           "Brukstid",
@@ -4150,7 +4958,25 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +6,00 D"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Johnson & Johnson Vision – Norge, modellspesifikasjoner (vanninnhold avviker fra pakningsvedlegget) (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-no/products/1-day-acuvue-moist/"
+        },
+        {
+          "label": "Johnson & Johnson – pakningsvedlegg for MOIST-familien (58 % vann) (kontrollert 22.12.2026)",
+          "url": "https://assets.contentstack.io/v3/assets/bltc6e7ece114c6734f/blt6445715ee41080cc/Marque%201-DAY%20ACUVUE%20MOIST%20notice%20d%E2%80%99accompagnement.pdf#page=3"
+        },
+        {
+          "label": "Johnson & Johnson Vision – Canada (58 % vann) (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-ca/products/1-day-acuvue-moist/"
+        }
       ],
       "scrape_targets": [
         {
@@ -4187,6 +5013,10 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Johnson & Johnson"
+        ],
+        [
           "Materiale",
           "Etafilcon A med LACREON-teknologi"
         ],
@@ -4203,16 +5033,12 @@
           "14,5 mm"
         ],
         [
-          "Styrkeområde",
-          "-9,00 til +4,00"
+          "Dk/t",
+          "23,8 ved −3,00 D"
         ],
         [
-          "Sylinder",
-          "-0,75 til -2,25"
-        ],
-        [
-          "Akse",
-          "10–180°"
+          "UV-filter",
+          "Klasse 2"
         ],
         [
           "Brukstid",
@@ -4221,7 +5047,29 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−9,00 til +4,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 til −2,25 D (kombinasjoner varierer)"
+        ],
+        [
+          "Akse",
+          "Avhenger av styrke og sylinder; se produsentens tabell"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Johnson & Johnson Vision – Norge, parameterkombinasjoner (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-no/products/1-day-acuvue-moist-astigmatism/"
+        },
+        {
+          "label": "Johnson & Johnson Vision – USA, Dk/t ved −3,00 D (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-us/products/1-day-acuvue-moist-astigmatism/"
+        }
       ],
       "scrape_targets": [
         {
@@ -4258,8 +5106,12 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Johnson & Johnson"
+        ],
+        [
           "Materiale",
-          "Senofilcon A med HydraLuxe-teknologi"
+          "Senofilcon A med HydraLuxe"
         ],
         [
           "Vanninnhold",
@@ -4274,8 +5126,12 @@
           "14,3 mm"
         ],
         [
-          "Styrkeområde",
-          "-12,00 til +8,00"
+          "Dk/t",
+          "121 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
         ],
         [
           "Brukstid",
@@ -4286,9 +5142,15 @@
           "Sfærisk"
         ],
         [
-          "UV-filter",
-          "Ja"
+          "Styrkeområde (modell)",
+          "−12,00 til +8,00 D"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Johnson & Johnson Vision – Norge, modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-1-day-hydraluxe/"
+        }
       ],
       "scrape_targets": [
         {
@@ -4321,8 +5183,12 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Johnson & Johnson"
+        ],
+        [
           "Materiale",
-          "Senofilcon A med TearStable-teknologi"
+          "Senofilcon A med TearStable"
         ],
         [
           "Vanninnhold",
@@ -4337,8 +5203,12 @@
           "14,3 mm"
         ],
         [
-          "Styrkeområde",
-          "-12,00 til +8,00"
+          "Dk/t",
+          "121 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
         ],
         [
           "Brukstid",
@@ -4349,9 +5219,15 @@
           "Sfærisk"
         ],
         [
-          "UV-filter",
-          "Ja"
+          "Styrkeområde (modell)",
+          "−12,00 til +8,00 D"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Johnson & Johnson Vision – Norge, modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-max-1-day/"
+        }
       ],
       "scrape_targets": [
         {
@@ -4520,6 +5396,10 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Somofilcon A (silikonhydrogel)"
         ],
@@ -4536,13 +5416,31 @@
           "14,1 mm"
         ],
         [
+          "Dk/t",
+          "86 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +8,00 D (ikke 0,00 D)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – produktspesifikasjoner (PDF) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=2"
+        }
       ],
       "scrape_targets": [
         {
@@ -4652,6 +5550,10 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Delefilcon A med vanngradient"
         ],
@@ -4668,6 +5570,10 @@
           "14,1 mm"
         ],
         [
+          "Dk/t",
+          "156 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
@@ -4675,6 +5581,16 @@
           "Linsetype",
           "Sfærisk"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – DAILIES TOTAL1",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/dailies-total1/"
+        },
+        {
+          "label": "Alcon USA – tekniske modellspesifikasjoner, kontrollert 22.12.2026",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-total1/"
+        }
       ],
       "scrape_targets": [
         {
@@ -4719,12 +5635,28 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Delefilcon A med vanngradient"
         ],
         [
           "Vanninnhold",
           "33 % i kjernen, opp mot 100 % på overflaten"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "127 ved −3,00 D"
         ],
         [
           "Brukstid",
@@ -4734,6 +5666,16 @@
           "Linsetype",
           "Torisk"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – DAILIES TOTAL1 for Astigmatism",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/dailies-total1-for-astigmatism/"
+        },
+        {
+          "label": "Alcon USA – tekniske modellspesifikasjoner, kontrollert 22.12.2026",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-total1-astigmatism/"
+        }
       ],
       "scrape_targets": [
         {
@@ -4778,6 +5720,10 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Delefilcon A med vanngradient"
         ],
@@ -4786,8 +5732,16 @@
           "33 % i kjernen, opp mot 100 % på overflaten"
         ],
         [
-          "Addisjon",
-          "Lav / middels / høy"
+          "Basiskurve",
+          "8,5 mm"
+        ],
+        [
+          "Diameter",
+          "14,1 mm"
+        ],
+        [
+          "Dk/t",
+          "156 ved −3,00 D"
         ],
         [
           "Brukstid",
@@ -4796,7 +5750,21 @@
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Addisjon",
+          "Lav / middels / høy"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – DAILIES TOTAL1 Multifocal",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/dailies-total1-multifocal/"
+        },
+        {
+          "label": "Alcon USA – tekniske modellspesifikasjoner, kontrollert 22.12.2026",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-total1-multifocal/"
+        }
       ],
       "scrape_targets": [
         {
@@ -4910,6 +5878,10 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Stenfilcon A (silikonhydrogel)"
         ],
@@ -4926,13 +5898,35 @@
           "14,2 mm"
         ],
         [
+          "Dk/t",
+          "100 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +8,00 D"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – produktspesifikasjoner (PDF) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=1"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/myday"
+        }
       ],
       "scrape_targets": [
         {
@@ -4973,8 +5967,12 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
-          "Verofilcon A med SmartSurface-teknologi"
+          "Verofilcon A med SMARTSURFACE-teknologi"
         ],
         [
           "Vanninnhold",
@@ -4989,6 +5987,14 @@
           "14,2 mm"
         ],
         [
+          "Dk/t",
+          "100 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
@@ -4996,6 +6002,16 @@
           "Linsetype",
           "Sfærisk"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – PRECISION1",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/precision1/"
+        },
+        {
+          "label": "Alcon USA – tekniske spesifikasjoner, kontrollert 22.12.2026",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/precision1/"
+        }
       ],
       "scrape_targets": [
         {
@@ -5036,12 +6052,32 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
-          "Verofilcon A med SmartSurface-teknologi"
+          "Verofilcon A med SMARTSURFACE-teknologi"
+        ],
+        [
+          "Vanninnhold",
+          "51 % i kjernen, over 80 % på overflaten"
         ],
         [
           "Basiskurve",
-          "8,3 mm"
+          "8,5 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "90 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
         ],
         [
           "Brukstid",
@@ -5051,6 +6087,16 @@
           "Linsetype",
           "Torisk"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – PRECISION1 for Astigmatism",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/precision1-for-astigmatism/"
+        },
+        {
+          "label": "Alcon USA – tekniske spesifikasjoner, kontrollert 22.12.2026",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/precision1-for-astigmatism/"
+        }
       ],
       "scrape_targets": [
         {
@@ -5185,6 +6231,10 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Johnson & Johnson"
+        ],
+        [
           "Materiale",
           "Etafilcon A med LACREON-teknologi"
         ],
@@ -5193,13 +6243,43 @@
           "58 %"
         ],
         [
+          "Basiskurve",
+          "8,4 mm"
+        ],
+        [
+          "Diameter",
+          "14,3 mm"
+        ],
+        [
+          "Dk/t",
+          "25,5 (produsentens referanseverdi)"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−9,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "Lav / middels / høy (se produsentens tabell)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Johnson & Johnson Vision – Norge, modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-no/products/1-day-acuvue-moist-multifocal/"
+        }
       ],
       "scrape_targets": [
         {
@@ -5232,6 +6312,10 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Johnson & Johnson"
+        ],
+        [
           "Materiale",
           "Etafilcon A med LACREON-teknologi"
         ],
@@ -5240,13 +6324,43 @@
           "58 %"
         ],
         [
+          "Basiskurve",
+          "8,4 mm"
+        ],
+        [
+          "Diameter",
+          "14,3 mm"
+        ],
+        [
+          "Dk/t",
+          "25,5 (produsentens referanseverdi)"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−9,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "Lav / middels / høy (se produsentens tabell)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Johnson & Johnson Vision – Norge, modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-no/products/1-day-acuvue-moist-multifocal/"
+        }
       ],
       "scrape_targets": [
         {
@@ -5279,8 +6393,32 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Johnson & Johnson"
+        ],
+        [
           "Materiale",
-          "Senofilcon A (silikonhydrogel)"
+          "Senofilcon A med HydraLuxe"
+        ],
+        [
+          "Vanninnhold",
+          "38 %"
+        ],
+        [
+          "Basiskurve",
+          "8,5 mm"
+        ],
+        [
+          "Diameter",
+          "14,3 mm"
+        ],
+        [
+          "Dk/t",
+          "129 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
         ],
         [
           "Brukstid",
@@ -5289,7 +6427,29 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−9,00 til +4,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 til −2,25 D (kombinasjoner varierer)"
+        ],
+        [
+          "Akse",
+          "Avhenger av styrke og sylinder; se produsentens tabell"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Johnson & Johnson Vision – Norge, parameterkombinasjoner (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-1-day-astigmatism/"
+        },
+        {
+          "label": "Johnson & Johnson Vision – USA, Dk/t ved −3,00 D (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-us/products/acuvue-oasys-1-day-astigmatism/"
+        }
       ],
       "scrape_targets": [
         {
@@ -5322,8 +6482,32 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Johnson & Johnson"
+        ],
+        [
           "Materiale",
-          "Senofilcon A (silikonhydrogel)"
+          "Senofilcon A med HydraLuxe"
+        ],
+        [
+          "Vanninnhold",
+          "38 %"
+        ],
+        [
+          "Basiskurve",
+          "8,5 mm"
+        ],
+        [
+          "Diameter",
+          "14,3 mm"
+        ],
+        [
+          "Dk/t",
+          "129 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
         ],
         [
           "Brukstid",
@@ -5332,7 +6516,29 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−9,00 til +4,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 til −2,25 D (kombinasjoner varierer)"
+        ],
+        [
+          "Akse",
+          "Avhenger av styrke og sylinder; se produsentens tabell"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Johnson & Johnson Vision – Norge, parameterkombinasjoner (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-1-day-astigmatism/"
+        },
+        {
+          "label": "Johnson & Johnson Vision – USA, Dk/t ved −3,00 D (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-us/products/acuvue-oasys-1-day-astigmatism/"
+        }
       ],
       "scrape_targets": [
         {
@@ -5365,6 +6571,10 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Comfilcon A (silikonhydrogel)"
         ],
@@ -5373,13 +6583,59 @@
           "48 %"
         ],
         [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "116 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
+        ],
+        [
           "Brukstid",
           "Månedslinse"
         ],
         [
           "Linsetype",
-          "Multifokal og torisk"
+          "Multifokal, torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +10,00 D"
+        ],
+        [
+          "Addisjon",
+          "+1,00 / +1,50 / +2,00 / +2,50 D"
+        ],
+        [
+          "Optisk design",
+          "D eller N"
+        ],
+        [
+          "Sylinder",
+          "−0,75 til −5,75 D (trinn på 0,50 D)"
+        ],
+        [
+          "Akse",
+          "5–180° (trinn på 5°; kombinasjoner varierer)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – tekniske modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/our-products/biofinity-familien/biofinity-toric-multifocal"
+        },
+        {
+          "label": "CooperVision Norge – produktspesifikasjoner (PDF) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/2024-02/coopervision-product-specifications-norway_12.pdf#page=5"
+        }
       ],
       "scrape_targets": []
     },
@@ -5394,6 +6650,10 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Comfilcon A (silikonhydrogel)"
         ],
@@ -5402,13 +6662,43 @@
           "48 %"
         ],
         [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "116 (referanseverdi; varierer med styrke)"
+        ],
+        [
+          "UV-filter",
+          "Nei"
+        ],
+        [
           "Brukstid",
           "Månedslinse"
         ],
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Akse",
+          "Avhenger av styrke og sylinder; se produsentens tabell"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – tekniske modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/biofinity-toric"
+        },
+        {
+          "label": "CooperVision Norge – produktspesifikasjoner (PDF) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/2024-02/coopervision-product-specifications-norway_12.pdf#page=5"
+        }
       ],
       "scrape_targets": [
         {
@@ -5437,6 +6727,10 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Comfilcon A (silikonhydrogel)"
         ],
@@ -5446,11 +6740,19 @@
         ],
         [
           "Basiskurve",
-          "8,7 mm"
+          "8,6 mm"
         ],
         [
           "Diameter",
-          "14,5 mm"
+          "14,0 mm"
+        ],
+        [
+          "Dk/t",
+          "171 (referanseverdi; varierer med styrke)"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -5460,6 +6762,16 @@
           "Linsetype",
           "Sfærisk"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – tekniske modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/biofinity-kontaktlinser"
+        },
+        {
+          "label": "CooperVision Norge – produktspesifikasjoner (PDF) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/2024-02/coopervision-product-specifications-norway_12.pdf#page=4"
+        }
       ],
       "scrape_targets": [
         {
@@ -5743,6 +7055,10 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Delefilcon A med vanngradient"
         ],
@@ -5759,6 +7075,10 @@
           "14,1 mm"
         ],
         [
+          "Dk/t",
+          "156 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
@@ -5766,6 +7086,16 @@
           "Linsetype",
           "Sfærisk"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – DAILIES TOTAL1",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/dailies-total1/"
+        },
+        {
+          "label": "Alcon USA – tekniske modellspesifikasjoner, kontrollert 22.12.2026",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-total1/"
+        }
       ],
       "scrape_targets": [
         {
@@ -5830,6 +7160,10 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Omafilcon A (hydrogel, PC Technology)"
         ],
@@ -5838,13 +7172,43 @@
           "60 %"
         ],
         [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "28 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +8,00 D (ikke 0,00 D)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=3"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/proclear-1-day"
+        }
       ],
       "scrape_targets": [
         {
@@ -5873,6 +7237,10 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Omafilcon A (hydrogel, PC Technology)"
         ],
@@ -5881,13 +7249,43 @@
           "60 %"
         ],
         [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "28 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +8,00 D (ikke 0,00 D)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=3"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/proclear-1-day"
+        }
       ],
       "scrape_targets": [
         {
@@ -5916,6 +7314,10 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Omafilcon A (hydrogel, PC Technology)"
         ],
@@ -5924,13 +7326,47 @@
           "60 %"
         ],
         [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "28 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +6,00 D"
+        ],
+        [
+          "Optisk addisjon",
+          "+1,50 D (én styrkeprofil)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=3"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/proclear-1-day-multifocal"
+        }
       ],
       "scrape_targets": [
         {
@@ -5959,12 +7395,32 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
-          "Omafilcon A (hydrogel, PC Technology)"
+          "Omafilcon B (hydrogel, PC Technology)"
         ],
         [
           "Vanninnhold",
-          "60 %"
+          "62 %"
+        ],
+        [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,4 mm"
+        ],
+        [
+          "Dk/t",
+          "14 ved −3,00 D (bestillingsprodusert referanseverdi)"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -5973,7 +7429,29 @@
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−8,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "+1,00 / +1,50 / +2,00 / +2,50 D"
+        ],
+        [
+          "Optisk design",
+          "D eller N"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=8"
+        },
+        {
+          "label": "CooperVision Norge – generell modellside oppgir 17; teknisk PDF viser 14 for bestillingsprodusert linse (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/proclear-multifocal"
+        }
       ],
       "scrape_targets": [
         {
@@ -5998,12 +7476,32 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
-          "Omafilcon A (hydrogel, PC Technology)"
+          "Omafilcon B (hydrogel, PC Technology)"
         ],
         [
           "Vanninnhold",
-          "60 %"
+          "62 %"
+        ],
+        [
+          "Basiskurve",
+          "8,4 / 8,8 mm"
+        ],
+        [
+          "Diameter",
+          "14,4 mm"
+        ],
+        [
+          "Dk/t",
+          "14,5–17,7 ved −3,00 D (ADD +4,00 D, N/D-design)"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -6011,8 +7509,38 @@
         ],
         [
           "Linsetype",
-          "Multifokal og torisk"
+          "Multifokal, torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−20,00 til +20,00 D"
+        ],
+        [
+          "Addisjon",
+          "+1,00 til +4,00 D (trinn på 0,50 D)"
+        ],
+        [
+          "Optisk design",
+          "D eller N"
+        ],
+        [
+          "Sylinder",
+          "−0,75 til −5,75 D (trinn på 0,50 D)"
+        ],
+        [
+          "Akse",
+          "5–180° (trinn på 5°; kombinasjoner varierer)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=8"
+        },
+        {
+          "label": "CooperVision Norge – generell modellside oppgir 38,6; teknisk PDF viser 14,5–17,7 for dokumenterte design (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/proclear-multifocal-toric"
+        }
       ],
       "scrape_targets": []
     },
@@ -6027,12 +7555,32 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
-          "Omafilcon A (hydrogel, PC Technology)"
+          "Omafilcon B (hydrogel, PC Technology)"
         ],
         [
           "Vanninnhold",
-          "60 %"
+          "62 %"
+        ],
+        [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,4 mm"
+        ],
+        [
+          "Dk/t",
+          "14,0–16,7 ved −3,00 D (avhenger av addisjon og D/N-design)"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -6041,7 +7589,33 @@
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−20,00 til +20,00 D"
+        ],
+        [
+          "Addisjon",
+          "+1,00 til +4,00 D (trinn på 0,50 D)"
+        ],
+        [
+          "Optisk design",
+          "D eller N"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=8"
+        },
+        {
+          "label": "CooperVision Norge – modellside og 2024-tabell bekrefter 8,7 mm; 2026-tabellen har motstridende basiskurve og designbetegnelse (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/proclear-multifocal"
+        },
+        {
+          "label": "CooperVision Norge – teknisk produkttabell 2024 (XR) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/2024-02/coopervision-product-specifications-norway_12.pdf#page=8"
+        }
       ],
       "scrape_targets": [],
       "manual_image": "/static/products/proclear-multifocal-xr-3pk-verified.jpg",
@@ -6061,12 +7635,32 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
-          "Omafilcon A (hydrogel, PC Technology)"
+          "Omafilcon B (hydrogel, PC Technology)"
         ],
         [
           "Vanninnhold",
-          "60 %"
+          "62 %"
+        ],
+        [
+          "Basiskurve",
+          "8,4 / 8,8 mm"
+        ],
+        [
+          "Diameter",
+          "14,4 mm"
+        ],
+        [
+          "Dk/t",
+          "10,4 / 13,9 ved −3,00 D (avhenger av basiskurve)"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -6075,7 +7669,29 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +10,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 til −5,75 D (trinn på 0,50 D)"
+        ],
+        [
+          "Akse",
+          "5–180° (trinn på 5°; kombinasjoner varierer)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=7"
+        },
+        {
+          "label": "CooperVision Norge – generell modellside avviker; teknisk PDF viser XR-verdiene (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/proclear-toric"
+        }
       ],
       "scrape_targets": [
         {
@@ -6220,13 +7836,55 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Johnson & Johnson"
+        ],
+        [
+          "Materiale",
+          "Senofilcon A med TearStable"
+        ],
+        [
+          "Vanninnhold",
+          "38 %"
+        ],
+        [
+          "Basiskurve",
+          "8,4 mm"
+        ],
+        [
+          "Diameter",
+          "14,3 mm"
+        ],
+        [
+          "Dk/t",
+          "147 (produsentens referanseverdi)"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−9,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "Lav / middels / høy (se produsentens tabell)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Johnson & Johnson Vision – Norge, modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-max-1-day-multifocal/"
+        }
       ],
       "scrape_targets": [
         {
@@ -6264,13 +7922,55 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Johnson & Johnson"
+        ],
+        [
+          "Materiale",
+          "Senofilcon A med TearStable"
+        ],
+        [
+          "Vanninnhold",
+          "38 %"
+        ],
+        [
+          "Basiskurve",
+          "8,4 mm"
+        ],
+        [
+          "Diameter",
+          "14,3 mm"
+        ],
+        [
+          "Dk/t",
+          "147 (produsentens referanseverdi)"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−9,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "Lav / middels / høy (se produsentens tabell)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Johnson & Johnson Vision – Norge, modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-max-1-day-multifocal/"
+        }
       ],
       "scrape_targets": [
         {
@@ -6308,13 +8008,55 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Johnson & Johnson"
+        ],
+        [
+          "Materiale",
+          "Senofilcon A med TearStable"
+        ],
+        [
+          "Vanninnhold",
+          "38 %"
+        ],
+        [
+          "Basiskurve",
+          "8,5 mm"
+        ],
+        [
+          "Diameter",
+          "14,3 mm"
+        ],
+        [
+          "Dk/t",
+          "129 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Multifokal, torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−9,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "Lav / middels / høy (se produsentens tabell)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Johnson & Johnson Vision – Norge, modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-max-1-day-multifocal-for-astigmatism/"
+        }
       ],
       "scrape_targets": [
         {
@@ -6712,13 +8454,55 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
+          "Materiale",
+          "Stenfilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "54 %"
+        ],
+        [
+          "Basiskurve",
+          "8,4 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "100 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
-          "Sfærisk, myopikontroll"
+          "Dobbeltfokus, myopikontroll"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til −0,25 D"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – produktspesifikasjoner (PDF) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=3"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/our-products/misight/myday-misight-1-day"
+        }
       ],
       "scrape_targets": [
         {
@@ -6751,13 +8535,55 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
+          "Materiale",
+          "Stenfilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "54 %"
+        ],
+        [
+          "Basiskurve",
+          "8,4 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "100 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
-          "Sfærisk, myopikontroll"
+          "Dobbeltfokus, myopikontroll"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til −0,25 D"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – produktspesifikasjoner (PDF) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=3"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/our-products/misight/myday-misight-1-day"
+        }
       ],
       "scrape_targets": [
         {
@@ -6783,12 +8609,32 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
-          "Somofilcon A"
+          "Somofilcon A (silikonhydrogel)"
         ],
         [
           "Vanninnhold",
           "56 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,0 mm"
+        ],
+        [
+          "Dk/t",
+          "86 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
         ],
         [
           "Brukstid",
@@ -6797,7 +8643,21 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +8,00 D (ikke 0,00 D)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=3"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/live"
+        }
       ],
       "scrape_targets": [
         {
@@ -6831,12 +8691,32 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
-          "Somofilcon A"
+          "Somofilcon A (silikonhydrogel)"
         ],
         [
           "Vanninnhold",
           "56 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,0 mm"
+        ],
+        [
+          "Dk/t",
+          "86 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
         ],
         [
           "Brukstid",
@@ -6845,7 +8725,21 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +8,00 D (ikke 0,00 D)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=3"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/live"
+        }
       ],
       "scrape_targets": [
         {
@@ -7473,6 +9367,10 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Somofilcon A (silikonhydrogel)"
         ],
@@ -7489,13 +9387,39 @@
           "14,1 mm"
         ],
         [
+          "Dk/t",
+          "86 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−6,00 til +5,00 D"
+        ],
+        [
+          "Addisjon",
+          "Lav / høy"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – produktspesifikasjoner (PDF) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=2"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjoner (se teknisk PDF for addisjon) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/our-products/clariti-1-day/clariti-1-day-multifocal"
+        }
       ],
       "scrape_targets": [],
       "manual_image": "/static/products/clariti-1day-multifocal-30pk-hq.jpg",
@@ -7515,6 +9439,10 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Somofilcon A (silikonhydrogel)"
         ],
@@ -7531,13 +9459,39 @@
           "14,1 mm"
         ],
         [
+          "Dk/t",
+          "86 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−6,00 til +5,00 D"
+        ],
+        [
+          "Addisjon",
+          "Lav / høy"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – produktspesifikasjoner (PDF) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=2"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjoner (se teknisk PDF for addisjon) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/our-products/clariti-1-day/clariti-1-day-multifocal"
+        }
       ],
       "scrape_targets": [],
       "manual_image": "/static/products/clariti-1day-multifocal-90pk-hq.jpg",
@@ -7557,8 +9511,12 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Johnson & Johnson"
+        ],
+        [
           "Materiale",
-          "Senofilcon A med TearStable-teknologi"
+          "Senofilcon A med TearStable"
         ],
         [
           "Vanninnhold",
@@ -7573,6 +9531,14 @@
           "14,3 mm"
         ],
         [
+          "Dk/t",
+          "129 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
@@ -7581,9 +9547,23 @@
           "Torisk"
         ],
         [
-          "UV-filter",
-          "Ja"
+          "Styrkeområde (modell)",
+          "−9,00 til +4,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 til −2,25 D (kombinasjoner varierer)"
+        ],
+        [
+          "Akse",
+          "Avhenger av styrke og sylinder; se produsentens tabell"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Johnson & Johnson Vision – Norge, modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-max-1-day-for-astigmatism/"
+        }
       ],
       "scrape_targets": [],
       "manual_image": "/static/products/acuvue-oasys-max-1day-astigmatism-30pk-hq.jpg",
@@ -7603,8 +9583,12 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Johnson & Johnson"
+        ],
+        [
           "Materiale",
-          "Senofilcon A med HydraLuxe-teknologi"
+          "Senofilcon A med HydraLuxe"
         ],
         [
           "Vanninnhold",
@@ -7619,8 +9603,12 @@
           "14,3 mm"
         ],
         [
-          "Styrkeområde",
-          "-12,00 til +8,00"
+          "Dk/t",
+          "121 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
         ],
         [
           "Brukstid",
@@ -7631,9 +9619,15 @@
           "Sfærisk"
         ],
         [
-          "UV-filter",
-          "Ja"
+          "Styrkeområde (modell)",
+          "−12,00 til +8,00 D"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Johnson & Johnson Vision – Norge, modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-1-day-hydraluxe/"
+        }
       ],
       "scrape_targets": [
         {
@@ -7705,13 +9699,55 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
+          "Materiale",
+          "Somofilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "56 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,1 mm"
+        ],
+        [
+          "Dk/t",
+          "86 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +8,00 D"
+        ],
+        [
+          "Addisjon",
+          "Lav / middels / høy"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – produktspesifikasjoner (PDF) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=2"
+        }
       ],
       "scrape_targets": [
         {
@@ -7740,12 +9776,32 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
-          "Omafilcon A (hydrogel, PC Technology)"
+          "Omafilcon B (hydrogel, PC Technology)"
         ],
         [
           "Vanninnhold",
-          "60 %"
+          "62 %"
+        ],
+        [
+          "Basiskurve",
+          "8,4 / 8,8 mm"
+        ],
+        [
+          "Diameter",
+          "14,4 mm"
+        ],
+        [
+          "Dk/t",
+          "16 / 19,4 / 23,7 ved −3,00 D (avhenger av produksjon og basiskurve)"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -7754,7 +9810,29 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−8,00 til +6,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 / −2,25 D"
+        ],
+        [
+          "Akse",
+          "10–180° (trinn på 10°)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=7"
+        },
+        {
+          "label": "CooperVision Norge – generell modellside avviker; teknisk PDF viser modellvariantene (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/proclear-toric"
+        }
       ],
       "scrape_targets": [],
       "illustration_image": "/static/product-illustrations/proclear-toric-3pk.svg",
@@ -7771,12 +9849,32 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
-          "Omafilcon A (hydrogel, PC Technology)"
+          "Omafilcon B (hydrogel, PC Technology)"
         ],
         [
           "Vanninnhold",
-          "60 %"
+          "62 %"
+        ],
+        [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,4 mm"
+        ],
+        [
+          "Dk/t",
+          "14 ved −3,00 D (bestillingsprodusert referanseverdi)"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -7785,7 +9883,29 @@
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−8,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "+1,00 / +1,50 / +2,00 / +2,50 D"
+        ],
+        [
+          "Optisk design",
+          "D eller N"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=8"
+        },
+        {
+          "label": "CooperVision Norge – generell modellside oppgir 17; teknisk PDF viser 14 for bestillingsprodusert linse (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/proclear-multifocal"
+        }
       ],
       "scrape_targets": [],
       "illustration_image": "/static/product-illustrations/proclear-multifocal-3pk.svg",
@@ -7801,6 +9921,10 @@
       "brand_label": "Biofinity",
       "category_slug": "toriske-linser",
       "specs": [
+        [
+          "Produsent",
+          "CooperVision"
+        ],
         [
           "Materiale",
           "Comfilcon A (silikonhydrogel)"
@@ -7818,16 +9942,12 @@
           "14,5 mm"
         ],
         [
-          "Styrkeområde",
-          "-10,00 til +8,00"
+          "Dk/t",
+          "116 ved −3,00 D"
         ],
         [
-          "Sylinder",
-          "-0,75 til -2,25"
-        ],
-        [
-          "Akse",
-          "10–180°"
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -7836,7 +9956,29 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +8,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 / −2,25 D"
+        ],
+        [
+          "Akse",
+          "10–180° (trinn på 10°)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – tekniske modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/biofinity-toric"
+        },
+        {
+          "label": "CooperVision Norge – produktspesifikasjoner (PDF) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/2024-02/coopervision-product-specifications-norway_12.pdf#page=4"
+        }
       ],
       "scrape_targets": [],
       "illustration_image": "/static/product-illustrations/biofinity-toric-3pk.svg",
@@ -7852,6 +9994,10 @@
       "brand_label": "Biofinity",
       "category_slug": "multifokale-linser",
       "specs": [
+        [
+          "Produsent",
+          "CooperVision"
+        ],
         [
           "Materiale",
           "Comfilcon A (silikonhydrogel)"
@@ -7869,12 +10015,12 @@
           "14,0 mm"
         ],
         [
-          "Styrkeområde",
-          "-10,00 til +6,00"
+          "Dk/t",
+          "142 ved −3,00 D (N-linse, ADD +1,00 D)"
         ],
         [
-          "Addisjon",
-          "+1,00 til +2,50"
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -7883,7 +10029,29 @@
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +6,00 D (se produsentens tabell)"
+        ],
+        [
+          "Addisjon",
+          "+1,00 / +1,50 / +2,00 / +2,50 D"
+        ],
+        [
+          "Optisk design",
+          "D eller N"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – tekniske modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/biofinity-multifocal"
+        },
+        {
+          "label": "CooperVision Norge – produktspesifikasjoner (PDF) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/2024-02/coopervision-product-specifications-norway_12.pdf#page=5"
+        }
       ],
       "scrape_targets": [],
       "illustration_image": "/static/product-illustrations/biofinity-multifocal-3pk.svg",
@@ -7900,6 +10068,10 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Comfilcon A (silikonhydrogel)"
         ],
@@ -7908,13 +10080,43 @@
           "48 %"
         ],
         [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "116 (referanseverdi; varierer med styrke)"
+        ],
+        [
+          "UV-filter",
+          "Nei"
+        ],
+        [
           "Brukstid",
           "Månedslinse"
         ],
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Akse",
+          "Avhenger av styrke og sylinder; se produsentens tabell"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – tekniske modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/biofinity-toric"
+        },
+        {
+          "label": "CooperVision Norge – produktspesifikasjoner (PDF) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/2024-02/coopervision-product-specifications-norway_12.pdf#page=5"
+        }
       ],
       "scrape_targets": [],
       "illustration_image": "/static/product-illustrations/biofinity-xr-toric-6pk.svg",
@@ -7931,8 +10133,12 @@
       "long_description": "MiSight 1 day er en dagslinse for myopikontroll. Produktet må tilpasses og følges opp av optiker eller øyelege. Dette er MiSight 1 day, ikke MyDay MiSight 1 day.",
       "specs": [
         [
-          "Brukstid",
-          "Dagslinse"
+          "Produsent",
+          "CooperVision"
+        ],
+        [
+          "Materiale",
+          "Omafilcon A (hydrogel)"
         ],
         [
           "Vanninnhold",
@@ -7945,7 +10151,37 @@
         [
           "Diameter",
           "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "28 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
+        ],
+        [
+          "Brukstid",
+          "Dagslinse"
+        ],
+        [
+          "Linsetype",
+          "Dobbeltfokus, myopikontroll"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til −0,25 D"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – produktspesifikasjoner (PDF) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=3"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/misight-1-day"
+        }
       ],
       "scrape_targets": [],
       "manual_image": "/static/products/misight-1day-30pk-interoptik-local-20261210.png",
@@ -8888,12 +11124,16 @@
       "category_slug": "manedslinser",
       "specs": [
         [
-          "Pakningsstørrelse",
-          "6 linser"
+          "Produsent",
+          "Alcon"
         ],
         [
-          "Brukstid",
-          "Månedslinse"
+          "Materiale",
+          "Lotrafilcon B (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "33 %"
         ],
         [
           "Basiskurve",
@@ -8904,13 +11144,35 @@
           "14,2 mm"
         ],
         [
-          "Materiale",
-          "Lotrafilcon B"
+          "Dk/t",
+          "138 ved −3,00 D"
         ],
         [
-          "Væskeinnhold",
-          "33 %"
+          "Brukstid",
+          "Månedslinse"
+        ],
+        [
+          "Linsetype",
+          "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +6,00 D"
+        ],
+        [
+          "Pakningsstørrelse",
+          "6 linser"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon – pakningsvedlegg 92037107, USA (PDF, arkivert kopi) (kontrollert 22.12.2026)",
+          "url": "https://lensdeal.nl/attachment/39/AirOptixFamily_us_en.pdf#page=1"
+        },
+        {
+          "label": "Alcon – amerikansk parameteroversikt (PDF, arkivert kopi) (kontrollert 22.12.2026)",
+          "url": "https://members.vtrends.us/wp-content/uploads/2016/03/US-DT1-2100005-Contact-Lens-Parameter-Guide.pdf#page=4"
+        }
       ],
       "scrape_targets": [],
       "illustration_image": "/static/product-illustrations/air-optix-aqua-6pk.svg",

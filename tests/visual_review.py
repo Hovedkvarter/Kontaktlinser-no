@@ -1,0 +1,74 @@
+"""Read-only mobile/desktop browser review of candidate pages."""
+import json
+import os
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from functools import partial
+from threading import Thread
+
+root = Path('site_generator/build').resolve()
+out = Path('visual-review')
+out.mkdir(exist_ok=True)
+pages = {
+ 'precision1-toric': 'kontaktlinser/precision1/precision1-for-astigmatism-30-pack/',
+ 'avaira': 'kontaktlinser/avaira/avaira-vitality-6-pack/',
+ 'myday-toric': 'kontaktlinser/myday/myday-toric-30-pack/',
+ 'proclear-xr': 'kontaktlinser/proclear/proclear-multifocal-xr-3-pack/',
+ 'unknown-shipping': 'kontaktlinser/clearlii/clearlii-daily-30-pack/',
+ 'solution': 'linsevaeske/renu/renu-multi-purpose-360-ml/',
+ 'news': 'nyheter/myday-toric-multifocal/',
+ 'index-news': 'nyheter/kontaktlinseindeksen-desember-2026/',
+}
+server = ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, directory=str(root)))
+Thread(target=server.serve_forever, daemon=True).start()
+origin = f'http://127.0.0.1:{server.server_port}'
+report = []
+with sync_playwright() as pw:
+    browser = pw.chromium.launch()
+    for width, height in [(390, 844), (1440, 1000)]:
+        for name, path in pages.items():
+            page = browser.new_page(viewport={'width':width,'height':height}, device_scale_factor=1)
+            # Prevent outbound affiliate/analytics/network calls during QA.
+            page.route('**/*', lambda route: route.continue_() if route.request.url.startswith(origin + '/') else route.abort())
+            response = page.goto(origin+'/' + path, wait_until='networkidle')
+            assert response.status == 200, path
+            page.evaluate('document.fonts.ready')
+            reject = page.locator('#consent-reject')
+            if reject.is_visible():
+                if name == 'precision1-toric':
+                    page.screenshot(path=str(out / f'consent-{width}.png'))
+                reject.click()
+                assert not page.locator('#consent-overlay').is_visible()
+            page.evaluate("Promise.all(Array.from(document.images).filter(i=>i.getBoundingClientRect().top<innerHeight).map(i=>i.decode().catch(()=>{})))")
+            initial = page.evaluate("() => Array.from(document.images).filter(i=>{let r=i.getBoundingClientRect();return r.width>0&&r.height>0&&r.top<innerHeight&&r.bottom>0&&i.complete&&i.naturalWidth===0}).map(i=>i.src)")
+            assert not initial, (name, width, initial)
+            assert page.locator('h1').count() == 1, name
+            assert page.locator('h1').is_visible(), name
+            page.screenshot(path=str(out / f'{name}-{width}-top.png'), animations='disabled')
+            details = page.locator('details.kz-accordion').filter(has=page.get_by_text('Produktspesifikasjoner', exact=True))
+            if details.count():
+                details.locator('summary').click()
+                assert details.locator('.specs-table').is_visible()
+                details.screenshot(path=str(out / f'{name}-{width}-specs.png'), animations='disabled')
+                assert details.evaluate('(e) => e.scrollWidth <= e.clientWidth + 1'), (name, width, 'specs overflow')
+                sources = page.locator('details.kz-accordion').filter(has=page.get_by_text('Kilder og dokumentasjon',exact=True))
+                if sources.count():
+                    sources.locator('summary').click()
+                    assert sources.locator('a').count() > 0
+                    sources.screenshot(path=str(out / f'{name}-{width}-sources.png'), animations='disabled')
+                    assert sources.evaluate('(e) => e.scrollWidth <= e.clientWidth + 1'), (name,width,'sources overflow')
+            if name in ('news','index-news'):
+                date = page.locator('time').first
+                assert date.is_visible(), name
+                assert date.get_attribute('datetime') in page.locator('script[type="application/ld+json"]').all_text_contents().__str__()
+            # Confirm no missing images rendered in the initial viewport, and no horizontal page scroll.
+            stats=page.evaluate("""() => ({width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth,
+             brokenVisibleImages: Array.from(document.images).filter(i => {let r=i.getBoundingClientRect();return r.width>0&&r.height>0&&r.top<innerHeight&&r.bottom>0&&i.complete&&i.naturalWidth===0}).map(i=>i.src)})""")
+            assert stats['scrollWidth'] <= width+1, (name,width,stats)
+            assert not stats['brokenVisibleImages'], (name,width,stats)
+            report.append({'page':name,'viewport':width,'status':'pass','metrics':stats})
+            page.close()
+    browser.close()
+(out / 'metrics.json').write_text(json.dumps(report, indent=2))
+print(json.dumps(report))
