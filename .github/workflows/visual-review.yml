@@ -1,0 +1,34 @@
+name: Visual review of candidate
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'site_generator/**'
+      - 'products_meta.json'
+      - '.github/workflows/visual-review.yml'
+      - 'tests/visual_review.py'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install and build without production credentials
+        run: |
+          pip install requests beautifulsoup4 Pillow==13.0.0 playwright
+          python -m playwright install --with-deps chromium
+          python site_generator/generate_pages.py site_generator/catalog_live.json
+      - name: Check mobile and desktop candidate
+        run: python tests/visual_review.py
+      - name: Save screenshots and metrics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-review
+          path: visual-review/
+          retention-days: 7
