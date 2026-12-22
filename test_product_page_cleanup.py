@@ -284,6 +284,60 @@ class CleanupTests(unittest.TestCase):
                 self.assertEqual(schema_specs['Dk/t'], oxygen)
                 self.assertEqual(schema_specs['Basiskurve'], bc)
 
+    def test_myday_clariti_air_optix_model_specific_facts(self):
+        import re
+        from bs4 import BeautifulSoup
+        meta = {p['id']: p for p in json.loads(Path('products_meta.json').read_text())['products']}
+        expected = {
+            'myday': ('8,4', '14,2', '100', '54'),
+            'myday-toric': ('8,6', '14,5', '80', '54'),
+            'myday-multifocal': ('8,4', '14,2', '100', '54'),
+            'myday-misight-1day': ('8,4', '14,2', '100', '54'),
+            'misight-1day': ('8,7', '14,2', '28', '60'),
+            'clariti-1day': ('8,6', '14,1', '86', '56'),
+            'clariti-1day-toric': ('8,6', '14,3', '57', '56'),
+            'clariti-1day-multifocal': ('8,6', '14,1', '86', '56'),
+            'clariti-1day-multifocal-3add': ('8,6', '14,1', '86', '56'),
+            'air-optix-colors': ('8,6', '14,2', '138', '33'),
+            'air-optix-hydraglyde': ('8,6', '14,2', '138', '33'),
+            'air-optix-hydraglyde-multifocal': ('8,6', '14,2', '138', '33'),
+            'air-optix-hydraglyde-astigmatism': ('8,7', '14,5', '108', '33'),
+            'air-optix-night-day-aqua': ('8,4 / 8,6', '13,8', '175', '24'),
+            'air-optix-aqua': ('8,6', '14,2', '138', '33'),
+        }
+        count = 0
+        for pid, product in P.items():
+            model = re.sub(r'-[0-9]+pk$', '', pid)
+            if model not in expected:
+                continue
+            count += 1
+            with self.subTest(product=pid):
+                bc, dia, dk, water = expected[model]
+                specs = dict(product['specs'])
+                self.assertEqual(product['specs'], meta[pid]['specs'])
+                self.assertEqual(product['spec_sources'], meta[pid]['spec_sources'])
+                self.assertEqual(specs['Basiskurve'], bc + ' mm')
+                self.assertEqual(specs['Diameter'], dia + ' mm')
+                self.assertEqual(specs['Dk/t'], dk + ' ved −3,00 D')
+                self.assertEqual(specs['Vanninnhold'], water + ' %')
+                self.assertTrue(product['spec_sources'])
+                page = BeautifulSoup(rt.render_product_page(product, C['categories'], P, [], NOW), 'html.parser')
+                self.assertIn(specs['Dk/t'], page.get_text())
+                for source in product['spec_sources']:
+                    self.assertTrue(page.find('a', href=source['url']))
+                graph = [node for tag in page.select('script[type="application/ld+json"]')
+                         for node in json.loads(tag.string).get('@graph', [])]
+                schema = next((node for node in graph if node.get('@type') == 'Product'), None)
+                if schema is None:
+                    self.assertFalse(any(o.get('in_stock') and not o.get('is_stale') for o in product['offers']))
+                    continue
+                props = {prop['name']: prop['value'] for prop in schema['additionalProperty']}
+                for name in ('Dk/t', 'Basiskurve', 'Diameter', 'Vanninnhold'):
+                    self.assertEqual(props[name], specs[name])
+        self.assertEqual(count, 19)
+        self.assertEqual(dict(P['clariti-1day-multifocal-30pk']['specs'])['Addisjon'], 'Lav / høy')
+        self.assertEqual(dict(P['clariti-1day-multifocal-3add-30pk']['specs'])['Addisjon'], 'Lav / middels / høy')
+
     def test_precision1_model_specific_facts(self):
         for size in (30, 90):
             for design, bc, dia, oxygen in [('', '8,3', '14,2', '100'), ('astigmatism-', '8,5', '14,5', '90')]:
