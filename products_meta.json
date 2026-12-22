@@ -2465,8 +2465,12 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
-          "Verofilcon A med SmartSurface-teknologi"
+          "Verofilcon A med SMARTSURFACE-teknologi"
         ],
         [
           "Vanninnhold",
@@ -2481,6 +2485,14 @@
           "14,2 mm"
         ],
         [
+          "Dk/t",
+          "100 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
@@ -2488,6 +2500,16 @@
           "Linsetype",
           "Sfærisk"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – PRECISION1",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/precision1/"
+        },
+        {
+          "label": "Alcon USA – tekniske spesifikasjoner, kontrollert 22.12.2026",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/precision1/"
+        }
       ],
       "scrape_targets": [
         {
@@ -2533,12 +2555,32 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
-          "Verofilcon A med SmartSurface-teknologi"
+          "Verofilcon A med SMARTSURFACE-teknologi"
+        ],
+        [
+          "Vanninnhold",
+          "51 % i kjernen, over 80 % på overflaten"
         ],
         [
           "Basiskurve",
-          "8,3 mm"
+          "8,5 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "90 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
         ],
         [
           "Brukstid",
@@ -2548,6 +2590,16 @@
           "Linsetype",
           "Torisk"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – PRECISION1 for Astigmatism",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/precision1-for-astigmatism/"
+        },
+        {
+          "label": "Alcon USA – tekniske spesifikasjoner, kontrollert 22.12.2026",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/precision1-for-astigmatism/"
+        }
       ],
       "scrape_targets": [
         {
@@ -4973,8 +5025,12 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
-          "Verofilcon A med SmartSurface-teknologi"
+          "Verofilcon A med SMARTSURFACE-teknologi"
         ],
         [
           "Vanninnhold",
@@ -4989,6 +5045,14 @@
           "14,2 mm"
         ],
         [
+          "Dk/t",
+          "100 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
@@ -4996,6 +5060,16 @@
           "Linsetype",
           "Sfærisk"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – PRECISION1",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/precision1/"
+        },
+        {
+          "label": "Alcon USA – tekniske spesifikasjoner, kontrollert 22.12.2026",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/precision1/"
+        }
       ],
       "scrape_targets": [
         {
@@ -5036,12 +5110,32 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
-          "Verofilcon A med SmartSurface-teknologi"
+          "Verofilcon A med SMARTSURFACE-teknologi"
+        ],
+        [
+          "Vanninnhold",
+          "51 % i kjernen, over 80 % på overflaten"
         ],
         [
           "Basiskurve",
-          "8,3 mm"
+          "8,5 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "90 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
         ],
         [
           "Brukstid",
@@ -5051,6 +5145,16 @@
           "Linsetype",
           "Torisk"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – PRECISION1 for Astigmatism",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/precision1-for-astigmatism/"
+        },
+        {
+          "label": "Alcon USA – tekniske spesifikasjoner, kontrollert 22.12.2026",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/precision1-for-astigmatism/"
+        }
       ],
       "scrape_targets": [
         {

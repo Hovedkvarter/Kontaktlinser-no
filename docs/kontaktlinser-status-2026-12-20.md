@@ -27,3 +27,13 @@ Ny henting 20.12.2026 (50662110145) bekreftet fem aktive tilbud. Alle fire pakni
 - Lensway og Lenson viser 10 stk. for SWATI 10975, dagslinse med fargevalg. Ikke koblet til en bestemt farge, måneds- eller halvårslinsen.
 
 Kontroll 50662429138 bestod med 19 tester og forhåndsvisning ved 390, 1024 og 1440 px. Lokalt kontrollert pris, årskostnad, canonical, bilder og sitemap. Neste steg er å kontrollere Pages etter merge og følge med på begrenset vareutvalg og neste prisimport. Bytt gjerne Aqua-illustrasjonen når et entydig lisensiert bilde foreligger.
+
+## 22. desember – Gullstandard, fase 2, første endringsforslag
+
+Observert i fase 1: 47 sider oppga null i Offer når frakt var ukjent. Artikkelmalen hadde fast dato. Begge Precision1 for Astigmatism-pakninger hadde sfærisk BC.
+
+Implementert i gren: frakt utelates i JSON-LD når ukjent i alle tre malene. Beholder kjent null og kjent betalt frakt. Synlig artikkeldato og datePublished bruker samme dato per artikkel. Tre opprinnelige datoer beholdes. Fire Precision1-pakninger har modellspesifikke fakta, måleforutsetning for Dk/t og kilder. BC for torisk er 8,5 mm og sfærisk 8,3 mm. Dokumentasjon hos Alcon Norge og Alcon Professional USA er lenket i produktene. Ingen endring i feed, tilbud, affiliate eller publiseringsjobber.
+
+Lokalt kontrollert mot 22.12-katalogen: 47 ukjent, 174 kjent null, 574 betalt frakt i publiserbare Offer på ordinære produkt- og pleiesider. 22 tester bestod. Ikke publisert ved opprettelse av PR.
+
+Neste steg: kontroller GitHub-bygg, visuell forhåndsvisning og godkjenning før produksjon. Fortsett kildekontroll for flere modeller og datoavgrensning ved hull i prishistorikken. Synlige spørsmål og svar beholdes der nyttige. Ingen satsing på FAQPage eller særskilt AI-merking.

@@ -34,6 +34,24 @@ from store_history_chart import product_store_days
 _STORE_CHART_VERSION = hashlib.sha256((Path(__file__).resolve().parents[1] / "static/store-history-chart.js").read_bytes()).hexdigest()[:12]
 
 
+def _schema_shipping(offer: dict) -> str:
+    """Optional JSON-LD member for one pack. Zero alone can mean unknown."""
+    policy = offer.get("shipping_policy")
+    rate = offer.get("shipping_nok")
+    if not isinstance(policy, dict) or policy.get("fee_nok") is None:
+        return ""
+    if type(rate) not in (int, float) or not math.isfinite(rate) or rate < 0:
+        return ""
+    if rate != compute_shipping_nok(offer["price_nok"], policy):
+        return ""
+    details = {
+        "@type": "OfferShippingDetails",
+        "shippingRate": {"@type": "MonetaryAmount", "value": rate, "currency": "NOK"},
+        "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "NO"},
+    }
+    return ', "shippingDetails": ' + json.dumps(details, allow_nan=False)
+
+
 def _json_str(s: str) -> str:
     """JSON-escaper for strengverdier som limes inn i håndbygde JSON-LD
     <script>-blokker -- IKKE html.escape() (som escape()-navnet ellers
@@ -5683,12 +5701,7 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
         "price": {o["price_nok"]},
         "priceCurrency": "NOK",
         "url": "{_json_str(o["url"])}",
-        "availability": "https://schema.org/InStock",
-        "shippingDetails": {{
-          "@type": "OfferShippingDetails",
-          "shippingRate": {{"@type": "MonetaryAmount", "value": {o["shipping_nok"]}, "currency": "NOK"}},
-          "shippingDestination": {{"@type": "DefinedRegion", "addressCountry": "NO"}}
-        }}
+        "availability": "https://schema.org/InStock"{_schema_shipping(o)}
       }}''' for o in in_stock_offers)
 
     low_price = min((o["price_nok"] for o in in_stock_offers), default=0)
@@ -11642,12 +11655,7 @@ def render_solution_product_page(product: dict, now: datetime | None = None, cli
         "price": {o["price_nok"]},
         "priceCurrency": "NOK",
         "url": "{_json_str(o["url"])}",
-        "availability": "https://schema.org/InStock",
-        "shippingDetails": {{
-          "@type": "OfferShippingDetails",
-          "shippingRate": {{"@type": "MonetaryAmount", "value": {o["shipping_nok"]}, "currency": "NOK"}},
-          "shippingDestination": {{"@type": "DefinedRegion", "addressCountry": "NO"}}
-        }}
+        "availability": "https://schema.org/InStock"{_schema_shipping(o)}
       }}''' for o in in_stock_offers)
     low_price = min((o["price_nok"] for o in in_stock_offers), default=0)
     high_price = max((o["price_nok"] for o in in_stock_offers), default=0)
@@ -12495,12 +12503,7 @@ def render_private_label_page(label: dict, real_product: dict, categories: dict,
           "price": {o["price_nok"]},
           "priceCurrency": "NOK",
           "url": "{_json_str(o["url"])}",
-          "availability": "https://schema.org/InStock",
-          "shippingDetails": {{
-            "@type": "OfferShippingDetails",
-            "shippingRate": {{"@type": "MonetaryAmount", "value": {o["shipping_nok"]}, "currency": "NOK"}},
-            "shippingDestination": {{"@type": "DefinedRegion", "addressCountry": "NO"}}
-          }}
+          "availability": "https://schema.org/InStock"{_schema_shipping(o)}
         }}''' for o in in_stock_offers)
         low_price = min(o["price_nok"] for o in in_stock_offers)
         high_price = max(o["price_nok"] for o in in_stock_offers)

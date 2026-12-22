@@ -51,4 +51,71 @@ class CleanupTests(unittest.TestCase):
         self.assertIn('https://www.visiondirect.ie/everclear-ultimate-1',h)
         self.assertLess(h.index('<section class="pack-comparison"'),h.index('<section class="annual-cost'))
 
+
+    def test_offer_shipping_unknown_free_paid_and_threshold(self):
+        def member(price, policy, fee):
+            row = dict(price_nok=price, shipping_policy=policy, shipping_nok=fee)
+            return json.loads('{"price": 1' + rt._schema_shipping(row) + '}')
+
+        for policy in (None, {}, {'free_over': 400}, {'fee_nok': None}):
+            self.assertNotIn('shippingDetails', member(100, policy, 0))
+        policy = {'free_over': 400, 'fee_nok': 49}
+        for price, fee in [(399, 49), (400, 0), (401, 0)]:
+            self.assertEqual(member(price, policy, fee)['shippingDetails']['shippingRate']['value'], fee)
+        self.assertNotIn('shippingDetails', member(399, policy, 0))
+        self.assertEqual(member(100, {'fee_nok': 0}, 0)['shippingDetails']['shippingRate']['value'], 0)
+        unknown = dict(price_nok=10, shipping_policy=None, in_stock=True)
+        known = dict(price_nok=20, shipping_policy=policy, in_stock=True)
+        self.assertEqual(rt._savings_eligible_offers([unknown, known], True), [known])
+
+    def test_unknown_shipping_is_omitted_from_rendered_offers(self):
+        from bs4 import BeautifulSoup
+        for pid in ['clearlii-daily-30pk', 'renu-multipurpose-360ml']:
+            product = copy.deepcopy(P[pid])
+            product['offers'] = [dict(next(o for q in P.values() for o in q['offers']),
+                retailer='Testbutikk', shipping_policy=None, shipping_nok=0,
+                in_stock=True, is_stale=False, checked_at=NOW.isoformat(),
+                product_id=pid, price_nok=115)]
+            if 'solution_category' in product:
+                html = rt.render_solution_product_page(product, NOW)
+            else:
+                html = rt.render_product_page(product,C['categories'],P,[],NOW)
+            self.assertIn('Frakt beregnes i kassen', html)
+            nodes = BeautifulSoup(html, 'html.parser').select('script[type="application/ld+json"]')
+            offers = [o for node in nodes for obj in json.loads(node.string).get('@graph', [])
+                      if obj.get('@type') == 'Product' for o in obj['offers']['offers']]
+            self.assertEqual([o['price'] for o in offers], [115])
+            self.assertNotIn('shippingDetails', offers[0])
+
+    def test_article_date_is_per_path_and_required(self):
+        from datetime import date
+        from unittest.mock import patch
+        import lens_news
+        paths = set(lens_news.PAGES) - {'/nyheter/'}
+        self.assertEqual(paths, set(lens_news.PUBLICATION_DATES))
+        for path in paths:
+            stamp = lens_news.PUBLICATION_DATES[path].isoformat()
+            html = lens_news.render(path)
+            self.assertIn(f'<time datetime="{stamp}">', html)
+            self.assertIn(f'"datePublished": "{stamp}"', html)
+        path = '/nyheter/myday-toric-multifocal/'
+        with patch.dict(lens_news.PUBLICATION_DATES, {path: date(2027, 1, 5)}):
+            html = lens_news.render(path)
+            self.assertIn('5. januar 2027', html)
+            self.assertIn('"datePublished": "2027-01-05"', html)
+            self.assertNotIn('datePublished', lens_news.render('/nyheter/'))
+
+    def test_precision1_model_specific_facts(self):
+        for size in (30, 90):
+            for design, bc, dia, oxygen in [('', '8,3', '14,2', '100'), ('astigmatism-', '8,5', '14,5', '90')]:
+                product = P[f'precision1-{design}{size}pk']
+                specs = dict(product['specs'])
+                self.assertEqual(specs['Basiskurve'], bc + ' mm')
+                self.assertEqual(specs['Diameter'], dia + ' mm')
+                self.assertEqual(specs['Dk/t'], oxygen + ' ved −3,00 D')
+                html = rt.render_product_page(product,C['categories'],P,[],NOW)
+                self.assertIn(specs['Dk/t'], html)
+                for source in product['spec_sources']:
+                    self.assertIn(source['url'], html)
+
 if __name__=='__main__':unittest.main()
