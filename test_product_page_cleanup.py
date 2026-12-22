@@ -338,6 +338,57 @@ class CleanupTests(unittest.TestCase):
         self.assertEqual(dict(P['clariti-1day-multifocal-30pk']['specs'])['Addisjon'], 'Lav / høy')
         self.assertEqual(dict(P['clariti-1day-multifocal-3add-30pk']['specs'])['Addisjon'], 'Lav / middels / høy')
 
+    def test_proclear_avaira_live_model_specific_facts(self):
+        import re
+        from bs4 import BeautifulSoup
+        meta = {p['id']: p for p in json.loads(Path('products_meta.json').read_text())['products']}
+        expected = {
+            'avaira-vitality': ('Fanfilcon A', '55', '8,4', '14,2', '112'),
+            'avaira-vitality-toric': ('Fanfilcon A', '55', '8,5', '14,5', '90'),
+            'live': ('Somofilcon A', '56', '8,6', '14,0', '86'),
+            'proclear-1day': ('Omafilcon A', '60', '8,7', '14,2', '28'),
+            'proclear-1day-multifocal': ('Omafilcon A', '60', '8,7', '14,2', '28'),
+            'proclear-sphere': ('Omafilcon B', '62', '8,2 / 8,6', '14,2', '36'),
+            'proclear-toric': ('Omafilcon B', '62', '8,4 / 8,8', '14,4', '16 / 19,4 / 23,7'),
+            'proclear-toric-xr': ('Omafilcon B', '62', '8,4 / 8,8', '14,4', '10,4 / 13,9'),
+            'proclear-multifocal': ('Omafilcon B', '62', '8,7', '14,4', '14'),
+            'proclear-multifocal-xr': ('Omafilcon B', '62', '8,7', '14,4', '14,0–16,7'),
+            'proclear-multifocal-toric': ('Omafilcon B', '62', '8,4 / 8,8', '14,4', '14,5–17,7'),
+        }
+        count = 0
+        for pid, product in P.items():
+            model = re.sub(r'-[0-9]+pk$', '', pid)
+            if model not in expected:
+                continue
+            count += 1
+            with self.subTest(product=pid):
+                material, water, bc, dia, dk = expected[model]
+                specs = dict(product['specs'])
+                self.assertEqual(product['specs'], meta[pid]['specs'])
+                self.assertEqual(product['spec_sources'], meta[pid]['spec_sources'])
+                self.assertTrue(specs['Materiale'].startswith(material + ' ('))
+                self.assertEqual(specs['Vanninnhold'], water + ' %')
+                self.assertEqual(specs['Basiskurve'], bc + ' mm')
+                self.assertEqual(specs['Diameter'], dia + ' mm')
+                self.assertTrue(specs['Dk/t'].startswith(dk + ' ved −3,00 D'))
+                self.assertTrue(product['spec_sources'])
+                page = BeautifulSoup(rt.render_product_page(product, C['categories'], P, [], NOW), 'html.parser')
+                self.assertIn(specs['Dk/t'], page.get_text())
+                for source in product['spec_sources']:
+                    self.assertTrue(page.find('a', href=source['url']))
+                graph = [node for tag in page.select('script[type="application/ld+json"]')
+                         for node in json.loads(tag.string).get('@graph', [])]
+                schema = next((node for node in graph if node.get('@type') == 'Product'), None)
+                if schema is None:
+                    self.assertFalse(any(o.get('in_stock') and not o.get('is_stale') for o in product['offers']))
+                    continue
+                props = {prop['name']: prop['value'] for prop in schema['additionalProperty']}
+                for name in ('Materiale', 'Dk/t', 'Basiskurve', 'Diameter', 'Vanninnhold'):
+                    self.assertEqual(props[name], specs[name])
+        self.assertEqual(count, 15)
+        self.assertNotIn('Sylinder', dict(P['proclear-multifocal-xr-3pk']['specs']))
+        self.assertIn('Sylinder', dict(P['proclear-multifocal-toric-3pk']['specs']))
+
     def test_precision1_model_specific_facts(self):
         for size in (30, 90):
             for design, bc, dia, oxygen in [('', '8,3', '14,2', '100'), ('astigmatism-', '8,5', '14,5', '90')]:

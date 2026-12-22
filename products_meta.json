@@ -1676,20 +1676,32 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
-          "Enfilcon A (silikonhydrogel)"
+          "Fanfilcon A (silikonhydrogel)"
         ],
         [
           "Vanninnhold",
-          "46 %"
+          "55 %"
         ],
         [
           "Basiskurve",
-          "8,4 / 8,5 mm"
+          "8,4 mm"
         ],
         [
           "Diameter",
           "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "112 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
         ],
         [
           "Brukstid",
@@ -1698,7 +1710,21 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +8,00 D"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=6"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/avaira-linser"
+        }
       ],
       "scrape_targets": [
         {
@@ -1748,12 +1774,32 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
-          "Enfilcon A (silikonhydrogel)"
+          "Fanfilcon A (silikonhydrogel)"
         ],
         [
           "Vanninnhold",
-          "46 %"
+          "55 %"
+        ],
+        [
+          "Basiskurve",
+          "8,5 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "90 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
         ],
         [
           "Brukstid",
@@ -1762,7 +1808,29 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +8,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 / −2,25 D"
+        ],
+        [
+          "Akse",
+          "10–180° (trinn på 10°)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=7"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/avaira-toric"
+        }
       ],
       "scrape_targets": [
         {
@@ -2092,20 +2160,32 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
-          "Omafilcon A (hydrogel, PC Technology)"
+          "Omafilcon B (hydrogel, PC Technology)"
         ],
         [
           "Vanninnhold",
-          "60 %"
+          "62 %"
         ],
         [
           "Basiskurve",
-          "8,7 mm"
+          "8,2 / 8,6 mm"
         ],
         [
           "Diameter",
           "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "36 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -2114,7 +2194,21 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−20,00 til +20,00 D (avhenger av basiskurve; ikke 0,00 D)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=7"
+        },
+        {
+          "label": "CooperVision Norge – modellside oppgir 42 Dk/t; teknisk PDF 36 brukes (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/proclear"
+        }
       ],
       "scrape_targets": [
         {
@@ -2148,12 +2242,32 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
-          "Omafilcon A (hydrogel, PC Technology)"
+          "Omafilcon B (hydrogel, PC Technology)"
         ],
         [
           "Vanninnhold",
-          "60 %"
+          "62 %"
+        ],
+        [
+          "Basiskurve",
+          "8,4 / 8,8 mm"
+        ],
+        [
+          "Diameter",
+          "14,4 mm"
+        ],
+        [
+          "Dk/t",
+          "16 / 19,4 / 23,7 ved −3,00 D (avhenger av produksjon og basiskurve)"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -2162,7 +2276,29 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−8,00 til +6,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 / −2,25 D"
+        ],
+        [
+          "Akse",
+          "10–180° (trinn på 10°)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=7"
+        },
+        {
+          "label": "CooperVision Norge – generell modellside avviker; teknisk PDF viser modellvariantene (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/proclear-toric"
+        }
       ],
       "scrape_targets": [
         {
@@ -7024,6 +7160,10 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Omafilcon A (hydrogel, PC Technology)"
         ],
@@ -7032,13 +7172,43 @@
           "60 %"
         ],
         [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "28 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +8,00 D (ikke 0,00 D)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=3"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/proclear-1-day"
+        }
       ],
       "scrape_targets": [
         {
@@ -7067,6 +7237,10 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Omafilcon A (hydrogel, PC Technology)"
         ],
@@ -7075,13 +7249,43 @@
           "60 %"
         ],
         [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "28 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +8,00 D (ikke 0,00 D)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=3"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/proclear-1-day"
+        }
       ],
       "scrape_targets": [
         {
@@ -7110,6 +7314,10 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Omafilcon A (hydrogel, PC Technology)"
         ],
@@ -7118,13 +7326,47 @@
           "60 %"
         ],
         [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "28 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +6,00 D"
+        ],
+        [
+          "Optisk addisjon",
+          "+1,50 D (én styrkeprofil)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=3"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/proclear-1-day-multifocal"
+        }
       ],
       "scrape_targets": [
         {
@@ -7153,12 +7395,32 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
-          "Omafilcon A (hydrogel, PC Technology)"
+          "Omafilcon B (hydrogel, PC Technology)"
         ],
         [
           "Vanninnhold",
-          "60 %"
+          "62 %"
+        ],
+        [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,4 mm"
+        ],
+        [
+          "Dk/t",
+          "14 ved −3,00 D (bestillingsprodusert referanseverdi)"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -7167,7 +7429,29 @@
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−8,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "+1,00 / +1,50 / +2,00 / +2,50 D"
+        ],
+        [
+          "Optisk design",
+          "D eller N"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=8"
+        },
+        {
+          "label": "CooperVision Norge – generell modellside oppgir 17; teknisk PDF viser 14 for bestillingsprodusert linse (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/proclear-multifocal"
+        }
       ],
       "scrape_targets": [
         {
@@ -7192,12 +7476,32 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
-          "Omafilcon A (hydrogel, PC Technology)"
+          "Omafilcon B (hydrogel, PC Technology)"
         ],
         [
           "Vanninnhold",
-          "60 %"
+          "62 %"
+        ],
+        [
+          "Basiskurve",
+          "8,4 / 8,8 mm"
+        ],
+        [
+          "Diameter",
+          "14,4 mm"
+        ],
+        [
+          "Dk/t",
+          "14,5–17,7 ved −3,00 D (ADD +4,00 D, N/D-design)"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -7205,8 +7509,38 @@
         ],
         [
           "Linsetype",
-          "Multifokal og torisk"
+          "Multifokal, torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−20,00 til +20,00 D"
+        ],
+        [
+          "Addisjon",
+          "+1,00 til +4,00 D (trinn på 0,50 D)"
+        ],
+        [
+          "Optisk design",
+          "D eller N"
+        ],
+        [
+          "Sylinder",
+          "−0,75 til −5,75 D (trinn på 0,50 D)"
+        ],
+        [
+          "Akse",
+          "5–180° (trinn på 5°; kombinasjoner varierer)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=8"
+        },
+        {
+          "label": "CooperVision Norge – generell modellside oppgir 38,6; teknisk PDF viser 14,5–17,7 for dokumenterte design (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/proclear-multifocal-toric"
+        }
       ],
       "scrape_targets": []
     },
@@ -7221,12 +7555,32 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
-          "Omafilcon A (hydrogel, PC Technology)"
+          "Omafilcon B (hydrogel, PC Technology)"
         ],
         [
           "Vanninnhold",
-          "60 %"
+          "62 %"
+        ],
+        [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,4 mm"
+        ],
+        [
+          "Dk/t",
+          "14,0–16,7 ved −3,00 D (avhenger av addisjon og D/N-design)"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -7235,7 +7589,33 @@
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−20,00 til +20,00 D"
+        ],
+        [
+          "Addisjon",
+          "+1,00 til +4,00 D (trinn på 0,50 D)"
+        ],
+        [
+          "Optisk design",
+          "D eller N"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=8"
+        },
+        {
+          "label": "CooperVision Norge – modellside og 2024-tabell bekrefter 8,7 mm; 2026-tabellen har motstridende basiskurve og designbetegnelse (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/proclear-multifocal"
+        },
+        {
+          "label": "CooperVision Norge – teknisk produkttabell 2024 (XR) (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/2024-02/coopervision-product-specifications-norway_12.pdf#page=8"
+        }
       ],
       "scrape_targets": [],
       "manual_image": "/static/products/proclear-multifocal-xr-3pk-verified.jpg",
@@ -7255,12 +7635,32 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
-          "Omafilcon A (hydrogel, PC Technology)"
+          "Omafilcon B (hydrogel, PC Technology)"
         ],
         [
           "Vanninnhold",
-          "60 %"
+          "62 %"
+        ],
+        [
+          "Basiskurve",
+          "8,4 / 8,8 mm"
+        ],
+        [
+          "Diameter",
+          "14,4 mm"
+        ],
+        [
+          "Dk/t",
+          "10,4 / 13,9 ved −3,00 D (avhenger av basiskurve)"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -7269,7 +7669,29 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +10,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 til −5,75 D (trinn på 0,50 D)"
+        ],
+        [
+          "Akse",
+          "5–180° (trinn på 5°; kombinasjoner varierer)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=7"
+        },
+        {
+          "label": "CooperVision Norge – generell modellside avviker; teknisk PDF viser XR-verdiene (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/proclear-toric"
+        }
       ],
       "scrape_targets": [
         {
@@ -8187,12 +8609,32 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
-          "Somofilcon A"
+          "Somofilcon A (silikonhydrogel)"
         ],
         [
           "Vanninnhold",
           "56 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,0 mm"
+        ],
+        [
+          "Dk/t",
+          "86 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
         ],
         [
           "Brukstid",
@@ -8201,7 +8643,21 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +8,00 D (ikke 0,00 D)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=3"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/live"
+        }
       ],
       "scrape_targets": [
         {
@@ -8235,12 +8691,32 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
-          "Somofilcon A"
+          "Somofilcon A (silikonhydrogel)"
         ],
         [
           "Vanninnhold",
           "56 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,0 mm"
+        ],
+        [
+          "Dk/t",
+          "86 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
         ],
         [
           "Brukstid",
@@ -8249,7 +8725,21 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +8,00 D (ikke 0,00 D)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=3"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjoner (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/live"
+        }
       ],
       "scrape_targets": [
         {
@@ -9286,12 +9776,32 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
-          "Omafilcon A (hydrogel, PC Technology)"
+          "Omafilcon B (hydrogel, PC Technology)"
         ],
         [
           "Vanninnhold",
-          "60 %"
+          "62 %"
+        ],
+        [
+          "Basiskurve",
+          "8,4 / 8,8 mm"
+        ],
+        [
+          "Diameter",
+          "14,4 mm"
+        ],
+        [
+          "Dk/t",
+          "16 / 19,4 / 23,7 ved −3,00 D (avhenger av produksjon og basiskurve)"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -9300,7 +9810,29 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−8,00 til +6,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 / −2,25 D"
+        ],
+        [
+          "Akse",
+          "10–180° (trinn på 10°)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=7"
+        },
+        {
+          "label": "CooperVision Norge – generell modellside avviker; teknisk PDF viser modellvariantene (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/proclear-toric"
+        }
       ],
       "scrape_targets": [],
       "illustration_image": "/static/product-illustrations/proclear-toric-3pk.svg",
@@ -9317,12 +9849,32 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
-          "Omafilcon A (hydrogel, PC Technology)"
+          "Omafilcon B (hydrogel, PC Technology)"
         ],
         [
           "Vanninnhold",
-          "60 %"
+          "62 %"
+        ],
+        [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,4 mm"
+        ],
+        [
+          "Dk/t",
+          "14 ved −3,00 D (bestillingsprodusert referanseverdi)"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -9331,7 +9883,29 @@
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−8,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "+1,00 / +1,50 / +2,00 / +2,50 D"
+        ],
+        [
+          "Optisk design",
+          "D eller N"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=8"
+        },
+        {
+          "label": "CooperVision Norge – generell modellside oppgir 17; teknisk PDF viser 14 for bestillingsprodusert linse (kontrollert 22.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/proclear-multifocal"
+        }
       ],
       "scrape_targets": [],
       "illustration_image": "/static/product-illustrations/proclear-multifocal-3pk.svg",
