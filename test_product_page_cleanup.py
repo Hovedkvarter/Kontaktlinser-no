@@ -131,6 +131,159 @@ class CleanupTests(unittest.TestCase):
                     for source in product['spec_sources']:
                         self.assertIn(source['url'], html)
 
+    def test_acuvue_biofinity_model_specific_facts(self):
+        from bs4 import BeautifulSoup
+        meta = {p['id']: p for p in json.loads(Path('products_meta.json').read_text())['products']}
+        expected = {'acuvue-moist-30pk': ('8,5 / 9,0 mm',
+                               '14,2 mm',
+                               '25,5 ved −3,00 D',
+                               'https://www.jnjvisionpro.com/en-no/products/1-day-acuvue-moist/'),
+         'acuvue-moist-90pk': ('8,5 / 9,0 mm',
+                               '14,2 mm',
+                               '25,5 ved −3,00 D',
+                               'https://www.jnjvisionpro.com/en-no/products/1-day-acuvue-moist/'),
+         'acuvue-moist-astigmatism-30pk': ('8,5 mm',
+                                           '14,5 mm',
+                                           '23,8 ved −3,00 D',
+                                           'https://www.jnjvisionpro.com/en-no/products/1-day-acuvue-moist-astigmatism/'),
+         'acuvue-moist-astigmatism-90pk': ('8,5 mm',
+                                           '14,5 mm',
+                                           '23,8 ved −3,00 D',
+                                           'https://www.jnjvisionpro.com/en-no/products/1-day-acuvue-moist-astigmatism/'),
+         'acuvue-moist-multifocal-30pk': ('8,4 mm',
+                                          '14,3 mm',
+                                          '25,5 (produsentens referanseverdi)',
+                                          'https://www.jnjvisionpro.com/en-no/products/1-day-acuvue-moist-multifocal/'),
+         'acuvue-moist-multifocal-90pk': ('8,4 mm',
+                                          '14,3 mm',
+                                          '25,5 (produsentens referanseverdi)',
+                                          'https://www.jnjvisionpro.com/en-no/products/1-day-acuvue-moist-multifocal/'),
+         'acuvue-oasys-1day-astigmatism-30pk': ('8,5 mm',
+                                                '14,3 mm',
+                                                '129 ved −3,00 D',
+                                                'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-1-day-astigmatism/'),
+         'acuvue-oasys-1day-astigmatism-90pk': ('8,5 mm',
+                                                '14,3 mm',
+                                                '129 ved −3,00 D',
+                                                'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-1-day-astigmatism/'),
+         'acuvue-oasys-1day-hydraluxe-180pk': ('8,5 / 9,0 mm',
+                                               '14,3 mm',
+                                               '121 ved −3,00 D',
+                                               'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-1-day-hydraluxe/'),
+         'acuvue-oasys-1day-hydraluxe-30pk': ('8,5 / 9,0 mm',
+                                              '14,3 mm',
+                                              '121 ved −3,00 D',
+                                              'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-1-day-hydraluxe/'),
+         'acuvue-oasys-1day-hydraluxe-90pk': ('8,5 / 9,0 mm',
+                                              '14,3 mm',
+                                              '121 ved −3,00 D',
+                                              'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-1-day-hydraluxe/'),
+         'acuvue-oasys-6pk': ('8,4 / 8,8 mm',
+                              '14,0 mm',
+                              '147 ved −3,00 D',
+                              'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-2-week/'),
+         'acuvue-oasys-astigmatism-6pk': ('8,6 mm',
+                                          '14,5 mm',
+                                          '129 (produsentens referanseverdi)',
+                                          'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-2-week-astigmatism/'),
+         'acuvue-oasys-max-1day-30pk': ('8,5 / 9,0 mm',
+                                        '14,3 mm',
+                                        '121 ved −3,00 D',
+                                        'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-max-1-day/'),
+         'acuvue-oasys-max-1day-90pk': ('8,5 / 9,0 mm',
+                                        '14,3 mm',
+                                        '121 ved −3,00 D',
+                                        'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-max-1-day/'),
+         'acuvue-oasys-max-1day-astigmatism-30pk': ('8,5 mm',
+                                                    '14,3 mm',
+                                                    '129 ved −3,00 D',
+                                                    'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-max-1-day-for-astigmatism/'),
+         'acuvue-oasys-max-1day-multifocal-30pk': ('8,4 mm',
+                                                   '14,3 mm',
+                                                   '147 (produsentens referanseverdi)',
+                                                   'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-max-1-day-multifocal/'),
+         'acuvue-oasys-max-1day-multifocal-90pk': ('8,4 mm',
+                                                   '14,3 mm',
+                                                   '147 (produsentens referanseverdi)',
+                                                   'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-max-1-day-multifocal/'),
+         'acuvue-oasys-max-1day-multifocal-astigmatism-30pk': ('8,5 mm',
+                                                               '14,3 mm',
+                                                               '129 ved −3,00 D',
+                                                               'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-max-1-day-multifocal-for-astigmatism/'),
+         'acuvue-oasys-multifocal-6pk': ('8,4 mm',
+                                         '14,3 mm',
+                                         '147 (produsentens referanseverdi)',
+                                         'https://www.jnjvisionpro.com/en-no/products/acuvue-oasys-multifocal/'),
+         'acuvue-vita-6pk': ('8,4 / 8,8 mm',
+                             '14,0 mm',
+                             '147 ved −3,00 D',
+                             'https://www.jnjvisionpro.com/en-gb/products/acuvue-vita/'),
+         'biofinity-6pk': ('8,6 mm',
+                           '14,0 mm',
+                           '171 ved −3,00 D',
+                           'https://coopervision.no/practitioner/kontaktlinser/biofinity-kontaktlinser'),
+         'biofinity-energys-6pk': ('8,6 mm',
+                                   '14,0 mm',
+                                   '171 ved −3,00 D',
+                                   'https://coopervision.no/practitioner/kontaktlinser/biofinity-energys'),
+         'biofinity-multifocal-3pk': ('8,6 mm',
+                                      '14,0 mm',
+                                      '142 ved −3,00 D (N-linse, ADD +1,00 D)',
+                                      'https://coopervision.no/practitioner/kontaktlinser/biofinity-multifocal'),
+         'biofinity-multifocal-6pk': ('8,6 mm',
+                                      '14,0 mm',
+                                      '142 ved −3,00 D (N-linse, ADD +1,00 D)',
+                                      'https://coopervision.no/practitioner/kontaktlinser/biofinity-multifocal'),
+         'biofinity-multifocal-toric-3pk': ('8,7 mm',
+                                            '14,5 mm',
+                                            '116 ved −3,00 D',
+                                            'https://coopervision.no/practitioner/our-products/biofinity-familien/biofinity-toric-multifocal'),
+         'biofinity-toric-3pk': ('8,7 mm',
+                                 '14,5 mm',
+                                 '116 ved −3,00 D',
+                                 'https://coopervision.no/practitioner/kontaktlinser/biofinity-toric'),
+         'biofinity-toric-6pk': ('8,7 mm',
+                                 '14,5 mm',
+                                 '116 ved −3,00 D',
+                                 'https://coopervision.no/practitioner/kontaktlinser/biofinity-toric'),
+         'biofinity-xr-3pk': ('8,6 mm',
+                              '14,0 mm',
+                              '171 (referanseverdi; varierer med styrke)',
+                              'https://coopervision.no/practitioner/kontaktlinser/biofinity-kontaktlinser'),
+         'biofinity-xr-6pk': ('8,6 mm',
+                              '14,0 mm',
+                              '171 (referanseverdi; varierer med styrke)',
+                              'https://coopervision.no/practitioner/kontaktlinser/biofinity-kontaktlinser'),
+         'biofinity-xr-toric-3pk': ('8,7 mm',
+                                    '14,5 mm',
+                                    '116 (referanseverdi; varierer med styrke)',
+                                    'https://coopervision.no/practitioner/kontaktlinser/biofinity-toric'),
+         'biofinity-xr-toric-6pk': ('8,7 mm',
+                                    '14,5 mm',
+                                    '116 (referanseverdi; varierer med styrke)',
+                                    'https://coopervision.no/practitioner/kontaktlinser/biofinity-toric')}
+        for pid, (bc, dia, oxygen, url) in expected.items():
+            with self.subTest(product=pid):
+                product = P[pid]
+                specs = dict(product['specs'])
+                self.assertEqual(product['specs'], meta[pid]['specs'])
+                self.assertEqual(product['spec_sources'], meta[pid]['spec_sources'])
+                self.assertEqual((specs['Basiskurve'], specs['Diameter'], specs['Dk/t']), (bc, dia, oxygen))
+                self.assertEqual(product['spec_sources'][0]['url'], url)
+                page = BeautifulSoup(rt.render_product_page(product, C['categories'], P, [], NOW), 'html.parser')
+                self.assertIn(oxygen, page.get_text())
+                for source in product['spec_sources']:
+                    self.assertTrue(page.find('a', href=source['url']))
+                graph = [node for tag in page.select('script[type="application/ld+json"]')
+                         for node in json.loads(tag.string).get('@graph', [])]
+                schema_product = next((node for node in graph if node.get('@type') == 'Product'), None)
+                if schema_product is None:
+                    self.assertFalse(any(o.get('in_stock') and not o.get('is_stale') for o in product['offers']))
+                    continue  # No offer: existing template intentionally omits Product schema.
+                schema_specs = {prop['name']: prop['value'] for prop in schema_product['additionalProperty']}
+                self.assertEqual(schema_specs['Dk/t'], oxygen)
+                self.assertEqual(schema_specs['Basiskurve'], bc)
+
     def test_precision1_model_specific_facts(self):
         for size in (30, 90):
             for design, bc, dia, oxygen in [('', '8,3', '14,2', '100'), ('astigmatism-', '8,5', '14,5', '90')]:
