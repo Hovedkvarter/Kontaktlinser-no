@@ -37,3 +37,10 @@ Implementert i gren: frakt utelates i JSON-LD når ukjent i alle tre malene. Beh
 Lokalt kontrollert mot 22.12-katalogen: 47 ukjent, 174 kjent null, 574 betalt frakt i publiserbare Offer på ordinære produkt- og pleiesider. 22 tester bestod. Ikke publisert ved opprettelse av PR.
 
 Neste steg: kontroller GitHub-bygg, visuell forhåndsvisning og godkjenning før produksjon. Fortsett kildekontroll for flere modeller og datoavgrensning ved hull i prishistorikken. Synlige spørsmål og svar beholdes der nyttige. Ingen satsing på FAQPage eller særskilt AI-merking.
+
+
+## 22. desember – Dailies Total1, utvidet kildekontroll
+
+Syv eksisterende oppføringer (sfærisk 30/90/180, multifokal 30/90, torisk 30/90) har modellspesifikke verdier for materiale, vanninnhold, BC, diameter og Dk/t ved −3,00 D. Alcon Norge og Alcon Professional USA lenkes per modell. BC/diameter/Dk/t: sfærisk og multifokal 8,5/14,1/156; torisk 8,6/14,5/127. Norske styrke- og sylinderkombinasjoner er ikke verifisert; amerikansk sortiment overføres ikke. 180-pakningen er en eksisterende katalogoppføring, ikke en ny produsentbekreftet pakningsstørrelse. Ingen medisinsk anbefaling.
+
+Begge katalogfiler oppdatert; alle andre felt, tilbud, URL-er, priser og sporing bevart. 23 lokale regresjonstester bestått og 795 Offer kontrollert. Lokalt bygg generert; full validering har manglende lokale bildefiler, og Chromium-binær mangler. Full GitHub-validering og visuell sluttkontroll før publisering. Neste: øvrige modellserier og prisintelligens, uten å endre historiske prisrapporter eller dagsjobben.

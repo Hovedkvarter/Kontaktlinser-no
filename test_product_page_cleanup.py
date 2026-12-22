@@ -105,6 +105,32 @@ class CleanupTests(unittest.TestCase):
             self.assertIn('"datePublished": "2027-01-05"', html)
             self.assertNotIn('datePublished', lens_news.render('/nyheter/'))
 
+    def test_dailies_total1_model_specific_facts(self):
+        meta = {p['id']: p for p in json.loads(Path('products_meta.json').read_text())['products']}
+        cases = [
+            ('', (30, 90, 180), '8,5', '14,1', '156', 'Sfærisk', 'dailies-total1/'),
+            ('astigmatism-', (30, 90), '8,6', '14,5', '127', 'Torisk', 'dailies-total1-astigmatism/'),
+            ('multifocal-', (30, 90), '8,5', '14,1', '156', 'Multifokal', 'dailies-total1-multifocal/'),
+        ]
+        for design, sizes, bc, dia, oxygen, lens_type, source_suffix in cases:
+            for size in sizes:
+                pid = f'dailies-total1-{design}{size}pk'
+                with self.subTest(product=pid):
+                    product = P[pid]
+                    specs = dict(product['specs'])
+                    self.assertEqual(product['specs'], meta[pid]['specs'])
+                    self.assertEqual(product['spec_sources'], meta[pid]['spec_sources'])
+                    self.assertEqual(specs['Basiskurve'], bc + ' mm')
+                    self.assertEqual(specs['Diameter'], dia + ' mm')
+                    self.assertEqual(specs['Dk/t'], oxygen + ' ved −3,00 D')
+                    self.assertEqual(specs['Linsetype'], lens_type)
+                    self.assertEqual('Addisjon' in specs, design == 'multifocal-')
+                    self.assertTrue(product['spec_sources'][1]['url'].endswith(source_suffix))
+                    html = rt.render_product_page(product, C['categories'], P, [], NOW)
+                    self.assertIn(specs['Dk/t'], html)
+                    for source in product['spec_sources']:
+                        self.assertIn(source['url'], html)
+
     def test_precision1_model_specific_facts(self):
         for size in (30, 90):
             for design, bc, dia, oxygen in [('', '8,3', '14,2', '100'), ('astigmatism-', '8,5', '14,5', '90')]:

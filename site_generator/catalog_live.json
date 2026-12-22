@@ -4863,6 +4863,10 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Delefilcon A med vanngradient"
         ],
@@ -4879,6 +4883,10 @@
           "14,1 mm"
         ],
         [
+          "Dk/t",
+          "156 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
@@ -4886,6 +4894,16 @@
           "Linsetype",
           "Sfærisk"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – DAILIES TOTAL1",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/dailies-total1/"
+        },
+        {
+          "label": "Alcon USA – tekniske modellspesifikasjoner, kontrollert 22.12.2026",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-total1/"
+        }
       ],
       "manual_image": "/static/products/dailies-total1-30pk-feed-20261210.jpg",
       "image_source": "affiliate_feed",
@@ -5026,6 +5044,10 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Delefilcon A med vanngradient"
         ],
@@ -5034,8 +5056,16 @@
           "33 % i kjernen, opp mot 100 % på overflaten"
         ],
         [
-          "Addisjon",
-          "Lav / middels / høy"
+          "Basiskurve",
+          "8,5 mm"
+        ],
+        [
+          "Diameter",
+          "14,1 mm"
+        ],
+        [
+          "Dk/t",
+          "156 ved −3,00 D"
         ],
         [
           "Brukstid",
@@ -5044,7 +5074,21 @@
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Addisjon",
+          "Lav / middels / høy"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – DAILIES TOTAL1 Multifocal",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/dailies-total1-multifocal/"
+        },
+        {
+          "label": "Alcon USA – tekniske modellspesifikasjoner, kontrollert 22.12.2026",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-total1-multifocal/"
+        }
       ],
       "manual_image": "/static/products/dailies-total1-multifocal-30pk-feed-20261210.jpg",
       "image_source": "affiliate_feed",
@@ -5185,12 +5229,28 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Delefilcon A med vanngradient"
         ],
         [
           "Vanninnhold",
           "33 % i kjernen, opp mot 100 % på overflaten"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "127 ved −3,00 D"
         ],
         [
           "Brukstid",
@@ -5200,6 +5260,16 @@
           "Linsetype",
           "Torisk"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – DAILIES TOTAL1 for Astigmatism",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/dailies-total1-for-astigmatism/"
+        },
+        {
+          "label": "Alcon USA – tekniske modellspesifikasjoner, kontrollert 22.12.2026",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-total1-astigmatism/"
+        }
       ],
       "manual_image": "/static/products/dailies-total1-astigmatism-30pk-feed-20261210.jpg",
       "image_source": "affiliate_feed",
@@ -11101,6 +11171,10 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Delefilcon A med vanngradient"
         ],
@@ -11117,6 +11191,10 @@
           "14,1 mm"
         ],
         [
+          "Dk/t",
+          "156 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
@@ -11124,6 +11202,16 @@
           "Linsetype",
           "Sfærisk"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – DAILIES TOTAL1",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/dailies-total1/"
+        },
+        {
+          "label": "Alcon USA – tekniske modellspesifikasjoner, kontrollert 22.12.2026",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-total1/"
+        }
       ],
       "manual_image": "/static/products/dailies-total1-90pk-feed-20261210.jpg",
       "image_source": "affiliate_feed",
@@ -11244,12 +11332,28 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Delefilcon A med vanngradient"
         ],
         [
           "Vanninnhold",
           "33 % i kjernen, opp mot 100 % på overflaten"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "127 ved −3,00 D"
         ],
         [
           "Brukstid",
@@ -11259,6 +11363,16 @@
           "Linsetype",
           "Torisk"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – DAILIES TOTAL1 for Astigmatism",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/dailies-total1-for-astigmatism/"
+        },
+        {
+          "label": "Alcon USA – tekniske modellspesifikasjoner, kontrollert 22.12.2026",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-total1-astigmatism/"
+        }
       ],
       "manual_image": "/static/products/dailies-total1-astigmatism-90pk-feed-20261210.jpg",
       "image_source": "affiliate_feed",
@@ -11359,6 +11473,10 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Delefilcon A med vanngradient"
         ],
@@ -11367,8 +11485,16 @@
           "33 % i kjernen, opp mot 100 % på overflaten"
         ],
         [
-          "Addisjon",
-          "Lav / middels / høy"
+          "Basiskurve",
+          "8,5 mm"
+        ],
+        [
+          "Diameter",
+          "14,1 mm"
+        ],
+        [
+          "Dk/t",
+          "156 ved −3,00 D"
         ],
         [
           "Brukstid",
@@ -11377,7 +11503,21 @@
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Addisjon",
+          "Lav / middels / høy"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – DAILIES TOTAL1 Multifocal",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/dailies-total1-multifocal/"
+        },
+        {
+          "label": "Alcon USA – tekniske modellspesifikasjoner, kontrollert 22.12.2026",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-total1-multifocal/"
+        }
       ],
       "manual_image": "/static/products/dailies-total1-multifocal-90pk-feed-20261210.jpg",
       "image_source": "affiliate_feed",
@@ -13623,6 +13763,10 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Delefilcon A med vanngradient"
         ],
@@ -13639,6 +13783,10 @@
           "14,1 mm"
         ],
         [
+          "Dk/t",
+          "156 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
@@ -13646,6 +13794,16 @@
           "Linsetype",
           "Sfærisk"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – DAILIES TOTAL1",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/dailies-total1/"
+        },
+        {
+          "label": "Alcon USA – tekniske modellspesifikasjoner, kontrollert 22.12.2026",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-total1/"
+        }
       ],
       "offers": [
         {
