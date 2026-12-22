@@ -6050,6 +6050,10 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Nelfilcon A (hydrogel)"
         ],
@@ -6066,12 +6070,20 @@
           "14,0 mm"
         ],
         [
+          "Dk/t",
+          "26 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell, USA)",
+          "−15,00 til +8,00 D"
         ]
       ],
       "manual_image": "/static/products/dailies-aquacomfort-plus-30pk-feed-20261210.jpg",
@@ -6085,8 +6097,8 @@
           "brand": "dailies",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 226.0,
-          "shipping_nok": 0.0,
+          "price_nok": 226,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000267&fid=1169&url=https://www.interoptik.no/kontaktlinser/dailies/dailies-aquacomfort-plus/",
           "in_stock": true,
           "checked_at": "2026-12-22T03:33:51.890156+00:00",
@@ -6105,7 +6117,7 @@
           "brand": "dailies",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 269.0,
+          "price_nok": 269,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-109)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fdailies-aquacomfort-plus-lens-109)",
           "in_stock": true,
@@ -6125,7 +6137,7 @@
           "brand": "dailies",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 239.0,
+          "price_nok": 239,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-109)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fdailies-aquacomfort-plus-lens-109)",
           "in_stock": true,
@@ -6145,7 +6157,7 @@
           "brand": "dailies",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 249.0,
+          "price_nok": 249,
           "shipping_nok": 39,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LDA)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FDagslinser%2FDailies-AquaComfort-Plus-30p.htm%3FsClickID%3DTradeDoubler-1-3)",
           "in_stock": true,
@@ -6185,8 +6197,8 @@
           "brand": "dailies",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 255.0,
-          "shipping_nok": 0.0,
+          "price_nok": 255,
+          "shipping_nok": 0,
           "url": "https://www.lensit.no/products/dailies-aquacomfort-plus-prd83817115",
           "in_stock": true,
           "checked_at": "2026-12-22T03:36:03.236471+00:00",
@@ -6205,7 +6217,7 @@
           "brand": "dailies",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 255.0,
+          "price_nok": 255,
           "shipping_nok": 39,
           "url": "https://www.synsam.no/dailies-aquacomfort-plus-30-stk-linser",
           "in_stock": true,
@@ -6220,6 +6232,20 @@
             "fee_nok": 39
           }
         }
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – modellinformasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/dailies-aquacomfort-plus/"
+        },
+        {
+          "label": "Alcon USA – teknisk modellspesifikasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-aquacomfort-plus/"
+        },
+        {
+          "label": "Alcon – produktguide 2021, Australia (PDF) (kontrollert 22.12.2026)",
+          "url": "https://www.optometry.org.au/wp-content/uploads/States/WA/ECOWA/Alcon-Product-Guide-2021.pdf#page=46"
+        }
       ]
     },
     {
@@ -6233,8 +6259,28 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
-          "Lehfilcon A med vanngradient"
+          "Lehfilcon A (silikonhydrogel med vanngradient)"
+        ],
+        [
+          "Vanninnhold",
+          "55 % i kjernen; nær 100 % på overflaten (målt på ubrukt linse)"
+        ],
+        [
+          "Basiskurve",
+          "8,4 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "154 ved −3,00 D"
         ],
         [
           "Brukstid",
@@ -6243,6 +6289,14 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
+        ],
+        [
+          "Styrkeområde (modell, Canada)",
+          "−12,00 til +8,00 D"
         ]
       ],
       "manual_image": "/static/products/total30-6pk-feed-20261210.jpg",
@@ -6256,8 +6310,8 @@
           "brand": "total30",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 719.0,
-          "shipping_nok": 0.0,
+          "price_nok": 719,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000708&fid=1169&url=https://www.interoptik.no/kontaktlinser/total30/total30-6-pack/",
           "in_stock": true,
           "checked_at": "2026-12-22T03:33:51.891476+00:00",
@@ -6276,7 +6330,7 @@
           "brand": "total30",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 579.0,
+          "price_nok": 579,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-9529)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Ftotal30-lens-9529)",
           "in_stock": true,
@@ -6296,7 +6350,7 @@
           "brand": "total30",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 527.0,
+          "price_nok": 527,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-9529)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Ftotal30-lens-9529)",
           "in_stock": true,
@@ -6336,8 +6390,8 @@
           "brand": "total30",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 494.0,
-          "shipping_nok": 0.0,
+          "price_nok": 494,
+          "shipping_nok": 0,
           "url": "https://www.lensit.no/products/total-30",
           "in_stock": true,
           "checked_at": "2026-12-22T03:36:06.724703+00:00",
@@ -6350,6 +6404,16 @@
             "free_over": 0,
             "fee_nok": 0
           }
+        }
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – modellinformasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/monthly/total30/"
+        },
+        {
+          "label": "Alcon Canada – teknisk modellspesifikasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/ca/professional/contact-lenses/monthly/total30/"
         }
       ]
     },
@@ -9652,8 +9716,28 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
-          "Lehfilcon A med vanngradient"
+          "Lehfilcon A (silikonhydrogel med vanngradient)"
+        ],
+        [
+          "Vanninnhold",
+          "55 % i kjernen; nær 100 % på overflaten (målt på ubrukt linse)"
+        ],
+        [
+          "Basiskurve",
+          "8,4 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "154 ved −3,00 D"
         ],
         [
           "Brukstid",
@@ -9662,6 +9746,14 @@
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
+        ],
+        [
+          "Addisjon",
+          "Se produsentens parameteroversikt"
         ]
       ],
       "manual_image": "/static/products/total30-multifocal-6pk-hq.jpg",
@@ -9675,8 +9767,8 @@
           "brand": "total30",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 1265.0,
-          "shipping_nok": 0.0,
+          "price_nok": 1265,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000718&fid=1169&url=https://www.interoptik.no/kontaktlinser/total30/total30-multifocal-6-pack/",
           "in_stock": true,
           "checked_at": "2026-12-22T03:33:51.891509+00:00",
@@ -9695,7 +9787,7 @@
           "brand": "total30",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 899.0,
+          "price_nok": 899,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-9993)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Ftotal30-multifocal-lens-9993)",
           "in_stock": true,
@@ -9715,7 +9807,7 @@
           "brand": "total30",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 815.0,
+          "price_nok": 815,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-9993)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Ftotal30-multifocal-lens-9993)",
           "in_stock": true,
@@ -9735,7 +9827,7 @@
           "brand": "total30",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 792.0,
+          "price_nok": 792,
           "shipping_nok": 59,
           "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000718&fid=657&url=https://www.brilleland.no/kontaktlinser/total30/total30-multifocal-6-pack/",
           "in_stock": true,
@@ -9755,8 +9847,8 @@
           "brand": "total30",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 699.0,
-          "shipping_nok": 0.0,
+          "price_nok": 699,
+          "shipping_nok": 0,
           "url": "https://www.lensit.no/products/total30-multifocal-1",
           "in_stock": true,
           "checked_at": "2026-12-22T03:37:16.518036+00:00",
@@ -9769,6 +9861,12 @@
             "free_over": 0,
             "fee_nok": 0
           }
+        }
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Canada – teknisk modellspesifikasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/ca/professional/contact-lenses/monthly/total30-multifocal/"
         }
       ]
     },
@@ -9783,8 +9881,28 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
-          "Lehfilcon A med vanngradient"
+          "Lehfilcon A (silikonhydrogel med vanngradient)"
+        ],
+        [
+          "Vanninnhold",
+          "55 % i kjernen; nær 100 % på overflaten (målt på ubrukt linse)"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "123 ved −3,00 D"
         ],
         [
           "Brukstid",
@@ -9793,6 +9911,10 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
         ]
       ],
       "manual_image": "/static/products/total30-astigmatism-6pk-feed-20261210.jpg",
@@ -9806,8 +9928,8 @@
           "brand": "total30",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 883.0,
-          "shipping_nok": 0.0,
+          "price_nok": 883,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000710&fid=1169&url=https://www.interoptik.no/kontaktlinser/total30/total30-for-astigmastism-6-pack/",
           "in_stock": true,
           "checked_at": "2026-12-22T03:33:51.891494+00:00",
@@ -9826,7 +9948,7 @@
           "brand": "total30",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 789.0,
+          "price_nok": 789,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-9638)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Ftotal30-for-astigmatism-lens-9638)",
           "in_stock": true,
@@ -9846,7 +9968,7 @@
           "brand": "total30",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 703.0,
+          "price_nok": 703,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-9638)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Ftotal30-for-astigmatism-lens-9638)",
           "in_stock": true,
@@ -9866,7 +9988,7 @@
           "brand": "total30",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 883.0,
+          "price_nok": 883,
           "shipping_nok": 59,
           "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000710&fid=657&url=https://www.brilleland.no/kontaktlinser/total30/total30-for-astigmastism-6-pack/",
           "in_stock": true,
@@ -9886,8 +10008,8 @@
           "brand": "total30",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 599.0,
-          "shipping_nok": 0.0,
+          "price_nok": 599,
+          "shipping_nok": 0,
           "url": "https://www.lensit.no/products/total-30-for-astigmatism",
           "in_stock": true,
           "checked_at": "2026-12-22T03:37:19.497184+00:00",
@@ -9900,6 +10022,16 @@
             "free_over": 0,
             "fee_nok": 0
           }
+        }
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – modellinformasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/monthly/total30-for-astigmatism/"
+        },
+        {
+          "label": "Alcon USA – teknisk modellspesifikasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/professional/contact-lenses/monthly/total30-astigmatism/"
         }
       ]
     },
@@ -11778,6 +11910,10 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Nelfilcon A (hydrogel)"
         ],
@@ -11794,12 +11930,20 @@
           "14,0 mm"
         ],
         [
+          "Dk/t",
+          "26 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell, USA)",
+          "−15,00 til +8,00 D"
         ]
       ],
       "manual_image": "/static/products/dailies-aquacomfort-plus-90pk-feed-20261210.jpg",
@@ -11809,8 +11953,16 @@
       "image_reviewed_at": "2026-12-10",
       "spec_sources": [
         {
-          "label": "Alcon: DAILIES AquaComfort Plus – produktspesifikasjoner",
+          "label": "Alcon Norge – modellinformasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/dailies-aquacomfort-plus/"
+        },
+        {
+          "label": "Alcon USA – teknisk modellspesifikasjon (kontrollert 22.12.2026)",
           "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-aquacomfort-plus/"
+        },
+        {
+          "label": "Alcon – produktguide 2021, Australia (PDF) (kontrollert 22.12.2026)",
+          "url": "https://www.optometry.org.au/wp-content/uploads/States/WA/ECOWA/Alcon-Product-Guide-2021.pdf#page=46"
         }
       ],
       "offers": [
@@ -11819,8 +11971,8 @@
           "brand": "dailies",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 681.0,
-          "shipping_nok": 0.0,
+          "price_nok": 681,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000586&fid=1169&url=https://www.interoptik.no/kontaktlinser/dailies/aquacomfort-plus/",
           "in_stock": true,
           "checked_at": "2026-12-22T03:33:51.890139+00:00",
@@ -11839,7 +11991,7 @@
           "brand": "dailies",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 659.0,
+          "price_nok": 659,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-362)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fdailies-aquacomfort-plus-lens-362)",
           "in_stock": true,
@@ -11859,7 +12011,7 @@
           "brand": "dailies",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 599.0,
+          "price_nok": 599,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-362)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fdailies-aquacomfort-plus-lens-362)",
           "in_stock": true,
@@ -11879,7 +12031,7 @@
           "brand": "dailies",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 609.0,
+          "price_nok": 609,
           "shipping_nok": 39,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LDB)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FDagslinser%2FDailies-AquaComfort-Plus-90p.htm%3FsClickID%3DTradeDoubler-1-3)",
           "in_stock": true,
@@ -11899,7 +12051,7 @@
           "brand": "dailies",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 657.0,
+          "price_nok": 657,
           "shipping_nok": 59,
           "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000586&fid=657&url=https://www.brilleland.no/kontaktlinser/dailies/dailies-aquacomfort-plus-90-pack/",
           "in_stock": true,
@@ -11919,7 +12071,7 @@
           "brand": "dailies",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 652.0,
+          "price_nok": 652,
           "shipping_nok": 39,
           "url": "https://www.synsam.no/dailies-aquacomfort-plus-90-stk-pk",
           "in_stock": true,
@@ -14277,6 +14429,10 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Nelfilcon A (hydrogel)"
         ],
@@ -14293,12 +14449,20 @@
           "14,0 mm"
         ],
         [
+          "Dk/t",
+          "26 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell, USA)",
+          "−15,00 til +8,00 D"
         ]
       ],
       "offers": [
@@ -14307,8 +14471,8 @@
           "brand": "dailies",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 1239.0,
-          "shipping_nok": 0.0,
+          "price_nok": 1239,
+          "shipping_nok": 0,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-9612)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fdailies-aquacomfort-plus-lens-9612)",
           "in_stock": true,
           "checked_at": "2026-12-22T03:34:01.100614+00:00",
@@ -14327,7 +14491,7 @@
           "brand": "dailies",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 1143.0,
+          "price_nok": 1143,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-9612)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fdailies-aquacomfort-plus-lens-9612)",
           "in_stock": true,
@@ -14342,6 +14506,20 @@
             "fee_nok": 50
           }
         }
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – modellinformasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/dailies-aquacomfort-plus/"
+        },
+        {
+          "label": "Alcon USA – teknisk modellspesifikasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-aquacomfort-plus/"
+        },
+        {
+          "label": "Alcon – produktguide 2021, Australia (PDF) (kontrollert 22.12.2026)",
+          "url": "https://www.optometry.org.au/wp-content/uploads/States/WA/ECOWA/Alcon-Product-Guide-2021.pdf#page=46"
+        }
       ]
     },
     {
@@ -14355,6 +14533,10 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Nelfilcon A (hydrogel)"
         ],
@@ -14363,12 +14545,32 @@
           "69 %"
         ],
         [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,0 mm"
+        ],
+        [
+          "Dk/t",
+          "26 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell, USA)",
+          "−10,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "Lav / middels / høy"
         ]
       ],
       "manual_image": "/static/products/dailies-aquacomfort-plus-multifocal-30pk-feed-20261210.jpg",
@@ -14382,8 +14584,8 @@
           "brand": "dailies",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 420.0,
-          "shipping_nok": 0.0,
+          "price_nok": 420,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000310&fid=1169&url=https://www.interoptik.no/kontaktlinser/dailies/dailies-aquacomfort-plus-multifocal/",
           "in_stock": true,
           "checked_at": "2026-12-22T03:33:51.890172+00:00",
@@ -14402,7 +14604,7 @@
           "brand": "dailies",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 429.0,
+          "price_nok": 429,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-3979)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fdailies-aquacomfort-plus-multifocal-lens-3979)",
           "in_stock": true,
@@ -14422,7 +14624,7 @@
           "brand": "dailies",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 383.0,
+          "price_nok": 383,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-3979)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fdailies-aquacomfort-plus-multifocal-lens-3979)",
           "in_stock": true,
@@ -14442,7 +14644,7 @@
           "brand": "dailies",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 409.0,
+          "price_nok": 409,
           "shipping_nok": 39,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LDM3)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FBifokale-linser%2FDAILIES-AquaComfort-Plus-Multifocal-30p.htm%3FsClickID%3DTradeDoubler-1-3)",
           "in_stock": true,
@@ -14477,6 +14679,16 @@
             "fee_nok": 59
           }
         }
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon USA – teknisk modellspesifikasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-aquacomfort-plus-multifocal/"
+        },
+        {
+          "label": "Alcon – produktguide 2021, Australia (PDF) (kontrollert 22.12.2026)",
+          "url": "https://www.optometry.org.au/wp-content/uploads/States/WA/ECOWA/Alcon-Product-Guide-2021.pdf#page=46"
+        }
       ]
     },
     {
@@ -14490,6 +14702,10 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Nelfilcon A (hydrogel)"
         ],
@@ -14498,12 +14714,32 @@
           "69 %"
         ],
         [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,0 mm"
+        ],
+        [
+          "Dk/t",
+          "26 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell, USA)",
+          "−10,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "Lav / middels / høy"
         ]
       ],
       "manual_image": "/static/products/dailies-aquacomfort-plus-multifocal-90pk.jpg",
@@ -14513,7 +14749,7 @@
           "brand": "dailies",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 1059.0,
+          "price_nok": 1059,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-9886)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fdailies-aquacomfort-plus-multifocal-lens-9886)",
           "in_stock": true,
@@ -14533,7 +14769,7 @@
           "brand": "dailies",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 959.0,
+          "price_nok": 959,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-9886)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fdailies-aquacomfort-plus-multifocal-lens-9886)",
           "in_stock": true,
@@ -14548,6 +14784,16 @@
             "fee_nok": 50
           }
         }
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon USA – teknisk modellspesifikasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-aquacomfort-plus-multifocal/"
+        },
+        {
+          "label": "Alcon – produktguide 2021, Australia (PDF) (kontrollert 22.12.2026)",
+          "url": "https://www.optometry.org.au/wp-content/uploads/States/WA/ECOWA/Alcon-Product-Guide-2021.pdf#page=46"
+        }
       ]
     },
     {
@@ -14561,6 +14807,10 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Nelfilcon A (hydrogel)"
         ],
@@ -14569,12 +14819,36 @@
           "69 %"
         ],
         [
+          "Basiskurve",
+          "8,8 mm"
+        ],
+        [
+          "Diameter",
+          "14,4 mm"
+        ],
+        [
+          "Dk/t",
+          "26 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell, USA)",
+          "−8,00 til +4,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 D (USA)"
+        ],
+        [
+          "Akse",
+          "Se produsentens kombinasjonstabell"
         ]
       ],
       "manual_image": "/static/products/dailies-aquacomfort-plus-toric-30pk-feed-20261210.jpg",
@@ -14588,8 +14862,8 @@
           "brand": "dailies",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 357.0,
-          "shipping_nok": 0.0,
+          "price_nok": 357,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000312&fid=1169&url=https://www.interoptik.no/kontaktlinser/dailies/dailies-aquacomfort-plus-toric-30-pack2/",
           "in_stock": true,
           "checked_at": "2026-12-22T03:33:51.890188+00:00",
@@ -14608,7 +14882,7 @@
           "brand": "dailies",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 349.0,
+          "price_nok": 349,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-3978)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fdailies-aquacomfort-plus-toric-lens-3978)",
           "in_stock": true,
@@ -14628,7 +14902,7 @@
           "brand": "dailies",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 311.0,
+          "price_nok": 311,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-3978)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fdailies-aquacomfort-plus-toric-lens-3978)",
           "in_stock": true,
@@ -14648,7 +14922,7 @@
           "brand": "dailies",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 319.0,
+          "price_nok": 319,
           "shipping_nok": 39,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LC)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FToriske-linser%2FDAILIES-AquaComfort-Plus-Toric-30p.htm%3FsClickID%3DTradeDoubler-1-3)",
           "in_stock": true,
@@ -14668,7 +14942,7 @@
           "brand": "dailies",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 339.0,
+          "price_nok": 339,
           "shipping_nok": 59,
           "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000312&fid=657&url=https://www.brilleland.no/kontaktlinser/dailies/dailies-aquacomfort-plus-toric-30-pack2/",
           "in_stock": true,
@@ -14683,6 +14957,20 @@
             "fee_nok": 59
           }
         }
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – modellinformasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/dailies-aquacomfort-plus-toric/"
+        },
+        {
+          "label": "Alcon USA – teknisk modellspesifikasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-aquacomfort-plus-toric/"
+        },
+        {
+          "label": "Alcon – produktguide 2021, Australia (PDF) (kontrollert 22.12.2026)",
+          "url": "https://www.optometry.org.au/wp-content/uploads/States/WA/ECOWA/Alcon-Product-Guide-2021.pdf#page=46"
+        }
       ]
     },
     {
@@ -14696,6 +14984,10 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Nelfilcon A (hydrogel)"
         ],
@@ -14704,12 +14996,36 @@
           "69 %"
         ],
         [
+          "Basiskurve",
+          "8,8 mm"
+        ],
+        [
+          "Diameter",
+          "14,4 mm"
+        ],
+        [
+          "Dk/t",
+          "26 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell, USA)",
+          "−8,00 til +4,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 D (USA)"
+        ],
+        [
+          "Akse",
+          "Se produsentens kombinasjonstabell"
         ]
       ],
       "manual_image": "/static/products/dailies-aquacomfort-plus-toric-90pk-feed-20261210.jpg",
@@ -14723,8 +15039,8 @@
           "brand": "dailies",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 1065.0,
-          "shipping_nok": 0.0,
+          "price_nok": 1065,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000412&fid=1169&url=https://www.interoptik.no/kontaktlinser/dailies/dailies-aquacomfort-plus-toric-90-pack2/",
           "in_stock": true,
           "checked_at": "2026-12-22T03:33:51.890212+00:00",
@@ -14743,7 +15059,7 @@
           "brand": "dailies",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 899.0,
+          "price_nok": 899,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-6465)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fdailies-aquacomfort-plus-toric-lens-6465)",
           "in_stock": true,
@@ -14763,7 +15079,7 @@
           "brand": "dailies",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 839.0,
+          "price_nok": 839,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-6465)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fdailies-aquacomfort-plus-toric-lens-6465)",
           "in_stock": true,
@@ -14783,8 +15099,8 @@
           "brand": "dailies",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 849.0,
-          "shipping_nok": 0.0,
+          "price_nok": 849,
+          "shipping_nok": 0,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LD)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FToriske-linser%2FDAILIES-AquaComfort-Plus-Toric-90p.htm%3FsClickID%3DTradeDoubler-1-3)",
           "in_stock": true,
           "checked_at": "2026-12-22T03:34:24.845943+00:00",
@@ -14817,6 +15133,20 @@
             "free_over": 1000,
             "fee_nok": 59
           }
+        }
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – modellinformasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/dailies-aquacomfort-plus-toric/"
+        },
+        {
+          "label": "Alcon USA – teknisk modellspesifikasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-aquacomfort-plus-toric/"
+        },
+        {
+          "label": "Alcon – produktguide 2021, Australia (PDF) (kontrollert 22.12.2026)",
+          "url": "https://www.optometry.org.au/wp-content/uploads/States/WA/ECOWA/Alcon-Product-Guide-2021.pdf#page=46"
         }
       ]
     },
