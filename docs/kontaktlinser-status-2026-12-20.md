@@ -75,3 +75,10 @@ Kandidat b545ef1: GitHub-bygg 51188542184 og visuell kjøring 51188542228 bestod
 ## 23. desember – PR #67 oppdatert mot dagskjøring
 
 Begge GitHub-jobber på 66956b1 bestod (51189623597 og 51189623526). Ny dagsoppdatering på main f6371ea bevart fullt ut; kun de ti pakningssidenes specs/spec_sources overført til fersk katalog. Ingen øvrige felt, tilbud eller priser endret. Ny CI og visuell kontroll kreves på oppdatert kandidat.
+
+
+## 23. desember – PR #67 merget; Bausch + Lomb neste kandidat
+
+Oppdatert kandidat 861e974 bestod GitHub CI 51324151939 og visuell jobb 51324151888 (28/28 viewport/sider). Skjermbilder av alle seks nye modeller kontrollert på mobil og desktop. PR #67 merget som 7d52ab04eb3fada2b191950ec21ad1a1bff526b1; produksjonsjobb følger. 87/176 linseoppføringer i gjennomgangen.
+
+23 ytterligere pakningssider, 19 modeller (ULTRA, Biotrue ONEday, PureVision og SofLens), dokumentert fra norske modellspesifikasjoner, britisk produktkatalog oktober 2026 og modellspesifikke pakningsvedlegg. Totalt 110/176 ved godkjent publisering. Korrigert ULTRA ONE DAY til kalifilcon A/55 %, SofLens Toric til alphafilcon A/66 %, SofLens Multi-Focal til polymacon/38,6 %. Korrigert også motstridende brødtekst. Norske produsentsider har flere avvik: SofLens 59 materiale, PureVision 2 toric vanninnhold, PureVision 2 Presbyopia diameter, ULTRA toric basiskurve og ULTRA Presbyopia diameter. Teknisk dokumentasjon brukt og avvik synlig oppgitt; UV-filter på ULTRA månedslinser utelatt på grunn av motstridende kilder. Styrkeområder fra andre markeder merket; ingen påstand om norsk lagerhold for enkeltparametre. Ubekreftede Dk/t-verdier utelatt. Alle andre felt, nettbutikktilbud, URL-er, priser, sporing og dagsjobb uendret. 28 lokale regresjonstester og lokalt bygg bestod; visuell regresjon utvidet med ni representative Bausch + Lomb-sider. Ingen publisering av denne kandidaten før GitHub- og visuell sluttkontroll.

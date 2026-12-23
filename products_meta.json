@@ -3439,8 +3439,12 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Hilafilcon B"
+          "Hilafilcon B (hydrogel)"
         ],
         [
           "Vanninnhold",
@@ -3455,12 +3459,24 @@
           "14,2 mm"
         ],
         [
+          "Dk/t",
+          "22 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
+        ],
+        [
           "Brukstid",
           "Månedslinse"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−9,00 til +6,00 D"
         ]
       ],
       "scrape_targets": [
@@ -3478,7 +3494,21 @@
           "variant": "6"
         }
       ],
-      "manual_image": "/static/products/soflens-59-6pk.jpg"
+      "manual_image": "/static/products/soflens-59-6pk.jpg",
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon; materialet avviker; bruksanvisning og UK-katalog oppgir hilafilcon B (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/manedslinser/soflens-monthly/soflens-59-spherical/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=30"
+        },
+        {
+          "label": "Bausch + Lomb – bruksanvisning (kontrollert 23.12.2026)",
+          "url": "https://ifu.bausch.com/siteassets/pdf/82159xx-DWEW-MDR-Web.pdf"
+        }
+      ]
     },
     {
       "id": "soflens-daily-disposable-30pk",
@@ -3491,12 +3521,32 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Hilafilcon B"
+          "Hilafilcon B (hydrogel)"
         ],
         [
           "Vanninnhold",
           "59 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "24 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -3505,6 +3555,10 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell, UK)",
+          "−9,00 til +6,50 D"
         ]
       ],
       "scrape_targets": [
@@ -3530,25 +3584,55 @@
           "slug": "linsebutikk/dagslinser/soflens-daily-disposable-30-linser"
         }
       ],
-      "manual_image": "/static/products/soflens-daily-disposable-30pk.jpg"
+      "manual_image": "/static/products/soflens-daily-disposable-30pk.jpg",
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=17"
+        },
+        {
+          "label": "Bausch + Lomb Norge – modellfamilie (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/dagslinser/soflens-daily-disposable/"
+        }
+      ]
     },
     {
       "id": "soflens-toric-6pk",
       "slug": "soflens-toric-6-pack",
       "name": "SofLens Toric 6-pack",
       "description": "Torisk månedslinse fra Bausch + Lomb.",
-      "long_description": "SofLens Toric er den toriske månedslinsen fra Bausch + Lomb, samme hilafilcon B-materiale som SofLens 59, formet for astigmatisme.",
+      "long_description": "SofLens Toric er en torisk månedslinse fra Bausch + Lomb i alphafilcon A med 66 % vanninnhold. Den har et annet materiale enn SofLens 59.",
       "brand_slug": "soflens",
       "brand_label": "SofLens",
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Hilafilcon B"
+          "Alphafilcon A (hydrogel)"
         ],
         [
           "Vanninnhold",
-          "59 %"
+          "66 %"
+        ],
+        [
+          "Basiskurve",
+          "8,5 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "16 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -3557,6 +3641,18 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−9,00 til −0,25 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 / −2,25 / −2,75 D (UK)"
+        ],
+        [
+          "Akse",
+          "Se produsentens kombinasjonstabell"
         ]
       ],
       "scrape_targets": [
@@ -3582,7 +3678,17 @@
           "slug": "linsebutikk/manedslinser/soflens-66-toric-6-linser"
         }
       ],
-      "manual_image": "/static/products/soflens-toric-6pk.jpg"
+      "manual_image": "/static/products/soflens-toric-6pk.jpg",
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/manedslinser/soflens-monthly/soflens-for-astigmatism/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=31"
+        }
+      ]
     },
     {
       "id": "purevision2-6pk",
@@ -3594,6 +3700,10 @@
       "brand_label": "PureVision",
       "category_slug": "manedslinser",
       "specs": [
+        [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
         [
           "Materiale",
           "Balafilcon A (silikonhydrogel)"
@@ -3611,12 +3721,24 @@
           "14,0 mm"
         ],
         [
+          "Dk/t",
+          "130 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
+        ],
+        [
           "Brukstid",
           "Månedslinse"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +6,00 D"
         ]
       ],
       "scrape_targets": [
@@ -3650,25 +3772,55 @@
           "slug": "linsebutikk/dognlinser/purevision-2-6-linser"
         }
       ],
-      "manual_image": "/static/products/purevision2-6pk.jpg"
+      "manual_image": "/static/products/purevision2-6pk.jpg",
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/manedslinser/purevision2/purevision2-spherical/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=25"
+        }
+      ]
     },
     {
       "id": "biotrue-oneday-30pk",
       "slug": "biotrue-oneday-30-pack",
       "name": "Biotrue ONEday 30-pack",
       "description": "Dagslinse fra Bausch + Lomb.",
-      "long_description": "Biotrue ONEday er Bausch + Lombs dagslinse i nesofilcon A (Hypergel), med svært høyt vanninnhold (78 %) ment å ligne øyets eget vann. Populær for deg med tørre eller følsomme øyne.",
+      "long_description": "Biotrue ONEday er en sfærisk dagslinse fra Bausch + Lomb i nesofilcon A med 78 % vanninnhold. Sammenlign prisen på samme linsemodell og pakningsstørrelse.",
       "brand_slug": "biotrue",
       "brand_label": "Biotrue",
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Nesofilcon A (Hypergel)"
+          "Nesofilcon A (hydrogel)"
         ],
         [
           "Vanninnhold",
           "78 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "42 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Ja"
         ],
         [
           "Brukstid",
@@ -3677,6 +3829,10 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +6,00 D"
         ]
       ],
       "scrape_targets": [
@@ -3710,7 +3866,17 @@
           "slug": "linsebutikk/dagslinser/biotrue-oneday-30-linser"
         }
       ],
-      "manual_image": "/static/products/biotrue-oneday-30pk.jpg"
+      "manual_image": "/static/products/biotrue-oneday-30pk.jpg",
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/dagslinser/biotrue-oneday-familien/biotrue-oneday-spherical/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=13"
+        }
+      ]
     },
     {
       "id": "ultra-6pk",
@@ -3723,8 +3889,12 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Samfilcon A med MoistureSeal-teknologi"
+          "Samfilcon A (silikonhydrogel)"
         ],
         [
           "Vanninnhold",
@@ -3732,11 +3902,15 @@
         ],
         [
           "Basiskurve",
-          "8,5 mm"
+          "8,5 mm (Norge); 8,7 mm også oppgitt i UK"
         ],
         [
           "Diameter",
           "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "163 ved −3,00 D"
         ],
         [
           "Brukstid",
@@ -3745,6 +3919,10 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +6,00 D"
         ]
       ],
       "scrape_targets": [
@@ -3782,7 +3960,17 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/7/2/5/1/9/ultra-1362x795.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/7/2/5/1/9/ultra-1362x795.jpg",
-      "image_reviewed_at": "2026-10-13"
+      "image_reviewed_at": "2026-10-13",
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon; UV-filter avviker fra UK-katalogen; ikke oppgitt her (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/manedslinser/bausch-lomb-ultra-familien/bausch-lomb-ultra-spherical/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026; 8,7 mm oppgitt for UK (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=20"
+        }
+      ]
     },
     {
       "id": "biomedics-55-evolution-6pk",
@@ -3937,8 +4125,24 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
           "Balafilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "36 %"
+        ],
+        [
+          "Basiskurve",
+          "8,3 / 8,6 mm (USA)"
+        ],
+        [
+          "Diameter",
+          "14,0 mm"
         ],
         [
           "Brukstid",
@@ -3947,6 +4151,10 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell, USA)",
+          "−12,00 til +6,00 D; avhenger av basiskurve"
         ]
       ],
       "scrape_targets": [
@@ -3968,7 +4176,17 @@
           "slug": "linsebutikk/dognlinser/purevision-6-linser"
         }
       ],
-      "manual_image": "/static/products/purevision-6pk.jpg"
+      "manual_image": "/static/products/purevision-6pk.jpg",
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb – teknisk pakningsvedlegg (USA) (kontrollert 23.12.2026)",
+          "url": "https://pi.bausch.com/globalassets/pdf/PackageInserts/Vision-Care/lenses/PureVision-PIFG.pdf"
+        },
+        {
+          "label": "Bausch + Lomb – bruksanvisning, 2026 (kontrollert 23.12.2026)",
+          "url": "https://ifu.bausch.com/siteassets/pdf/82159xx-DWEW-MDR-Web.pdf"
+        }
+      ]
     },
     {
       "id": "purevision-multifocal-6pk",
@@ -3981,8 +4199,32 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
           "Balafilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "36 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,0 mm"
+        ],
+        [
+          "Dk/t",
+          "112 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -3991,6 +4233,14 @@
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell, UK)",
+          "−10,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "Low / High"
         ]
       ],
       "scrape_targets": [
@@ -4016,7 +4266,17 @@
           "slug": "linsebutikk/dognlinser/purevision-multi-focal-6-linser"
         }
       ],
-      "manual_image": "/static/products/purevision-multifocal-6pk.jpg"
+      "manual_image": "/static/products/purevision-multifocal-6pk.jpg",
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=28"
+        },
+        {
+          "label": "Bausch + Lomb – bruksanvisning, 2026 (kontrollert 23.12.2026)",
+          "url": "https://ifu.bausch.com/siteassets/pdf/82159xx-DWEW-MDR-Web.pdf"
+        }
+      ]
     },
     {
       "id": "purevision2-astigmatism-6pk",
@@ -4029,6 +4289,10 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
           "Balafilcon A (silikonhydrogel)"
         ],
@@ -4037,12 +4301,40 @@
           "36 %"
         ],
         [
+          "Basiskurve",
+          "8,9 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "91 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
+        ],
+        [
           "Brukstid",
           "Månedslinse"
         ],
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−9,00 til 0,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 / −2,25 D"
+        ],
+        [
+          "Akse",
+          "Se produsentens kombinasjonstabell"
         ]
       ],
       "scrape_targets": [
@@ -4072,7 +4364,21 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/202/img2/3/7/6/6/5/purevision2-for-astigmatism-1244x987.png",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/202/img2/3/7/6/6/5/purevision2-for-astigmatism-1244x987.png",
-      "image_reviewed_at": "2026-10-13"
+      "image_reviewed_at": "2026-10-13",
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon; vanninnhold avviker; 36 % i pakningsvedlegg og UK-katalog (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/manedslinser/purevision2/purevision2-for-astigmatism/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=26"
+        },
+        {
+          "label": "Bausch + Lomb – teknisk pakningsvedlegg (USA) (kontrollert 23.12.2026)",
+          "url": "https://pi.bausch.com/globalassets/pdf/packageinserts/vision-care/lenses/purevision-2-astig-pifg.pdf"
+        }
+      ]
     },
     {
       "id": "purevision2-presbyopia-6pk",
@@ -4085,6 +4391,10 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
           "Balafilcon A (silikonhydrogel)"
         ],
@@ -4093,12 +4403,36 @@
           "36 %"
         ],
         [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,0 mm"
+        ],
+        [
+          "Dk/t",
+          "130 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
+        ],
+        [
           "Brukstid",
           "Månedslinse"
         ],
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "Low / High"
         ]
       ],
       "scrape_targets": [
@@ -4132,7 +4466,21 @@
           "slug": "linsebutikk/dognlinser/purevision-2-multi-focal-6-linser"
         }
       ],
-      "manual_image": "/static/products/purevision2-presbyopia-6pk.jpg"
+      "manual_image": "/static/products/purevision2-presbyopia-6pk.jpg",
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon; diameter avviker; teknisk pakningsvedlegg og UK-katalog oppgir 14,0 mm (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/manedslinser/purevision2/purevision2-for-presbyopia/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=27"
+        },
+        {
+          "label": "Bausch + Lomb – teknisk pakningsvedlegg (USA) (kontrollert 23.12.2026)",
+          "url": "https://pi.bausch.com/globalassets/pdf/packageinserts/vision-care/lenses/purevision-2-presbyopia-pifg.pdf"
+        }
+      ]
     },
     {
       "id": "biotrue-oneday-astigmatism-30pk",
@@ -4145,12 +4493,32 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Nesofilcon A (Hypergel)"
+          "Nesofilcon A (hydrogel)"
         ],
         [
           "Vanninnhold",
           "78 %"
+        ],
+        [
+          "Basiskurve",
+          "8,4 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "42 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Ja"
         ],
         [
           "Brukstid",
@@ -4159,6 +4527,14 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 / −2,25 D (Norge)"
+        ],
+        [
+          "Akse",
+          "Se produsentens kombinasjonstabell"
         ]
       ],
       "scrape_targets": [
@@ -4192,7 +4568,17 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/5/1/2/8/2/biotrue-oneday-for-astigmatism-1362x795.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/5/1/2/8/2/biotrue-oneday-for-astigmatism-1362x795.jpg",
-      "image_reviewed_at": "2026-10-13"
+      "image_reviewed_at": "2026-10-13",
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon; styrkeområdet i tabellen er inkonsistent; se full kombinasjonstabell (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/dagslinser/biotrue-oneday-familien/biotrue-oneday-for-astigmatism/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=14"
+        }
+      ]
     },
     {
       "id": "biotrue-oneday-presbyopia-30pk",
@@ -4205,12 +4591,32 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Nesofilcon A (Hypergel)"
+          "Nesofilcon A (hydrogel)"
         ],
         [
           "Vanninnhold",
           "78 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "42 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Ja"
         ],
         [
           "Brukstid",
@@ -4219,6 +4625,14 @@
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−9,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "Low / High"
         ]
       ],
       "scrape_targets": [
@@ -4252,21 +4666,55 @@
           "slug": "linsebutikk/progressive-linser/biotrue-oneday-presbyopia-30-linser"
         }
       ],
-      "manual_image": "/static/products/biotrue-oneday-presbyopia-30pk.jpg"
+      "manual_image": "/static/products/biotrue-oneday-presbyopia-30pk.jpg",
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/dagslinser/biotrue-oneday-familien/biotrue-oneday-for-presbyopia/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=15"
+        }
+      ]
     },
     {
       "id": "ultra-oneday-30pk",
       "slug": "ultra-one-day-30-pack",
       "name": "ULTRA ONE DAY 30-pack",
       "description": "Dagslinse fra Bausch + Lomb.",
-      "long_description": "ULTRA ONE DAY er dagslinse-varianten av ULTRA fra Bausch + Lomb, samme MoistureSeal-teknologi som månedslinse-utgaven, for deg som vil bytte linse hver dag.",
+      "long_description": "ULTRA ONE DAY er en sfærisk dagslinse fra Bausch + Lomb i kalifilcon A med 55 % vanninnhold. Den er en annen linsemodell enn månedslinsen ULTRA i samfilcon A. Sammenlign priser på samme modell og pakningsstørrelse.",
       "brand_slug": "ultra",
       "brand_label": "ULTRA",
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Samfilcon A med MoistureSeal-teknologi"
+          "Kalifilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "55 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "134 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
         ],
         [
           "Brukstid",
@@ -4275,6 +4723,10 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +6,00 D"
         ]
       ],
       "scrape_targets": [
@@ -4300,7 +4752,21 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/1/7/1/6/9/lw-ultra-oneday-image-original.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/1/7/1/6/9/lw-ultra-oneday-image-original.jpg",
-      "image_reviewed_at": "2026-10-13"
+      "image_reviewed_at": "2026-10-13",
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.no/produkter/dagslinser/bausch-lomb-ultra-one-day-spherical/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=7"
+        },
+        {
+          "label": "Bausch + Lomb – bruksanvisning, 2025 (kontrollert 23.12.2026)",
+          "url": "https://ifu.bausch.com/siteassets/pdf/82153xx-dd-ifu-mdr-02-2025.pdf"
+        }
+      ]
     },
     {
       "id": "ultra-astigmatism-6pk",
@@ -4313,12 +4779,28 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Samfilcon A med MoistureSeal-teknologi"
+          "Samfilcon A (silikonhydrogel)"
         ],
         [
           "Vanninnhold",
           "46 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "114 ved −3,00 D"
         ],
         [
           "Brukstid",
@@ -4327,6 +4809,14 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 / −2,25 / −2,75 D"
+        ],
+        [
+          "Akse",
+          "Se produsentens kombinasjonstabell"
         ]
       ],
       "scrape_targets": [
@@ -4364,7 +4854,21 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/7/2/6/0/4/lw-ultra-for-astig-6-image-original.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/7/2/6/0/4/lw-ultra-for-astig-6-image-original.jpg",
-      "image_reviewed_at": "2026-10-13"
+      "image_reviewed_at": "2026-10-13",
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon; basiskurve og UV-filter avviker; UK-katalog og pakningsvedlegg brukes for basiskurve (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/manedslinser/bausch-lomb-ultra-familien/bausch-lomb-ultra-for-astigmatism/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=21"
+        },
+        {
+          "label": "Bausch + Lomb – teknisk pakningsvedlegg (USA) (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.com/globalassets/pdf/packageinserts/vision-care/lenses/ultra-all-pifg.pdf"
+        }
+      ]
     },
     {
       "id": "ultra-presbyopia-6pk",
@@ -4377,12 +4881,28 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Samfilcon A med MoistureSeal-teknologi"
+          "Samfilcon A (silikonhydrogel)"
         ],
         [
           "Vanninnhold",
           "46 %"
+        ],
+        [
+          "Basiskurve",
+          "8,5 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "163 ved −3,00 D"
         ],
         [
           "Brukstid",
@@ -4391,6 +4911,14 @@
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "Low / High"
         ]
       ],
       "scrape_targets": [
@@ -4428,7 +4956,21 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/1/0/9/7/3/ultra-for-presbyopia-1362x795.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/1/0/9/7/3/ultra-for-presbyopia-1362x795.jpg",
-      "image_reviewed_at": "2026-10-13"
+      "image_reviewed_at": "2026-10-13",
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon; diameter og UV-filter avviker; teknisk UK-katalog brukes for diameter (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/manedslinser/bausch-lomb-ultra-familien/bausch-lomb-ultra-for-presbyopia/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=22"
+        },
+        {
+          "label": "Bausch + Lomb – teknisk pakningsvedlegg (USA) (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.com/globalassets/pdf/packageinserts/vision-care/lenses/ultra-all-pifg.pdf"
+        }
+      ]
     },
     {
       "id": "biomedics-1day-xtra-30pk",
@@ -5433,18 +5975,38 @@
       "slug": "biotrue-oneday-90-pack",
       "name": "Biotrue ONEday 90-pack",
       "description": "Dagslinse fra Bausch + Lomb.",
-      "long_description": "Biotrue ONEday er Bausch + Lombs dagslinse i nesofilcon A (Hypergel), med svært høyt vanninnhold (78 %) ment å ligne øyets eget vann. Populær for deg med tørre eller følsomme øyne.",
+      "long_description": "Biotrue ONEday er en sfærisk dagslinse fra Bausch + Lomb i nesofilcon A med 78 % vanninnhold. Sammenlign prisen på samme linsemodell og pakningsstørrelse.",
       "brand_slug": "biotrue",
       "brand_label": "Biotrue",
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Nesofilcon A (Hypergel)"
+          "Nesofilcon A (hydrogel)"
         ],
         [
           "Vanninnhold",
           "78 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "42 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Ja"
         ],
         [
           "Brukstid",
@@ -5453,6 +6015,10 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +6,00 D"
         ]
       ],
       "scrape_targets": [
@@ -5477,7 +6043,17 @@
           "slug": "linsebutikk/dagslinser/biotrue-oneday-90-linser"
         }
       ],
-      "manual_image": "/static/products/biotrue-oneday-90pk.jpg"
+      "manual_image": "/static/products/biotrue-oneday-90pk.jpg",
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/dagslinser/biotrue-oneday-familien/biotrue-oneday-spherical/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=13"
+        }
+      ]
     },
     {
       "id": "biotrue-oneday-presbyopia-90pk",
@@ -5490,12 +6066,32 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Nesofilcon A (Hypergel)"
+          "Nesofilcon A (hydrogel)"
         ],
         [
           "Vanninnhold",
           "78 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "42 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Ja"
         ],
         [
           "Brukstid",
@@ -5504,6 +6100,14 @@
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−9,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "Low / High"
         ]
       ],
       "scrape_targets": [
@@ -5514,6 +6118,16 @@
         {
           "retailer": "coptikk",
           "slug": "linsebutikk/progressive-linser/biotrue-oneday-presbyopia-90-linser"
+        }
+      ],
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/dagslinser/biotrue-oneday-familien/biotrue-oneday-for-presbyopia/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=15"
         }
       ]
     },
@@ -6289,12 +6903,32 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Hilafilcon B"
+          "Hilafilcon B (hydrogel)"
         ],
         [
           "Vanninnhold",
           "59 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "24 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -6303,6 +6937,10 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell, UK)",
+          "−9,00 til +6,50 D"
         ]
       ],
       "scrape_targets": [
@@ -6327,21 +6965,55 @@
           "slug": "linsebutikk/dagslinser/soflens-daily-disposable-90-linser"
         }
       ],
-      "manual_image": "/static/products/soflens-daily-disposable-90pk.jpg"
+      "manual_image": "/static/products/soflens-daily-disposable-90pk.jpg",
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=17"
+        },
+        {
+          "label": "Bausch + Lomb Norge – modellfamilie (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/dagslinser/soflens-daily-disposable/"
+        }
+      ]
     },
     {
       "id": "ultra-oneday-90pk",
       "slug": "ultra-one-day-90-pack",
       "name": "ULTRA ONE DAY 90-pack",
       "description": "Dagslinse fra Bausch + Lomb.",
-      "long_description": "ULTRA ONE DAY er dagslinse-varianten av ULTRA fra Bausch + Lomb, samme MoistureSeal-teknologi som månedslinse-utgaven, for deg som vil bytte linse hver dag.",
+      "long_description": "ULTRA ONE DAY er en sfærisk dagslinse fra Bausch + Lomb i kalifilcon A med 55 % vanninnhold. Den er en annen linsemodell enn månedslinsen ULTRA i samfilcon A. Sammenlign priser på samme modell og pakningsstørrelse.",
       "brand_slug": "ultra",
       "brand_label": "ULTRA",
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Samfilcon A med MoistureSeal-teknologi"
+          "Kalifilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "55 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "134 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
         ],
         [
           "Brukstid",
@@ -6350,6 +7022,10 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +6,00 D"
         ]
       ],
       "scrape_targets": [
@@ -6370,7 +7046,21 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/0/2/0/3/3/ultra-one-day-90-image-original.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/0/2/0/3/3/ultra-one-day-90-image-original.jpg",
-      "image_reviewed_at": "2026-10-13"
+      "image_reviewed_at": "2026-10-13",
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.no/produkter/dagslinser/bausch-lomb-ultra-one-day-spherical/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=7"
+        },
+        {
+          "label": "Bausch + Lomb – bruksanvisning, 2025 (kontrollert 23.12.2026)",
+          "url": "https://ifu.bausch.com/siteassets/pdf/82153xx-dd-ifu-mdr-02-2025.pdf"
+        }
+      ]
     },
     {
       "id": "acuvue-moist-multifocal-30pk",
@@ -8041,8 +8731,32 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
+          "Materiale",
+          "Polymacon (hydrogel)"
+        ],
+        [
           "Vanninnhold",
-          "38 %"
+          "38,6 %"
+        ],
+        [
+          "Basiskurve",
+          "8,4 / 8,7 / 9,0 mm (UK)"
+        ],
+        [
+          "Diameter",
+          "14,0 mm"
+        ],
+        [
+          "Dk/t",
+          "24,3 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -8051,6 +8765,10 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell, UK)",
+          "−9,00 til −0,25 D"
         ]
       ],
       "scrape_targets": [
@@ -8063,7 +8781,17 @@
           "slug": "soflens-38-lens-85"
         }
       ],
-      "manual_image": "/static/products/soflens-38-6pk.jpg"
+      "manual_image": "/static/products/soflens-38-6pk.jpg",
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=33"
+        },
+        {
+          "label": "Bausch + Lomb – teknisk pakningsvedlegg (USA) (kontrollert 23.12.2026)",
+          "url": "https://pi.bausch.com/globalassets/pdf/PackageInserts/Vision-Care/lenses/optima38packageinsert.pdf"
+        }
+      ]
     },
     {
       "id": "soflens-daily-disposable-astigmatism-30pk",
@@ -8076,12 +8804,32 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Hilafilcon B"
+          "Hilafilcon B (hydrogel)"
         ],
         [
           "Vanninnhold",
           "59 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "18 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -8090,6 +8838,18 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−9,00 til 0,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 D"
+        ],
+        [
+          "Akse",
+          "Se produsentens kombinasjonstabell"
         ]
       ],
       "scrape_targets": [
@@ -8110,25 +8870,59 @@
           "slug": "linsebutikk/dagslinser/soflens-daily-disposable-toric-30-linser"
         }
       ],
-      "manual_image": "/static/products/soflens-daily-disposable-astigmatism-30pk.jpg"
+      "manual_image": "/static/products/soflens-daily-disposable-astigmatism-30pk.jpg",
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon; utskiftingsperiode i tabellen avviker; UK-katalog og bruksanvisning oppgir dagslinse (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.no/produkter/dagslinser/soflens-daily-disposable/soflens-daily-disposable-for-astigmatism/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=18"
+        },
+        {
+          "label": "Bausch + Lomb – bruksanvisning, 2025 (kontrollert 23.12.2026)",
+          "url": "https://ifu.bausch.com/siteassets/pdf/82153xx-dd-ifu-mdr-02-2025.pdf"
+        }
+      ]
     },
     {
       "id": "soflens-multifocal-6pk",
       "slug": "soflens-multifocal-6-pack",
       "name": "SofLens Multi-Focal 6-pack",
       "description": "Multifokal månedslinse fra Bausch + Lomb.",
-      "long_description": "SofLens Multi-Focal er den progressive månedslinsen fra Bausch + Lomb, samme hilafilcon B-materiale som SofLens 59, tilpasset alderssyn.",
+      "long_description": "SofLens Multi-Focal er en multifokal månedslinse fra Bausch + Lomb i polymacon med 38,6 % vanninnhold. Den er en annen modell enn SofLens 59.",
       "brand_slug": "soflens",
       "brand_label": "SofLens",
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Hilafilcon B"
+          "Polymacon (hydrogel)"
         ],
         [
           "Vanninnhold",
-          "59 %"
+          "38,6 %"
+        ],
+        [
+          "Basiskurve",
+          "8,5 / 8,8 mm (UK)"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "8,4 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -8137,6 +8931,14 @@
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell, UK)",
+          "−7,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "Low / High"
         ]
       ],
       "scrape_targets": [
@@ -8153,7 +8955,21 @@
           "slug": "linsebutikk/manedslinser/soflens-multifocal-6-linser"
         }
       ],
-      "manual_image": "/static/products/soflens-multifocal-6pk.jpg"
+      "manual_image": "/static/products/soflens-multifocal-6pk.jpg",
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.no/produkter/manedslinser/soflens-monthly/soflens-for-presbyopia/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=32"
+        },
+        {
+          "label": "Bausch + Lomb – teknisk pakningsvedlegg (USA) (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.com/globalassets/pdf/packageinserts/vision-care/lenses/soflens-multi-focal-pifg.pdf"
+        }
+      ]
     },
     {
       "id": "acuvue-oasys-max-1day-multifocal-30pk",
@@ -10869,6 +11685,18 @@
       "long_description": "ULTRA ONE DAY Multifocal er multifokale dagslinser i silikonhydrogel fra Bausch + Lomb. Pakningen inneholder 30 linser.",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
+          "Materiale",
+          "Kalifilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "55 %"
+        ],
+        [
           "Basiskurve",
           "8,6 mm"
         ],
@@ -10877,19 +11705,49 @@
           "14,2 mm"
         ],
         [
+          "Dk/t",
+          "134 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "Low / High"
         ]
       ],
       "scrape_targets": [],
       "manual_image": "/static/products/ultra-oneday-multifocal-30pk.jpg",
       "image_source": "affiliate_feed",
       "image_original_url": "https://www.interoptik.no/globalassets/from-pim/ultra-one-day-multifocal-30-pack/40000764_20-uod_left-facing_30-rgb_mf.jpg",
-      "product_source_url": "https://www.interoptik.no/kontaktlinser/ultra/ultra-one-day-multifocal-30-pack/"
+      "product_source_url": "https://www.interoptik.no/kontaktlinser/ultra/ultra-one-day-multifocal-30-pack/",
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.no/produkter/dagslinser/bausch-lomb-ultra-one-day/bausch-lomb-ultra-one-day-Multifocal/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=11"
+        },
+        {
+          "label": "Bausch + Lomb – bruksanvisning, 2025 (kontrollert 23.12.2026)",
+          "url": "https://ifu.bausch.com/siteassets/pdf/82153xx-dd-ifu-mdr-02-2025.pdf"
+        }
+      ]
     },
     {
       "id": "eyexpert-natural-30pk",

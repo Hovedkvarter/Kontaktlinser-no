@@ -16,6 +16,28 @@ def render(p, by_id):
     return render_pack_comparison(p, by_id, NOW, rt.reconcile_product, rt.find_pack_siblings, rt._pack_size_from_id)
 
 class CleanupTests(unittest.TestCase):
+    def test_bausch_lomb_source_verified_models(self):
+        import re
+        meta = {p['id']: p for p in json.loads(Path('products_meta.json').read_text())['products']}
+        expected = json.loads("{\"ultra\":[\"Samfilcon A (silikonhydrogel)\",\"46 %\",\"8,5 mm (Norge); 8,7 mm også oppgitt i UK\",\"14,2 mm\",\"163 ved −3,00 D\"],\"ultra-astigmatism\":[\"Samfilcon A (silikonhydrogel)\",\"46 %\",\"8,6 mm\",\"14,5 mm\",\"114 ved −3,00 D\"],\"ultra-presbyopia\":[\"Samfilcon A (silikonhydrogel)\",\"46 %\",\"8,5 mm\",\"14,2 mm\",\"163 ved −3,00 D\"],\"ultra-oneday\":[\"Kalifilcon A (silikonhydrogel)\",\"55 %\",\"8,6 mm\",\"14,2 mm\",\"134 ved −3,00 D\"],\"ultra-oneday-multifocal\":[\"Kalifilcon A (silikonhydrogel)\",\"55 %\",\"8,6 mm\",\"14,2 mm\",\"134 ved −3,00 D\"],\"biotrue-oneday\":[\"Nesofilcon A (hydrogel)\",\"78 %\",\"8,6 mm\",\"14,2 mm\",\"42 ved −3,00 D\"],\"biotrue-oneday-astigmatism\":[\"Nesofilcon A (hydrogel)\",\"78 %\",\"8,4 mm\",\"14,5 mm\",\"42 ved −3,00 D\"],\"biotrue-oneday-presbyopia\":[\"Nesofilcon A (hydrogel)\",\"78 %\",\"8,6 mm\",\"14,2 mm\",\"42 ved −3,00 D\"],\"purevision2\":[\"Balafilcon A (silikonhydrogel)\",\"36 %\",\"8,6 mm\",\"14,0 mm\",\"130 ved −3,00 D\"],\"purevision2-astigmatism\":[\"Balafilcon A (silikonhydrogel)\",\"36 %\",\"8,9 mm\",\"14,5 mm\",\"91 ved −3,00 D\"],\"purevision2-presbyopia\":[\"Balafilcon A (silikonhydrogel)\",\"36 %\",\"8,6 mm\",\"14,0 mm\",\"130 ved −3,00 D\"],\"purevision\":[\"Balafilcon A (silikonhydrogel)\",\"36 %\",\"8,3 / 8,6 mm (USA)\",\"14,0 mm\",\"\"],\"purevision-multifocal\":[\"Balafilcon A (silikonhydrogel)\",\"36 %\",\"8,6 mm\",\"14,0 mm\",\"112 ved −3,00 D\"],\"soflens-59\":[\"Hilafilcon B (hydrogel)\",\"59 %\",\"8,6 mm\",\"14,2 mm\",\"22 ved −3,00 D\"],\"soflens-daily-disposable\":[\"Hilafilcon B (hydrogel)\",\"59 %\",\"8,6 mm\",\"14,2 mm\",\"24 ved −3,00 D\"],\"soflens-daily-disposable-astigmatism\":[\"Hilafilcon B (hydrogel)\",\"59 %\",\"8,6 mm\",\"14,2 mm\",\"18 ved −3,00 D\"],\"soflens-toric\":[\"Alphafilcon A (hydrogel)\",\"66 %\",\"8,5 mm\",\"14,5 mm\",\"16 ved −3,00 D\"],\"soflens-multifocal\":[\"Polymacon (hydrogel)\",\"38,6 %\",\"8,5 / 8,8 mm (UK)\",\"14,5 mm\",\"8,4 ved −3,00 D\"],\"soflens-38\":[\"Polymacon (hydrogel)\",\"38,6 %\",\"8,4 / 8,7 / 9,0 mm (UK)\",\"14,0 mm\",\"24,3 ved −3,00 D\"]}")
+        seen = []
+        for pid, product in P.items():
+            model = re.sub(r'-\d+pk$', '', pid)
+            if model not in expected:
+                continue
+            seen.append(pid)
+            with self.subTest(pid=pid):
+                spec = dict(product['specs'])
+                self.assertEqual([spec.get(k, '') for k in ('Materiale', 'Vanninnhold', 'Basiskurve', 'Diameter', 'Dk/t')], expected[model])
+                self.assertEqual(product['specs'], meta[pid]['specs'])
+                self.assertEqual(product['spec_sources'], meta[pid]['spec_sources'])
+                html = rt.render_product_page(product, C['categories'], P, [], NOW)
+                for source in product['spec_sources']:
+                    self.assertIn(source['url'], html)
+                if model.startswith('ultra-oneday'):
+                    self.assertIn('Kalifilcon A', html)
+        self.assertEqual(len(seen), 23)
+
     def test_alcon_aquacomfort_and_total30_model_specs(self):
         import re
         meta = {p['id']: p for p in json.loads(Path('products_meta.json').read_text())['products']}
