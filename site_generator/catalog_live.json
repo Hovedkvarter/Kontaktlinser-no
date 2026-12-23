@@ -6798,8 +6798,12 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Hilafilcon B"
+          "Hilafilcon B (hydrogel)"
         ],
         [
           "Vanninnhold",
@@ -6814,12 +6818,24 @@
           "14,2 mm"
         ],
         [
+          "Dk/t",
+          "22 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
+        ],
+        [
           "Brukstid",
           "Månedslinse"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−9,00 til +6,00 D"
         ]
       ],
       "manual_image": "/static/products/soflens-59-6pk.jpg",
@@ -6829,8 +6845,8 @@
           "brand": "soflens",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 335.0,
-          "shipping_nok": 0.0,
+          "price_nok": 335,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000028&fid=1169&url=https://www.interoptik.no/kontaktlinser/soflens/soflens-59-sphere-6-pack/",
           "in_stock": true,
           "checked_at": "2026-12-23T02:58:18.391452+00:00",
@@ -6849,7 +6865,7 @@
           "brand": "soflens",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 219.0,
+          "price_nok": 219,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-307)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fsoflens-59-lens-307)",
           "in_stock": true,
@@ -6869,7 +6885,7 @@
           "brand": "soflens",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 199.0,
+          "price_nok": 199,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-307)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fsoflens-59-lens-307)",
           "in_stock": true,
@@ -6889,7 +6905,7 @@
           "brand": "soflens",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 179.0,
+          "price_nok": 179,
           "shipping_nok": 39,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-BO)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FMaanedslinser%2FSofLens-59.htm%3FsClickID%3DTradeDoubler-1-3)",
           "in_stock": true,
@@ -6909,8 +6925,8 @@
           "brand": "soflens",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 186.0,
-          "shipping_nok": 0.0,
+          "price_nok": 186,
+          "shipping_nok": 0,
           "url": "https://www.lensit.no/products/soflens-59-prd20429154",
           "in_stock": true,
           "checked_at": "2026-12-23T03:00:54.709771+00:00",
@@ -6923,6 +6939,20 @@
             "free_over": 0,
             "fee_nok": 0
           }
+        }
+      ],
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon; materialet avviker; bruksanvisning og UK-katalog oppgir hilafilcon B (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/manedslinser/soflens-monthly/soflens-59-spherical/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=30"
+        },
+        {
+          "label": "Bausch + Lomb – bruksanvisning (kontrollert 23.12.2026)",
+          "url": "https://ifu.bausch.com/siteassets/pdf/82159xx-DWEW-MDR-Web.pdf"
         }
       ]
     },
@@ -6937,12 +6967,32 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Hilafilcon B"
+          "Hilafilcon B (hydrogel)"
         ],
         [
           "Vanninnhold",
           "59 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "24 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -6951,6 +7001,10 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell, UK)",
+          "−9,00 til +6,50 D"
         ]
       ],
       "manual_image": "/static/products/soflens-daily-disposable-30pk.jpg",
@@ -6960,8 +7014,8 @@
           "brand": "soflens",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 163.0,
-          "shipping_nok": 0.0,
+          "price_nok": 163,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000744&fid=1169&url=https://www.interoptik.no/kontaktlinser/soflens/soflens-daily-disposable-30-pack/",
           "in_stock": true,
           "checked_at": "2026-12-23T02:58:18.391487+00:00",
@@ -6980,7 +7034,7 @@
           "brand": "soflens",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 215.0,
+          "price_nok": 215,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-344)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fsoflens-daily-disposable-lens-344)",
           "in_stock": true,
@@ -7000,7 +7054,7 @@
           "brand": "soflens",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 191.0,
+          "price_nok": 191,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-344)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fsoflens-daily-disposable-lens-344)",
           "in_stock": true,
@@ -7020,7 +7074,7 @@
           "brand": "soflens",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 179.0,
+          "price_nok": 179,
           "shipping_nok": 39,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LSDA)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FDagslinser%2FSofLens-daily-disposable-30p.htm%3FsClickID%3DTradeDoubler-1-3)",
           "in_stock": true,
@@ -7040,8 +7094,8 @@
           "brand": "soflens",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 178.0,
-          "shipping_nok": 0.0,
+          "price_nok": 178,
+          "shipping_nok": 0,
           "url": "https://www.lensit.no/products/soflens-daily-disposable-prd59328065",
           "in_stock": true,
           "checked_at": "2026-12-23T03:00:57.687635+00:00",
@@ -7060,7 +7114,7 @@
           "brand": "soflens",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 305.0,
+          "price_nok": 305,
           "shipping_nok": 39,
           "url": "https://www.synsam.no/soflens-daily-disposable-30-stk-pk",
           "in_stock": true,
@@ -7075,6 +7129,16 @@
             "fee_nok": 39
           }
         }
+      ],
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=17"
+        },
+        {
+          "label": "Bausch + Lomb Norge – modellfamilie (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/dagslinser/soflens-daily-disposable/"
+        }
       ]
     },
     {
@@ -7082,18 +7146,38 @@
       "slug": "soflens-toric-6-pack",
       "name": "SofLens Toric 6-pack",
       "description": "Torisk månedslinse fra Bausch + Lomb.",
-      "long_description": "SofLens Toric er den toriske månedslinsen fra Bausch + Lomb, samme hilafilcon B-materiale som SofLens 59, formet for astigmatisme.",
+      "long_description": "SofLens Toric er en torisk månedslinse fra Bausch + Lomb i alphafilcon A med 66 % vanninnhold. Den har et annet materiale enn SofLens 59.",
       "brand_slug": "soflens",
       "brand_label": "SofLens",
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Hilafilcon B"
+          "Alphafilcon A (hydrogel)"
         ],
         [
           "Vanninnhold",
-          "59 %"
+          "66 %"
+        ],
+        [
+          "Basiskurve",
+          "8,5 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "16 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -7102,6 +7186,18 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−9,00 til −0,25 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 / −2,25 / −2,75 D (UK)"
+        ],
+        [
+          "Akse",
+          "Se produsentens kombinasjonstabell"
         ]
       ],
       "manual_image": "/static/products/soflens-toric-6pk.jpg",
@@ -7111,8 +7207,8 @@
           "brand": "soflens",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 824.0,
-          "shipping_nok": 0.0,
+          "price_nok": 824,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000066&fid=1169&url=https://www.interoptik.no/kontaktlinser/soflens/soflens-66-toric-for-astigmatism-6-pack/",
           "in_stock": true,
           "checked_at": "2026-12-23T02:58:18.391470+00:00",
@@ -7131,7 +7227,7 @@
           "brand": "soflens",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 539.0,
+          "price_nok": 539,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-150)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fsoflens-toric-lens-150)",
           "in_stock": true,
@@ -7151,7 +7247,7 @@
           "brand": "soflens",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 479.0,
+          "price_nok": 479,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-150)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fsoflens-toric-lens-150)",
           "in_stock": true,
@@ -7171,7 +7267,7 @@
           "brand": "soflens",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 439.0,
+          "price_nok": 439,
           "shipping_nok": 39,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-BN)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FToriske-linser%2FSofLens-66-Toric.htm%3FsClickID%3DTradeDoubler-1-3)",
           "in_stock": true,
@@ -7191,8 +7287,8 @@
           "brand": "soflens",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 448.0,
-          "shipping_nok": 0.0,
+          "price_nok": 448,
+          "shipping_nok": 0,
           "url": "https://www.lensit.no/products/soflens-toric-2",
           "in_stock": true,
           "checked_at": "2026-12-23T03:01:00.716044+00:00",
@@ -7211,7 +7307,7 @@
           "brand": "soflens",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 570.0,
+          "price_nok": 570,
           "shipping_nok": 39,
           "url": "https://www.synsam.no/soflens-toric-6-stk-pk",
           "in_stock": true,
@@ -7226,6 +7322,16 @@
             "fee_nok": 39
           }
         }
+      ],
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/manedslinser/soflens-monthly/soflens-for-astigmatism/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=31"
+        }
       ]
     },
     {
@@ -7238,6 +7344,10 @@
       "brand_label": "PureVision",
       "category_slug": "manedslinser",
       "specs": [
+        [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
         [
           "Materiale",
           "Balafilcon A (silikonhydrogel)"
@@ -7255,12 +7365,24 @@
           "14,0 mm"
         ],
         [
+          "Dk/t",
+          "130 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
+        ],
+        [
           "Brukstid",
           "Månedslinse"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +6,00 D"
         ]
       ],
       "manual_image": "/static/products/purevision2-6pk.jpg",
@@ -7270,8 +7392,8 @@
           "brand": "purevision",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 524.0,
-          "shipping_nok": 0.0,
+          "price_nok": 524,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000326&fid=1169&url=https://www.interoptik.no/kontaktlinser/purevision/purevision-2-hd-svs/",
           "in_stock": true,
           "checked_at": "2026-12-23T02:58:18.390155+00:00",
@@ -7290,7 +7412,7 @@
           "brand": "purevision",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 375.0,
+          "price_nok": 375,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-1314)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fpurevision2-lens-1314)",
           "in_stock": true,
@@ -7310,7 +7432,7 @@
           "brand": "purevision",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 359.0,
+          "price_nok": 359,
           "shipping_nok": 39,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LPHD)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FMaanedslinser%2FPurevision-2-HD.htm%3FsClickID%3DTradeDoubler-1-3)",
           "in_stock": true,
@@ -7330,8 +7452,8 @@
           "brand": "purevision",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 337.0,
-          "shipping_nok": 0.0,
+          "price_nok": 337,
+          "shipping_nok": 0,
           "url": "https://www.lensit.no/products/purevision-2-hd-prd22187187",
           "in_stock": true,
           "checked_at": "2026-12-23T03:01:03.677814+00:00",
@@ -7350,7 +7472,7 @@
           "brand": "purevision",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 341.0,
+          "price_nok": 341,
           "shipping_nok": 39,
           "url": "https://www.synsam.no/purevision-2-6-stk-pk",
           "in_stock": true,
@@ -7365,6 +7487,16 @@
             "fee_nok": 39
           }
         }
+      ],
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/manedslinser/purevision2/purevision2-spherical/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=25"
+        }
       ]
     },
     {
@@ -7372,18 +7504,38 @@
       "slug": "biotrue-oneday-30-pack",
       "name": "Biotrue ONEday 30-pack",
       "description": "Dagslinse fra Bausch + Lomb.",
-      "long_description": "Biotrue ONEday er Bausch + Lombs dagslinse i nesofilcon A (Hypergel), med svært høyt vanninnhold (78 %) ment å ligne øyets eget vann. Populær for deg med tørre eller følsomme øyne.",
+      "long_description": "Biotrue ONEday er en sfærisk dagslinse fra Bausch + Lomb i nesofilcon A med 78 % vanninnhold. Sammenlign prisen på samme linsemodell og pakningsstørrelse.",
       "brand_slug": "biotrue",
       "brand_label": "Biotrue",
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Nesofilcon A (Hypergel)"
+          "Nesofilcon A (hydrogel)"
         ],
         [
           "Vanninnhold",
           "78 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "42 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Ja"
         ],
         [
           "Brukstid",
@@ -7392,6 +7544,10 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +6,00 D"
         ]
       ],
       "manual_image": "/static/products/biotrue-oneday-30pk.jpg",
@@ -7401,8 +7557,8 @@
           "brand": "biotrue",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 256.0,
-          "shipping_nok": 0.0,
+          "price_nok": 256,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000576&fid=1169&url=https://www.interoptik.no/kontaktlinser/biotrue/biotrue-oneday/",
           "in_stock": true,
           "checked_at": "2026-12-23T02:58:18.390065+00:00",
@@ -7421,7 +7577,7 @@
           "brand": "biotrue",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 309.0,
+          "price_nok": 309,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-2062)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fbiotrue-oneday-lens-2062)",
           "in_stock": true,
@@ -7441,7 +7597,7 @@
           "brand": "biotrue",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 279.0,
+          "price_nok": 279,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-2062)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fbiotrue-oneday-lens-2062)",
           "in_stock": true,
@@ -7461,7 +7617,7 @@
           "brand": "biotrue",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 209.0,
+          "price_nok": 209,
           "shipping_nok": 39,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LBO1)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FDagslinser%2FBiotrue-ONEday-30p.htm%3FsClickID%3DTradeDoubler-1-3)",
           "in_stock": true,
@@ -7481,8 +7637,8 @@
           "brand": "biotrue",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 294.0,
-          "shipping_nok": 0.0,
+          "price_nok": 294,
+          "shipping_nok": 0,
           "url": "https://www.lensit.no/products/biotrue-oneday-btod-1231",
           "in_stock": true,
           "checked_at": "2026-12-23T03:01:07.040352+00:00",
@@ -7501,7 +7657,7 @@
           "brand": "biotrue",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 294.0,
+          "price_nok": 294,
           "shipping_nok": 39,
           "url": "https://www.synsam.no/biotrue-oneday-30-stk-pk",
           "in_stock": true,
@@ -7516,6 +7672,16 @@
             "fee_nok": 39
           }
         }
+      ],
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/dagslinser/biotrue-oneday-familien/biotrue-oneday-spherical/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=13"
+        }
       ]
     },
     {
@@ -7529,8 +7695,12 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Samfilcon A med MoistureSeal-teknologi"
+          "Samfilcon A (silikonhydrogel)"
         ],
         [
           "Vanninnhold",
@@ -7538,11 +7708,15 @@
         ],
         [
           "Basiskurve",
-          "8,5 mm"
+          "8,5 mm (Norge); 8,7 mm også oppgitt i UK"
         ],
         [
           "Diameter",
           "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "163 ved −3,00 D"
         ],
         [
           "Brukstid",
@@ -7551,6 +7725,10 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +6,00 D"
         ]
       ],
       "manual_image": "/static/products/ultra-6pk-hq.jpg",
@@ -7564,8 +7742,8 @@
           "brand": "ultra",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 598.0,
-          "shipping_nok": 0.0,
+          "price_nok": 598,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000563&fid=1169&url=https://www.interoptik.no/kontaktlinser/ultra/ultra-svs/",
           "in_stock": true,
           "checked_at": "2026-12-23T02:58:18.390199+00:00",
@@ -7584,7 +7762,7 @@
           "brand": "ultra",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 469.0,
+          "price_nok": 469,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-6649)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fultra-lens-6649)",
           "in_stock": true,
@@ -7604,7 +7782,7 @@
           "brand": "ultra",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 423.0,
+          "price_nok": 423,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-6649)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fultra-lens-6649)",
           "in_stock": true,
@@ -7624,7 +7802,7 @@
           "brand": "ultra",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 469.0,
+          "price_nok": 469,
           "shipping_nok": 39,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LUA)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FMaanedslinser%2FUltra.htm%3FsClickID%3DTradeDoubler-1-3)",
           "in_stock": true,
@@ -7644,8 +7822,8 @@
           "brand": "ultra",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 396.0,
-          "shipping_nok": 0.0,
+          "price_nok": 396,
+          "shipping_nok": 0,
           "url": "https://www.lensit.no/products/ultra-1",
           "in_stock": true,
           "checked_at": "2026-12-23T03:01:10.465634+00:00",
@@ -7664,7 +7842,7 @@
           "brand": "ultra",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 396.0,
+          "price_nok": 396,
           "shipping_nok": 39,
           "url": "https://www.synsam.no/ultra-6-stk-pk",
           "in_stock": true,
@@ -7678,6 +7856,16 @@
             "free_over": null,
             "fee_nok": 39
           }
+        }
+      ],
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon; UV-filter avviker fra UK-katalogen; ikke oppgitt her (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/manedslinser/bausch-lomb-ultra-familien/bausch-lomb-ultra-spherical/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026; 8,7 mm oppgitt for UK (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=20"
         }
       ]
     },
@@ -8052,8 +8240,24 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
           "Balafilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "36 %"
+        ],
+        [
+          "Basiskurve",
+          "8,3 / 8,6 mm (USA)"
+        ],
+        [
+          "Diameter",
+          "14,0 mm"
         ],
         [
           "Brukstid",
@@ -8062,6 +8266,10 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell, USA)",
+          "−12,00 til +6,00 D; avhenger av basiskurve"
         ]
       ],
       "manual_image": "/static/products/purevision-6pk.jpg",
@@ -8071,7 +8279,7 @@
           "brand": "purevision",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 429.0,
+          "price_nok": 429,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-191)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fpurevision-lens-191)",
           "in_stock": true,
@@ -8091,7 +8299,7 @@
           "brand": "purevision",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 391.0,
+          "price_nok": 391,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-191)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fpurevision-lens-191)",
           "in_stock": true,
@@ -8111,7 +8319,7 @@
           "brand": "purevision",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 389.0,
+          "price_nok": 389,
           "shipping_nok": 39,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-BP)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FMaanedslinser%2FPurevision-6p.htm%3FsClickID%3DTradeDoubler-1-3)",
           "in_stock": true,
@@ -8131,8 +8339,8 @@
           "brand": "purevision",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 366.0,
-          "shipping_nok": 0.0,
+          "price_nok": 366,
+          "shipping_nok": 0,
           "url": "https://www.lensit.no/products/purevision-prd19104790",
           "in_stock": true,
           "checked_at": "2026-12-23T03:01:19.938882+00:00",
@@ -8145,6 +8353,16 @@
             "free_over": 0,
             "fee_nok": 0
           }
+        }
+      ],
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb – teknisk pakningsvedlegg (USA) (kontrollert 23.12.2026)",
+          "url": "https://pi.bausch.com/globalassets/pdf/PackageInserts/Vision-Care/lenses/PureVision-PIFG.pdf"
+        },
+        {
+          "label": "Bausch + Lomb – bruksanvisning, 2026 (kontrollert 23.12.2026)",
+          "url": "https://ifu.bausch.com/siteassets/pdf/82159xx-DWEW-MDR-Web.pdf"
         }
       ]
     },
@@ -8159,8 +8377,32 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
           "Balafilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "36 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,0 mm"
+        ],
+        [
+          "Dk/t",
+          "112 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -8169,6 +8411,14 @@
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell, UK)",
+          "−10,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "Low / High"
         ]
       ],
       "manual_image": "/static/products/purevision-multifocal-6pk.jpg",
@@ -8178,7 +8428,7 @@
           "brand": "purevision",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 779.0,
+          "price_nok": 779,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-198)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fpurevision-multifocal-lens-198)",
           "in_stock": true,
@@ -8198,7 +8448,7 @@
           "brand": "purevision",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 695.0,
+          "price_nok": 695,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-198)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fpurevision-multifocal-lens-198)",
           "in_stock": true,
@@ -8218,8 +8468,8 @@
           "brand": "purevision",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 719.0,
-          "shipping_nok": 0.0,
+          "price_nok": 719,
+          "shipping_nok": 0,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LP)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FBifokale-linser%2FPureVision-Multi-Focal.htm%3FsClickID%3DTradeDoubler-1-3)",
           "in_stock": true,
           "checked_at": "2026-12-23T02:59:01.021880+00:00",
@@ -8238,8 +8488,8 @@
           "brand": "purevision",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 651.0,
-          "shipping_nok": 0.0,
+          "price_nok": 651,
+          "shipping_nok": 0,
           "url": "https://www.lensit.no/products/purevision-multifocal-prd76579103",
           "in_stock": true,
           "checked_at": "2026-12-23T03:01:22.941966+00:00",
@@ -8258,7 +8508,7 @@
           "brand": "purevision",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 651.0,
+          "price_nok": 651,
           "shipping_nok": 39,
           "url": "https://www.synsam.no/purevision-multifocal-6-stk-pk",
           "in_stock": true,
@@ -8273,6 +8523,16 @@
             "fee_nok": 39
           }
         }
+      ],
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=28"
+        },
+        {
+          "label": "Bausch + Lomb – bruksanvisning, 2026 (kontrollert 23.12.2026)",
+          "url": "https://ifu.bausch.com/siteassets/pdf/82159xx-DWEW-MDR-Web.pdf"
+        }
       ]
     },
     {
@@ -8286,6 +8546,10 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
           "Balafilcon A (silikonhydrogel)"
         ],
@@ -8294,12 +8558,40 @@
           "36 %"
         ],
         [
+          "Basiskurve",
+          "8,9 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "91 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
+        ],
+        [
           "Brukstid",
           "Månedslinse"
         ],
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−9,00 til 0,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 / −2,25 D"
+        ],
+        [
+          "Akse",
+          "Se produsentens kombinasjonstabell"
         ]
       ],
       "manual_image": "/static/products/purevision2-astigmatism-6pk-hq.jpg",
@@ -8313,7 +8605,7 @@
           "brand": "purevision",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 591.0,
+          "price_nok": 591,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-1691)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fpurevision2-for-astigmatism-lens-1691)",
           "in_stock": true,
@@ -8333,7 +8625,7 @@
           "brand": "purevision",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 589.0,
+          "price_nok": 589,
           "shipping_nok": 39,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LH)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FToriske-linser%2FPureVision-2-HD-for-Astigmatism.htm%3FsClickID%3DTradeDoubler-1-3)",
           "in_stock": true,
@@ -8353,8 +8645,8 @@
           "brand": "purevision",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 505.0,
-          "shipping_nok": 0.0,
+          "price_nok": 505,
+          "shipping_nok": 0,
           "url": "https://www.lensit.no/products/purevision-2hd-for-astigmatism-2",
           "in_stock": true,
           "checked_at": "2026-12-23T03:01:25.928959+00:00",
@@ -8367,6 +8659,20 @@
             "free_over": 0,
             "fee_nok": 0
           }
+        }
+      ],
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon; vanninnhold avviker; 36 % i pakningsvedlegg og UK-katalog (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/manedslinser/purevision2/purevision2-for-astigmatism/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=26"
+        },
+        {
+          "label": "Bausch + Lomb – teknisk pakningsvedlegg (USA) (kontrollert 23.12.2026)",
+          "url": "https://pi.bausch.com/globalassets/pdf/packageinserts/vision-care/lenses/purevision-2-astig-pifg.pdf"
         }
       ]
     },
@@ -8381,6 +8687,10 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
           "Balafilcon A (silikonhydrogel)"
         ],
@@ -8389,12 +8699,36 @@
           "36 %"
         ],
         [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,0 mm"
+        ],
+        [
+          "Dk/t",
+          "130 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
+        ],
+        [
           "Brukstid",
           "Månedslinse"
         ],
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "Low / High"
         ]
       ],
       "manual_image": "/static/products/purevision2-presbyopia-6pk.jpg",
@@ -8404,8 +8738,8 @@
           "brand": "purevision",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 785.0,
-          "shipping_nok": 0.0,
+          "price_nok": 785,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000568&fid=1169&url=https://www.interoptik.no/kontaktlinser/purevision/purevision-2-hd-presbyopia/",
           "in_stock": true,
           "checked_at": "2026-12-23T02:58:18.390140+00:00",
@@ -8424,7 +8758,7 @@
           "brand": "purevision",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 647.0,
+          "price_nok": 647,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-3494)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fpurevision2-for-presbyopia-lens-3494)",
           "in_stock": true,
@@ -8444,7 +8778,7 @@
           "brand": "purevision",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 689.0,
+          "price_nok": 689,
           "shipping_nok": 39,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LP2P)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FBifokale-linser%2FPureVision2-For-Presbyopia.htm%3FsClickID%3DTradeDoubler-1-3)",
           "in_stock": true,
@@ -8464,8 +8798,8 @@
           "brand": "purevision",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 607.0,
-          "shipping_nok": 0.0,
+          "price_nok": 607,
+          "shipping_nok": 0,
           "url": "https://www.lensit.no/products/purevision-2-hd-multifocal-purevision2hdmf",
           "in_stock": true,
           "checked_at": "2026-12-23T03:01:28.946836+00:00",
@@ -8484,7 +8818,7 @@
           "brand": "purevision",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 607.0,
+          "price_nok": 607,
           "shipping_nok": 39,
           "url": "https://www.synsam.no/purevision-2-for-presbyopia-6-stk-pk",
           "in_stock": true,
@@ -8499,6 +8833,20 @@
             "fee_nok": 39
           }
         }
+      ],
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon; diameter avviker; teknisk pakningsvedlegg og UK-katalog oppgir 14,0 mm (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/manedslinser/purevision2/purevision2-for-presbyopia/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=27"
+        },
+        {
+          "label": "Bausch + Lomb – teknisk pakningsvedlegg (USA) (kontrollert 23.12.2026)",
+          "url": "https://pi.bausch.com/globalassets/pdf/packageinserts/vision-care/lenses/purevision-2-presbyopia-pifg.pdf"
+        }
       ]
     },
     {
@@ -8512,12 +8860,32 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Nesofilcon A (Hypergel)"
+          "Nesofilcon A (hydrogel)"
         ],
         [
           "Vanninnhold",
           "78 %"
+        ],
+        [
+          "Basiskurve",
+          "8,4 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "42 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Ja"
         ],
         [
           "Brukstid",
@@ -8526,6 +8894,14 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 / −2,25 D (Norge)"
+        ],
+        [
+          "Akse",
+          "Se produsentens kombinasjonstabell"
         ]
       ],
       "manual_image": "/static/products/biotrue-oneday-astigmatism-30pk-hq.jpg",
@@ -8539,8 +8915,8 @@
           "brand": "biotrue",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 388.0,
-          "shipping_nok": 0.0,
+          "price_nok": 388,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000575&fid=1169&url=https://www.interoptik.no/kontaktlinser/biotrue/biotrue-oneday-astigmatism/",
           "in_stock": true,
           "checked_at": "2026-12-23T02:58:18.390094+00:00",
@@ -8559,7 +8935,7 @@
           "brand": "biotrue",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 359.0,
+          "price_nok": 359,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-7067)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fbiotrue-oneday-for-astigmatism-lens-7067)",
           "in_stock": true,
@@ -8579,7 +8955,7 @@
           "brand": "biotrue",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 319.0,
+          "price_nok": 319,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-7067)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fbiotrue-oneday-for-astigmatism-lens-7067)",
           "in_stock": true,
@@ -8599,8 +8975,8 @@
           "brand": "biotrue",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 298.0,
-          "shipping_nok": 0.0,
+          "price_nok": 298,
+          "shipping_nok": 0,
           "url": "https://www.lensit.no/products/biotrue-oneday-for-astigmatism",
           "in_stock": true,
           "checked_at": "2026-12-23T03:01:32.675821+00:00",
@@ -8619,7 +8995,7 @@
           "brand": "biotrue",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 298.0,
+          "price_nok": 298,
           "shipping_nok": 39,
           "url": "https://www.synsam.no/biotrue-oneday-for-astigmatism-30-stk-pk",
           "in_stock": true,
@@ -8639,7 +9015,7 @@
           "brand": "biotrue",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 369.0,
+          "price_nok": 369,
           "shipping_nok": 50,
           "url": "https://www.coptikk.no/linsebutikk/toriske-linser/biotrue-oneday-astigmatism-30-linser",
           "in_stock": true,
@@ -8654,6 +9030,16 @@
             "fee_nok": 50
           }
         }
+      ],
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon; styrkeområdet i tabellen er inkonsistent; se full kombinasjonstabell (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/dagslinser/biotrue-oneday-familien/biotrue-oneday-for-astigmatism/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=14"
+        }
       ]
     },
     {
@@ -8667,12 +9053,32 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Nesofilcon A (Hypergel)"
+          "Nesofilcon A (hydrogel)"
         ],
         [
           "Vanninnhold",
           "78 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "42 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Ja"
         ],
         [
           "Brukstid",
@@ -8681,6 +9087,14 @@
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−9,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "Low / High"
         ]
       ],
       "manual_image": "/static/products/biotrue-oneday-presbyopia-30pk.jpg",
@@ -8690,8 +9104,8 @@
           "brand": "biotrue",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 388.0,
-          "shipping_nok": 0.0,
+          "price_nok": 388,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000572&fid=1169&url=https://www.interoptik.no/kontaktlinser/biotrue/biotrue-oneday-presbyopia/",
           "in_stock": true,
           "checked_at": "2026-12-23T02:58:18.390109+00:00",
@@ -8710,7 +9124,7 @@
           "brand": "biotrue",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 379.0,
+          "price_nok": 379,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-5873)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fbiotrue-oneday-for-presbyopia-lens-5873)",
           "in_stock": true,
@@ -8730,7 +9144,7 @@
           "brand": "biotrue",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 343.0,
+          "price_nok": 343,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-5873)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fbiotrue-oneday-for-presbyopia-lens-5873)",
           "in_stock": true,
@@ -8750,7 +9164,7 @@
           "brand": "biotrue",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 349.0,
+          "price_nok": 349,
           "shipping_nok": 39,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LBOP)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FBifokale-linser%2FBiotrue-ONEday-for-Presbyopia-30p.htm%3FsClickID%3DTradeDoubler-1-3)",
           "in_stock": true,
@@ -8770,8 +9184,8 @@
           "brand": "biotrue",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 322.0,
-          "shipping_nok": 0.0,
+          "price_nok": 322,
+          "shipping_nok": 0,
           "url": "https://www.lensit.no/products/biotrue-oneday-for-presbyopia-biop30pk-1",
           "in_stock": true,
           "checked_at": "2026-12-23T03:01:35.630398+00:00",
@@ -8790,7 +9204,7 @@
           "brand": "biotrue",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 335.0,
+          "price_nok": 335,
           "shipping_nok": 39,
           "url": "https://www.synsam.no/biotrue-oneday-for-presbyopia-30-stk-pk",
           "in_stock": true,
@@ -8810,7 +9224,7 @@
           "brand": "biotrue",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 399.0,
+          "price_nok": 399,
           "shipping_nok": 50,
           "url": "https://www.coptikk.no/linsebutikk/progressive-linser/biotrue-oneday-presbyopia-30-linser",
           "in_stock": true,
@@ -8825,6 +9239,16 @@
             "fee_nok": 50
           }
         }
+      ],
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/dagslinser/biotrue-oneday-familien/biotrue-oneday-for-presbyopia/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=15"
+        }
       ]
     },
     {
@@ -8832,14 +9256,38 @@
       "slug": "ultra-one-day-30-pack",
       "name": "ULTRA ONE DAY 30-pack",
       "description": "Dagslinse fra Bausch + Lomb.",
-      "long_description": "ULTRA ONE DAY er dagslinse-varianten av ULTRA fra Bausch + Lomb, samme MoistureSeal-teknologi som månedslinse-utgaven, for deg som vil bytte linse hver dag.",
+      "long_description": "ULTRA ONE DAY er en sfærisk dagslinse fra Bausch + Lomb i kalifilcon A med 55 % vanninnhold. Den er en annen linsemodell enn månedslinsen ULTRA i samfilcon A. Sammenlign priser på samme modell og pakningsstørrelse.",
       "brand_slug": "ultra",
       "brand_label": "ULTRA",
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Samfilcon A med MoistureSeal-teknologi"
+          "Kalifilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "55 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "134 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
         ],
         [
           "Brukstid",
@@ -8848,6 +9296,10 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +6,00 D"
         ]
       ],
       "manual_image": "/static/products/ultra-oneday-30pk-hq.jpg",
@@ -8861,8 +9313,8 @@
           "brand": "ultra",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 454.0,
-          "shipping_nok": 0.0,
+          "price_nok": 454,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000745&fid=1169&url=https://www.interoptik.no/kontaktlinser/ultra/ultra-one-day-sphere-30-pack/",
           "in_stock": true,
           "checked_at": "2026-12-23T02:58:18.390230+00:00",
@@ -8881,7 +9333,7 @@
           "brand": "ultra",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 465.0,
+          "price_nok": 465,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-9569)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fultra-one-day-lens-9569)",
           "in_stock": true,
@@ -8901,7 +9353,7 @@
           "brand": "ultra",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 423.0,
+          "price_nok": 423,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-9569)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fultra-one-day-lens-9569)",
           "in_stock": true,
@@ -8921,8 +9373,8 @@
           "brand": "ultra",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 438.0,
-          "shipping_nok": 0.0,
+          "price_nok": 438,
+          "shipping_nok": 0,
           "url": "https://www.lensit.no/products/ultra-oneday",
           "in_stock": true,
           "checked_at": "2026-12-23T03:01:39.098752+00:00",
@@ -8935,6 +9387,20 @@
             "free_over": 0,
             "fee_nok": 0
           }
+        }
+      ],
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.no/produkter/dagslinser/bausch-lomb-ultra-one-day-spherical/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=7"
+        },
+        {
+          "label": "Bausch + Lomb – bruksanvisning, 2025 (kontrollert 23.12.2026)",
+          "url": "https://ifu.bausch.com/siteassets/pdf/82153xx-dd-ifu-mdr-02-2025.pdf"
         }
       ]
     },
@@ -8949,12 +9415,28 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Samfilcon A med MoistureSeal-teknologi"
+          "Samfilcon A (silikonhydrogel)"
         ],
         [
           "Vanninnhold",
           "46 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "114 ved −3,00 D"
         ],
         [
           "Brukstid",
@@ -8963,6 +9445,14 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 / −2,25 / −2,75 D"
+        ],
+        [
+          "Akse",
+          "Se produsentens kombinasjonstabell"
         ]
       ],
       "manual_image": "/static/products/ultra-astigmatism-6pk-hq.jpg",
@@ -8976,8 +9466,8 @@
           "brand": "ultra",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 862.0,
-          "shipping_nok": 0.0,
+          "price_nok": 862,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000566&fid=1169&url=https://www.interoptik.no/kontaktlinser/ultra/ultra-astigmatism/",
           "in_stock": true,
           "checked_at": "2026-12-23T02:58:18.390170+00:00",
@@ -8996,7 +9486,7 @@
           "brand": "ultra",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 659.0,
+          "price_nok": 659,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-8796)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fultra-for-astigmatism-lens-8796)",
           "in_stock": true,
@@ -9016,7 +9506,7 @@
           "brand": "ultra",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 599.0,
+          "price_nok": 599,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-8796)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fultra-for-astigmatism-lens-8796)",
           "in_stock": true,
@@ -9036,8 +9526,8 @@
           "brand": "ultra",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 562.0,
-          "shipping_nok": 0.0,
+          "price_nok": 562,
+          "shipping_nok": 0,
           "url": "https://www.lensit.no/products/ultra-for-astigmatism",
           "in_stock": true,
           "checked_at": "2026-12-23T03:01:42.108424+00:00",
@@ -9056,7 +9546,7 @@
           "brand": "ultra",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 849.0,
+          "price_nok": 849,
           "shipping_nok": 39,
           "url": "https://www.synsam.no/ultra-for-astigmatism-6-stk-pk",
           "in_stock": true,
@@ -9071,6 +9561,20 @@
             "fee_nok": 39
           }
         }
+      ],
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon; basiskurve og UV-filter avviker; UK-katalog og pakningsvedlegg brukes for basiskurve (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/manedslinser/bausch-lomb-ultra-familien/bausch-lomb-ultra-for-astigmatism/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=21"
+        },
+        {
+          "label": "Bausch + Lomb – teknisk pakningsvedlegg (USA) (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.com/globalassets/pdf/packageinserts/vision-care/lenses/ultra-all-pifg.pdf"
+        }
       ]
     },
     {
@@ -9084,12 +9588,28 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Samfilcon A med MoistureSeal-teknologi"
+          "Samfilcon A (silikonhydrogel)"
         ],
         [
           "Vanninnhold",
           "46 %"
+        ],
+        [
+          "Basiskurve",
+          "8,5 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "163 ved −3,00 D"
         ],
         [
           "Brukstid",
@@ -9098,6 +9618,14 @@
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "Low / High"
         ]
       ],
       "manual_image": "/static/products/ultra-presbyopia-6pk-hq.jpg",
@@ -9111,8 +9639,8 @@
           "brand": "ultra",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 1013.0,
-          "shipping_nok": 0.0,
+          "price_nok": 1013,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000565&fid=1169&url=https://www.interoptik.no/kontaktlinser/ultra/ultra-presbyopia/",
           "in_stock": true,
           "checked_at": "2026-12-23T02:58:18.390184+00:00",
@@ -9131,7 +9659,7 @@
           "brand": "ultra",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 819.0,
+          "price_nok": 819,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-6666)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fultra-for-presbyopia-lens-6666)",
           "in_stock": true,
@@ -9151,7 +9679,7 @@
           "brand": "ultra",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 743.0,
+          "price_nok": 743,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-6666)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fultra-for-presbyopia-lens-6666)",
           "in_stock": true,
@@ -9171,8 +9699,8 @@
           "brand": "ultra",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 749.0,
-          "shipping_nok": 0.0,
+          "price_nok": 749,
+          "shipping_nok": 0,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LUAP)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FBifokale-linser%2FUltra-for-Presbyopia.htm%3FsClickID%3DTradeDoubler-1-3)",
           "in_stock": true,
           "checked_at": "2026-12-23T02:59:02.419095+00:00",
@@ -9191,8 +9719,8 @@
           "brand": "ultra",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 697.0,
-          "shipping_nok": 0.0,
+          "price_nok": 697,
+          "shipping_nok": 0,
           "url": "https://www.lensit.no/products/ultra-presbyopia",
           "in_stock": true,
           "checked_at": "2026-12-23T03:01:45.248305+00:00",
@@ -9211,7 +9739,7 @@
           "brand": "ultra",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 1139.0,
+          "price_nok": 1139,
           "shipping_nok": 39,
           "url": "https://www.synsam.no/ultra-for-presbyopia-6-stk-pk",
           "in_stock": true,
@@ -9225,6 +9753,20 @@
             "free_over": null,
             "fee_nok": 39
           }
+        }
+      ],
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon; diameter og UV-filter avviker; teknisk UK-katalog brukes for diameter (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/manedslinser/bausch-lomb-ultra-familien/bausch-lomb-ultra-for-presbyopia/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=22"
+        },
+        {
+          "label": "Bausch + Lomb – teknisk pakningsvedlegg (USA) (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.com/globalassets/pdf/packageinserts/vision-care/lenses/ultra-all-pifg.pdf"
         }
       ]
     },
@@ -11558,18 +12100,38 @@
       "slug": "biotrue-oneday-90-pack",
       "name": "Biotrue ONEday 90-pack",
       "description": "Dagslinse fra Bausch + Lomb.",
-      "long_description": "Biotrue ONEday er Bausch + Lombs dagslinse i nesofilcon A (Hypergel), med svært høyt vanninnhold (78 %) ment å ligne øyets eget vann. Populær for deg med tørre eller følsomme øyne.",
+      "long_description": "Biotrue ONEday er en sfærisk dagslinse fra Bausch + Lomb i nesofilcon A med 78 % vanninnhold. Sammenlign prisen på samme linsemodell og pakningsstørrelse.",
       "brand_slug": "biotrue",
       "brand_label": "Biotrue",
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Nesofilcon A (Hypergel)"
+          "Nesofilcon A (hydrogel)"
         ],
         [
           "Vanninnhold",
           "78 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "42 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Ja"
         ],
         [
           "Brukstid",
@@ -11578,6 +12140,10 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +6,00 D"
         ]
       ],
       "manual_image": "/static/products/biotrue-oneday-90pk.jpg",
@@ -11587,8 +12153,8 @@
           "brand": "biotrue",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 765.0,
-          "shipping_nok": 0.0,
+          "price_nok": 765,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000577&fid=1169&url=https://www.interoptik.no/kontaktlinser/biotrue/biotrue-oneday/",
           "in_stock": true,
           "checked_at": "2026-12-23T02:58:18.390079+00:00",
@@ -11607,7 +12173,7 @@
           "brand": "biotrue",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 729.0,
+          "price_nok": 729,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-2063)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fbiotrue-oneday-lens-2063)",
           "in_stock": true,
@@ -11627,7 +12193,7 @@
           "brand": "biotrue",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 663.0,
+          "price_nok": 663,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-2063)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fbiotrue-oneday-lens-2063)",
           "in_stock": true,
@@ -11647,7 +12213,7 @@
           "brand": "biotrue",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 629.0,
+          "price_nok": 629,
           "shipping_nok": 39,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LBO2)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FDagslinser%2FBiotrue-ONEday-90p.htm%3FsClickID%3DTradeDoubler-1-3)",
           "in_stock": true,
@@ -11667,7 +12233,7 @@
           "brand": "biotrue",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 765.0,
+          "price_nok": 765,
           "shipping_nok": 39,
           "url": "https://www.synsam.no/biotrue-oneday-90-stk-pk",
           "in_stock": true,
@@ -11682,6 +12248,16 @@
             "fee_nok": 39
           }
         }
+      ],
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/dagslinser/biotrue-oneday-familien/biotrue-oneday-spherical/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=13"
+        }
       ]
     },
     {
@@ -11695,12 +12271,32 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Nesofilcon A (Hypergel)"
+          "Nesofilcon A (hydrogel)"
         ],
         [
           "Vanninnhold",
           "78 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "42 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Ja"
         ],
         [
           "Brukstid",
@@ -11709,6 +12305,14 @@
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−9,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "Low / High"
         ]
       ],
       "offers": [
@@ -11717,8 +12321,8 @@
           "brand": "biotrue",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 1164.0,
-          "shipping_nok": 0.0,
+          "price_nok": 1164,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000574&fid=1169&url=https://www.interoptik.no/kontaktlinser/biotrue/biotrue-oneday-presbyopia/",
           "in_stock": true,
           "checked_at": "2026-12-23T02:58:18.390124+00:00",
@@ -11737,7 +12341,7 @@
           "brand": "biotrue",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 765.0,
+          "price_nok": 765,
           "shipping_nok": 39,
           "url": "https://www.synsam.no/biotrue-oneday-for-presbyopia-90-stk-pk",
           "in_stock": true,
@@ -11757,8 +12361,8 @@
           "brand": "biotrue",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 1129.0,
-          "shipping_nok": 0.0,
+          "price_nok": 1129,
+          "shipping_nok": 0,
           "url": "https://www.coptikk.no/linsebutikk/progressive-linser/biotrue-oneday-presbyopia-90-linser",
           "in_stock": true,
           "checked_at": "2026-12-23T03:02:39.037084+00:00",
@@ -11771,6 +12375,16 @@
             "free_over": 500,
             "fee_nok": 50
           }
+        }
+      ],
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/dagslinser/biotrue-oneday-familien/biotrue-oneday-for-presbyopia/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=15"
         }
       ]
     },
@@ -13214,12 +13828,32 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Hilafilcon B"
+          "Hilafilcon B (hydrogel)"
         ],
         [
           "Vanninnhold",
           "59 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "24 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -13228,6 +13862,10 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell, UK)",
+          "−9,00 til +6,50 D"
         ]
       ],
       "manual_image": "/static/products/soflens-daily-disposable-90pk.jpg",
@@ -13237,7 +13875,7 @@
           "brand": "soflens",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 529.0,
+          "price_nok": 529,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-83)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fsoflens-daily-disposable-lens-83)",
           "in_stock": true,
@@ -13257,7 +13895,7 @@
           "brand": "soflens",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 479.0,
+          "price_nok": 479,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-83)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fsoflens-daily-disposable-lens-83)",
           "in_stock": true,
@@ -13277,7 +13915,7 @@
           "brand": "soflens",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 489.0,
+          "price_nok": 489,
           "shipping_nok": 39,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LSDB)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FDagslinser%2FSofLens-daily-disposable-90p.htm%3FsClickID%3DTradeDoubler-1-3)",
           "in_stock": true,
@@ -13297,7 +13935,7 @@
           "brand": "soflens",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 490.0,
+          "price_nok": 490,
           "shipping_nok": 39,
           "url": "https://www.synsam.no/soflens-daily-disposable-90-stk-pk",
           "in_stock": true,
@@ -13312,6 +13950,16 @@
             "fee_nok": 39
           }
         }
+      ],
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=17"
+        },
+        {
+          "label": "Bausch + Lomb Norge – modellfamilie (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.no/produkter/dagslinser/soflens-daily-disposable/"
+        }
       ]
     },
     {
@@ -13319,14 +13967,38 @@
       "slug": "ultra-one-day-90-pack",
       "name": "ULTRA ONE DAY 90-pack",
       "description": "Dagslinse fra Bausch + Lomb.",
-      "long_description": "ULTRA ONE DAY er dagslinse-varianten av ULTRA fra Bausch + Lomb, samme MoistureSeal-teknologi som månedslinse-utgaven, for deg som vil bytte linse hver dag.",
+      "long_description": "ULTRA ONE DAY er en sfærisk dagslinse fra Bausch + Lomb i kalifilcon A med 55 % vanninnhold. Den er en annen linsemodell enn månedslinsen ULTRA i samfilcon A. Sammenlign priser på samme modell og pakningsstørrelse.",
       "brand_slug": "ultra",
       "brand_label": "ULTRA",
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Samfilcon A med MoistureSeal-teknologi"
+          "Kalifilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "55 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "134 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
         ],
         [
           "Brukstid",
@@ -13335,6 +14007,10 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +6,00 D"
         ]
       ],
       "manual_image": "/static/products/ultra-oneday-90pk-hq.jpg",
@@ -13348,8 +14024,8 @@
           "brand": "ultra",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 1249.0,
-          "shipping_nok": 0.0,
+          "price_nok": 1249,
+          "shipping_nok": 0,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-10837)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fultra-one-day-lens-10837)",
           "in_stock": true,
           "checked_at": "2026-12-23T02:58:49.627941+00:00",
@@ -13368,7 +14044,7 @@
           "brand": "ultra",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 1119.0,
+          "price_nok": 1119,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-10837)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fultra-one-day-lens-10837)",
           "in_stock": true,
@@ -13382,6 +14058,20 @@
             "free_over": 1199,
             "fee_nok": 50
           }
+        }
+      ],
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.no/produkter/dagslinser/bausch-lomb-ultra-one-day-spherical/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=7"
+        },
+        {
+          "label": "Bausch + Lomb – bruksanvisning, 2025 (kontrollert 23.12.2026)",
+          "url": "https://ifu.bausch.com/siteassets/pdf/82153xx-dd-ifu-mdr-02-2025.pdf"
         }
       ]
     },
@@ -16177,8 +16867,32 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
+          "Materiale",
+          "Polymacon (hydrogel)"
+        ],
+        [
           "Vanninnhold",
-          "38 %"
+          "38,6 %"
+        ],
+        [
+          "Basiskurve",
+          "8,4 / 8,7 / 9,0 mm (UK)"
+        ],
+        [
+          "Diameter",
+          "14,0 mm"
+        ],
+        [
+          "Dk/t",
+          "24,3 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -16187,6 +16901,10 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell, UK)",
+          "−9,00 til −0,25 D"
         ]
       ],
       "manual_image": "/static/products/soflens-38-6pk.jpg",
@@ -16196,7 +16914,7 @@
           "brand": "soflens",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 329.0,
+          "price_nok": 329,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-85)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fsoflens-38-lens-85)",
           "in_stock": true,
@@ -16216,7 +16934,7 @@
           "brand": "soflens",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 295.0,
+          "price_nok": 295,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-85)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fsoflens-38-lens-85)",
           "in_stock": true,
@@ -16236,7 +16954,7 @@
           "brand": "soflens",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 309.0,
+          "price_nok": 309,
           "shipping_nok": 39,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-BD)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FMaanedslinser%2FSofLens-38.htm%3FsClickID%3DTradeDoubler-1-3)",
           "in_stock": true,
@@ -16251,6 +16969,16 @@
             "fee_nok": 39
           }
         }
+      ],
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=33"
+        },
+        {
+          "label": "Bausch + Lomb – teknisk pakningsvedlegg (USA) (kontrollert 23.12.2026)",
+          "url": "https://pi.bausch.com/globalassets/pdf/PackageInserts/Vision-Care/lenses/optima38packageinsert.pdf"
+        }
       ]
     },
     {
@@ -16264,12 +16992,32 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Hilafilcon B"
+          "Hilafilcon B (hydrogel)"
         ],
         [
           "Vanninnhold",
           "59 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "18 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -16278,6 +17026,18 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−9,00 til 0,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 D"
+        ],
+        [
+          "Akse",
+          "Se produsentens kombinasjonstabell"
         ]
       ],
       "manual_image": "/static/products/soflens-daily-disposable-astigmatism-30pk.jpg",
@@ -16287,8 +17047,8 @@
           "brand": "soflens",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 288.0,
-          "shipping_nok": 0.0,
+          "price_nok": 288,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000743&fid=1169&url=https://www.interoptik.no/kontaktlinser/soflens/soflens-daily-disposable-for-astigmatism-30-pack/",
           "in_stock": true,
           "checked_at": "2026-12-23T02:58:18.391502+00:00",
@@ -16307,7 +17067,7 @@
           "brand": "soflens",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 339.0,
+          "price_nok": 339,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-225)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fsoflens-daily-disposable-for-astigmatism-lens-225)",
           "in_stock": true,
@@ -16327,7 +17087,7 @@
           "brand": "soflens",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 303.0,
+          "price_nok": 303,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-225)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fsoflens-daily-disposable-for-astigmatism-lens-225)",
           "in_stock": true,
@@ -16347,7 +17107,7 @@
           "brand": "soflens",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 249.0,
+          "price_nok": 249,
           "shipping_nok": 39,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LS)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FToriske-linser%2FSofLens-Daily-Disposable-Toric-for-Astigmatism.htm%3FsClickID%3DTradeDoubler-1-3)",
           "in_stock": true,
@@ -16362,6 +17122,20 @@
             "fee_nok": 39
           }
         }
+      ],
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon; utskiftingsperiode i tabellen avviker; UK-katalog og bruksanvisning oppgir dagslinse (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.no/produkter/dagslinser/soflens-daily-disposable/soflens-daily-disposable-for-astigmatism/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=18"
+        },
+        {
+          "label": "Bausch + Lomb – bruksanvisning, 2025 (kontrollert 23.12.2026)",
+          "url": "https://ifu.bausch.com/siteassets/pdf/82153xx-dd-ifu-mdr-02-2025.pdf"
+        }
       ]
     },
     {
@@ -16369,18 +17143,38 @@
       "slug": "soflens-multifocal-6-pack",
       "name": "SofLens Multi-Focal 6-pack",
       "description": "Multifokal månedslinse fra Bausch + Lomb.",
-      "long_description": "SofLens Multi-Focal er den progressive månedslinsen fra Bausch + Lomb, samme hilafilcon B-materiale som SofLens 59, tilpasset alderssyn.",
+      "long_description": "SofLens Multi-Focal er en multifokal månedslinse fra Bausch + Lomb i polymacon med 38,6 % vanninnhold. Den er en annen modell enn SofLens 59.",
       "brand_slug": "soflens",
       "brand_label": "SofLens",
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
           "Materiale",
-          "Hilafilcon B"
+          "Polymacon (hydrogel)"
         ],
         [
           "Vanninnhold",
-          "59 %"
+          "38,6 %"
+        ],
+        [
+          "Basiskurve",
+          "8,5 / 8,8 mm (UK)"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "8,4 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Brukstid",
@@ -16389,6 +17183,14 @@
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell, UK)",
+          "−7,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "Low / High"
         ]
       ],
       "manual_image": "/static/products/soflens-multifocal-6pk.jpg",
@@ -16398,8 +17200,8 @@
           "brand": "soflens",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 871.0,
-          "shipping_nok": 0.0,
+          "price_nok": 871,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000767&fid=1169&url=https://www.interoptik.no/kontaktlinser/soflens/soflens-multifocal-6-pack/",
           "in_stock": true,
           "checked_at": "2026-12-23T02:58:18.391517+00:00",
@@ -16418,7 +17220,7 @@
           "brand": "soflens",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 615.0,
+          "price_nok": 615,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-252)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fsoflens-multifocal-lens-252)",
           "in_stock": true,
@@ -16438,7 +17240,7 @@
           "brand": "soflens",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 559.0,
+          "price_nok": 559,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-252)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fsoflens-multifocal-lens-252)",
           "in_stock": true,
@@ -16458,7 +17260,7 @@
           "brand": "soflens",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 509.0,
+          "price_nok": 509,
           "shipping_nok": 39,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-MC)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FBifokale-linser%2FSofLens-Multifocal.htm%3FsClickID%3DTradeDoubler-1-3)",
           "in_stock": true,
@@ -16472,6 +17274,20 @@
             "free_over": 700,
             "fee_nok": 39
           }
+        }
+      ],
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.no/produkter/manedslinser/soflens-monthly/soflens-for-presbyopia/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=32"
+        },
+        {
+          "label": "Bausch + Lomb – teknisk pakningsvedlegg (USA) (kontrollert 23.12.2026)",
+          "url": "https://www.bausch.com/globalassets/pdf/packageinserts/vision-care/lenses/soflens-multi-focal-pifg.pdf"
         }
       ]
     },
@@ -21433,6 +22249,18 @@
       "long_description": "ULTRA ONE DAY Multifocal er multifokale dagslinser i silikonhydrogel fra Bausch + Lomb. Pakningen inneholder 30 linser.",
       "specs": [
         [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
+          "Materiale",
+          "Kalifilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "55 %"
+        ],
+        [
           "Basiskurve",
           "8,6 mm"
         ],
@@ -21441,12 +22269,28 @@
           "14,2 mm"
         ],
         [
+          "Dk/t",
+          "134 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "Low / High"
         ]
       ],
       "manual_image": "/static/products/ultra-oneday-multifocal-30pk.jpg",
@@ -21459,8 +22303,8 @@
           "brand": "ultra",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 779.0,
-          "shipping_nok": 0.0,
+          "price_nok": 779,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000765&fid=1169&url=https://www.interoptik.no/kontaktlinser/ultra/ultra-one-day-multifocal-30-pack/",
           "in_stock": true,
           "checked_at": "2026-12-23T02:58:18.390215+00:00",
@@ -21473,6 +22317,20 @@
             "free_over": 0,
             "fee_nok": 0
           }
+        }
+      ],
+      "spec_sources": [
+        {
+          "label": "Bausch + Lomb Norge – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.no/produkter/dagslinser/bausch-lomb-ultra-one-day/bausch-lomb-ultra-one-day-Multifocal/"
+        },
+        {
+          "label": "Bausch + Lomb UK – produktkatalog, oktober 2026 (kontrollert 23.12.2026)",
+          "url": "https://ecp.bausch.co.uk/siteassets/pdf/product-catalogue-oct-2026-with-uodfa.pdf#page=11"
+        },
+        {
+          "label": "Bausch + Lomb – bruksanvisning, 2025 (kontrollert 23.12.2026)",
+          "url": "https://ifu.bausch.com/siteassets/pdf/82153xx-dd-ifu-mdr-02-2025.pdf"
         }
       ]
     },
