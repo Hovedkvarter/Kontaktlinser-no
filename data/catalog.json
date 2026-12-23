@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "generated_at": "2026-12-23T12:48:40Z",
+  "generated_at": "2026-12-23T12:57:21Z",
   "currency": "NOK",
   "products": [
     {
@@ -55,7 +55,7 @@
           "shipping": 59,
           "total_price": 353.3,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000025&fid=657&url=https://www.brilleland.no/kontaktlinser/acuvue/acuvue-oasys/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000025&fid=657&url=https://www.brilleland.no/kontaktlinser/acuvue-oasys-6-pack/JJJJACOS06",
           "checked_at": "2026-12-23T02:59:13.661390+00:00"
         },
         {
@@ -146,15 +146,6 @@
           "checked_at": "2026-12-23T02:58:25.665605+00:00"
         },
         {
-          "merchant": "Brilleland",
-          "price": 363.3,
-          "shipping": 59,
-          "total_price": 422.3,
-          "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000074&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-oxygen/",
-          "checked_at": "2026-12-23T02:59:13.661020+00:00"
-        },
-        {
           "merchant": "Shopping4net",
           "price": 409.0,
           "shipping": 39,
@@ -208,7 +199,7 @@
           "shipping": 59,
           "total_price": 289.35,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000013&fid=657&url=https://www.brilleland.no/kontaktlinser/acuvue/1-day-acuvue-moist-30-pack2/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000013&fid=657&url=https://www.brilleland.no/kontaktlinser/acuvue-1-day-acuvue-moist-30-pack/JJJJ1DMOS030",
           "checked_at": "2026-12-23T02:59:13.661235+00:00"
         },
         {
@@ -301,7 +292,7 @@
           "shipping": 59,
           "total_price": 458.2,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000703&fid=657&url=https://www.brilleland.no/kontaktlinser/acuvue/acuvue-oasys-max-1-day/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000703&fid=657&url=https://www.brilleland.no/kontaktlinser/acuvue-oasys-max-1-day-30-pack/JJJJOASMAXS030",
           "checked_at": "2026-12-23T02:59:13.661425+00:00"
         }
       ]
@@ -340,7 +331,7 @@
           "shipping": 59,
           "total_price": 367.0,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000363&fid=657&url=https://www.brilleland.no/kontaktlinser/acuvue/1-day-acuvue-oasys-30-pack2/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000363&fid=657&url=https://www.brilleland.no/kontaktlinser/acuvue-oasys-1-day-with-hydraluxe-technology-30-pack/JJJJACO1DHXS030",
           "checked_at": "2026-12-23T02:59:13.661338+00:00"
         },
         {
@@ -397,7 +388,7 @@
           "shipping": 59,
           "total_price": 419.9,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000174&fid=657&url=https://www.brilleland.no/kontaktlinser/acuvue/acuvue-oasys-for-astigmatism/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000174&fid=657&url=https://www.brilleland.no/kontaktlinser/acuvue-oasys-astigmatism-6-pack/JJJJACOT06",
           "checked_at": "2026-12-23T02:59:13.661407+00:00"
         },
         {
@@ -454,7 +445,7 @@
           "shipping": 59,
           "total_price": 319.1,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000245&fid=657&url=https://www.brilleland.no/kontaktlinser/acuvue/1-day-acuvue-moist-for-astigmatism-30-pack2/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000245&fid=657&url=https://www.brilleland.no/kontaktlinser/acuvue-1-day-acuvue-moist-for-astigmatism-30-pack/JJJJ1DMOT030",
           "checked_at": "2026-12-23T02:59:13.661269+00:00"
         },
         {
@@ -567,15 +558,6 @@
           "availability": "in_stock",
           "url": "https://www.synsam.no/biofinity-toric-6-stk-pk-1?utm_source=kontaktlinserno&utm_medium=referral&utm_campaign=prissammenligning",
           "checked_at": "2026-12-23T02:59:40.634640+00:00"
-        },
-        {
-          "merchant": "Brilleland",
-          "price": 666.0,
-          "shipping": 59,
-          "total_price": 725.0,
-          "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000759&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-oxygen-astigmatism-6-pack/",
-          "checked_at": "2026-12-23T02:59:13.661055+00:00"
         }
       ]
     },
@@ -780,15 +762,6 @@
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000616&fid=1169&url=https://www.interoptik.no/kontaktlinser/biofinity/biofinity-multifocal/",
           "checked_at": "2026-12-23T02:58:18.390260+00:00"
-        },
-        {
-          "merchant": "Brilleland",
-          "price": 860.0,
-          "shipping": 59,
-          "total_price": 919.0,
-          "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000758&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-oxygen-presbyopia-6-pack/",
-          "checked_at": "2026-12-23T02:59:13.661109+00:00"
         }
       ]
     },
@@ -844,7 +817,7 @@
           "shipping": 59,
           "total_price": 583.3,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000360&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-oxygen-relax/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000360&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear-oxygen-relax-6-pack/CVIWIWOXRA06",
           "checked_at": "2026-12-23T02:59:13.661125+00:00"
         },
         {
@@ -892,7 +865,7 @@
           "shipping": 59,
           "total_price": 768.0,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000320&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-oxygen-xr-6-pack2/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000320&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear-oxygen-xr-6-pack/CVIWIWOXES06",
           "checked_at": "2026-12-23T02:59:13.661142+00:00"
         }
       ]
@@ -913,7 +886,7 @@
           "shipping": 59,
           "total_price": 280.5,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000407&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-balance-plus/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000407&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear-balance-plus-6-pack/CVCVIWBLPLSPN006",
           "checked_at": "2026-12-23T02:59:13.660693+00:00"
         },
         {
@@ -988,7 +961,7 @@
           "shipping": 59,
           "total_price": 336.5,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000417&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-balance-plus-astigmatism/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000417&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear-balance-plus-astigmatism-6-pack/CVCVIWBAPTTON006",
           "checked_at": "2026-12-23T02:59:13.660710+00:00"
         },
         {
@@ -1072,7 +1045,7 @@
           "shipping": 59,
           "total_price": 299.55,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000292&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-harmony/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000292&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear-harmony-30-pack/CVIWIWHA030",
           "checked_at": "2026-12-23T02:59:13.660903+00:00"
         },
         {
@@ -1165,7 +1138,7 @@
           "shipping": 59,
           "total_price": 513.0,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000684&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-harmony-presbyopia/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000684&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear-harmony-presbyopia-30-pack/CVCVIWHMWBMFN030",
           "checked_at": "2026-12-23T02:59:13.660937+00:00"
         },
         {
@@ -1204,7 +1177,7 @@
           "shipping": 59,
           "total_price": 386.25,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000356&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-harmony-astigmatism/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000356&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear-harmony-astigmatism-30-pack/CVIWIWHTT030",
           "checked_at": "2026-12-23T02:59:13.660920+00:00"
         },
         {
@@ -1261,7 +1234,7 @@
           "shipping": 59,
           "total_price": 199.0,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000358&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-hydro-sphere/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000358&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear-hydro-6-pack/CVIWIWHYS06",
           "checked_at": "2026-12-23T02:59:13.661003+00:00"
         },
         {
@@ -1375,7 +1348,7 @@
           "shipping": 59,
           "total_price": 289.35,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000375&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-activ/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000375&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear-activ-30-pack/CVCVIWACTFSPN030",
           "checked_at": "2026-12-23T02:59:13.660629+00:00"
         },
         {
@@ -1423,7 +1396,7 @@
           "shipping": 59,
           "total_price": 337.8,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000377&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-activ-astigmatism/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000377&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear-activ-astigmatism-flat-pack-30-pack/CVIWIWACTOTON030",
           "checked_at": "2026-12-23T02:59:13.660645+00:00"
         },
         {
@@ -1480,7 +1453,7 @@
           "shipping": 59,
           "total_price": 394.2,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000579&fid=657&url=https://www.brilleland.no/kontaktlinser/air-optix-/ao-hydraglyde/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000579&fid=657&url=https://www.brilleland.no/kontaktlinser/air-optix-plus-hydraglyde-6-pack/ALALAOHYA06",
           "checked_at": "2026-12-23T02:59:13.661499+00:00"
         },
         {
@@ -1555,7 +1528,7 @@
           "shipping": 59,
           "total_price": 707.8,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000583&fid=657&url=https://www.brilleland.no/kontaktlinser/air-optix-/ao-hydraglyde-multifocal/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000583&fid=657&url=https://www.brilleland.no/kontaktlinser/air-optix-plus-hydraglyde-multifocal-6-pack/ALALAOHYM06",
           "checked_at": "2026-12-23T02:59:13.661531+00:00"
         },
         {
@@ -1630,7 +1603,7 @@
           "shipping": 59,
           "total_price": 578.2,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000580&fid=657&url=https://www.brilleland.no/kontaktlinser/air-optix-/ao-hydraglyde-astigmatism/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000580&fid=657&url=https://www.brilleland.no/kontaktlinser/air-optix-plus-hydraglyde-astigmatism-6-pack/ALALAOHYT06",
           "checked_at": "2026-12-23T02:59:13.661516+00:00"
         },
         {
@@ -1700,15 +1673,6 @@
       },
       "offers": [
         {
-          "merchant": "Brilleland",
-          "price": 291.97,
-          "shipping": 59,
-          "total_price": 350.97,
-          "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000316&fid=657&url=https://www.brilleland.no/kontaktlinser/dailies/dailies-total-1-30-pack2/",
-          "checked_at": "2026-12-23T02:59:13.660528+00:00"
-        },
-        {
           "merchant": "Interoptik",
           "price": 359.0,
           "shipping": 0.0,
@@ -1762,7 +1726,7 @@
           "shipping": 59,
           "total_price": 468.34,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000368&fid=657&url=https://www.brilleland.no/kontaktlinser/dailies/dailies-total-1-multifocal-30-pack2/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000368&fid=657&url=https://www.brilleland.no/kontaktlinser/dailies-total1-multifocal-30-pack/ALALFDT1M030",
           "checked_at": "2026-12-23T02:59:13.660561+00:00"
         },
         {
@@ -1828,7 +1792,7 @@
           "shipping": 59,
           "total_price": 465.4,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000688&fid=657&url=https://www.brilleland.no/kontaktlinser/dailies/dailies-total1-for-astigmatism-30-pack/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000688&fid=657&url=https://www.brilleland.no/kontaktlinser/dailies-total1-astigmatism-30-pack/ALALFDT1T030",
           "checked_at": "2026-12-23T02:59:13.660595+00:00"
         },
         {
@@ -1978,7 +1942,7 @@
           "shipping": 59,
           "total_price": 634.2,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000708&fid=657&url=https://www.brilleland.no/kontaktlinser/total30/total30-6-pack/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000708&fid=657&url=https://www.brilleland.no/kontaktlinser/total30-6-pack/ALALFDT3S06",
           "checked_at": "2026-12-23T02:59:13.661650+00:00"
         },
         {
@@ -2008,7 +1972,7 @@
           "shipping": 59,
           "total_price": 308.3,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000634&fid=657&url=https://www.brilleland.no/kontaktlinser/precision/precision1-30-pack/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000634&fid=657&url=https://www.brilleland.no/kontaktlinser/precision1-30-pack/ALALP1S030",
           "checked_at": "2026-12-23T02:59:13.661547+00:00"
         },
         {
@@ -2065,7 +2029,7 @@
           "shipping": 59,
           "total_price": 386.6,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000636&fid=657&url=https://www.brilleland.no/kontaktlinser/precision/precision1-for-astigmatism-30-pack/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000636&fid=657&url=https://www.brilleland.no/kontaktlinser/precision1-for-astigmatism-30-pack/ALALP1T030",
           "checked_at": "2026-12-23T02:59:13.661580+00:00"
         },
         {
@@ -3028,7 +2992,7 @@
           "shipping": 59,
           "total_price": 160.85,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000286&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-fit/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000286&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear-fit-30-pack/CVIWIWFSC30",
           "checked_at": "2026-12-23T02:59:13.660783+00:00"
         },
         {
@@ -3085,7 +3049,7 @@
           "shipping": 59,
           "total_price": 291.8,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000391&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-fit-astigmatism/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000391&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear-fit-astigmatism-30-pack/CVIWIWFT030",
           "checked_at": "2026-12-23T02:59:13.660798+00:00"
         },
         {
@@ -3226,7 +3190,7 @@
           "shipping": 59,
           "total_price": 851,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000718&fid=657&url=https://www.brilleland.no/kontaktlinser/total30/total30-multifocal-6-pack/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000718&fid=657&url=https://www.brilleland.no/kontaktlinser/total30-multifocal-6-pack/ALALT30MM06",
           "checked_at": "2026-12-23T02:59:13.661683+00:00"
         },
         {
@@ -3301,7 +3265,7 @@
           "shipping": 59,
           "total_price": 942,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000710&fid=657&url=https://www.brilleland.no/kontaktlinser/total30/total30-for-astigmastism-6-pack/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000710&fid=657&url=https://www.brilleland.no/kontaktlinser/total30-for-astigmatism-6-pack/ALALFDT3T06",
           "checked_at": "2026-12-23T02:59:13.661666+00:00"
         }
       ]
@@ -3340,7 +3304,7 @@
           "shipping": 59,
           "total_price": 576.5,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000735&fid=657&url=https://www.brilleland.no/kontaktlinser/precision/precision7-12-pack/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000735&fid=657&url=https://www.brilleland.no/kontaktlinser/precision7-12-pack/ALALPRECI7SPN012",
           "checked_at": "2026-12-23T02:59:13.661614+00:00"
         },
         {
@@ -3454,7 +3418,7 @@
           "shipping": 59,
           "total_price": 756.5,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000737&fid=657&url=https://www.brilleland.no/kontaktlinser/precision/precision7-for-astigmatism-12-pack/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000737&fid=657&url=https://www.brilleland.no/kontaktlinser/precision7-for-astigmatism-12-pack/ALALPREC7TTON012",
           "checked_at": "2026-12-23T02:59:13.661634+00:00"
         },
         {
@@ -3589,7 +3553,7 @@
           "shipping": 59,
           "total_price": 300.0,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000584&fid=657&url=https://www.brilleland.no/kontaktlinser/dailies/dailies-all-day-comfort-30-pack/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000584&fid=657&url=https://www.brilleland.no/kontaktlinser/dailies-focus-dailies-all-day-comfort-30-pack/ALALFDARS030",
           "checked_at": "2026-12-23T02:59:13.660306+00:00"
         },
         {
@@ -3646,7 +3610,7 @@
           "shipping": 59,
           "total_price": 709.4,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000411&fid=657&url=https://www.brilleland.no/kontaktlinser/acuvue/1-day-acuvue-moist-90-pack2/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000411&fid=657&url=https://www.brilleland.no/kontaktlinser/acuvue-1-day-acuvue-moist-90-pack/JJJJ1DMOS090",
           "checked_at": "2026-12-23T02:59:13.661251+00:00"
         },
         {
@@ -3703,7 +3667,7 @@
           "shipping": 59,
           "total_price": 752.6,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000410&fid=657&url=https://www.brilleland.no/kontaktlinser/acuvue/1-day-acuvue-moist-for-astigmatism-90-pack2/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000410&fid=657&url=https://www.brilleland.no/kontaktlinser/acuvue-1-day-acuvue-moist-for-astigmatism-90-pack/JJJJ1DMOT090",
           "checked_at": "2026-12-23T02:59:13.661286+00:00"
         },
         {
@@ -4093,7 +4057,7 @@
           "shipping": 59,
           "total_price": 716,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000586&fid=657&url=https://www.brilleland.no/kontaktlinser/dailies/dailies-aquacomfort-plus-90-pack/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000586&fid=657&url=https://www.brilleland.no/kontaktlinser/dailies-aquacomfort-plus-90-pack/ALALFDAPS090",
           "checked_at": "2026-12-23T02:59:13.660408+00:00"
         }
       ]
@@ -4114,7 +4078,7 @@
           "shipping": 59,
           "total_price": 826.55,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000409&fid=657&url=https://www.brilleland.no/kontaktlinser/dailies/dailies-total-1-90-pack2/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000409&fid=657&url=https://www.brilleland.no/kontaktlinser/dailies-total1-90-pack/ALALFDT1S090",
           "checked_at": "2026-12-23T02:59:13.660545+00:00"
         },
         {
@@ -4180,7 +4144,7 @@
           "shipping": 0.0,
           "total_price": 1219.2,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000702&fid=657&url=https://www.brilleland.no/kontaktlinser/dailies/dailies-total1-for-astigmatism-90-pack/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000702&fid=657&url=https://www.brilleland.no/kontaktlinser/dailies-total1-astigmatism-90-pack/ALALFDT1T090",
           "checked_at": "2026-12-23T02:59:13.660612+00:00"
         },
         {
@@ -4219,7 +4183,7 @@
           "shipping": 0.0,
           "total_price": 1139.4,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000371&fid=657&url=https://www.brilleland.no/kontaktlinser/dailies/dailies-total-1-multifocal-90-pack2/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000371&fid=657&url=https://www.brilleland.no/kontaktlinser/dailies-total1-multifocal-90-pack/ALALFDT1M090",
           "checked_at": "2026-12-23T02:59:13.660578+00:00"
         },
         {
@@ -4276,7 +4240,7 @@
           "shipping": 59,
           "total_price": 637.4,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000585&fid=657&url=https://www.brilleland.no/kontaktlinser/dailies/dailies-all-day-comfort-90-pack/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000585&fid=657&url=https://www.brilleland.no/kontaktlinser/dailies-focus-dailies-all-day-comfort-90-pack/ALALFDARS090",
           "checked_at": "2026-12-23T02:59:13.660365+00:00"
         },
         {
@@ -4390,7 +4354,7 @@
           "shipping": 59,
           "total_price": 723.8,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000635&fid=657&url=https://www.brilleland.no/kontaktlinser/precision/precision1-90-pack/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000635&fid=657&url=https://www.brilleland.no/kontaktlinser/precision1-90-pack/ALALP1S090",
           "checked_at": "2026-12-23T02:59:13.661563+00:00"
         },
         {
@@ -4447,7 +4411,7 @@
           "shipping": 59,
           "total_price": 932.6,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000637&fid=657&url=https://www.brilleland.no/kontaktlinser/precision/precision1-for-astigmatism-90-pack/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000637&fid=657&url=https://www.brilleland.no/kontaktlinser/precision1-for-astigmatism-90-pack/ALALP1TC90",
           "checked_at": "2026-12-23T02:59:13.661596+00:00"
         },
         {
@@ -4600,7 +4564,7 @@
           "shipping": 59,
           "total_price": 359.0,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000318&fid=657&url=https://www.brilleland.no/kontaktlinser/acuvue/1-day-acuvue-moist-multifocal-30-pack2/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000318&fid=657&url=https://www.brilleland.no/kontaktlinser/acuvue-1-day-acuvue-moist-multifocal-30-pack/JJJJ1DMOM030",
           "checked_at": "2026-12-23T02:59:13.661303+00:00"
         },
         {
@@ -4639,7 +4603,7 @@
           "shipping": 59,
           "total_price": 846.5,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000415&fid=657&url=https://www.brilleland.no/kontaktlinser/acuvue/1-day-acuvue-moist-multifocal-90-pack2/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000415&fid=657&url=https://www.brilleland.no/kontaktlinser/acuvue-1-day-acuvue-moist-multifocal-90-pack/JJJJ1DMOM090",
           "checked_at": "2026-12-23T02:59:13.661321+00:00"
         },
         {
@@ -4707,15 +4671,6 @@
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-6509)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Facuvue-oasys-1-day-for-astigmatism-lens-6509)",
           "checked_at": "2026-12-23T02:58:54.599439+00:00"
-        },
-        {
-          "merchant": "Brilleland",
-          "price": 343.8,
-          "shipping": 59,
-          "total_price": 402.8,
-          "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000365&fid=657&url=https://www.brilleland.no/kontaktlinser/acuvue/1-day-acuvue-oasys-for-astigmatism/",
-          "checked_at": "2026-12-23T02:59:13.661373+00:00"
         },
         {
           "merchant": "Lensway",
@@ -5038,15 +4993,6 @@
           "checked_at": "2026-12-23T02:58:54.599065+00:00"
         },
         {
-          "merchant": "Brilleland",
-          "price": 339,
-          "shipping": 59,
-          "total_price": 398,
-          "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000312&fid=657&url=https://www.brilleland.no/kontaktlinser/dailies/dailies-aquacomfort-plus-toric-30-pack2/",
-          "checked_at": "2026-12-23T02:59:13.660491+00:00"
-        },
-        {
           "merchant": "Lensway",
           "price": 349,
           "shipping": 50,
@@ -5084,15 +5030,6 @@
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-6465)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fdailies-aquacomfort-plus-toric-lens-6465)",
           "checked_at": "2026-12-23T02:58:54.599057+00:00"
-        },
-        {
-          "merchant": "Brilleland",
-          "price": 864.45,
-          "shipping": 59,
-          "total_price": 923.45,
-          "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000412&fid=657&url=https://www.brilleland.no/kontaktlinser/dailies/dailies-aquacomfort-plus-toric-90-pack2/",
-          "checked_at": "2026-12-23T02:59:13.660510+00:00"
         },
         {
           "merchant": "Lensway",
@@ -5171,7 +5108,7 @@
           "shipping": 59,
           "total_price": 216.5,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000288&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-fresh/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000288&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear-fresh-30-pack/CVIWIWFRA030",
           "checked_at": "2026-12-23T02:59:13.660871+00:00"
         },
         {
@@ -5276,7 +5213,7 @@
           "shipping": 59,
           "total_price": 313.7,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000290&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-fresh-presbyopia/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000290&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear-fresh-multifocal-30-pack/CVCVIWMFWBMFN030",
           "checked_at": "2026-12-23T02:59:13.660888+00:00"
         },
         {
@@ -5577,7 +5514,7 @@
           "shipping": 59,
           "total_price": 538.2,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000705&fid=657&url=https://www.brilleland.no/kontaktlinser/acuvue/acuvue-oasys-max-1-day-multifocal/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000705&fid=657&url=https://www.brilleland.no/kontaktlinser/acuvue-oasys-max-1-day-multifocal-30-pack/JJJJOASMAXM030",
           "checked_at": "2026-12-23T02:59:13.661483+00:00"
         },
         {
@@ -5718,7 +5655,7 @@
           "shipping": 59,
           "total_price": 748.0,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000742&fid=657&url=https://www.brilleland.no/kontaktlinser/acuvue/acuvue-oasys-max-1-day-mf-for-astigmatism/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000742&fid=657&url=https://www.brilleland.no/kontaktlinser/acuvue-oasys-max-1-day-multifocal-for-astigmatism-30-pack/JJJJMAXMFTTMN030",
           "checked_at": "2026-12-23T02:59:13.661464+00:00"
         }
       ]
@@ -5748,7 +5685,7 @@
           "shipping": 59,
           "total_price": 300.0,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000584&fid=657&url=https://www.brilleland.no/kontaktlinser/dailies/dailies-all-day-comfort-30-pack/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000584&fid=657&url=https://www.brilleland.no/kontaktlinser/dailies-focus-dailies-all-day-comfort-30-pack/ALALFDARS030",
           "checked_at": "2026-12-23T02:59:13.660306+00:00"
         },
         {
@@ -5796,7 +5733,7 @@
           "shipping": 59,
           "total_price": 637.4,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000585&fid=657&url=https://www.brilleland.no/kontaktlinser/dailies/dailies-all-day-comfort-90-pack/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000585&fid=657&url=https://www.brilleland.no/kontaktlinser/dailies-focus-dailies-all-day-comfort-90-pack/ALALFDARS090",
           "checked_at": "2026-12-23T02:59:13.660365+00:00"
         },
         {
@@ -5853,7 +5790,7 @@
           "shipping": 59,
           "total_price": 358.0,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000690&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-flex/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000690&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear-flex-30-pack/MNIWIWFLEXSPN030",
           "checked_at": "2026-12-23T02:59:13.660816+00:00"
         },
         {
@@ -5883,7 +5820,7 @@
           "shipping": 59,
           "total_price": 454.0,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000692&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-flex-astigmatism/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000692&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear-flex-astigmatism-30-pack/MNMNIWFLTOTON030",
           "checked_at": "2026-12-23T02:59:13.660836+00:00"
         },
         {
@@ -5922,7 +5859,7 @@
           "shipping": 59,
           "total_price": 519.0,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000694&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-flex-multifocal/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000694&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear-flex-presbyopia-30-pack/MNIWIWFMFMC30",
           "checked_at": "2026-12-23T02:59:13.660855+00:00"
         }
       ]
@@ -5943,7 +5880,7 @@
           "shipping": 59,
           "total_price": 356.0,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000674&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-slim-astigmatism/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000674&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear-slim-astigmatism-30-pack/MNIWIWSAT030",
           "checked_at": "2026-12-23T02:59:13.661181+00:00"
         },
         {
@@ -5967,15 +5904,6 @@
         "manufacturer": "Menicon"
       },
       "offers": [
-        {
-          "merchant": "Brilleland",
-          "price": 330.0,
-          "shipping": 59,
-          "total_price": 389.0,
-          "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000676&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-slim-multifocal/",
-          "checked_at": "2026-12-23T02:59:13.661203+00:00"
-        },
         {
           "merchant": "Interoptik",
           "price": 405.0,
@@ -6054,7 +5982,7 @@
           "shipping": 59,
           "total_price": 224.75,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000405&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-vivid/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000405&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear-vivid-30-pack/CVCVIWVIVFSPN030",
           "checked_at": "2026-12-23T02:59:13.661219+00:00"
         },
         {
@@ -6579,7 +6507,7 @@
           "shipping": 59,
           "total_price": 342.9,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000381&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-activ-presbyopia/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000381&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear-activ-presbyopia-30-pack/CVIWIWACPFMFN030",
           "checked_at": "2026-12-23T02:59:13.660661+00:00"
         },
         {
@@ -6677,15 +6605,6 @@
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000727&fid=1169&url=https://www.interoptik.no/kontaktlinser/acuvue/acuvue-oasys-max-1-day-for-astigmatism/",
           "checked_at": "2026-12-23T02:58:18.391042+00:00"
-        },
-        {
-          "merchant": "Brilleland",
-          "price": 471.2,
-          "shipping": 59,
-          "total_price": 530.2,
-          "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000727&fid=657&url=https://www.brilleland.no/kontaktlinser/acuvue/acuvue-oasys-max-1-day-for-astigmatism/",
-          "checked_at": "2026-12-23T02:59:13.661444+00:00"
         }
       ]
     },
@@ -6767,15 +6686,6 @@
           "checked_at": "2026-12-23T02:58:18.390434+00:00"
         },
         {
-          "merchant": "Brilleland",
-          "price": 334.0,
-          "shipping": 59,
-          "total_price": 393.0,
-          "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000752&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-activ-presbyopia-3-add-30-pack/",
-          "checked_at": "2026-12-23T02:59:13.660678+00:00"
-        },
-        {
           "merchant": "Lenson",
           "price": 399.0,
           "shipping": 50,
@@ -6811,7 +6721,7 @@
           "shipping": 59,
           "total_price": 251.8,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000296&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-hydro-astigmatism/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000296&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear-hydro-astigmatism-3-pack/CVIWIWHYT03",
           "checked_at": "2026-12-23T02:59:13.660953+00:00"
         }
       ]
@@ -6832,7 +6742,7 @@
           "shipping": 59,
           "total_price": 452.0,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000397&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-hydro-presbyopia-3-pack/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000397&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear-hydro-presbyopia-3-pack/CVIWIWHYM03",
           "checked_at": "2026-12-23T02:59:13.660970+00:00"
         }
       ]
@@ -6846,17 +6756,7 @@
       "attributes": {
         "manufacturer": "CooperVision"
       },
-      "offers": [
-        {
-          "merchant": "Brilleland",
-          "price": 233.1,
-          "shipping": 59,
-          "total_price": 292.1,
-          "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000179&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-oxygen-astigmatism-3-pack2/",
-          "checked_at": "2026-12-23T02:59:13.661036+00:00"
-        }
-      ]
+      "offers": []
     },
     {
       "id": "biofinity-multifocal-3pk",
@@ -6867,17 +6767,7 @@
       "attributes": {
         "manufacturer": "CooperVision"
       },
-      "offers": [
-        {
-          "merchant": "Brilleland",
-          "price": 301.7,
-          "shipping": 59,
-          "total_price": 360.7,
-          "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000281&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-oxygen-presbyopia-3-pack2/",
-          "checked_at": "2026-12-23T02:59:13.661090+00:00"
-        }
-      ]
+      "offers": []
     },
     {
       "id": "biofinity-xr-toric-6pk",
@@ -6888,17 +6778,7 @@
       "attributes": {
         "manufacturer": "CooperVision"
       },
-      "offers": [
-        {
-          "merchant": "Brilleland",
-          "price": 1418.0,
-          "shipping": 0.0,
-          "total_price": 1418.0,
-          "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000754&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-oxygen-astigmatism-xr-6-pack/",
-          "checked_at": "2026-12-23T02:59:13.661074+00:00"
-        }
-      ]
+      "offers": []
     },
     {
       "id": "misight-1day-30pk",
@@ -6925,7 +6805,7 @@
           "shipping": 59,
           "total_price": 408.0,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000561&fid=657&url=https://www.brilleland.no/kontaktlinser/misight/misight-1-day-30-pack/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000561&fid=657&url=https://www.brilleland.no/kontaktlinser/misight-1-day-30-pack/CVCVMSS030",
           "checked_at": "2026-12-23T02:59:13.661718+00:00"
         }
       ]
@@ -6946,7 +6826,7 @@
           "shipping": 59,
           "total_price": 454.0,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000699&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-connect/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000699&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear-connect-6-pack/MNIWIWCS06",
           "checked_at": "2026-12-23T02:59:13.660728+00:00"
         },
         {
@@ -6976,7 +6856,7 @@
           "shipping": 59,
           "total_price": 569.0,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000700&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-connect-astigmatism/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000700&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear-connect-astigmatism-6-pack/MNIWIWCASTT06",
           "checked_at": "2026-12-23T02:59:13.660747+00:00"
         },
         {
@@ -7006,7 +6886,7 @@
           "shipping": 59,
           "total_price": 669.0,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000733&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-connect-multifocal/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000733&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear-connect-presbyopia-6-pack/MNIWIWCMFMC6",
           "checked_at": "2026-12-23T02:59:13.660767+00:00"
         },
         {
@@ -7045,7 +6925,7 @@
           "shipping": 59,
           "total_price": 311.0,
           "availability": "in_stock",
-          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000672&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear/iwear-slim/",
+          "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000672&fid=657&url=https://www.brilleland.no/kontaktlinser/iwear-slim-30-pack/MNIWIWSA030",
           "checked_at": "2026-12-23T02:59:13.661161+00:00"
         }
       ]
