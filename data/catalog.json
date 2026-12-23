@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "generated_at": "2026-12-23T13:49:49Z",
+  "generated_at": "2026-12-23T18:03:13Z",
   "currency": "NOK",
   "products": [
     {
@@ -3446,10 +3446,10 @@
     },
     {
       "id": "freshlook-oneday-30pk",
-      "name": "FreshLook ONE-DAY 30-pack",
+      "name": "FreshLook ONE-DAY 10-pack",
       "brand": "FreshLook",
       "category": "fargede-linser",
-      "pack_size": 30,
+      "pack_size": 10,
       "attributes": {
         "manufacturer": "Alcon"
       },
