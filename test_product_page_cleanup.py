@@ -16,6 +16,51 @@ def render(p, by_id):
     return render_pack_comparison(p, by_id, NOW, rt.reconcile_product, rt.find_pack_siblings, rt._pack_size_from_id)
 
 class CleanupTests(unittest.TestCase):
+    def test_freshlook_verified_ten_lens_identity(self):
+        from annual_cost import LensPlan, annual_quantity
+        from generate_pages import build_public_catalog
+        pid = 'freshlook-oneday-30pk'  # stable legacy ID, not pack count
+        p = P[pid]
+        m = next(x for x in json.loads(Path('products_meta.json').read_text())['products'] if x['id'] == pid)
+        self.assertEqual(p['name'], 'FreshLook ONE-DAY 10-pack')
+        self.assertEqual(p['slug'], 'freshlook-oneday-30-pack')
+        self.assertEqual(p['specs'], m['specs'])
+        self.assertEqual(p['spec_sources'], m['spec_sources'])
+        self.assertEqual(rt._pack_size_from_id(pid), ('freshlook-oneday', 10))
+        self.assertEqual(rt._pack_size_from_id('dailies-total1-30pk'), ('dailies-total1', 30))
+        self.assertEqual(annual_quantity(LensPlan(10, 'daily'))['packs'], 74)
+        published = build_public_catalog([p], [], NOW)['products'][0]
+        self.assertEqual(published['pack_size'], 10)
+        self.assertEqual(published['id'], pid)
+        self.assertEqual({o['retailer'] for o in p['offers']}, {'Lenson', 'Lensway', 'Shopping4net'})
+        mapping = json.loads(Path('product_matching.json').read_text())
+        self.assertEqual(sum(list(table.values()).count(pid) for table in mapping.values() if isinstance(table, dict)), 3)
+        html = rt.render_product_page(p, C['categories'], P, [], NOW)
+        self.assertIn('Én pakke inneholder 10 linser.', html)
+        self.assertIn('74 esker à 10 linser', html)
+        self.assertNotIn('26 esker à 30 linser', html)
+        self.assertNotIn('FreshLook ONE-DAY 30-pack', html)
+        self.assertIn('>10<tspan', Path('static/product-illustrations/freshlook-oneday-30pk.svg').read_text())
+
+    def test_gold_clearlii_daysoft_adore_sources(self):
+        meta = {p['id']: p for p in json.loads(Path('products_meta.json').read_text())['products']}
+        ids = ["adore-bi-tone-2pk","adore-dare-2pk","daysoft-silk-32pk","daysoft-silk-96pk","clearlii-daily-30pk","clearlii-daily-90pk","clearlii-vitamin-30pk","clearlii-monthly-6pk"]
+        for pid in ids:
+            with self.subTest(pid=pid):
+                p = P[pid]
+                self.assertEqual(p['specs'], meta[pid]['specs'])
+                self.assertEqual(p['spec_sources'], meta[pid]['spec_sources'])
+                self.assertTrue(p['spec_sources'])
+                html = rt.render_product_page(p, C['categories'], P, [], NOW)
+                for source in p['spec_sources']:
+                    self.assertIn(source['url'], html)
+                if pid.startswith('adore'):
+                    self.assertEqual(dict(p['specs'])['Brukstid'], '3 måneder')
+                    self.assertNotIn('endagslinser', p['description'])
+                if pid.startswith('daysoft'):
+                    self.assertNotIn('Dk/t', dict(p['specs']))
+                    self.assertEqual(dict(p['specs'])['Dk (materialets oksygenpermeabilitet)'], '26')
+
     def test_biomedics_precision7_verified_models(self):
         import re
         meta = {p['id']: p for p in json.loads(Path('products_meta.json').read_text())['products']}

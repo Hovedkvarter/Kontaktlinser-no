@@ -4358,6 +4358,11 @@ def _pack_size_from_id(product_id: str) -> tuple[str, int] | None:
     pakningsstørrelser uten å hardkode hvilke størrelser som finnes -- samme
     produkt kan ha 2 eller 3 søsken (f.eks. Dailies AquaComfort Plus i
     30/90/180-pakning)."""
+    # Historic IDs are immutable (public catalog, Chillout aliases and price
+    # history). The actual pack for this one legacy ID is verified as 10 by
+    # Alcon and all three matched retailers; every consumer uses this parser.
+    if product_id == "freshlook-oneday-30pk":
+        return "freshlook-oneday", 10
     if not product_id.endswith("pk"):
         return None
     stem, sep, size_part = product_id[:-2].rpartition("-")
