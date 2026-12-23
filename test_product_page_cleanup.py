@@ -16,6 +16,42 @@ def render(p, by_id):
     return render_pack_comparison(p, by_id, NOW, rt.reconcile_product, rt.find_pack_siblings, rt._pack_size_from_id)
 
 class CleanupTests(unittest.TestCase):
+    def test_renu_care_documentation_matches_catalogue_and_product_schema(self):
+        from bs4 import BeautifulSoup
+        meta = {
+            p["id"]: p for p in json.loads(Path("solutions_meta.json").read_text())["products"]
+        }
+        for size in (60, 240, 360):
+            pid = f"renu-multipurpose-{size}ml"
+            with self.subTest(product=pid):
+                product = P[pid]
+                self.assertEqual(product["care_specs"], meta[pid]["care_specs"])
+                self.assertEqual(product["care_sources"], meta[pid]["care_sources"])
+                self.assertEqual(dict(product["care_specs"])["Pakningsinnhold"], f"{size} ml")
+                page = BeautifulSoup(rt.render_solution_product_page(product, NOW), "html.parser")
+                table = page.select_one("table.specs-table")
+                visible = {r.th.get_text(): r.td.get_text() for r in table.select("tr")}
+                for source in product["care_sources"]:
+                    link = page.find("a", href=source["url"])
+                    self.assertEqual(link.get_text(), source["label"])
+                graphs = [
+                    item for tag in page.select('script[type="application/ld+json"]')
+                    for item in json.loads(tag.string).get("@graph", [])
+                ]
+                schema = next(item for item in graphs if item["@type"] == "Product")
+                self.assertEqual(visible, {p["name"]: p["value"] for p in schema["additionalProperty"]})
+                if not product["offers"]:
+                    self.assertNotIn("offers", schema)
+                    self.assertIsNone(page.select_one(".offer-main"))
+
+    def test_undocumented_care_product_keeps_its_existing_layout(self):
+        product = dict(P["renu-multipurpose-360ml"])
+        del product["care_specs"]
+        del product["care_sources"]
+        html = rt.render_solution_product_page(product, NOW)
+        self.assertNotIn('class="specs-table"', html)
+        self.assertNotIn('"additionalProperty"', html)
+
     def test_gold_catalogue_completion(self):
         from bs4 import BeautifulSoup
         from annual_cost import LensPlan, annual_quantity
