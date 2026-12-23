@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "generated_at": "2026-12-23T03:05:25Z",
+  "generated_at": "2026-12-23T11:50:35Z",
   "currency": "NOK",
   "products": [
     {
@@ -1881,18 +1881,18 @@
       "offers": [
         {
           "merchant": "Interoptik",
-          "price": 226.0,
-          "shipping": 0.0,
-          "total_price": 226.0,
+          "price": 226,
+          "shipping": 0,
+          "total_price": 226,
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000267&fid=1169&url=https://www.interoptik.no/kontaktlinser/dailies/dailies-aquacomfort-plus/",
           "checked_at": "2026-12-23T02:58:18.389887+00:00"
         },
         {
           "merchant": "Lensit",
-          "price": 255.0,
-          "shipping": 0.0,
-          "total_price": 255.0,
+          "price": 255,
+          "shipping": 0,
+          "total_price": 255,
           "availability": "in_stock",
           "url": "https://www.lensit.no/products/dailies-aquacomfort-plus-prd83817115?utm_source=kontaktlinserno&utm_medium=referral&utm_campaign=prissammenligning",
           "checked_at": "2026-12-23T03:00:42.697732+00:00"
@@ -1908,36 +1908,36 @@
         },
         {
           "merchant": "Shopping4net",
-          "price": 249.0,
+          "price": 249,
           "shipping": 39,
-          "total_price": 288.0,
+          "total_price": 288,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LDA)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FDagslinser%2FDailies-AquaComfort-Plus-30p.htm%3FsClickID%3DTradeDoubler-1-3)",
           "checked_at": "2026-12-23T02:58:59.166224+00:00"
         },
         {
           "merchant": "Lenson",
-          "price": 239.0,
+          "price": 239,
           "shipping": 50,
-          "total_price": 289.0,
+          "total_price": 289,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-109)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fdailies-aquacomfort-plus-lens-109)",
           "checked_at": "2026-12-23T02:58:54.599032+00:00"
         },
         {
           "merchant": "Synsam",
-          "price": 255.0,
+          "price": 255,
           "shipping": 39,
-          "total_price": 294.0,
+          "total_price": 294,
           "availability": "in_stock",
           "url": "https://www.synsam.no/dailies-aquacomfort-plus-30-stk-linser?utm_source=kontaktlinserno&utm_medium=referral&utm_campaign=prissammenligning",
           "checked_at": "2026-12-23T03:00:44.151578+00:00"
         },
         {
           "merchant": "Lensway",
-          "price": 269.0,
+          "price": 269,
           "shipping": 50,
-          "total_price": 319.0,
+          "total_price": 319,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-109)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fdailies-aquacomfort-plus-lens-109)",
           "checked_at": "2026-12-23T02:58:30.135672+00:00"
@@ -1956,18 +1956,18 @@
       "offers": [
         {
           "merchant": "Lenson",
-          "price": 527.0,
+          "price": 527,
           "shipping": 50,
-          "total_price": 577.0,
+          "total_price": 577,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-9529)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Ftotal30-lens-9529)",
           "checked_at": "2026-12-23T02:58:53.977013+00:00"
         },
         {
           "merchant": "Lensway",
-          "price": 579.0,
+          "price": 579,
           "shipping": 50,
-          "total_price": 629.0,
+          "total_price": 629,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-9529)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Ftotal30-lens-9529)",
           "checked_at": "2026-12-23T02:58:47.778782+00:00"
@@ -1983,9 +1983,9 @@
         },
         {
           "merchant": "Interoptik",
-          "price": 719.0,
-          "shipping": 0.0,
-          "total_price": 719.0,
+          "price": 719,
+          "shipping": 0,
+          "total_price": 719,
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000708&fid=1169&url=https://www.interoptik.no/kontaktlinser/total30/total30-6-pack/",
           "checked_at": "2026-12-23T02:58:18.391200+00:00"
@@ -3222,36 +3222,36 @@
       "offers": [
         {
           "merchant": "Brilleland",
-          "price": 792.0,
+          "price": 792,
           "shipping": 59,
-          "total_price": 851.0,
+          "total_price": 851,
           "availability": "in_stock",
           "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000718&fid=657&url=https://www.brilleland.no/kontaktlinser/total30/total30-multifocal-6-pack/",
           "checked_at": "2026-12-23T02:59:13.661683+00:00"
         },
         {
           "merchant": "Lenson",
-          "price": 815.0,
+          "price": 815,
           "shipping": 50,
-          "total_price": 865.0,
+          "total_price": 865,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-9993)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Ftotal30-multifocal-lens-9993)",
           "checked_at": "2026-12-23T02:58:53.977032+00:00"
         },
         {
           "merchant": "Lensway",
-          "price": 899.0,
+          "price": 899,
           "shipping": 50,
-          "total_price": 949.0,
+          "total_price": 949,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-9993)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Ftotal30-multifocal-lens-9993)",
           "checked_at": "2026-12-23T02:58:47.778843+00:00"
         },
         {
           "merchant": "Interoptik",
-          "price": 1265.0,
-          "shipping": 0.0,
-          "total_price": 1265.0,
+          "price": 1265,
+          "shipping": 0,
+          "total_price": 1265,
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000718&fid=1169&url=https://www.interoptik.no/kontaktlinser/total30/total30-multifocal-6-pack/",
           "checked_at": "2026-12-23T02:58:18.391231+00:00"
@@ -3270,36 +3270,36 @@
       "offers": [
         {
           "merchant": "Lenson",
-          "price": 703.0,
+          "price": 703,
           "shipping": 50,
-          "total_price": 753.0,
+          "total_price": 753,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-9638)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Ftotal30-for-astigmatism-lens-9638)",
           "checked_at": "2026-12-23T02:58:53.977023+00:00"
         },
         {
           "merchant": "Lensway",
-          "price": 789.0,
+          "price": 789,
           "shipping": 50,
-          "total_price": 839.0,
+          "total_price": 839,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-9638)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Ftotal30-for-astigmatism-lens-9638)",
           "checked_at": "2026-12-23T02:58:47.778826+00:00"
         },
         {
           "merchant": "Interoptik",
-          "price": 883.0,
-          "shipping": 0.0,
-          "total_price": 883.0,
+          "price": 883,
+          "shipping": 0,
+          "total_price": 883,
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000710&fid=1169&url=https://www.interoptik.no/kontaktlinser/total30/total30-for-astigmastism-6-pack/",
           "checked_at": "2026-12-23T02:58:18.391216+00:00"
         },
         {
           "merchant": "Brilleland",
-          "price": 883.0,
+          "price": 883,
           "shipping": 59,
-          "total_price": 942.0,
+          "total_price": 942,
           "availability": "in_stock",
           "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000710&fid=657&url=https://www.brilleland.no/kontaktlinser/total30/total30-for-astigmastism-6-pack/",
           "checked_at": "2026-12-23T02:59:13.661666+00:00"
@@ -4044,54 +4044,54 @@
       "offers": [
         {
           "merchant": "Shopping4net",
-          "price": 609.0,
+          "price": 609,
           "shipping": 39,
-          "total_price": 648.0,
+          "total_price": 648,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LDB)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FDagslinser%2FDailies-AquaComfort-Plus-90p.htm%3FsClickID%3DTradeDoubler-1-3)",
           "checked_at": "2026-12-23T02:58:59.166315+00:00"
         },
         {
           "merchant": "Lenson",
-          "price": 599.0,
+          "price": 599,
           "shipping": 50,
-          "total_price": 649.0,
+          "total_price": 649,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-362)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fdailies-aquacomfort-plus-lens-362)",
           "checked_at": "2026-12-23T02:58:54.599023+00:00"
         },
         {
           "merchant": "Interoptik",
-          "price": 681.0,
-          "shipping": 0.0,
-          "total_price": 681.0,
+          "price": 681,
+          "shipping": 0,
+          "total_price": 681,
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000586&fid=1169&url=https://www.interoptik.no/kontaktlinser/dailies/aquacomfort-plus/",
           "checked_at": "2026-12-23T02:58:18.389871+00:00"
         },
         {
           "merchant": "Synsam",
-          "price": 652.0,
+          "price": 652,
           "shipping": 39,
-          "total_price": 691.0,
+          "total_price": 691,
           "availability": "in_stock",
           "url": "https://www.synsam.no/dailies-aquacomfort-plus-90-stk-pk?utm_source=kontaktlinserno&utm_medium=referral&utm_campaign=prissammenligning",
           "checked_at": "2026-12-23T03:02:44.191807+00:00"
         },
         {
           "merchant": "Lensway",
-          "price": 659.0,
+          "price": 659,
           "shipping": 50,
-          "total_price": 709.0,
+          "total_price": 709,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-362)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fdailies-aquacomfort-plus-lens-362)",
           "checked_at": "2026-12-23T02:58:30.135660+00:00"
         },
         {
           "merchant": "Brilleland",
-          "price": 657.0,
+          "price": 657,
           "shipping": 59,
-          "total_price": 716.0,
+          "total_price": 716,
           "availability": "in_stock",
           "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000586&fid=657&url=https://www.brilleland.no/kontaktlinser/dailies/dailies-aquacomfort-plus-90-pack/",
           "checked_at": "2026-12-23T02:59:13.660408+00:00"
@@ -4895,18 +4895,18 @@
       "offers": [
         {
           "merchant": "Lenson",
-          "price": 1143.0,
+          "price": 1143,
           "shipping": 50,
-          "total_price": 1193.0,
+          "total_price": 1193,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-9612)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fdailies-aquacomfort-plus-lens-9612)",
           "checked_at": "2026-12-23T02:58:54.599015+00:00"
         },
         {
           "merchant": "Lensway",
-          "price": 1239.0,
-          "shipping": 0.0,
-          "total_price": 1239.0,
+          "price": 1239,
+          "shipping": 0,
+          "total_price": 1239,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-9612)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fdailies-aquacomfort-plus-lens-9612)",
           "checked_at": "2026-12-23T02:58:30.135647+00:00"
@@ -4934,36 +4934,36 @@
         },
         {
           "merchant": "Interoptik",
-          "price": 420.0,
-          "shipping": 0.0,
-          "total_price": 420.0,
+          "price": 420,
+          "shipping": 0,
+          "total_price": 420,
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000310&fid=1169&url=https://www.interoptik.no/kontaktlinser/dailies/dailies-aquacomfort-plus-multifocal/",
           "checked_at": "2026-12-23T02:58:18.389903+00:00"
         },
         {
           "merchant": "Lenson",
-          "price": 383.0,
+          "price": 383,
           "shipping": 50,
-          "total_price": 433.0,
+          "total_price": 433,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-3979)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fdailies-aquacomfort-plus-multifocal-lens-3979)",
           "checked_at": "2026-12-23T02:58:54.599048+00:00"
         },
         {
           "merchant": "Shopping4net",
-          "price": 409.0,
+          "price": 409,
           "shipping": 39,
-          "total_price": 448.0,
+          "total_price": 448,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LDM3)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FBifokale-linser%2FDAILIES-AquaComfort-Plus-Multifocal-30p.htm%3FsClickID%3DTradeDoubler-1-3)",
           "checked_at": "2026-12-23T02:58:59.166247+00:00"
         },
         {
           "merchant": "Lensway",
-          "price": 429.0,
+          "price": 429,
           "shipping": 50,
-          "total_price": 479.0,
+          "total_price": 479,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-3979)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fdailies-aquacomfort-plus-multifocal-lens-3979)",
           "checked_at": "2026-12-23T02:58:30.135695+00:00"
@@ -4982,18 +4982,18 @@
       "offers": [
         {
           "merchant": "Lenson",
-          "price": 959.0,
+          "price": 959,
           "shipping": 50,
-          "total_price": 1009.0,
+          "total_price": 1009,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-9886)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fdailies-aquacomfort-plus-multifocal-lens-9886)",
           "checked_at": "2026-12-23T02:58:54.599040+00:00"
         },
         {
           "merchant": "Lensway",
-          "price": 1059.0,
+          "price": 1059,
           "shipping": 50,
-          "total_price": 1109.0,
+          "total_price": 1109,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-9886)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fdailies-aquacomfort-plus-multifocal-lens-9886)",
           "checked_at": "2026-12-23T02:58:30.135684+00:00"
@@ -5012,45 +5012,45 @@
       "offers": [
         {
           "merchant": "Interoptik",
-          "price": 357.0,
-          "shipping": 0.0,
-          "total_price": 357.0,
+          "price": 357,
+          "shipping": 0,
+          "total_price": 357,
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000312&fid=1169&url=https://www.interoptik.no/kontaktlinser/dailies/dailies-aquacomfort-plus-toric-30-pack2/",
           "checked_at": "2026-12-23T02:58:18.389918+00:00"
         },
         {
           "merchant": "Shopping4net",
-          "price": 319.0,
+          "price": 319,
           "shipping": 39,
-          "total_price": 358.0,
+          "total_price": 358,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LC)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FToriske-linser%2FDAILIES-AquaComfort-Plus-Toric-30p.htm%3FsClickID%3DTradeDoubler-1-3)",
           "checked_at": "2026-12-23T02:58:59.166182+00:00"
         },
         {
           "merchant": "Lenson",
-          "price": 311.0,
+          "price": 311,
           "shipping": 50,
-          "total_price": 361.0,
+          "total_price": 361,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-3978)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fdailies-aquacomfort-plus-toric-lens-3978)",
           "checked_at": "2026-12-23T02:58:54.599065+00:00"
         },
         {
           "merchant": "Brilleland",
-          "price": 339.0,
+          "price": 339,
           "shipping": 59,
-          "total_price": 398.0,
+          "total_price": 398,
           "availability": "in_stock",
           "url": "https://to.brilleland.no/t/t?a=1611943895&as=2102229792&t=2&tk=1&cupa_sku=40000312&fid=657&url=https://www.brilleland.no/kontaktlinser/dailies/dailies-aquacomfort-plus-toric-30-pack2/",
           "checked_at": "2026-12-23T02:59:13.660491+00:00"
         },
         {
           "merchant": "Lensway",
-          "price": 349.0,
+          "price": 349,
           "shipping": 50,
-          "total_price": 399.0,
+          "total_price": 399,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-3978)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fdailies-aquacomfort-plus-toric-lens-3978)",
           "checked_at": "2026-12-23T02:58:30.135718+00:00"
@@ -5069,18 +5069,18 @@
       "offers": [
         {
           "merchant": "Shopping4net",
-          "price": 849.0,
-          "shipping": 0.0,
-          "total_price": 849.0,
+          "price": 849,
+          "shipping": 0,
+          "total_price": 849,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LD)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FToriske-linser%2FDAILIES-AquaComfort-Plus-Toric-90p.htm%3FsClickID%3DTradeDoubler-1-3)",
           "checked_at": "2026-12-23T02:58:59.166235+00:00"
         },
         {
           "merchant": "Lenson",
-          "price": 839.0,
+          "price": 839,
           "shipping": 50,
-          "total_price": 889.0,
+          "total_price": 889,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-6465)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fdailies-aquacomfort-plus-toric-lens-6465)",
           "checked_at": "2026-12-23T02:58:54.599057+00:00"
@@ -5096,18 +5096,18 @@
         },
         {
           "merchant": "Lensway",
-          "price": 899.0,
+          "price": 899,
           "shipping": 50,
-          "total_price": 949.0,
+          "total_price": 949,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-6465)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fdailies-aquacomfort-plus-toric-lens-6465)",
           "checked_at": "2026-12-23T02:58:30.135707+00:00"
         },
         {
           "merchant": "Interoptik",
-          "price": 1065.0,
-          "shipping": 0.0,
-          "total_price": 1065.0,
+          "price": 1065,
+          "shipping": 0,
+          "total_price": 1065,
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000412&fid=1169&url=https://www.interoptik.no/kontaktlinser/dailies/dailies-aquacomfort-plus-toric-90-pack2/",
           "checked_at": "2026-12-23T02:58:18.389934+00:00"

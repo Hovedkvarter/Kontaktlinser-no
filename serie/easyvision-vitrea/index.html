@@ -40,11 +40,11 @@ function __loadGTM() {
     ]},
     {"@type": "CollectionPage", "name": "Easyvision Vitrea", "mainEntity": {
       "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {
-      "@type": "Product", "name": "Easyvision Vitrea", "url": "https://kontaktlinser.no/private-label/easyvision-vitrea/", "offers": {"@type": "AggregateOffer", "priceCurrency": "NOK", "lowPrice": 212.43, "highPrice": 269.0, "offerCount": 7}
+      "@type": "Product", "name": "Easyvision Vitrea", "url": "https://kontaktlinser.no/private-label/easyvision-vitrea/", "offers": {"@type": "AggregateOffer", "priceCurrency": "NOK", "lowPrice": 212.43, "highPrice": 269, "offerCount": 7}
     }},{"@type": "ListItem", "position": 2, "item": {
-      "@type": "Product", "name": "Easyvision Vitrea Toric", "url": "https://kontaktlinser.no/private-label/easyvision-vitrea-toric/", "offers": {"@type": "AggregateOffer", "priceCurrency": "NOK", "lowPrice": 311.0, "highPrice": 357.0, "offerCount": 5}
+      "@type": "Product", "name": "Easyvision Vitrea Toric", "url": "https://kontaktlinser.no/private-label/easyvision-vitrea-toric/", "offers": {"@type": "AggregateOffer", "priceCurrency": "NOK", "lowPrice": 311, "highPrice": 357, "offerCount": 5}
     }},{"@type": "ListItem", "position": 3, "item": {
-      "@type": "Product", "name": "Easyvision Vitrea Multifocal", "url": "https://kontaktlinser.no/private-label/easyvision-vitrea-multifocal/", "offers": {"@type": "AggregateOffer", "priceCurrency": "NOK", "lowPrice": 339.15, "highPrice": 429.0, "offerCount": 5}
+      "@type": "Product", "name": "Easyvision Vitrea Multifocal", "url": "https://kontaktlinser.no/private-label/easyvision-vitrea-multifocal/", "offers": {"@type": "AggregateOffer", "priceCurrency": "NOK", "lowPrice": 339.15, "highPrice": 429, "offerCount": 5}
     }}]
     }}
   ]
@@ -61,12 +61,12 @@ function __loadGTM() {
       {
         "@type": "Question",
         "name": "Finnes Easyvision Vitrea for astigmatisme?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Ja, Easyvision Vitrea Toric er den toriske varianten i Easyvision Vitrea-serien, laget spesifikt for astigmatisme. Se tabellen under for pris og pakningsstørrelser."}
+        "acceptedAnswer": {"@type": "Answer", "text": "Ja, Easyvision Vitrea Toric er den toriske varianten i Easyvision Vitrea-serien, laget spesifikt for astigmatisme. Den har egne CYL- og AXIS-verdier (se tabellen under) som må matche resepten din fra optiker."}
       },
       {
         "@type": "Question",
         "name": "Finnes Easyvision Vitrea som multifokal linse for alderssyn?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Ja, Easyvision Vitrea Multifocal er multifokal-varianten i Easyvision Vitrea-serien, for alderssyn (presbyopi) i tillegg til vanlig styrke."}
+        "acceptedAnswer": {"@type": "Answer", "text": "Ja, Easyvision Vitrea Multifocal er multifokal-varianten i Easyvision Vitrea-serien, med en egen ADD-verdi (tilleggsstyrke for nærsyn/lesing) i tillegg til vanlig styrke."}
       },
       {
         "@type": "Question",
@@ -76,7 +76,12 @@ function __loadGTM() {
       {
         "@type": "Question",
         "name": "Har alle variantene i Easyvision Vitrea-serien samme basiskurve og diameter?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Basiskurven (BC) er 8,7 mm for alle variantene, mens diameteren er 14,0 mm for alle. Kontroller alltid disse verdiene mot resepten din fra optiker."}
+        "acceptedAnswer": {"@type": "Answer", "text": "Basiskurven (BC) varierer mellom variantene: Easyvision Vitrea 8,7 mm, Easyvision Vitrea Toric 8,8 mm, Easyvision Vitrea Multifocal 8,7 mm, mens diameteren varierer: Easyvision Vitrea 14,0 mm, Easyvision Vitrea Toric 14,4 mm, Easyvision Vitrea Multifocal 14,0 mm. Kontroller alltid disse verdiene mot resepten din fra optiker."}
+      },
+      {
+        "@type": "Question",
+        "name": "Hva betyr CYL/AXIS/ADD i sammenligningstabellen?",
+        "acceptedAnswer": {"@type": "Answer", "text": "CYL (sylinderstyrke) og AXIS (akse) beskriver hvor mye og i hvilken retning linsen korrigerer astigmatisme (skjevhet i hornhinnen). ADD (addisjon) er tilleggsstyrken i en multifokal linse for nærsyn/lesing, i tillegg til vanlig styrke, ved alderssyn (presbyopi). Verdiene skal alltid matche resepten din fra optiker, ikke velges på egen hånd."}
       },
       {
         "@type": "Question",
@@ -1905,7 +1910,7 @@ a { color: inherit; }
   <div style="overflow-x:auto;">
   <table class="spec-table">
     <thead>
-      <tr><th>Variant</th><th>For</th><th>Materiale</th><th>Vanninnhold</th><th>BC (mm)</th><th>Diameter (mm)</th><th>Pakninger</th><th>Fra pris (uten frakt)</th></tr>
+      <tr><th>Variant</th><th>For</th><th>Materiale</th><th>Vanninnhold</th><th>BC (mm)</th><th>Diameter (mm)</th><th>ADD/CYL/AXIS</th><th>Pakninger</th><th>Fra pris (uten frakt)</th></tr>
     </thead>
     <tbody>
       <tr>
@@ -1915,6 +1920,7 @@ a { color: inherit; }
     <td class="spec-value">69 %</td>
     <td class="spec-value">8,7 mm</td>
     <td class="spec-value">14,0 mm</td>
+    <td class="spec-value">–</td>
     <td class="spec-value">30</td>
     <td class="spec-value">212 kr</td>
   </tr><tr>
@@ -1922,8 +1928,9 @@ a { color: inherit; }
     <td class="spec-value">Astigmatisme</td>
     <td class="spec-value">Nelfilcon A (hydrogel)</td>
     <td class="spec-value">69 %</td>
-    <td class="spec-value">–</td>
-    <td class="spec-value">–</td>
+    <td class="spec-value">8,8 mm</td>
+    <td class="spec-value">14,4 mm</td>
+    <td class="spec-value">CYL/AXIS</td>
     <td class="spec-value">30</td>
     <td class="spec-value">311 kr</td>
   </tr><tr>
@@ -1931,8 +1938,9 @@ a { color: inherit; }
     <td class="spec-value">Alderssyn / multifokal</td>
     <td class="spec-value">Nelfilcon A (hydrogel)</td>
     <td class="spec-value">69 %</td>
-    <td class="spec-value">–</td>
-    <td class="spec-value">–</td>
+    <td class="spec-value">8,7 mm</td>
+    <td class="spec-value">14,0 mm</td>
+    <td class="spec-value">ADD</td>
     <td class="spec-value">30</td>
     <td class="spec-value">339 kr</td>
   </tr>
@@ -1975,12 +1983,12 @@ a { color: inherit; }
       <div class="guide-photo-card-title">Hvordan sette inn og ta ut kontaktlinser</div>
       <div class="guide-photo-card-link">Les guiden →</div>
     </div>
-  </a><a class="guide-photo-card" href="/guide/manedslinser-vs-dagslinser/">
+  </a><a class="guide-photo-card" href="/guide/kontaktlinser-med-astigmatisme/">
     <div class="guide-photo-card-image">
-      <img src="/static/immutable/ebceb8b1d16ef8fb9d0f964e.webp" srcset="/static/immutable/195681e4c3fe6c9f8de31ea9.webp 160w, /static/immutable/f6f91291cb81cb47f3bfe3cb.webp 240w, /static/immutable/ebceb8b1d16ef8fb9d0f964e.webp 320w" sizes="(min-width: 640px) 33vw, calc(100vw - 40px)" alt="" width="320" height="143" loading="lazy" decoding="async">
+      <img src="/static/immutable/e84bbde11a24b9788b694ffd.webp" srcset="/static/immutable/e8d1c7de1862633b1a59b68e.webp 160w, /static/immutable/2425a67f4f2fee3f8033081c.webp 240w, /static/immutable/e84bbde11a24b9788b694ffd.webp 320w" sizes="(min-width: 640px) 33vw, calc(100vw - 40px)" alt="" width="320" height="143" loading="lazy" decoding="async">
     </div>
     <div class="guide-photo-card-body">
-      <div class="guide-photo-card-title">Månedslinser vs. dagslinser – hva passer deg?</div>
+      <div class="guide-photo-card-title">Toriske linser og astigmatisme</div>
       <div class="guide-photo-card-link">Les guiden →</div>
     </div>
   </a><a class="guide-photo-card" href="/guide/hvordan-velge-kontaktlinser/">
@@ -2004,10 +2012,10 @@ a { color: inherit; }
     <p>Easyvision Vitrea-serien finnes som dagslinser, multifokale linser og toriske linser. Den fås i 30-pakning. Se tabellen over for pris på hver variant.</p>
   </details><details class="faq-accordion-item">
     <summary>Finnes Easyvision Vitrea for astigmatisme?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-    <p>Ja, Easyvision Vitrea Toric er den toriske varianten i Easyvision Vitrea-serien, laget spesifikt for astigmatisme. Se tabellen under for pris og pakningsstørrelser.</p>
+    <p>Ja, Easyvision Vitrea Toric er den toriske varianten i Easyvision Vitrea-serien, laget spesifikt for astigmatisme. Den har egne CYL- og AXIS-verdier (se tabellen under) som må matche resepten din fra optiker.</p>
   </details><details class="faq-accordion-item">
     <summary>Finnes Easyvision Vitrea som multifokal linse for alderssyn?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-    <p>Ja, Easyvision Vitrea Multifocal er multifokal-varianten i Easyvision Vitrea-serien, for alderssyn (presbyopi) i tillegg til vanlig styrke.</p>
+    <p>Ja, Easyvision Vitrea Multifocal er multifokal-varianten i Easyvision Vitrea-serien, med en egen ADD-verdi (tilleggsstyrke for nærsyn/lesing) i tillegg til vanlig styrke.</p>
   </details><details class="faq-accordion-item">
     <summary>Er alle variantene i Easyvision Vitrea-serien laget av samme materiale?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
     <p>Ja, hele Easyvision Vitrea-serien er laget av Nelfilcon A (hydrogel). Det er styrkeprofilen (sfærisk, torisk eller multifokal) som skiller variantene, ikke selve linsematerialet.</p>
@@ -2016,7 +2024,10 @@ a { color: inherit; }
     <div class="faq-category-label">Spesifikasjoner</div>
     <details class="faq-accordion-item">
     <summary>Har alle variantene i Easyvision Vitrea-serien samme basiskurve og diameter?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-    <p>Basiskurven (BC) er 8,7 mm for alle variantene, mens diameteren er 14,0 mm for alle. Kontroller alltid disse verdiene mot resepten din fra optiker.</p>
+    <p>Basiskurven (BC) varierer mellom variantene: Easyvision Vitrea 8,7 mm, Easyvision Vitrea Toric 8,8 mm, Easyvision Vitrea Multifocal 8,7 mm, mens diameteren varierer: Easyvision Vitrea 14,0 mm, Easyvision Vitrea Toric 14,4 mm, Easyvision Vitrea Multifocal 14,0 mm. Kontroller alltid disse verdiene mot resepten din fra optiker.</p>
+  </details><details class="faq-accordion-item">
+    <summary>Hva betyr CYL/AXIS/ADD i sammenligningstabellen?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <p>CYL (sylinderstyrke) og AXIS (akse) beskriver hvor mye og i hvilken retning linsen korrigerer astigmatisme (skjevhet i hornhinnen). ADD (addisjon) er tilleggsstyrken i en multifokal linse for nærsyn/lesing, i tillegg til vanlig styrke, ved alderssyn (presbyopi). Verdiene skal alltid matche resepten din fra optiker, ikke velges på egen hånd.</p>
   </details>
   </div><div class="faq-category">
     <div class="faq-category-label">Pris og butikker</div>
