@@ -289,31 +289,31 @@
  },
  "/kontaktlinser/dailies/dailies-aquacomfort-plus-180-pack/": {
   "lastmod": "2026-12-23",
-  "sig": "1a69c694c9cbd36b45f3f95fa0b0862c35ac44bd"
+  "sig": "44c8988d7247a49a7b38086d17e826a8d43b59f8"
  },
  "/kontaktlinser/dailies/dailies-aquacomfort-plus-30-pack/": {
   "lastmod": "2026-12-23",
-  "sig": "af5b49201105989720b6bda6df5dbb4f79d2b0ca"
+  "sig": "1fcba9a356744b90d73cc32eb0a994a845da7c3b"
  },
  "/kontaktlinser/dailies/dailies-aquacomfort-plus-90-pack/": {
   "lastmod": "2026-12-23",
-  "sig": "35b63e63346b639317ba44833bdb029bb8f5d47a"
+  "sig": "f4e08bd7b876bbbac02931f056caba963dab6b33"
  },
  "/kontaktlinser/dailies/dailies-aquacomfort-plus-multifocal-30-pack/": {
   "lastmod": "2026-12-23",
-  "sig": "92e0b52c985bc0739c6a95348d6e7adaacca7d60"
+  "sig": "dc7e92120d184f3e3abb03e69713b5b9ce53cbd2"
  },
  "/kontaktlinser/dailies/dailies-aquacomfort-plus-multifocal-90-pack/": {
   "lastmod": "2026-12-23",
-  "sig": "216ea0a917f41e3d3a61249d05d6ed142bd164f2"
+  "sig": "832b3c7cb0b3de860f5e588361f6c210bb26e6b7"
  },
  "/kontaktlinser/dailies/dailies-aquacomfort-plus-toric-30-pack/": {
   "lastmod": "2026-12-23",
-  "sig": "7b8e2598b9fafe6a131dd2c8ac1064ce4e8c76af"
+  "sig": "82ccf1dea52521f26bd79f153dad948e977e191b"
  },
  "/kontaktlinser/dailies/dailies-aquacomfort-plus-toric-90-pack/": {
   "lastmod": "2026-12-23",
-  "sig": "ac5734288da91082140bc4c006664de31d214120"
+  "sig": "5cad475573efa09980fe58474f6b11a0291ca978"
  },
  "/kontaktlinser/dailies/dailies-total1-180-pack/": {
   "lastmod": "2026-12-23",
@@ -489,7 +489,7 @@
  },
  "/kontaktlinser/manedslinser/": {
   "lastmod": "2026-12-23",
-  "sig": "0c3b67b6dc21961b8fa9bbeabd76dbe0d53b6b6d"
+  "sig": "962e40b761cbd3b21a3a62ef70809d70186823b1"
  },
  "/kontaktlinser/miru/miru-1day-flatpack-30-pack/": {
   "lastmod": "2026-12-23",
@@ -533,7 +533,7 @@
  },
  "/kontaktlinser/multifokale-linser/": {
   "lastmod": "2026-12-23",
-  "sig": "9a6373383ea4d619a211919c398e09d19b12bf03"
+  "sig": "142425d865a33f8df7cc24558dac5acd3534d524"
  },
  "/kontaktlinser/myday/myday-30-pack/": {
   "lastmod": "2026-12-23",
@@ -705,19 +705,19 @@
  },
  "/kontaktlinser/toriske-linser/": {
   "lastmod": "2026-12-23",
-  "sig": "023d5e49294f694f36c2751422d00a35ca0726e2"
+  "sig": "e11d9314892de6bc8f4bffc433aae8040475114f"
  },
  "/kontaktlinser/total30/total30-6-pack/": {
   "lastmod": "2026-12-23",
-  "sig": "f1daf6748958a3b011b29e8c671b7f5241148d30"
+  "sig": "530ccb12cec4f5b6ea225d91cd780f9673f444e9"
  },
  "/kontaktlinser/total30/total30-for-astigmatism-6-pack/": {
   "lastmod": "2026-12-23",
-  "sig": "b7c77aeea7bc0d7a2a132dedfb6ffaf5d7ac5e03"
+  "sig": "56bd00c49f07614be708fdf26fd6bf77ef19dc2e"
  },
  "/kontaktlinser/total30/total30-multifocal-6-pack/": {
   "lastmod": "2026-12-23",
-  "sig": "b2774ae9c29445e31ecf8d636db0079ad443e90c"
+  "sig": "cb543ac91eb1b0977dbe6e91c72510980f17596c"
  },
  "/kontaktlinser/ultra/ultra-6-pack/": {
   "lastmod": "2026-12-23",
@@ -905,7 +905,7 @@
  },
  "/merke/eyeq/": {
   "lastmod": "2026-12-23",
-  "sig": "6dc450ccf317933948212ed646c060d473d5d550"
+  "sig": "7dd49c488e574169ff818eeab5768a2862092e6f"
  },
  "/merke/eyexpert/": {
   "lastmod": "2026-12-23",
@@ -969,7 +969,7 @@
  },
  "/merke/total30/": {
   "lastmod": "2026-12-23",
-  "sig": "a58c2a7aa462fedd9ca9570271f4903208c9fc63"
+  "sig": "144733c3cae1264c2589f291b1503c2341a2bd97"
  },
  "/merke/truelens/": {
   "lastmod": "2026-12-23",
@@ -1261,15 +1261,15 @@
  },
  "/private-label/easyvision-vitrea-multifocal/": {
   "lastmod": "2026-12-23",
-  "sig": "59720b5f6dc453b7f483dff757707c183ce6a9ed"
+  "sig": "4bc85f9ae638bf80e9a53db0fa82cb141636173a"
  },
  "/private-label/easyvision-vitrea-toric/": {
   "lastmod": "2026-12-23",
-  "sig": "025979a9f7356900a9722454a5e6805f98a5d813"
+  "sig": "da76e20b15acfdb8f0f84580521c718c6f81bbcf"
  },
  "/private-label/easyvision-vitrea/": {
   "lastmod": "2026-12-23",
-  "sig": "7b88e5398054405ab60f23714e4e27a7798dc406"
+  "sig": "b0e5fd48b7942edc60993fd85f749ca2d38b9373"
  },
  "/private-label/eyeq-24-for-astigmatism/": {
   "lastmod": "2026-12-23",
@@ -1345,11 +1345,11 @@
  },
  "/private-label/eyeq-total30-for-astigmatism/": {
   "lastmod": "2026-12-23",
-  "sig": "ed2310028f9be119a47982454670aa751d70d75f"
+  "sig": "44abbfdd8707e42d1a4c0e8b0eb7021eca38a629"
  },
  "/private-label/eyeq-total30/": {
   "lastmod": "2026-12-23",
-  "sig": "796e2771d668bdd5baa219b1ffdd7bbdedb8c688"
+  "sig": "0ca7e804fa66bc5c1804071afa9da78b4348a175"
  },
  "/private-label/iwear-activ-astigmatism/": {
   "lastmod": "2026-12-23",
@@ -1524,8 +1524,8 @@
   "sig": "56b209270f21631ecba0d15a6df7537f7b383bfa"
  },
  "/produsent/alcon/": {
-  "lastmod": "2026-12-22",
-  "sig": "7684e01b8de53260cd083c62bc879e5d16e12482"
+  "lastmod": "2026-12-23",
+  "sig": "4b906de7d98afa3b57c78698be5ac400d271ac2b"
  },
  "/produsent/bausch-lomb/": {
   "lastmod": "2026-12-23",
@@ -1617,7 +1617,7 @@
  },
  "/serie/dailies-aquacomfort-plus/": {
   "lastmod": "2026-12-23",
-  "sig": "93aa203a8a6b8dcbdd1956c8957e3a0c37816eac"
+  "sig": "64380278b14839530dedb379691ea3783c10de5f"
  },
  "/serie/dailies-total1/": {
   "lastmod": "2026-12-23",
@@ -1645,7 +1645,7 @@
  },
  "/serie/easyvision-vitrea/": {
   "lastmod": "2026-12-23",
-  "sig": "384156343ab242d18759078e0d876ecb867d4af6"
+  "sig": "276f05e3f03c4c98e0754a95bbae5fbef9e0131d"
  },
  "/serie/everclear-prime/": {
   "lastmod": "2026-12-23",
@@ -1685,7 +1685,7 @@
  },
  "/serie/eyeq-total30/": {
   "lastmod": "2026-12-23",
-  "sig": "60e86722a9a70e70fe4a24c2f9361f50ece594ff"
+  "sig": "5ce62cc640d8379d13432cc1b3289414f24ee104"
  },
  "/serie/iwear-activ/": {
   "lastmod": "2026-12-23",
@@ -1785,7 +1785,7 @@
  },
  "/serie/total30/": {
   "lastmod": "2026-12-23",
-  "sig": "ca87a77678b25add5e610f216faad413c13778ad"
+  "sig": "4ad9e8538d875f7a42c8ac5f7c1f66867f17963f"
  },
  "/serie/truelens-platinum-daily/": {
   "lastmod": "2026-12-23",
