@@ -6,6 +6,7 @@ from playwright.sync_api import sync_playwright
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
+from urllib.parse import urlsplit
 
 root = Path('site_generator/build').resolve()
 out = Path('visual-review')
@@ -108,8 +109,20 @@ with sync_playwright() as pw:
     for width, height in [(390, 844), (1440, 1000)]:
         for name, path in pages.items():
             page = browser.new_page(viewport={'width':width,'height':height}, device_scale_factor=1)
-            # Prevent outbound affiliate/analytics/network calls during QA.
-            page.route('**/*', lambda route: route.continue_() if route.request.url.startswith(origin + '/') else route.abort())
+            # Allow existing product image CDN only; never send affiliate/analytics requests.
+            def route_review(route):
+                request = route.request
+                url = urlsplit(request.url)
+                product_image = (
+                    request.resource_type == 'image' and request.method == 'GET'
+                    and url.scheme == 'https' and url.netloc == 'lwg-res.cloudinary.com'
+                    and '/product/' in url.path and not url.query
+                )
+                if request.url.startswith(origin + '/') or product_image:
+                    route.continue_()
+                else:
+                    route.abort()
+            page.route('**/*', route_review)
             response = page.goto(origin+'/' + path, wait_until='networkidle')
             assert response.status == 200, path
             page.evaluate('document.fonts.ready')
