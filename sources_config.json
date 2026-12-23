@@ -272,6 +272,10 @@
     "brand_overrides": {}
   },
   "brilleland": {
+    "public_price_verification": true,
+    "price_holds": {
+      "40000320": "2026-12-23: feed 709 NOK, public product and listing 519 NOK; release only when verified public price matches feed."
+    },
     "destination_corrections": {
       "40000013": {
         "old_url": "https://www.brilleland.no/kontaktlinser/acuvue/1-day-acuvue-moist-30-pack2/",
@@ -586,16 +590,16 @@
       "price_selector": ".price-big",
       "product_url_pattern": "/kontaktlinser/{slug}/",
       "shipping": {
-        "free_over": 1000,
+        "free_over": 1200,
         "fee_nok": 59
       }
     },
-    "$shipping_comment": "Gratis frakt over 1000 kr, ellers 59 kr (Posten). Bekreftet direkte sitert fra kjøpsvilkår (brilleland.no/personvernerklaring/kjops--og-leveransevilkar) 2026-08-16.",
+    "$shipping_comment": "59 kr standardfrakt; 1200 kr fri frakt. Bekreftet i faktisk handlekurv 2026-12-23 (59 kr vare + 59 kr frakt; 1141 kr gjenstår til fri frakt). Kjøpsvilkår oppgir fortsatt 1000 kr, men produkt-/kategorisider og handlekurv viser 1200 kr.",
     "brand_overrides": {},
     "network": "adtraction_brilleland",
     "feed_url": "https://secure.adtraction.com/productfeed.htm?type=feed&format=CSV&encoding=UTF8&epi=0&zip=0&cdelim=comma&tdelim=doublequote&sd=0&sn=0&flat=0&apid=1611943890&asid=2102229792&gsh=1&pfid=657&gt=0",
     "shipping": {
-      "free_over": 1000,
+      "free_over": 1200,
       "fee_nok": 59
     }
   },

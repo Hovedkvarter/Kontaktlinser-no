@@ -26,6 +26,7 @@ import os
 from dataclasses import asdict, replace
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlsplit, parse_qs
 
 from offer import Offer
 from ingest_feed import load_feed, load_feed_url, load_tradedoubler_feed
@@ -291,6 +292,12 @@ def protect_against_dropouts(
             for o in offs:
                 if o.get("source") != "affiliate_feed" or o["retailer"] != retailer or has(feed_offers, pid, retailer):
                     continue
+                if retailer == "Brilleland":
+                    cfg = sources_config.get("brilleland", {})
+                    sku = parse_qs(urlsplit(o.get("url", "")).query).get("cupa_sku", [""])[0]
+                    if (sku in cfg.get("destination_holds", {}) or sku in cfg.get("price_holds", {}) or
+                            sku in cfg.get("_withheld_skus", [])):
+                        continue  # intentional safety hold, not an accidental feed dropout
                 if age_hours(o) >= FEED_CARRY_MAX_HOURS:
                     too_old += 1
                 elif carry(feed_offers, pid, o):

@@ -1,0 +1,650 @@
+{
+  "date": "2026-12-23",
+  "source": "Adtraction feed and Brilleland public listing; product and cart verification; no affiliate clicks",
+  "shipping": {
+    "fee_nok": 59,
+    "free_over": 1200
+  },
+  "rows": [
+    {
+      "sku": "40000025",
+      "pid": "acuvue-oasys-6pk",
+      "url": "https://www.brilleland.no/kontaktlinser/acuvue-oasys-6-pack/JJJJACOS06",
+      "regular": "327",
+      "sale": "294.3",
+      "web": "327",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000013",
+      "pid": "acuvue-moist-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/acuvue-1-day-acuvue-moist-30-pack/JJJJ1DMOS030",
+      "regular": "271",
+      "sale": "230.35",
+      "web": "271",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000703",
+      "pid": "acuvue-oasys-max-1day-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/acuvue-oasys-max-1-day-30-pack/JJJJOASMAXS030",
+      "regular": "499",
+      "sale": "399.2",
+      "web": "499",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000363",
+      "pid": "acuvue-oasys-1day-hydraluxe-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/acuvue-oasys-1-day-with-hydraluxe-technology-30-pack/JJJJACO1DHXS030",
+      "regular": "308",
+      "sale": null,
+      "web": "308",
+      "match": true,
+      "discount": false
+    },
+    {
+      "sku": "40000174",
+      "pid": "acuvue-oasys-astigmatism-6pk",
+      "url": "https://www.brilleland.no/kontaktlinser/acuvue-oasys-astigmatism-6-pack/JJJJACOT06",
+      "regular": "401",
+      "sale": "360.9",
+      "web": "401",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000245",
+      "pid": "acuvue-moist-astigmatism-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/acuvue-1-day-acuvue-moist-for-astigmatism-30-pack/JJJJ1DMOT030",
+      "regular": "289",
+      "sale": "260.1",
+      "web": "289",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000360",
+      "pid": "biofinity-energys-6pk",
+      "url": "https://www.brilleland.no/kontaktlinser/iwear-oxygen-relax-6-pack/CVIWIWOXRA06",
+      "regular": "749",
+      "sale": "524.3",
+      "web": "749",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000320",
+      "pid": "biofinity-xr-6pk",
+      "url": "https://www.brilleland.no/kontaktlinser/iwear-oxygen-xr-6-pack/CVIWIWOXES06",
+      "regular": "709",
+      "sale": null,
+      "web": "519",
+      "match": false,
+      "discount": false
+    },
+    {
+      "sku": "40000407",
+      "pid": "avaira-vitality-6pk",
+      "url": "https://www.brilleland.no/kontaktlinser/iwear-balance-plus-6-pack/CVCVIWBLPLSPN006",
+      "regular": "443",
+      "sale": "221.5",
+      "web": "443",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000417",
+      "pid": "avaira-vitality-toric-6pk",
+      "url": "https://www.brilleland.no/kontaktlinser/iwear-balance-plus-astigmatism-6-pack/CVCVIWBAPTTON006",
+      "regular": "555",
+      "sale": "277.5",
+      "web": "555",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000292",
+      "pid": "myday-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/iwear-harmony-30-pack/CVIWIWHA030",
+      "regular": "283",
+      "sale": "240.55",
+      "web": "283",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000684",
+      "pid": "myday-multifocal-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/iwear-harmony-presbyopia-30-pack/CVCVIWHMWBMFN030",
+      "regular": "454",
+      "sale": null,
+      "web": "454",
+      "match": true,
+      "discount": false
+    },
+    {
+      "sku": "40000356",
+      "pid": "myday-toric-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/iwear-harmony-astigmatism-30-pack/CVIWIWHTT030",
+      "regular": "385",
+      "sale": "327.25",
+      "web": "385",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000358",
+      "pid": "proclear-sphere-6pk",
+      "url": "https://www.brilleland.no/kontaktlinser/iwear-hydro-6-pack/CVIWIWHYS06",
+      "regular": "175",
+      "sale": "140",
+      "web": "175",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000375",
+      "pid": "clariti-1day-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/iwear-activ-30-pack/CVCVIWACTFSPN030",
+      "regular": "271",
+      "sale": "230.35",
+      "web": "271",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000377",
+      "pid": "clariti-1day-toric-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/iwear-activ-astigmatism-flat-pack-30-pack/CVIWIWACTOTON030",
+      "regular": "328",
+      "sale": "278.8",
+      "web": "328",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000579",
+      "pid": "air-optix-hydraglyde-6pk",
+      "url": "https://www.brilleland.no/kontaktlinser/air-optix-plus-hydraglyde-6-pack/ALALAOHYA06",
+      "regular": "419",
+      "sale": "335.2",
+      "web": "419",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000583",
+      "pid": "air-optix-hydraglyde-multifocal-6pk",
+      "url": "https://www.brilleland.no/kontaktlinser/air-optix-plus-hydraglyde-multifocal-6-pack/ALALAOHYM06",
+      "regular": "811",
+      "sale": "648.8",
+      "web": "811",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000580",
+      "pid": "air-optix-hydraglyde-astigmatism-6pk",
+      "url": "https://www.brilleland.no/kontaktlinser/air-optix-plus-hydraglyde-astigmatism-6-pack/ALALAOHYT06",
+      "regular": "649",
+      "sale": "519.2",
+      "web": "649",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000368",
+      "pid": "dailies-total1-multifocal-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/dailies-total1-multifocal-30-pack/ALALFDT1M030",
+      "regular": "422",
+      "sale": "409.34",
+      "web": "422",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000688",
+      "pid": "dailies-total1-astigmatism-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/dailies-total1-astigmatism-30-pack/ALALFDT1T030",
+      "regular": "508",
+      "sale": "406.4",
+      "web": "508",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000267",
+      "pid": "dailies-aquacomfort-plus-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/dailies-aquacomfort-plus-30-pack/ALALFDAPS030",
+      "regular": "219",
+      "sale": "212.43",
+      "web": "219",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000708",
+      "pid": "total30-6pk",
+      "url": "https://www.brilleland.no/kontaktlinser/total30-6-pack/ALALFDT3S06",
+      "regular": "719",
+      "sale": "575.2",
+      "web": "719",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000634",
+      "pid": "precision1-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/precision1-30-pack/ALALP1S030",
+      "regular": "277",
+      "sale": "249.3",
+      "web": "277",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000636",
+      "pid": "precision1-astigmatism-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/precision1-for-astigmatism-30-pack/ALALP1T030",
+      "regular": "364",
+      "sale": "327.6",
+      "web": "364",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000286",
+      "pid": "biomedics-1day-xtra-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/iwear-fit-30-pack/CVIWIWFSC30",
+      "regular": "105",
+      "sale": "101.85",
+      "web": "105",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000391",
+      "pid": "biomedics-1day-xtra-toric-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/iwear-fit-astigmatism-30-pack/CVIWIWFT030",
+      "regular": "240",
+      "sale": "232.8",
+      "web": "240",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000718",
+      "pid": "total30-multifocal-6pk",
+      "url": "https://www.brilleland.no/kontaktlinser/total30-multifocal-6-pack/ALALT30MM06",
+      "regular": "990",
+      "sale": "792",
+      "web": "990",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000710",
+      "pid": "total30-astigmatism-6pk",
+      "url": "https://www.brilleland.no/kontaktlinser/total30-for-astigmatism-6-pack/ALALFDT3T06",
+      "regular": "883",
+      "sale": null,
+      "web": "883",
+      "match": true,
+      "discount": false
+    },
+    {
+      "sku": "40000735",
+      "pid": "precision7-12pk",
+      "url": "https://www.brilleland.no/kontaktlinser/precision7-12-pack/ALALPRECI7SPN012",
+      "regular": "575",
+      "sale": "517.5",
+      "web": "575",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000737",
+      "pid": "precision7-astigmatism-12pk",
+      "url": "https://www.brilleland.no/kontaktlinser/precision7-for-astigmatism-12-pack/ALALPREC7TTON012",
+      "regular": "775",
+      "sale": "697.5",
+      "web": "775",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000584",
+      "pid": "focus-dailies-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/dailies-focus-dailies-all-day-comfort-30-pack/ALALFDARS030",
+      "regular": "241",
+      "sale": null,
+      "web": "241",
+      "match": true,
+      "discount": false
+    },
+    {
+      "sku": "40000411",
+      "pid": "acuvue-moist-90pk",
+      "url": "https://www.brilleland.no/kontaktlinser/acuvue-1-day-acuvue-moist-90-pack/JJJJ1DMOS090",
+      "regular": "813",
+      "sale": "650.4",
+      "web": "813",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000410",
+      "pid": "acuvue-moist-astigmatism-90pk",
+      "url": "https://www.brilleland.no/kontaktlinser/acuvue-1-day-acuvue-moist-for-astigmatism-90-pack/JJJJ1DMOT090",
+      "regular": "867",
+      "sale": "693.6",
+      "web": "867",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000413",
+      "pid": "acuvue-oasys-1day-hydraluxe-90pk",
+      "url": "https://www.brilleland.no/kontaktlinser/acuvue-oasys-1-day-with-hydraluxe-technology-90-pack/JJJJACO1DHXS090",
+      "regular": "924",
+      "sale": "739.2",
+      "web": "924",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000586",
+      "pid": "dailies-aquacomfort-plus-90pk",
+      "url": "https://www.brilleland.no/kontaktlinser/dailies-aquacomfort-plus-90-pack/ALALFDAPS090",
+      "regular": "657",
+      "sale": null,
+      "web": "657",
+      "match": true,
+      "discount": false
+    },
+    {
+      "sku": "40000409",
+      "pid": "dailies-total1-90pk",
+      "url": "https://www.brilleland.no/kontaktlinser/dailies-total1-90-pack/ALALFDT1S090",
+      "regular": "903",
+      "sale": "767.55",
+      "web": "903",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000702",
+      "pid": "dailies-total1-astigmatism-90pk",
+      "url": "https://www.brilleland.no/kontaktlinser/dailies-total1-astigmatism-90-pack/ALALFDT1T090",
+      "regular": "1524",
+      "sale": "1219.2",
+      "web": "1524",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000371",
+      "pid": "dailies-total1-multifocal-90pk",
+      "url": "https://www.brilleland.no/kontaktlinser/dailies-total1-multifocal-90-pack/ALALFDT1M090",
+      "regular": "1266",
+      "sale": "1139.4",
+      "web": "1266",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000585",
+      "pid": "focus-dailies-90pk",
+      "url": "https://www.brilleland.no/kontaktlinser/dailies-focus-dailies-all-day-comfort-90-pack/ALALFDARS090",
+      "regular": "723",
+      "sale": "578.4",
+      "web": "723",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000635",
+      "pid": "precision1-90pk",
+      "url": "https://www.brilleland.no/kontaktlinser/precision1-90-pack/ALALP1S090",
+      "regular": "831",
+      "sale": "664.8",
+      "web": "831",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000637",
+      "pid": "precision1-astigmatism-90pk",
+      "url": "https://www.brilleland.no/kontaktlinser/precision1-for-astigmatism-90-pack/ALALP1TC90",
+      "regular": "1092",
+      "sale": "873.6",
+      "web": "1092",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000318",
+      "pid": "acuvue-moist-multifocal-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/acuvue-1-day-acuvue-moist-multifocal-30-pack/JJJJ1DMOM030",
+      "regular": "375",
+      "sale": "300",
+      "web": "375",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000415",
+      "pid": "acuvue-moist-multifocal-90pk",
+      "url": "https://www.brilleland.no/kontaktlinser/acuvue-1-day-acuvue-moist-multifocal-90-pack/JJJJ1DMOM090",
+      "regular": "1125",
+      "sale": "787.5",
+      "web": "1125",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000310",
+      "pid": "dailies-aquacomfort-plus-multifocal-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/dailies-aquacomfort-plus-multifocal-30-pack/ALALFDAPM030",
+      "regular": "357",
+      "sale": "339.15",
+      "web": "357",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000288",
+      "pid": "proclear-1day-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/iwear-fresh-30-pack/CVIWIWFRA030",
+      "regular": "175",
+      "sale": "157.5",
+      "web": "175",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000290",
+      "pid": "proclear-1day-multifocal-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/iwear-fresh-multifocal-30-pack/CVCVIWMFWBMFN030",
+      "regular": "283",
+      "sale": "254.7",
+      "web": "283",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000705",
+      "pid": "acuvue-oasys-max-1day-multifocal-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/acuvue-oasys-max-1-day-multifocal-30-pack/JJJJOASMAXM030",
+      "regular": "599",
+      "sale": "479.2",
+      "web": "599",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000742",
+      "pid": "acuvue-oasys-max-1day-multifocal-astigmatism-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/acuvue-oasys-max-1-day-multifocal-for-astigmatism-30-pack/JJJJMAXMFTTMN030",
+      "regular": "689",
+      "sale": null,
+      "web": "689",
+      "match": true,
+      "discount": false
+    },
+    {
+      "sku": "40000584",
+      "pid": "dailies-all-day-comfort-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/dailies-focus-dailies-all-day-comfort-30-pack/ALALFDARS030",
+      "regular": "241",
+      "sale": null,
+      "web": "241",
+      "match": true,
+      "discount": false
+    },
+    {
+      "sku": "40000585",
+      "pid": "dailies-all-day-comfort-90pk",
+      "url": "https://www.brilleland.no/kontaktlinser/dailies-focus-dailies-all-day-comfort-90-pack/ALALFDARS090",
+      "regular": "723",
+      "sale": "578.4",
+      "web": "723",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000690",
+      "pid": "miru-1day-upside-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/iwear-flex-30-pack/MNIWIWFLEXSPN030",
+      "regular": "299",
+      "sale": null,
+      "web": "299",
+      "match": true,
+      "discount": false
+    },
+    {
+      "sku": "40000692",
+      "pid": "miru-1day-upside-astigmatism-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/iwear-flex-astigmatism-30-pack/MNMNIWFLTOTON030",
+      "regular": "395",
+      "sale": null,
+      "web": "395",
+      "match": true,
+      "discount": false
+    },
+    {
+      "sku": "40000694",
+      "pid": "miru-1day-upside-multifocal-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/iwear-flex-presbyopia-30-pack/MNIWIWFMFMC30",
+      "regular": "460",
+      "sale": null,
+      "web": "460",
+      "match": true,
+      "discount": false
+    },
+    {
+      "sku": "40000674",
+      "pid": "miru-1day-flatpack-astigmatism-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/iwear-slim-astigmatism-30-pack/MNIWIWSAT030",
+      "regular": "297",
+      "sale": null,
+      "web": "297",
+      "match": true,
+      "discount": false
+    },
+    {
+      "sku": "40000405",
+      "pid": "live-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/iwear-vivid-30-pack/CVCVIWVIVFSPN030",
+      "regular": "195",
+      "sale": "165.75",
+      "web": "195",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000381",
+      "pid": "clariti-1day-multifocal-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/iwear-activ-presbyopia-30-pack/CVIWIWACPFMFN030",
+      "regular": "334",
+      "sale": "283.9",
+      "web": "334",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000296",
+      "pid": "proclear-toric-3pk",
+      "url": "https://www.brilleland.no/kontaktlinser/iwear-hydro-astigmatism-3-pack/CVIWIWHYT03",
+      "regular": "241",
+      "sale": "192.8",
+      "web": "241",
+      "match": true,
+      "discount": true
+    },
+    {
+      "sku": "40000397",
+      "pid": "proclear-multifocal-3pk",
+      "url": "https://www.brilleland.no/kontaktlinser/iwear-hydro-presbyopia-3-pack/CVIWIWHYM03",
+      "regular": "393",
+      "sale": null,
+      "web": "393",
+      "match": true,
+      "discount": false
+    },
+    {
+      "sku": "40000561",
+      "pid": "misight-1day-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/misight-1-day-30-pack/CVCVMSS030",
+      "regular": "349",
+      "sale": null,
+      "web": "349",
+      "match": true,
+      "discount": false
+    },
+    {
+      "sku": "40000699",
+      "pid": "miru-1month-6pk",
+      "url": "https://www.brilleland.no/kontaktlinser/iwear-connect-6-pack/MNIWIWCS06",
+      "regular": "395",
+      "sale": null,
+      "web": "395",
+      "match": true,
+      "discount": false
+    },
+    {
+      "sku": "40000700",
+      "pid": "miru-1month-toric-6pk",
+      "url": "https://www.brilleland.no/kontaktlinser/iwear-connect-astigmatism-6-pack/MNIWIWCASTT06",
+      "regular": "510",
+      "sale": null,
+      "web": "510",
+      "match": true,
+      "discount": false
+    },
+    {
+      "sku": "40000733",
+      "pid": "miru-1month-multifocal-6pk",
+      "url": "https://www.brilleland.no/kontaktlinser/iwear-connect-presbyopia-6-pack/MNIWIWCMFMC6",
+      "regular": "610",
+      "sale": null,
+      "web": "610",
+      "match": true,
+      "discount": false
+    },
+    {
+      "sku": "40000672",
+      "pid": "miru-1day-flatpack-30pk",
+      "url": "https://www.brilleland.no/kontaktlinser/iwear-slim-30-pack/MNIWIWSA030",
+      "regular": "252",
+      "sale": null,
+      "web": "252",
+      "match": true,
+      "discount": false
+    }
+  ]
+}
