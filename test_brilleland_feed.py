@@ -168,9 +168,12 @@ class BrillelandFeedTests(unittest.TestCase):
             self.assertEqual(self.by_id[pid].price_nok, price)
             self.assertEqual(parse_qs(urlparse(self.by_id[pid].url).query)['cupa_sku'], [sku])
         meta = {p['id']: p for p in json.loads((ROOT / 'products_meta.json').read_text())['products']}
-        self.assertEqual(dict(meta['miru-1day-flatpack-astigmatism-30pk']['specs'])['Diameter'], '14,5')
-        self.assertEqual(dict(meta['miru-1day-flatpack-multifocal-30pk']['specs'])['Basekurve'], '8,4')
+        self.assertEqual(dict(meta['miru-1day-flatpack-astigmatism-30pk']['specs'])['Diameter'], '14,5 mm')
+        self.assertEqual(dict(meta['miru-1day-flatpack-multifocal-30pk']['specs'])['Basiskurve'], '8,4 mm')
         self.assertEqual(dict(meta['miru-1month-6pk']['specs'])['Brukstid'], 'Månedslinse')
+        self.assertEqual(dict(meta['miru-1month-multifocal-6pk']['specs'])['Diameter'], '14,2 mm')
+        for pid, _ in expected.values():
+            self.assertTrue(meta[pid]['spec_sources'], pid)
 
     def test_iwear_aliases_and_families_cover_each_variant(self):
         aliases = json.loads((ROOT / 'private_labels.json').read_text())['labels']

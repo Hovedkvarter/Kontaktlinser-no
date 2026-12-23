@@ -39,6 +39,19 @@ pages = {
  'spec-precision7-astigmatism-12pk': 'kontaktlinser/precision7/precision7-for-astigmatism-12-pack/',
  'spec-precision7-astigmatism-27pk': 'kontaktlinser/precision7/precision7-for-astigmatism-27-pack/',
  'spec-biomedics-1day-xtra-90pk': 'kontaktlinser/biomedics/biomedics-1day-extra-90-pack/',
+ 'gold-focus-dailies-30pk': 'kontaktlinser/dailies/focus-dailies-30-pack/',
+ 'gold-focus-dailies-180pk': 'kontaktlinser/dailies/focus-dailies-180-pack/',
+ 'gold-dailies-all-day-comfort-30pk': 'kontaktlinser/dailies/dailies-all-day-comfort-30-pack/',
+ 'gold-focus-dailies-90pk': 'kontaktlinser/dailies/focus-dailies-90-pack/',
+ 'gold-miru-1day-upside-30pk': 'kontaktlinser/miru/miru-1day-upside-30-pack/',
+ 'gold-miru-1day-upside-astigmatism-30pk': 'kontaktlinser/miru/miru-1day-upside-astigmatism-30-pack/',
+ 'gold-miru-1day-upside-multifocal-30pk': 'kontaktlinser/miru/miru-1day-upside-multifocal-30-pack/',
+ 'gold-miru-1day-flatpack-astigmatism-30pk': 'kontaktlinser/miru/miru-1day-flatpack-astigmatism-30-pack/',
+ 'gold-miru-1day-flatpack-multifocal-30pk': 'kontaktlinser/miru/miru-1day-flatpack-multifocal-30-pack/',
+ 'gold-miru-1month-6pk': 'kontaktlinser/miru/miru-1month-6-pack/',
+ 'gold-miru-1month-toric-6pk': 'kontaktlinser/miru/miru-1month-toric-6-pack/',
+ 'gold-miru-1month-multifocal-6pk': 'kontaktlinser/miru/miru-1month-multifocal-6-pack/',
+ 'gold-miru-1day-flatpack-30pk': 'kontaktlinser/miru/miru-1day-flatpack-30-pack/',
  'unknown-shipping': 'kontaktlinser/clearlii/clearlii-daily-30-pack/',
  'solution': 'linsevaeske/renu/renu-multi-purpose-360-ml/',
  'news': 'nyheter/myday-toric-multifocal/',
@@ -77,6 +90,8 @@ with sync_playwright() as pw:
                 details.screenshot(path=str(out / f'{name}-{width}-specs.png'), animations='disabled')
                 assert details.evaluate('(e) => e.scrollWidth <= e.clientWidth + 1'), (name, width, 'specs overflow')
                 sources = page.locator('details.kz-accordion').filter(has=page.get_by_text('Kilder og dokumentasjon',exact=True))
+                if name.startswith('gold-'):
+                    assert sources.count() == 1, (name, 'missing source accordion')
                 if sources.count():
                     sources.locator('summary').click()
                     assert sources.locator('a').count() > 0
