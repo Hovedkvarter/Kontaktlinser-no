@@ -273,19 +273,309 @@
   },
   "brilleland": {
     "destination_corrections": {
+      "40000013": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/acuvue/1-day-acuvue-moist-30-pack2/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/acuvue-1-day-acuvue-moist-30-pack/JJJJ1DMOS030"
+      },
+      "40000025": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/acuvue/acuvue-oasys/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/acuvue-oasys-6-pack/JJJJACOS06"
+      },
+      "40000174": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/acuvue/acuvue-oasys-for-astigmatism/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/acuvue-oasys-astigmatism-6-pack/JJJJACOT06"
+      },
+      "40000245": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/acuvue/1-day-acuvue-moist-for-astigmatism-30-pack2/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/acuvue-1-day-acuvue-moist-for-astigmatism-30-pack/JJJJ1DMOT030"
+      },
       "40000267": {
         "old_url": "https://www.brilleland.no/kontaktlinser/dailies/dailies-aquacomfort-plus-30-pack-7e28ec7b/",
         "new_url": "https://www.brilleland.no/kontaktlinser/dailies-aquacomfort-plus-30-pack/ALALFDAPS030",
         "old_hash_prefix": "https://www.brilleland.no/kontaktlinser/dailies/dailies-aquacomfort-plus-30-pack-"
+      },
+      "40000286": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-fit/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/iwear-fit-30-pack/CVIWIWFSC30"
+      },
+      "40000288": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-fresh/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/iwear-fresh-30-pack/CVIWIWFRA030"
+      },
+      "40000290": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-fresh-presbyopia/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/iwear-fresh-multifocal-30-pack/CVCVIWMFWBMFN030"
+      },
+      "40000292": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-harmony/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/iwear-harmony-30-pack/CVIWIWHA030"
+      },
+      "40000296": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-hydro-astigmatism/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/iwear-hydro-astigmatism-3-pack/CVIWIWHYT03"
       },
       "40000310": {
         "old_url": "https://www.brilleland.no/kontaktlinser/dailies/dailies-aquacomfort-plus-multifocal-d3c98d2d/",
         "new_url": "https://www.brilleland.no/kontaktlinser/dailies-aquacomfort-plus-multifocal-30-pack/ALALFDAPM030",
         "old_hash_prefix": "https://www.brilleland.no/kontaktlinser/dailies/dailies-aquacomfort-plus-multifocal-"
       },
+      "40000318": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/acuvue/1-day-acuvue-moist-multifocal-30-pack2/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/acuvue-1-day-acuvue-moist-multifocal-30-pack/JJJJ1DMOM030"
+      },
+      "40000320": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-oxygen-xr-6-pack2/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/iwear-oxygen-xr-6-pack/CVIWIWOXES06"
+      },
+      "40000356": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-harmony-astigmatism/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/iwear-harmony-astigmatism-30-pack/CVIWIWHTT030"
+      },
+      "40000358": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-hydro-sphere/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/iwear-hydro-6-pack/CVIWIWHYS06"
+      },
+      "40000360": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-oxygen-relax/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/iwear-oxygen-relax-6-pack/CVIWIWOXRA06"
+      },
+      "40000363": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/acuvue/1-day-acuvue-oasys-30-pack2/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/acuvue-oasys-1-day-with-hydraluxe-technology-30-pack/JJJJACO1DHXS030"
+      },
+      "40000368": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/dailies/dailies-total-1-multifocal-30-pack2/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/dailies-total1-multifocal-30-pack/ALALFDT1M030"
+      },
+      "40000371": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/dailies/dailies-total-1-multifocal-90-pack2/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/dailies-total1-multifocal-90-pack/ALALFDT1M090"
+      },
+      "40000375": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-activ/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/iwear-activ-30-pack/CVCVIWACTFSPN030"
+      },
+      "40000377": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-activ-astigmatism/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/iwear-activ-astigmatism-flat-pack-30-pack/CVIWIWACTOTON030"
+      },
+      "40000381": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-activ-presbyopia/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/iwear-activ-presbyopia-30-pack/CVIWIWACPFMFN030"
+      },
+      "40000391": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-fit-astigmatism/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/iwear-fit-astigmatism-30-pack/CVIWIWFT030"
+      },
+      "40000397": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-hydro-presbyopia-3-pack/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/iwear-hydro-presbyopia-3-pack/CVIWIWHYM03"
+      },
+      "40000405": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-vivid/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/iwear-vivid-30-pack/CVCVIWVIVFSPN030"
+      },
+      "40000407": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-balance-plus/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/iwear-balance-plus-6-pack/CVCVIWBLPLSPN006"
+      },
+      "40000409": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/dailies/dailies-total-1-90-pack2/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/dailies-total1-90-pack/ALALFDT1S090"
+      },
+      "40000410": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/acuvue/1-day-acuvue-moist-for-astigmatism-90-pack2/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/acuvue-1-day-acuvue-moist-for-astigmatism-90-pack/JJJJ1DMOT090"
+      },
+      "40000411": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/acuvue/1-day-acuvue-moist-90-pack2/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/acuvue-1-day-acuvue-moist-90-pack/JJJJ1DMOS090"
+      },
       "40000413": {
         "old_url": "https://www.brilleland.no/kontaktlinser/acuvue/1-day-acuvue-oasys-90-pack2/",
         "new_url": "https://www.brilleland.no/kontaktlinser/acuvue-oasys-1-day-with-hydraluxe-technology-90-pack/JJJJACO1DHXS090"
+      },
+      "40000415": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/acuvue/1-day-acuvue-moist-multifocal-90-pack2/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/acuvue-1-day-acuvue-moist-multifocal-90-pack/JJJJ1DMOM090"
+      },
+      "40000417": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-balance-plus-astigmatism/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/iwear-balance-plus-astigmatism-6-pack/CVCVIWBAPTTON006"
+      },
+      "40000561": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/misight/misight-1-day-30-pack/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/misight-1-day-30-pack/CVCVMSS030"
+      },
+      "40000579": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/air-optix-/ao-hydraglyde/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/air-optix-plus-hydraglyde-6-pack/ALALAOHYA06"
+      },
+      "40000580": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/air-optix-/ao-hydraglyde-astigmatism/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/air-optix-plus-hydraglyde-astigmatism-6-pack/ALALAOHYT06"
+      },
+      "40000583": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/air-optix-/ao-hydraglyde-multifocal/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/air-optix-plus-hydraglyde-multifocal-6-pack/ALALAOHYM06"
+      },
+      "40000584": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/dailies/dailies-all-day-comfort-30-pack/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/dailies-focus-dailies-all-day-comfort-30-pack/ALALFDARS030"
+      },
+      "40000585": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/dailies/dailies-all-day-comfort-90-pack/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/dailies-focus-dailies-all-day-comfort-90-pack/ALALFDARS090"
+      },
+      "40000586": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/dailies/dailies-aquacomfort-plus-90-pack/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/dailies-aquacomfort-plus-90-pack/ALALFDAPS090"
+      },
+      "40000634": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/precision/precision1-30-pack/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/precision1-30-pack/ALALP1S030"
+      },
+      "40000635": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/precision/precision1-90-pack/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/precision1-90-pack/ALALP1S090"
+      },
+      "40000636": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/precision/precision1-for-astigmatism-30-pack/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/precision1-for-astigmatism-30-pack/ALALP1T030"
+      },
+      "40000637": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/precision/precision1-for-astigmatism-90-pack/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/precision1-for-astigmatism-90-pack/ALALP1TC90"
+      },
+      "40000672": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-slim/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/iwear-slim-30-pack/MNIWIWSA030"
+      },
+      "40000674": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-slim-astigmatism/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/iwear-slim-astigmatism-30-pack/MNIWIWSAT030"
+      },
+      "40000684": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-harmony-presbyopia/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/iwear-harmony-presbyopia-30-pack/CVCVIWHMWBMFN030"
+      },
+      "40000688": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/dailies/dailies-total1-for-astigmatism-30-pack/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/dailies-total1-astigmatism-30-pack/ALALFDT1T030"
+      },
+      "40000690": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-flex/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/iwear-flex-30-pack/MNIWIWFLEXSPN030"
+      },
+      "40000692": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-flex-astigmatism/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/iwear-flex-astigmatism-30-pack/MNMNIWFLTOTON030"
+      },
+      "40000694": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-flex-multifocal/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/iwear-flex-presbyopia-30-pack/MNIWIWFMFMC30"
+      },
+      "40000699": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-connect/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/iwear-connect-6-pack/MNIWIWCS06"
+      },
+      "40000700": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-connect-astigmatism/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/iwear-connect-astigmatism-6-pack/MNIWIWCASTT06"
+      },
+      "40000702": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/dailies/dailies-total1-for-astigmatism-90-pack/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/dailies-total1-astigmatism-90-pack/ALALFDT1T090"
+      },
+      "40000703": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/acuvue/acuvue-oasys-max-1-day/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/acuvue-oasys-max-1-day-30-pack/JJJJOASMAXS030"
+      },
+      "40000705": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/acuvue/acuvue-oasys-max-1-day-multifocal/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/acuvue-oasys-max-1-day-multifocal-30-pack/JJJJOASMAXM030"
+      },
+      "40000708": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/total30/total30-6-pack/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/total30-6-pack/ALALFDT3S06"
+      },
+      "40000710": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/total30/total30-for-astigmastism-6-pack/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/total30-for-astigmatism-6-pack/ALALFDT3T06"
+      },
+      "40000718": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/total30/total30-multifocal-6-pack/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/total30-multifocal-6-pack/ALALT30MM06"
+      },
+      "40000733": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-connect-multifocal/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/iwear-connect-presbyopia-6-pack/MNIWIWCMFMC6"
+      },
+      "40000735": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/precision/precision7-12-pack/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/precision7-12-pack/ALALPRECI7SPN012"
+      },
+      "40000737": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/precision/precision7-for-astigmatism-12-pack/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/precision7-for-astigmatism-12-pack/ALALPREC7TTON012"
+      },
+      "40000742": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/acuvue/acuvue-oasys-max-1-day-mf-for-astigmatism/",
+        "new_url": "https://www.brilleland.no/kontaktlinser/acuvue-oasys-max-1-day-multifocal-for-astigmatism-30-pack/JJJJMAXMFTTMN030"
+      }
+    },
+    "destination_holds": {
+      "40000074": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-oxygen/",
+        "reason": "http_404"
+      },
+      "40000179": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-oxygen-astigmatism-3-pack2/",
+        "reason": "http_404"
+      },
+      "40000281": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-oxygen-presbyopia-3-pack2/",
+        "reason": "http_404"
+      },
+      "40000312": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/dailies/dailies-aquacomfort-plus-toric-30-pack2/",
+        "reason": "http_404"
+      },
+      "40000316": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/dailies/dailies-total-1-30-pack2/",
+        "reason": "http_404"
+      },
+      "40000365": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/acuvue/1-day-acuvue-oasys-for-astigmatism/",
+        "reason": "wrong_product_redirect"
+      },
+      "40000412": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/dailies/dailies-aquacomfort-plus-toric-90-pack2/",
+        "reason": "http_404"
+      },
+      "40000676": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-slim-multifocal/",
+        "reason": "http_404"
+      },
+      "40000727": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/acuvue/acuvue-oasys-max-1-day-for-astigmatism/",
+        "reason": "wrong_product_redirect"
+      },
+      "40000752": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-activ-presbyopia-3-add-30-pack/",
+        "reason": "http_404"
+      },
+      "40000754": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-oxygen-astigmatism-xr-6-pack/",
+        "reason": "http_404"
+      },
+      "40000758": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-oxygen-presbyopia-6-pack/",
+        "reason": "http_404"
+      },
+      "40000759": {
+        "old_url": "https://www.brilleland.no/kontaktlinser/iwear/iwear-oxygen-astigmatism-6-pack/",
+        "reason": "http_404"
       }
     },
     "$comment": "Adtraction-avtale godkjent av eier 2026-10-11. Eget SKU-navnerom adtraction_brilleland. 75 valgte feed-rader dekker 77 produktsider, inkludert to Focus Dailies-aliaser. Alle 77 linserader er vurdert; to TOTAL30-addisjonsvarianter grupperes og alle ni iWear Connect/Flex/Slim-varianter er dokumentert og koblet; AquaComfort Multifocal har dokumentert destinasjonsrettelse. Se docs/brilleland-feed-audit.json. Scraper-oppsettet beholdes som dokumentasjon; brukes ikke når default_source er affiliate_feed. Ingen Chillout-feed-ID er antatt. Se docs/brilleland-adtraction-2026-10-11.md.",

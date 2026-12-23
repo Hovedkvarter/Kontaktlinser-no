@@ -20,7 +20,10 @@ class BrillelandFeedTests(unittest.TestCase):
     def setUpClass(cls):
         cls.config = json.loads((ROOT / 'sources_config.json').read_text())
         cls.match = json.loads((ROOT / 'product_matching.json').read_text())['adtraction_brilleland']
-        cls.offers = load_feed(str(ROOT / 'tests/fixtures/brilleland-adtraction.csv'), 'adtraction_brilleland', cls.match, cls.config['brilleland'])
+        # Historical identity and pack coverage: do not discard the source evidence.
+        baseline = dict(cls.config['brilleland'])
+        baseline.pop('destination_holds', None)
+        cls.offers = load_feed(str(ROOT / 'tests/fixtures/brilleland-adtraction.csv'), 'adtraction_brilleland', cls.match, baseline)
         cls.by_id = {o.product_id: o for o in cls.offers}
 
     def test_existing_coverage_and_no_duplicate_offers(self):
@@ -80,6 +83,33 @@ class BrillelandFeedTests(unittest.TestCase):
                           'https://www.brilleland.no/kontaktlinser/dailies/different-model-0123abcd/'):
                 row['link'] = original.replace(old, newer)
                 self.assertEqual(map_brilleland_row(row, self.match, self.config['brilleland'])[0].url, row['link'])
+
+    def test_live_destination_gate_and_catalog_agree(self):
+        import csv
+        cfg = self.config['brilleland']
+        active = load_feed(str(ROOT / 'tests/fixtures/brilleland-adtraction.csv'), 'adtraction_brilleland', self.match, cfg)
+        by_id = {o.product_id: o for o in active}
+        self.assertEqual(len(active), 64)
+        catalog = json.loads((ROOT / 'site_generator/catalog_live.json').read_text())
+        published = {p['id']: o for p in catalog['products'] for o in p.get('offers', []) if o['retailer'] == 'Brilleland'}
+        for pid, offer in by_id.items():
+            query = parse_qs(urlparse(offer.url).query)
+            sku = query['cupa_sku'][0]
+            self.assertEqual(query['url'], [cfg['destination_corrections'][sku]['new_url']])
+        # The live catalog is not a frozen fixture: fresh feed changes remain valid.
+        for offer in published.values():
+            query = parse_qs(urlparse(offer['url']).query)
+            sku = query['cupa_sku'][0]
+            self.assertNotIn(sku, cfg['destination_holds'])
+            correction = cfg['destination_corrections'].get(sku)
+            if correction:
+                self.assertNotEqual(query['url'], [correction['old_url']])
+        with (ROOT / 'tests/fixtures/brilleland-adtraction.csv').open() as f:
+            for row in csv.DictReader(f):
+                if row['id'] in cfg['destination_holds']:
+                    self.assertEqual(map_brilleland_row(row, self.match, cfg), [])
+                    altered = dict(row, link=row['link'].split('&url=')[0] + '&url=https://www.brilleland.no/kontaktlinser/new/UNKNOWN')
+                    self.assertEqual(map_brilleland_row(altered, self.match, cfg), [])
 
     def test_iwear_miru_variants_and_pack_sizes(self):
         expected = {

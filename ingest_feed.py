@@ -106,6 +106,12 @@ def map_brilleland_row(row: dict, product_match: dict, retailer_cfg: dict) -> li
     """
     correction = retailer_cfg.get("destination_corrections", {}).get(row.get("id"))
     link = row.get("link", "")
+    hold = retailer_cfg.get("destination_holds", {}).get(row.get("id"))
+    if hold:
+        destination = next((unquote(part[4:]) for part in link.split("&") if part.startswith("url=")), "")
+        status = "unchanged broken destination" if destination == hold["old_url"] else "changed; identity review required"
+        print(f"  [Brilleland URL] SKU {row.get('id')}: temporarily withheld ({status})")
+        return []
     if correction and urlsplit(link).hostname == "to.brilleland.no":
         parts = link.split("&")
         for i, part in enumerate(parts):
