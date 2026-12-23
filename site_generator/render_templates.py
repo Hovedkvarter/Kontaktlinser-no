@@ -11716,6 +11716,9 @@ def render_solution_product_page(product: dict, now: datetime | None = None, cli
         f"{KNOWLEDGE_ACCORDION_STYLE}\n{PRODUCT_SPEC_TABLE_STYLE}\n"
         if care_specs or care_sources else ""
     )
+    care_documentation_html = "".join(
+        f"{section}\n  " for section in (care_specs_html, care_sources_html) if section
+    )
 
     date_modified = max((o["checked_at"] for o in in_stock_offers), default=None)
     # BreadcrumbList (samme fiks som render_product_page 2026-09-05) --
@@ -11860,9 +11863,7 @@ def render_solution_product_page(product: dict, now: datetime | None = None, cli
   {price_per_unit_html}
   {ai_summary_html}
   {product_faq_html}
-  {care_specs_html}
-  {care_sources_html}
-  {METHODOLOGY_HTML}
+  {care_documentation_html}{METHODOLOGY_HTML}
   {related_html}
 </div>
 {render_footer()}
