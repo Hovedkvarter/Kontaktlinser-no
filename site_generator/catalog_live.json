@@ -2222,7 +2222,7 @@
       "id": "adore-bi-tone-2pk",
       "slug": "adore-bi-tone-2-pack",
       "name": "ADORE Bi-tone 2-pack",
-      "description": "Fargede endagslinser uten styrke.",
+      "description": "Fargede tremånederslinser fra Eyemed Technologies, med eller uten styrke.",
       "long_description": "ADORE Bi-tone er en farget linse fra den italienske produsenten Eyemed Technologies, i polymacon med 38 % vanninnhold. Bi-tone-designet kombinerer to fargetoner for en fyldigere, mer flerdimensjonal effekt enn en enkelt flat farge.",
       "brand_slug": "adore",
       "brand_label": "ADORE",
@@ -2234,7 +2234,7 @@
         ],
         [
           "Materiale",
-          "Polymacon"
+          "Polymacon (hydrogel)"
         ],
         [
           "Vanninnhold",
@@ -2249,16 +2249,16 @@
           "14,0 mm"
         ],
         [
+          "Styrkeområde (modell, internasjonalt)",
+          "−16,00 til +10,00 D"
+        ],
+        [
           "Brukstid",
           "3 måneder"
         ],
         [
           "Linsetype",
           "Farget, med og uten styrke"
-        ],
-        [
-          "Fargevalg",
-          "Aqua, Blue, Green, Grey, Hazel, Violet, Yellow"
         ]
       ],
       "manual_image": "/static/products/adore-bi-tone-2pk-hq.jpg",
@@ -2307,13 +2307,23 @@
             "fee_nok": 50
           }
         }
+      ],
+      "spec_sources": [
+        {
+          "label": "Eyemed Technologies – Bi-Tone og Dare, tekniske spesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.eyemed.it/doc/colorate1.pdf#page=2"
+        },
+        {
+          "label": "FDA – Eyemed ADORE, materiale og modellparametre (kontrollert 23.12.2026)",
+          "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf18/K181656.pdf#page=5"
+        }
       ]
     },
     {
       "id": "adore-dare-2pk",
       "slug": "adore-dare-2-pack",
       "name": "ADORE Dare 2-pack",
-      "description": "Fargede endagslinser uten styrke.",
+      "description": "Fargede tremånederslinser fra Eyemed Technologies, med eller uten styrke.",
       "long_description": "ADORE Dare er en farget linse fra samme serie som ADORE Bi-tone (Eyemed Technologies, polymacon, 38 % vanninnhold), men med et mer markant fargemønster for en tydeligere endring av øyefargen.",
       "brand_slug": "adore",
       "brand_label": "ADORE",
@@ -2325,7 +2335,7 @@
         ],
         [
           "Materiale",
-          "Polymacon"
+          "Polymacon (hydrogel)"
         ],
         [
           "Vanninnhold",
@@ -2340,16 +2350,16 @@
           "14,0 mm"
         ],
         [
+          "Styrkeområde (modell, internasjonalt)",
+          "−16,00 til +10,00 D"
+        ],
+        [
           "Brukstid",
           "3 måneder"
         ],
         [
           "Linsetype",
           "Farget, med og uten styrke"
-        ],
-        [
-          "Fargevalg",
-          "Aqua, Blue, Green, Grey, Hazel, Violet, Yellow"
         ]
       ],
       "manual_image": "/static/products/adore-dare-2pk-hq.jpg",
@@ -2397,6 +2407,16 @@
             "free_over": 1199,
             "fee_nok": 50
           }
+        }
+      ],
+      "spec_sources": [
+        {
+          "label": "Eyemed Technologies – Bi-Tone og Dare, tekniske spesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.eyemed.it/doc/colorate1.pdf#page=2"
+        },
+        {
+          "label": "FDA – Eyemed ADORE, materiale og modellparametre (kontrollert 23.12.2026)",
+          "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf18/K181656.pdf#page=5"
         }
       ]
     },
@@ -11280,13 +11300,49 @@
     {
       "id": "freshlook-oneday-30pk",
       "slug": "freshlook-oneday-30-pack",
-      "name": "FreshLook ONE-DAY 30-pack",
-      "description": "Fargede dagslinser fra Alcon.",
-      "long_description": "FreshLook ONE-DAY er Alcons fargede dagslinse, med et nytt fargelag hver dag siden linsen kastes etter én bruk. Fås både med og uten styrke, men krever resept uansett.",
+      "name": "FreshLook ONE-DAY 10-pack",
+      "description": "Fargede dagslinser fra Alcon. 10 linser per pakke.",
+      "long_description": "FreshLook ONE-DAY er en farget dagslinse fra Alcon i nelfilcon A med 69 % vanninnhold. En pakke inneholder 10 linser. Modellen finnes med og uten styrke; tilgjengelige farger og styrker varierer hos butikkene.",
       "brand_slug": "freshlook",
       "brand_label": "FreshLook",
       "category_slug": "fargede-linser",
       "specs": [
+        [
+          "Produsent",
+          "Alcon"
+        ],
+        [
+          "Materiale",
+          "Nelfilcon A (hydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "69 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "13,8 mm"
+        ],
+        [
+          "Dk/t",
+          "26 ved −3,00 D"
+        ],
+        [
+          "Pakningsstørrelse",
+          "10 linser"
+        ],
+        [
+          "Styrkeområde (modell, UK)",
+          "−6,00 til 0,00 D (unntatt −0,25 D)"
+        ],
+        [
+          "Fargevalg (modell)",
+          "Pure Hazel, Gray, Blue, Green"
+        ],
         [
           "Brukstid",
           "Dagslinse"
@@ -11363,6 +11419,24 @@
             "free_over": 700,
             "fee_nok": 39
           }
+        }
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon UK – faglig modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://www.myalcon.com/uk/professional/contact-lenses/daily/freshlook-one-day-color/"
+        },
+        {
+          "label": "Shopping4net – pakning og modellspesifikasjon (10 linser) (kontrollert 23.12.2026)",
+          "url": "https://www.shopping4net.com/no/Kontaktlinser/Fargede-linser/FreshLook-One-Day-Color.htm"
+        },
+        {
+          "label": "Lenson – pakningsstørrelse (kontrollert 23.12.2026)",
+          "url": "https://www.lenson.com/no/freshlook-oneday-lens-328"
+        },
+        {
+          "label": "Lensway – pakningsstørrelse (kontrollert 23.12.2026)",
+          "url": "https://www.lensway.no/freshlook-oneday-color-lens-328"
         }
       ]
     },
@@ -19369,8 +19443,12 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Pegavision"
+        ],
+        [
           "Materiale",
-          "Etafilcon A"
+          "Etafilcon A (hydrogel)"
         ],
         [
           "Vanninnhold",
@@ -19383,6 +19461,18 @@
         [
           "Diameter",
           "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "24,66"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
+          "Styrkeområde (modell, internasjonalt)",
+          "−7,00 til −0,50 D / +1,00 til +3,50 D"
         ],
         [
           "Brukstid",
@@ -19431,6 +19521,12 @@
             "fee_nok": 69
           }
         }
+      ],
+      "spec_sources": [
+        {
+          "label": "Clearlii – Daily, merkets tekniske modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://www.clearlii.com/en/products/clearlii-daily/"
+        }
       ]
     },
     {
@@ -19444,8 +19540,12 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Pegavision"
+        ],
+        [
           "Materiale",
-          "Etafilcon A"
+          "Etafilcon A (hydrogel)"
         ],
         [
           "Vanninnhold",
@@ -19458,6 +19558,18 @@
         [
           "Diameter",
           "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "24,66"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
+          "Styrkeområde (modell, internasjonalt)",
+          "−7,00 til −0,50 D / +1,00 til +3,50 D"
         ],
         [
           "Brukstid",
@@ -19508,6 +19620,12 @@
             "fee_nok": 69
           }
         }
+      ],
+      "spec_sources": [
+        {
+          "label": "Clearlii – Daily, merkets tekniske modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://www.clearlii.com/en/products/clearlii-daily/"
+        }
       ]
     },
     {
@@ -19520,6 +19638,10 @@
       "brand_label": "Clearlii",
       "category_slug": "manedslinser",
       "specs": [
+        [
+          "Produsent",
+          "Pegavision"
+        ],
         [
           "Materiale",
           "Polymacon (hydrogel)"
@@ -19535,6 +19657,18 @@
         [
           "Diameter",
           "14,0 mm"
+        ],
+        [
+          "Dk/t",
+          "12,78"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
+          "Styrkeområde (modell, internasjonalt)",
+          "−7,00 til −0,75 D / +1,50 til +3,50 D"
         ],
         [
           "Brukstid",
@@ -19585,6 +19719,12 @@
             "fee_nok": 69
           }
         }
+      ],
+      "spec_sources": [
+        {
+          "label": "Clearlii – Monthly, merkets tekniske modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://www.clearlii.com/en/products/clearlii-monthly/"
+        }
       ]
     },
     {
@@ -19598,8 +19738,12 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Pegavision"
+        ],
+        [
           "Materiale",
-          "Etafilcon A"
+          "Etafilcon A (hydrogel)"
         ],
         [
           "Vanninnhold",
@@ -19612,6 +19756,18 @@
         [
           "Diameter",
           "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "24,66"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
+          "Styrkeområde (modell, internasjonalt)",
+          "−12,00 til −0,25 D / +0,25 til +4,00 D"
         ],
         [
           "Brukstid",
@@ -19661,6 +19817,12 @@
             "free_over": 995,
             "fee_nok": 69
           }
+        }
+      ],
+      "spec_sources": [
+        {
+          "label": "Clearlii – Vitamin, merkets tekniske modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://www.clearlii.com/en/products/clearlii-vitamin/"
         }
       ]
     },
@@ -20174,11 +20336,23 @@
       "slug": "daysoft-silk-32-pack",
       "name": "Daysoft SILK 32-pack",
       "description": "Dagslinse fra Daysoft.",
-      "long_description": "Daysoft SILK er en dagslinse fra det britiske merket Daysoft (Provis Limited).",
+      "long_description": "Daysoft SILK er en dagslinse fra det britiske merket Daysoft, laget av Filcon II 2 med 58 % vanninnhold.",
       "brand_slug": "daysoft",
       "brand_label": "Daysoft",
       "category_slug": "dagslinser",
       "specs": [
+        [
+          "Produsent",
+          "Daysoft"
+        ],
+        [
+          "Materiale",
+          "Filcon II 2 (hydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "58 %"
+        ],
         [
           "Basiskurve",
           "8,6 mm"
@@ -20186,6 +20360,18 @@
         [
           "Diameter",
           "14,2 mm"
+        ],
+        [
+          "Dk (materialets oksygenpermeabilitet)",
+          "26"
+        ],
+        [
+          "UV-filter",
+          "Ja"
+        ],
+        [
+          "Styrkeområde (modell, internasjonalt)",
+          "−25,00 til −0,25 D / +0,25 til +8,00 D"
         ],
         [
           "Brukstid",
@@ -20242,6 +20428,12 @@
             "fee_nok": 50
           }
         }
+      ],
+      "spec_sources": [
+        {
+          "label": "Daysoft EU – tekniske modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://eu.daysoft.com/blogs/news/our-contact-lens-specification"
+        }
       ]
     },
     {
@@ -20249,11 +20441,23 @@
       "slug": "daysoft-silk-96-pack",
       "name": "Daysoft SILK 96-pack",
       "description": "Dagslinse fra Daysoft.",
-      "long_description": "Daysoft SILK er en dagslinse fra det britiske merket Daysoft (Provis Limited).",
+      "long_description": "Daysoft SILK er en dagslinse fra det britiske merket Daysoft, laget av Filcon II 2 med 58 % vanninnhold.",
       "brand_slug": "daysoft",
       "brand_label": "Daysoft",
       "category_slug": "dagslinser",
       "specs": [
+        [
+          "Produsent",
+          "Daysoft"
+        ],
+        [
+          "Materiale",
+          "Filcon II 2 (hydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "58 %"
+        ],
         [
           "Basiskurve",
           "8,6 mm"
@@ -20261,6 +20465,18 @@
         [
           "Diameter",
           "14,2 mm"
+        ],
+        [
+          "Dk (materialets oksygenpermeabilitet)",
+          "26"
+        ],
+        [
+          "UV-filter",
+          "Ja"
+        ],
+        [
+          "Styrkeområde (modell, internasjonalt)",
+          "−25,00 til −0,25 D / +0,25 til +8,00 D"
         ],
         [
           "Brukstid",
@@ -20316,6 +20532,12 @@
             "free_over": 1199,
             "fee_nok": 50
           }
+        }
+      ],
+      "spec_sources": [
+        {
+          "label": "Daysoft EU – tekniske modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://eu.daysoft.com/blogs/news/our-contact-lens-specification"
         }
       ]
     },
