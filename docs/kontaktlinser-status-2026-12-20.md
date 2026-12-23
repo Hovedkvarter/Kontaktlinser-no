@@ -65,8 +65,13 @@ GitHub-bygg 51102320285 for MyDay/Clariti/MiSight/Air Optix er grønt inkl. full
 
 ## 22. desember – PR #66 godkjent og merget
 
-Kandidat b545ef1: GitHub-bygg 51188542184 og visuell kjøring 51188542228 bestod. Åtte representative sider ved 390/1440 px (16 kombinasjoner); skjermbilder av pristabell, produktspesifikasjoner, kilder og artikler gjennomgått, ingen overflyt eller manglende synlige bilder. Cookie-dialogen lukkes via Kun nødvendige under testen. Kai godkjente publisering når alle kontroller bestod. PR #66 merget til main som 228d0e0cc598e07ae288511debd75a8d12275425. Produksjonsjobb 51189270806 startet; endelig live-status verifiseres separat. Ingen endringer i prisimport, affiliate, sporing eller Chillout.
+Kandidat b545ef1: GitHub-bygg 51188542184 og visuell kjøring 51188542228 bestod. Åtte representative sider ved 390/1440 px (16 kombinasjoner); skjermbilder av pristabell, produktspesifikasjoner, kilder og artikler gjennomgått, ingen overflyt eller manglende synlige bilder. Cookie-dialogen lukkes via Kun nødvendige under testen. Kai godkjente publisering når alle kontroller bestod. PR #66 merget til main som 228d0e0cc598e07ae288511debd75a8d12275425. Produksjonsjobb 51189270806 bestod, inkludert Pages-publisering. Ny offentlig produktside verifisert med BC 8,5 mm og Alcon-kilder; ordinær URL viste først mellomlagret eldre versjon. Ingen endringer i prisimport, affiliate, sporing eller Chillout.
 
 ## 22. desember – Dailies AquaComfort Plus og Total30 (neste kandidat)
 
 10 pakningssider, seks modeller, oppdatert med modellspesifikke Alcon-kilder (totalt 87/176 linseoppføringer i gjennomgangen). Dailies AquaComfort Plus sfærisk/multifokal 8,7/14,0 mm, torisk 8,8/14,4 mm, Dk/t 26. Total30 sfærisk/multifokal 8,4/14,2 mm, Dk/t 154; torisk 8,6/14,5 mm, Dk/t 123. Kildemarked oppgitt ved styrkeområder, ikke påstand om norsk lagerhold eller medisinsk egnethet. Alle andre produktfelter og tilbud uendret i begge katalogfiler. 27 lokale regresjonstester bestått. Kandidat i separat kladd; GitHub- og visuell QA gjenstår. Videre: Bausch + Lomb, øvrige modellserier og private labels der produsentidentitet kan bekreftes; deretter prisintelligens og felles internasjonale kontrakttester.
+
+
+## 23. desember – PR #67 oppdatert mot dagskjøring
+
+Begge GitHub-jobber på 66956b1 bestod (51189623597 og 51189623526). Ny dagsoppdatering på main f6371ea bevart fullt ut; kun de ti pakningssidenes specs/spec_sources overført til fersk katalog. Ingen øvrige felt, tilbud eller priser endret. Ny CI og visuell kontroll kreves på oppdatert kandidat.
