@@ -11375,6 +11375,11 @@
       "brand_slug": "dailies",
       "brand_label": "Dailies",
       "category_slug": "dagslinser",
+      "manual_image": "/static/products/dailies-all-day-comfort-30pk-feed-20261210.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/3/8/9/4/8/focus-dailies-1362x795.jpg",
+      "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/3/8/9/4/8/focus-dailies-1362x795.jpg",
+      "image_reviewed_at": "2026-12-10",
       "specs": [
         [
           "Produsent",
