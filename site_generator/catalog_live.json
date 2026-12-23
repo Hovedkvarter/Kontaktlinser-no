@@ -7880,6 +7880,10 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Ocufilcon D (hydrogel)"
         ],
@@ -7889,11 +7893,19 @@
         ],
         [
           "Basiskurve",
-          "8,6 / 8,8 / 8,9 mm"
+          "8,6 / 8,9 mm (minus), 8,8 mm (pluss)"
         ],
         [
           "Diameter",
           "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "26 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
         ],
         [
           "Brukstid",
@@ -7902,6 +7914,10 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +8,00 D, uten plano"
         ]
       ],
       "manual_image": "/static/products/biomedics-55-evolution-6pk.jpg",
@@ -7911,8 +7927,8 @@
           "brand": "biomedics",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 276.0,
-          "shipping_nok": 0.0,
+          "price_nok": 276,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000597&fid=1169&url=https://www.interoptik.no/kontaktlinser/biomedics/biomedics-55-evolution-6-pack/",
           "in_stock": true,
           "checked_at": "2026-12-23T02:58:18.390418+00:00",
@@ -7931,7 +7947,7 @@
           "brand": "biomedics",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 206.0,
+          "price_nok": 206,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-16)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fbiomedics-55-evolution-lens-16)",
           "in_stock": true,
@@ -7951,7 +7967,7 @@
           "brand": "biomedics",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 183.0,
+          "price_nok": 183,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-16)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fbiomedics-55-evolution-lens-16)",
           "in_stock": true,
@@ -7971,7 +7987,7 @@
           "brand": "biomedics",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 219.0,
+          "price_nok": 219,
           "shipping_nok": 39,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-DR)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FMaanedslinser%2FBiomedics-55-Evolution.htm%3FsClickID%3DTradeDoubler-1-3)",
           "in_stock": true,
@@ -7991,8 +8007,8 @@
           "brand": "biomedics",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 206.0,
-          "shipping_nok": 0.0,
+          "price_nok": 206,
+          "shipping_nok": 0,
           "url": "https://www.lensit.no/products/biomedics-55-evolution-prd65532469",
           "in_stock": true,
           "checked_at": "2026-12-23T03:01:13.668175+00:00",
@@ -8011,7 +8027,7 @@
           "brand": "biomedics",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 343.0,
+          "price_nok": 343,
           "shipping_nok": 39,
           "url": "https://www.synsam.no/biomedics-55-evolution-6-stk-pk",
           "in_stock": true,
@@ -8025,6 +8041,16 @@
             "free_over": null,
             "fee_nok": 39
           }
+        }
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 23.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=8"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjon; Dk/t avviker; teknisk 2026-tabell brukes (kontrollert 23.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/biomedics-55-evolution"
         }
       ]
     },
@@ -9781,12 +9807,44 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
+          "Materiale",
+          "Ocufilcon D (hydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "55 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm (minus), 8,8 mm (pluss)"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "26 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +6,00 D, uten plano"
         ]
       ],
       "manual_image": "/static/products/biomedics-1day-xtra-30pk.jpg",
@@ -9796,8 +9854,8 @@
           "brand": "biomedics",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 139.0,
-          "shipping_nok": 0.0,
+          "price_nok": 139,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000594&fid=1169&url=https://www.interoptik.no/kontaktlinser/biomedics/biomedics-1-day-extra-30-pack2/",
           "in_stock": true,
           "checked_at": "2026-12-23T02:58:18.390349+00:00",
@@ -9816,7 +9874,7 @@
           "brand": "biomedics",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 189.0,
+          "price_nok": 189,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-1991)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fbiomedics-1-day-xtra-lens-1991)",
           "in_stock": true,
@@ -9836,7 +9894,7 @@
           "brand": "biomedics",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 175.0,
+          "price_nok": 175,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-1991)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fbiomedics-1-day-xtra-lens-1991)",
           "in_stock": true,
@@ -9876,8 +9934,8 @@
           "brand": "biomedics",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 184.0,
-          "shipping_nok": 0.0,
+          "price_nok": 184,
+          "shipping_nok": 0,
           "url": "https://www.lensit.no/products/biomedics-1day-extra-b1dx987654321",
           "in_stock": true,
           "checked_at": "2026-12-23T03:01:48.366428+00:00",
@@ -9896,7 +9954,7 @@
           "brand": "biomedics",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 214.0,
+          "price_nok": 214,
           "shipping_nok": 39,
           "url": "https://www.synsam.no/biomedics-1-day-extra-30-stk-pk-1",
           "in_stock": true,
@@ -9911,6 +9969,16 @@
             "fee_nok": 39
           }
         }
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 23.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=4"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/biomedics-1-day-extra"
+        }
       ]
     },
     {
@@ -9924,12 +9992,48 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
+          "Materiale",
+          "Ocufilcon D (hydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "55 %"
+        ],
+        [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "18 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til 0,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 D"
+        ],
+        [
+          "Akse",
+          "Se produsentens kombinasjonstabell"
         ]
       ],
       "manual_image": "/static/products/biomedics-1day-xtra-toric-30pk.jpg",
@@ -9939,8 +10043,8 @@
           "brand": "biomedics",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 325.0,
-          "shipping_nok": 0.0,
+          "price_nok": 325,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000596&fid=1169&url=https://www.interoptik.no/kontaktlinser/biomedics/biomedics-1-day-extra-toric/",
           "in_stock": true,
           "checked_at": "2026-12-23T02:58:18.390384+00:00",
@@ -9959,7 +10063,7 @@
           "brand": "biomedics",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 319.0,
+          "price_nok": 319,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-112)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fbiomedics-1-day-xtra-toric-lens-112)",
           "in_stock": true,
@@ -9979,7 +10083,7 @@
           "brand": "biomedics",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 295.0,
+          "price_nok": 295,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-112)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fbiomedics-1-day-xtra-toric-lens-112)",
           "in_stock": true,
@@ -9999,7 +10103,7 @@
           "brand": "biomedics",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 349.0,
+          "price_nok": 349,
           "shipping_nok": 39,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LB)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FToriske-linser%2FBioMedics-1Day-Toric.htm%3FsClickID%3DTradeDoubler-1-3)",
           "in_stock": true,
@@ -10039,8 +10143,8 @@
           "brand": "biomedics",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 301.0,
-          "shipping_nok": 0.0,
+          "price_nok": 301,
+          "shipping_nok": 0,
           "url": "https://www.lensit.no/products/biomedics-1-day-extra-toric-b1detoric",
           "in_stock": true,
           "checked_at": "2026-12-23T03:01:51.357751+00:00",
@@ -10059,7 +10163,7 @@
           "brand": "biomedics",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 359.0,
+          "price_nok": 359,
           "shipping_nok": 50,
           "url": "https://www.coptikk.no/linsebutikk/toriske-linser/biomedics-1-day-extra-toric-30-linser",
           "in_stock": true,
@@ -10074,6 +10178,16 @@
             "fee_nok": 50
           }
         }
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 23.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=4"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjon; Dk/t avviker fra 2026-tabellen; motstridende UV- og akseopplysninger, se begge kilder (kontrollert 23.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/biomedics-1-day-extra-toric"
+        }
       ]
     },
     {
@@ -10087,6 +10201,10 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Ocufilcon D (hydrogel)"
         ],
@@ -10095,12 +10213,36 @@
           "55 %"
         ],
         [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "18 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
           "Brukstid",
           "Månedslinse"
         ],
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 / −2,25 D"
+        ],
+        [
+          "Akse",
+          "10–180° (trinn på 10°)"
         ]
       ],
       "manual_image": "/static/products/biomedics-toric-6pk.jpg",
@@ -10110,8 +10252,8 @@
           "brand": "biomedics",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 635.0,
-          "shipping_nok": 0.0,
+          "price_nok": 635,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000598&fid=1169&url=https://www.interoptik.no/kontaktlinser/biomedics/biomedics-toric/",
           "in_stock": true,
           "checked_at": "2026-12-23T02:58:18.390401+00:00",
@@ -10130,7 +10272,7 @@
           "brand": "biomedics",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 445.0,
+          "price_nok": 445,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-298)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fbiomedics-toric-lens-298)",
           "in_stock": true,
@@ -10150,7 +10292,7 @@
           "brand": "biomedics",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 399.0,
+          "price_nok": 399,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-298)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fbiomedics-toric-lens-298)",
           "in_stock": true,
@@ -10170,7 +10312,7 @@
           "brand": "biomedics",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 429.0,
+          "price_nok": 429,
           "shipping_nok": 39,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-GF)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FToriske-linser%2FBiomedics-Toric.htm%3FsClickID%3DTradeDoubler-1-3)",
           "in_stock": true,
@@ -10190,8 +10332,8 @@
           "brand": "biomedics",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 398.0,
-          "shipping_nok": 0.0,
+          "price_nok": 398,
+          "shipping_nok": 0,
           "url": "https://www.lensit.no/products/biomedics-toric-prd23084202",
           "in_stock": true,
           "checked_at": "2026-12-23T03:01:54.411288+00:00",
@@ -10210,7 +10352,7 @@
           "brand": "biomedics",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 430.0,
+          "price_nok": 430,
           "shipping_nok": 39,
           "url": "https://www.synsam.no/biomedics-toric-6-stk-pk",
           "in_stock": true,
@@ -10230,8 +10372,8 @@
           "brand": "biomedics",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 649.0,
-          "shipping_nok": 0.0,
+          "price_nok": 649,
+          "shipping_nok": 0,
           "url": "https://www.coptikk.no/linsebutikk/toriske-linser/biomedics-toric-6-linser",
           "in_stock": true,
           "checked_at": "2026-12-23T03:01:57.023542+00:00",
@@ -10244,6 +10386,16 @@
             "free_over": 500,
             "fee_nok": 50
           }
+        }
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 23.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=9"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjon; Dk/t og styrkeområde avviker; teknisk tabell brukes for Dk/t (kontrollert 23.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/biomedics-toric"
         }
       ]
     },
@@ -10588,8 +10740,12 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
-          "Serafilcon A med Activ-Flo-teknologi"
+          "Serafilcon A (silikonhydrogel)"
         ],
         [
           "Vanninnhold",
@@ -10604,12 +10760,24 @@
           "14,2 mm"
         ],
         [
+          "Dk/t",
+          "149 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
+        ],
+        [
           "Brukstid",
           "Ukelinse (7 dager)"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +8,00 D (AU/NZ); til +6,00 D (Frankrike)"
         ]
       ],
       "manual_image": "/static/products/precision7-12pk.jpg",
@@ -10619,8 +10787,8 @@
           "brand": "precision7",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 625.0,
-          "shipping_nok": 0.0,
+          "price_nok": 625,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000735&fid=1169&url=https://www.interoptik.no/kontaktlinser/precision/precision7-12-pack/",
           "in_stock": true,
           "checked_at": "2026-12-23T02:58:18.391163+00:00",
@@ -10639,7 +10807,7 @@
           "brand": "precision7",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 449.0,
+          "price_nok": 449,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-10819)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fprecision7-lens-10819)",
           "in_stock": true,
@@ -10659,7 +10827,7 @@
           "brand": "precision7",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 399.0,
+          "price_nok": 399,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-10819)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fprecision7-lens-10819)",
           "in_stock": true,
@@ -10699,7 +10867,7 @@
           "brand": "precision7",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 549.0,
+          "price_nok": 549,
           "shipping_nok": 39,
           "url": "https://www.synsam.no/eyeq-precision7-12-stk-pk",
           "in_stock": true,
@@ -10719,8 +10887,8 @@
           "brand": "precision7",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 579.0,
-          "shipping_nok": 0.0,
+          "price_nok": 579,
+          "shipping_nok": 0,
           "url": "https://www.coptikk.no/linsebutikk/dognlinser/precision-7-12-linser",
           "in_stock": true,
           "checked_at": "2026-12-23T03:02:06.065878+00:00",
@@ -10733,6 +10901,16 @@
             "free_over": 500,
             "fee_nok": 50
           }
+        }
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Australia/New Zealand – tekniske modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.myalcon.com/au/professional/contact-lenses/weekly/precision7/"
+        },
+        {
+          "label": "Alcon Frankrike – modellspesifikasjon; europeisk styrkeområde −12,00 til +6,00 D (kontrollert 23.12.2026)",
+          "url": "https://www.myalcon.com/fr/professional/contact-lenses/weekly/precision7/"
         }
       ]
     },
@@ -10747,8 +10925,12 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
-          "Serafilcon A med Activ-Flo-teknologi"
+          "Serafilcon A (silikonhydrogel)"
         ],
         [
           "Vanninnhold",
@@ -10763,12 +10945,24 @@
           "14,2 mm"
         ],
         [
+          "Dk/t",
+          "149 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
+        ],
+        [
           "Brukstid",
           "Ukelinse (7 dager)"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +8,00 D (AU/NZ); til +6,00 D (Frankrike)"
         ]
       ],
       "manual_image": "/static/products/precision7-27pk.jpg",
@@ -10778,7 +10972,7 @@
           "brand": "precision7",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 989.0,
+          "price_nok": 989,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-10820)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fprecision7-lens-10820)",
           "in_stock": true,
@@ -10798,7 +10992,7 @@
           "brand": "precision7",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 879.0,
+          "price_nok": 879,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-10820)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fprecision7-lens-10820)",
           "in_stock": true,
@@ -10818,7 +11012,7 @@
           "brand": "precision7",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 1209.0,
+          "price_nok": 1209,
           "shipping_nok": 39,
           "url": "https://www.synsam.no/eyeq-precision7-27-stk-pk",
           "in_stock": true,
@@ -10833,6 +11027,16 @@
             "fee_nok": 39
           }
         }
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Australia/New Zealand – tekniske modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.myalcon.com/au/professional/contact-lenses/weekly/precision7/"
+        },
+        {
+          "label": "Alcon Frankrike – modellspesifikasjon; europeisk styrkeområde −12,00 til +6,00 D (kontrollert 23.12.2026)",
+          "url": "https://www.myalcon.com/fr/professional/contact-lenses/weekly/precision7/"
+        }
       ]
     },
     {
@@ -10846,12 +11050,32 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
-          "Serafilcon A med Activ-Flo-teknologi"
+          "Serafilcon A (silikonhydrogel)"
         ],
         [
           "Vanninnhold",
           "55 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "119 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
         ],
         [
           "Brukstid",
@@ -10860,6 +11084,18 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell, USA)",
+          "−10,00 til +8,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 / −2,25 / −2,75 D (USA)"
+        ],
+        [
+          "Akse",
+          "10–180° (trinn på 10°; se kombinasjonstabell)"
         ]
       ],
       "manual_image": "/static/products/precision7-astigmatism-12pk.jpg",
@@ -10869,8 +11105,8 @@
           "brand": "precision7",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 845.0,
-          "shipping_nok": 0.0,
+          "price_nok": 845,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000737&fid=1169&url=https://www.interoptik.no/kontaktlinser/precision/precision7-for-astigmatism-12-pack/",
           "in_stock": true,
           "checked_at": "2026-12-23T02:58:18.391183+00:00",
@@ -10889,7 +11125,7 @@
           "brand": "precision7",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 619.0,
+          "price_nok": 619,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-10821)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fprecision7-for-astigmatism-lens-10821)",
           "in_stock": true,
@@ -10909,7 +11145,7 @@
           "brand": "precision7",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 559.0,
+          "price_nok": 559,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-10821)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fprecision7-for-astigmatism-lens-10821)",
           "in_stock": true,
@@ -10949,7 +11185,7 @@
           "brand": "precision7",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 699.0,
+          "price_nok": 699,
           "shipping_nok": 39,
           "url": "https://www.synsam.no/eyeq-precision7-for-astigmatism-12-stk-pk",
           "in_stock": true,
@@ -10969,8 +11205,8 @@
           "brand": "precision7",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 849.0,
-          "shipping_nok": 0.0,
+          "price_nok": 849,
+          "shipping_nok": 0,
           "url": "https://www.coptikk.no/linsebutikk/dognlinser/precision-7-for-astigmatism-12-linser",
           "in_stock": true,
           "checked_at": "2026-12-23T03:02:12.007417+00:00",
@@ -10983,6 +11219,12 @@
             "free_over": 500,
             "fee_nok": 50
           }
+        }
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon USA – tekniske modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.myalcon.com/professional/contact-lenses/weekly/precision7-for-astigmatism/"
         }
       ]
     },
@@ -10997,12 +11239,32 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
-          "Serafilcon A med Activ-Flo-teknologi"
+          "Serafilcon A (silikonhydrogel)"
         ],
         [
           "Vanninnhold",
           "55 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "119 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
         ],
         [
           "Brukstid",
@@ -11011,6 +11273,18 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell, USA)",
+          "−10,00 til +8,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 / −2,25 / −2,75 D (USA)"
+        ],
+        [
+          "Akse",
+          "10–180° (trinn på 10°; se kombinasjonstabell)"
         ]
       ],
       "manual_image": "/static/products/precision7-astigmatism-27pk.jpg",
@@ -11020,8 +11294,8 @@
           "brand": "precision7",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 1249.0,
-          "shipping_nok": 0.0,
+          "price_nok": 1249,
+          "shipping_nok": 0,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-10822)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fprecision7-for-astigmatism-lens-10822)",
           "in_stock": true,
           "checked_at": "2026-12-23T02:58:42.207790+00:00",
@@ -11040,7 +11314,7 @@
           "brand": "precision7",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 1119.0,
+          "price_nok": 1119,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-10822)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fprecision7-for-astigmatism-lens-10822)",
           "in_stock": true,
@@ -11060,7 +11334,7 @@
           "brand": "precision7",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 1499.0,
+          "price_nok": 1499,
           "shipping_nok": 39,
           "url": "https://www.synsam.no/eyeq-precision7-for-astigmatism-27-stk-pk",
           "in_stock": true,
@@ -11080,8 +11354,8 @@
           "brand": "precision7",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 1799.0,
-          "shipping_nok": 0.0,
+          "price_nok": 1799,
+          "shipping_nok": 0,
           "url": "https://www.coptikk.no/linsebutikk/dognlinser/precision-7-for-astigmatism-27-linser",
           "in_stock": true,
           "checked_at": "2026-12-23T03:02:15.107793+00:00",
@@ -11094,6 +11368,12 @@
             "free_over": 500,
             "fee_nok": 50
           }
+        }
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon USA – tekniske modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.myalcon.com/professional/contact-lenses/weekly/precision7-for-astigmatism/"
         }
       ]
     },
@@ -12003,12 +12283,44 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
+          "Materiale",
+          "Ocufilcon D (hydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "55 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm (minus), 8,8 mm (pluss)"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "26 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +6,00 D, uten plano"
         ]
       ],
       "manual_image": "/static/products/biomedics-1day-xtra-90pk.jpg",
@@ -12018,8 +12330,8 @@
           "brand": "biomedics",
           "source": "affiliate_feed",
           "network": "adtraction",
-          "price_nok": 414.0,
-          "shipping_nok": 0.0,
+          "price_nok": 414,
+          "shipping_nok": 0,
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000595&fid=1169&url=https://www.interoptik.no/kontaktlinser/biomedics/biomedics-1-day-extra-90-pack2/",
           "in_stock": true,
           "checked_at": "2026-12-23T02:58:18.390363+00:00",
@@ -12038,7 +12350,7 @@
           "brand": "biomedics",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 469.0,
+          "price_nok": 469,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-1992)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fbiomedics-1-day-xtra-lens-1992)",
           "in_stock": true,
@@ -12058,7 +12370,7 @@
           "brand": "biomedics",
           "source": "affiliate_feed",
           "network": "tradedoubler",
-          "price_nok": 455.0,
+          "price_nok": 455,
           "shipping_nok": 50,
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-1992)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fbiomedics-1-day-xtra-lens-1992)",
           "in_stock": true,
@@ -12078,7 +12390,7 @@
           "brand": "biomedics",
           "source": "scraper",
           "network": "scrape",
-          "price_nok": 506.0,
+          "price_nok": 506,
           "shipping_nok": 39,
           "url": "https://www.synsam.no/biomedics-1-day-extra-90-stk-pk",
           "in_stock": true,
@@ -12092,6 +12404,16 @@
             "free_over": null,
             "fee_nok": 39
           }
+        }
+      ],
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 23.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=4"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/biomedics-1-day-extra"
         }
       ]
     },

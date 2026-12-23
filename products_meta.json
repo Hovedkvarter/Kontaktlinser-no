@@ -3983,6 +3983,10 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Ocufilcon D (hydrogel)"
         ],
@@ -3992,11 +3996,19 @@
         ],
         [
           "Basiskurve",
-          "8,6 / 8,8 / 8,9 mm"
+          "8,6 / 8,9 mm (minus), 8,8 mm (pluss)"
         ],
         [
           "Diameter",
           "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "26 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
         ],
         [
           "Brukstid",
@@ -4005,6 +4017,10 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +8,00 D, uten plano"
         ]
       ],
       "scrape_targets": [
@@ -4030,7 +4046,17 @@
           "slug": "linsebutikk/manedslinser/biomedics-55-evolution-6-linser"
         }
       ],
-      "manual_image": "/static/products/biomedics-55-evolution-6pk.jpg"
+      "manual_image": "/static/products/biomedics-55-evolution-6pk.jpg",
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 23.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=8"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjon; Dk/t avviker; teknisk 2026-tabell brukes (kontrollert 23.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/biomedics-55-evolution"
+        }
+      ]
     },
     {
       "id": "air-optix-night-day-aqua-6pk",
@@ -4983,12 +5009,44 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
+          "Materiale",
+          "Ocufilcon D (hydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "55 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm (minus), 8,8 mm (pluss)"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "26 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +6,00 D, uten plano"
         ]
       ],
       "scrape_targets": [
@@ -5018,7 +5076,17 @@
           "slug": "linsebutikk/dagslinser/biomedics-1-day-extra-30-linser"
         }
       ],
-      "manual_image": "/static/products/biomedics-1day-xtra-30pk.jpg"
+      "manual_image": "/static/products/biomedics-1day-xtra-30pk.jpg",
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 23.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=4"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/biomedics-1-day-extra"
+        }
+      ]
     },
     {
       "id": "biomedics-1day-xtra-toric-30pk",
@@ -5031,12 +5099,48 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
+          "Materiale",
+          "Ocufilcon D (hydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "55 %"
+        ],
+        [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "18 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til 0,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 D"
+        ],
+        [
+          "Akse",
+          "Se produsentens kombinasjonstabell"
         ]
       ],
       "scrape_targets": [
@@ -5062,7 +5166,17 @@
           "slug": "linsebutikk/toriske-linser/biomedics-1-day-extra-toric-30-linser"
         }
       ],
-      "manual_image": "/static/products/biomedics-1day-xtra-toric-30pk.jpg"
+      "manual_image": "/static/products/biomedics-1day-xtra-toric-30pk.jpg",
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 23.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=4"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjon; Dk/t avviker fra 2026-tabellen; motstridende UV- og akseopplysninger, se begge kilder (kontrollert 23.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/biomedics-1-day-extra-toric"
+        }
+      ]
     },
     {
       "id": "biomedics-toric-6pk",
@@ -5075,6 +5189,10 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
           "Materiale",
           "Ocufilcon D (hydrogel)"
         ],
@@ -5083,12 +5201,36 @@
           "55 %"
         ],
         [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "18 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
           "Brukstid",
           "Månedslinse"
         ],
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 / −2,25 D"
+        ],
+        [
+          "Akse",
+          "10–180° (trinn på 10°)"
         ]
       ],
       "scrape_targets": [
@@ -5118,7 +5260,17 @@
           "slug": "linsebutikk/toriske-linser/biomedics-toric-6-linser"
         }
       ],
-      "manual_image": "/static/products/biomedics-toric-6pk.jpg"
+      "manual_image": "/static/products/biomedics-toric-6pk.jpg",
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 23.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=9"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjon; Dk/t og styrkeområde avviker; teknisk tabell brukes for Dk/t (kontrollert 23.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/biomedics-toric"
+        }
+      ]
     },
     {
       "id": "total30-multifocal-6pk",
@@ -5311,8 +5463,12 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
-          "Serafilcon A med Activ-Flo-teknologi"
+          "Serafilcon A (silikonhydrogel)"
         ],
         [
           "Vanninnhold",
@@ -5327,12 +5483,24 @@
           "14,2 mm"
         ],
         [
+          "Dk/t",
+          "149 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
+        ],
+        [
           "Brukstid",
           "Ukelinse (7 dager)"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +8,00 D (AU/NZ); til +6,00 D (Frankrike)"
         ]
       ],
       "scrape_targets": [
@@ -5353,7 +5521,17 @@
           "slug": "linsebutikk/dognlinser/precision-7-12-linser"
         }
       ],
-      "manual_image": "/static/products/precision7-12pk.jpg"
+      "manual_image": "/static/products/precision7-12pk.jpg",
+      "spec_sources": [
+        {
+          "label": "Alcon Australia/New Zealand – tekniske modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.myalcon.com/au/professional/contact-lenses/weekly/precision7/"
+        },
+        {
+          "label": "Alcon Frankrike – modellspesifikasjon; europeisk styrkeområde −12,00 til +6,00 D (kontrollert 23.12.2026)",
+          "url": "https://www.myalcon.com/fr/professional/contact-lenses/weekly/precision7/"
+        }
+      ]
     },
     {
       "id": "precision7-27pk",
@@ -5366,8 +5544,12 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
-          "Serafilcon A med Activ-Flo-teknologi"
+          "Serafilcon A (silikonhydrogel)"
         ],
         [
           "Vanninnhold",
@@ -5382,12 +5564,24 @@
           "14,2 mm"
         ],
         [
+          "Dk/t",
+          "149 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
+        ],
+        [
           "Brukstid",
           "Ukelinse (7 dager)"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−12,00 til +8,00 D (AU/NZ); til +6,00 D (Frankrike)"
         ]
       ],
       "scrape_targets": [
@@ -5400,7 +5594,17 @@
           "slug": "linsebutikk/dognlinser/precision-7-27-linser"
         }
       ],
-      "manual_image": "/static/products/precision7-27pk.jpg"
+      "manual_image": "/static/products/precision7-27pk.jpg",
+      "spec_sources": [
+        {
+          "label": "Alcon Australia/New Zealand – tekniske modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.myalcon.com/au/professional/contact-lenses/weekly/precision7/"
+        },
+        {
+          "label": "Alcon Frankrike – modellspesifikasjon; europeisk styrkeområde −12,00 til +6,00 D (kontrollert 23.12.2026)",
+          "url": "https://www.myalcon.com/fr/professional/contact-lenses/weekly/precision7/"
+        }
+      ]
     },
     {
       "id": "precision7-astigmatism-12pk",
@@ -5413,12 +5617,32 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
-          "Serafilcon A med Activ-Flo-teknologi"
+          "Serafilcon A (silikonhydrogel)"
         ],
         [
           "Vanninnhold",
           "55 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "119 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
         ],
         [
           "Brukstid",
@@ -5427,6 +5651,18 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell, USA)",
+          "−10,00 til +8,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 / −2,25 / −2,75 D (USA)"
+        ],
+        [
+          "Akse",
+          "10–180° (trinn på 10°; se kombinasjonstabell)"
         ]
       ],
       "scrape_targets": [
@@ -5447,7 +5683,13 @@
           "slug": "linsebutikk/dognlinser/precision-7-for-astigmatism-12-linser"
         }
       ],
-      "manual_image": "/static/products/precision7-astigmatism-12pk.jpg"
+      "manual_image": "/static/products/precision7-astigmatism-12pk.jpg",
+      "spec_sources": [
+        {
+          "label": "Alcon USA – tekniske modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.myalcon.com/professional/contact-lenses/weekly/precision7-for-astigmatism/"
+        }
+      ]
     },
     {
       "id": "precision7-astigmatism-27pk",
@@ -5460,12 +5702,32 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
-          "Serafilcon A med Activ-Flo-teknologi"
+          "Serafilcon A (silikonhydrogel)"
         ],
         [
           "Vanninnhold",
           "55 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "119 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
         ],
         [
           "Brukstid",
@@ -5474,6 +5736,18 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell, USA)",
+          "−10,00 til +8,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 / −2,25 / −2,75 D (USA)"
+        ],
+        [
+          "Akse",
+          "10–180° (trinn på 10°; se kombinasjonstabell)"
         ]
       ],
       "scrape_targets": [
@@ -5486,7 +5760,13 @@
           "slug": "linsebutikk/dognlinser/precision-7-for-astigmatism-27-linser"
         }
       ],
-      "manual_image": "/static/products/precision7-astigmatism-27pk.jpg"
+      "manual_image": "/static/products/precision7-astigmatism-27pk.jpg",
+      "spec_sources": [
+        {
+          "label": "Alcon USA – tekniske modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.myalcon.com/professional/contact-lenses/weekly/precision7-for-astigmatism/"
+        }
+      ]
     },
     {
       "id": "freshlook-oneday-30pk",
@@ -5938,12 +6218,44 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "CooperVision"
+        ],
+        [
+          "Materiale",
+          "Ocufilcon D (hydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "55 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm (minus), 8,8 mm (pluss)"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "26 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +6,00 D, uten plano"
         ]
       ],
       "scrape_targets": [
@@ -5968,7 +6280,17 @@
           "slug": "linsebutikk/dagslinser/biomedics-1-day-extra-90-linser"
         }
       ],
-      "manual_image": "/static/products/biomedics-1day-xtra-90pk.jpg"
+      "manual_image": "/static/products/biomedics-1day-xtra-90pk.jpg",
+      "spec_sources": [
+        {
+          "label": "CooperVision Norge – teknisk produkttabell, rev. januar 2026 (kontrollert 23.12.2026)",
+          "url": "https://coopervision.no/sites/coopervision.no/files/media-document/coopervision-product-specifications-no_2024.pdf#page=4"
+        },
+        {
+          "label": "CooperVision Norge – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://coopervision.no/practitioner/kontaktlinser/biomedics-1-day-extra"
+        }
+      ]
     },
     {
       "id": "biotrue-oneday-90pk",

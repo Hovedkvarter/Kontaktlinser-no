@@ -16,6 +16,29 @@ def render(p, by_id):
     return render_pack_comparison(p, by_id, NOW, rt.reconcile_product, rt.find_pack_siblings, rt._pack_size_from_id)
 
 class CleanupTests(unittest.TestCase):
+    def test_biomedics_precision7_verified_models(self):
+        import re
+        meta = {p['id']: p for p in json.loads(Path('products_meta.json').read_text())['products']}
+        expected = json.loads("{\"biomedics-1day-xtra\":[\"Ocufilcon D (hydrogel)\",\"55 %\",\"8,6 mm (minus), 8,8 mm (pluss)\",\"14,2 mm\",\"26 ved −3,00 D\"],\"biomedics-1day-xtra-toric\":[\"Ocufilcon D (hydrogel)\",\"55 %\",\"8,7 mm\",\"14,5 mm\",\"18 ved −3,00 D\"],\"biomedics-55-evolution\":[\"Ocufilcon D (hydrogel)\",\"55 %\",\"8,6 / 8,9 mm (minus), 8,8 mm (pluss)\",\"14,2 mm\",\"26 ved −3,00 D\"],\"biomedics-toric\":[\"Ocufilcon D (hydrogel)\",\"55 %\",\"8,7 mm\",\"14,5 mm\",\"18 ved −3,00 D\"],\"precision7\":[\"Serafilcon A (silikonhydrogel)\",\"55 %\",\"8,4 mm\",\"14,2 mm\",\"149 ved −3,00 D\"],\"precision7-astigmatism\":[\"Serafilcon A (silikonhydrogel)\",\"55 %\",\"8,6 mm\",\"14,5 mm\",\"119 ved −3,00 D\"]}")
+        seen = []
+        for pid, product in P.items():
+            model = re.sub(r'-\d+pk$', '', pid)
+            if model not in expected:
+                continue
+            seen.append(pid)
+            with self.subTest(pid=pid):
+                spec = dict(product['specs'])
+                self.assertEqual([spec[k] for k in ('Materiale', 'Vanninnhold', 'Basiskurve', 'Diameter', 'Dk/t')], expected[model])
+                self.assertEqual(product['specs'], meta[pid]['specs'])
+                self.assertEqual(product['spec_sources'], meta[pid]['spec_sources'])
+                self.assertGreaterEqual(len(product['spec_sources']), 1)
+                html = rt.render_product_page(product, C['categories'], P, [], NOW)
+                for source in product['spec_sources']:
+                    self.assertIn(source['url'], html)
+                if model == 'biomedics-1day-xtra-toric':
+                    self.assertNotIn('UV-filter', spec)
+        self.assertEqual(len(seen), 9)
+
     def test_bausch_lomb_source_verified_models(self):
         import re
         meta = {p['id']: p for p in json.loads(Path('products_meta.json').read_text())['products']}
