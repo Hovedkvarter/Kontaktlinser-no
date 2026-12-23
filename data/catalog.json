@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "generated_at": "2026-12-23T11:50:35Z",
+  "generated_at": "2026-12-23T11:59:20Z",
   "currency": "NOK",
   "products": [
     {
@@ -2118,36 +2118,36 @@
       "offers": [
         {
           "merchant": "Shopping4net",
-          "price": 179.0,
+          "price": 179,
           "shipping": 39,
-          "total_price": 218.0,
+          "total_price": 218,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-BO)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FMaanedslinser%2FSofLens-59.htm%3FsClickID%3DTradeDoubler-1-3)",
           "checked_at": "2026-12-23T02:59:01.641420+00:00"
         },
         {
           "merchant": "Lenson",
-          "price": 199.0,
+          "price": 199,
           "shipping": 50,
-          "total_price": 249.0,
+          "total_price": 249,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-307)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fsoflens-59-lens-307)",
           "checked_at": "2026-12-23T02:58:53.977198+00:00"
         },
         {
           "merchant": "Lensway",
-          "price": 219.0,
+          "price": 219,
           "shipping": 50,
-          "total_price": 269.0,
+          "total_price": 269,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-307)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fsoflens-59-lens-307)",
           "checked_at": "2026-12-23T02:58:45.864509+00:00"
         },
         {
           "merchant": "Interoptik",
-          "price": 335.0,
-          "shipping": 0.0,
-          "total_price": 335.0,
+          "price": 335,
+          "shipping": 0,
+          "total_price": 335,
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000028&fid=1169&url=https://www.interoptik.no/kontaktlinser/soflens/soflens-59-sphere-6-pack/",
           "checked_at": "2026-12-23T02:58:18.391452+00:00"
@@ -2166,54 +2166,54 @@
       "offers": [
         {
           "merchant": "Interoptik",
-          "price": 163.0,
-          "shipping": 0.0,
-          "total_price": 163.0,
+          "price": 163,
+          "shipping": 0,
+          "total_price": 163,
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000744&fid=1169&url=https://www.interoptik.no/kontaktlinser/soflens/soflens-daily-disposable-30-pack/",
           "checked_at": "2026-12-23T02:58:18.391487+00:00"
         },
         {
           "merchant": "Lensit",
-          "price": 178.0,
-          "shipping": 0.0,
-          "total_price": 178.0,
+          "price": 178,
+          "shipping": 0,
+          "total_price": 178,
           "availability": "in_stock",
           "url": "https://www.lensit.no/products/soflens-daily-disposable-prd59328065?utm_source=kontaktlinserno&utm_medium=referral&utm_campaign=prissammenligning",
           "checked_at": "2026-12-23T03:00:57.687635+00:00"
         },
         {
           "merchant": "Shopping4net",
-          "price": 179.0,
+          "price": 179,
           "shipping": 39,
-          "total_price": 218.0,
+          "total_price": 218,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LSDA)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FDagslinser%2FSofLens-daily-disposable-30p.htm%3FsClickID%3DTradeDoubler-1-3)",
           "checked_at": "2026-12-23T02:59:01.641433+00:00"
         },
         {
           "merchant": "Lenson",
-          "price": 191.0,
+          "price": 191,
           "shipping": 50,
-          "total_price": 241.0,
+          "total_price": 241,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-344)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fsoflens-daily-disposable-lens-344)",
           "checked_at": "2026-12-23T02:58:53.977214+00:00"
         },
         {
           "merchant": "Lensway",
-          "price": 215.0,
+          "price": 215,
           "shipping": 50,
-          "total_price": 265.0,
+          "total_price": 265,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-344)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fsoflens-daily-disposable-lens-344)",
           "checked_at": "2026-12-23T02:58:45.864534+00:00"
         },
         {
           "merchant": "Synsam",
-          "price": 305.0,
+          "price": 305,
           "shipping": 39,
-          "total_price": 344.0,
+          "total_price": 344,
           "availability": "in_stock",
           "url": "https://www.synsam.no/soflens-daily-disposable-30-stk-pk?utm_source=kontaktlinserno&utm_medium=referral&utm_campaign=prissammenligning",
           "checked_at": "2026-12-23T03:00:59.576340+00:00"
@@ -2232,45 +2232,45 @@
       "offers": [
         {
           "merchant": "Shopping4net",
-          "price": 439.0,
+          "price": 439,
           "shipping": 39,
-          "total_price": 478.0,
+          "total_price": 478,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-BN)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FToriske-linser%2FSofLens-66-Toric.htm%3FsClickID%3DTradeDoubler-1-3)",
           "checked_at": "2026-12-23T02:59:01.641407+00:00"
         },
         {
           "merchant": "Lenson",
-          "price": 479.0,
+          "price": 479,
           "shipping": 50,
-          "total_price": 529.0,
+          "total_price": 529,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-150)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fsoflens-toric-lens-150)",
           "checked_at": "2026-12-23T02:58:53.977238+00:00"
         },
         {
           "merchant": "Lensway",
-          "price": 539.0,
+          "price": 539,
           "shipping": 50,
-          "total_price": 589.0,
+          "total_price": 589,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-150)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fsoflens-toric-lens-150)",
           "checked_at": "2026-12-23T02:58:45.864564+00:00"
         },
         {
           "merchant": "Synsam",
-          "price": 570.0,
+          "price": 570,
           "shipping": 39,
-          "total_price": 609.0,
+          "total_price": 609,
           "availability": "in_stock",
           "url": "https://www.synsam.no/soflens-toric-6-stk-pk?utm_source=kontaktlinserno&utm_medium=referral&utm_campaign=prissammenligning",
           "checked_at": "2026-12-23T03:01:02.539502+00:00"
         },
         {
           "merchant": "Interoptik",
-          "price": 824.0,
-          "shipping": 0.0,
-          "total_price": 824.0,
+          "price": 824,
+          "shipping": 0,
+          "total_price": 824,
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000066&fid=1169&url=https://www.interoptik.no/kontaktlinser/soflens/soflens-66-toric-for-astigmatism-6-pack/",
           "checked_at": "2026-12-23T02:58:18.391470+00:00"
@@ -2289,36 +2289,36 @@
       "offers": [
         {
           "merchant": "Synsam",
-          "price": 341.0,
+          "price": 341,
           "shipping": 39,
-          "total_price": 380.0,
+          "total_price": 380,
           "availability": "in_stock",
           "url": "https://www.synsam.no/purevision-2-6-stk-pk?utm_source=kontaktlinserno&utm_medium=referral&utm_campaign=prissammenligning",
           "checked_at": "2026-12-23T03:01:05.779425+00:00"
         },
         {
           "merchant": "Shopping4net",
-          "price": 359.0,
+          "price": 359,
           "shipping": 39,
-          "total_price": 398.0,
+          "total_price": 398,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LPHD)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FMaanedslinser%2FPurevision-2-HD.htm%3FsClickID%3DTradeDoubler-1-3)",
           "checked_at": "2026-12-23T02:59:01.021907+00:00"
         },
         {
           "merchant": "Lenson",
-          "price": 375.0,
+          "price": 375,
           "shipping": 50,
-          "total_price": 425.0,
+          "total_price": 425,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-1314)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fpurevision2-lens-1314)",
           "checked_at": "2026-12-23T02:58:53.977124+00:00"
         },
         {
           "merchant": "Interoptik",
-          "price": 524.0,
-          "shipping": 0.0,
-          "total_price": 524.0,
+          "price": 524,
+          "shipping": 0,
+          "total_price": 524,
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000326&fid=1169&url=https://www.interoptik.no/kontaktlinser/purevision/purevision-2-hd-svs/",
           "checked_at": "2026-12-23T02:58:18.390155+00:00"
@@ -2337,54 +2337,54 @@
       "offers": [
         {
           "merchant": "Shopping4net",
-          "price": 209.0,
+          "price": 209,
           "shipping": 39,
-          "total_price": 248.0,
+          "total_price": 248,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LBO1)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FDagslinser%2FBiotrue-ONEday-30p.htm%3FsClickID%3DTradeDoubler-1-3)",
           "checked_at": "2026-12-23T02:59:00.414498+00:00"
         },
         {
           "merchant": "Interoptik",
-          "price": 256.0,
-          "shipping": 0.0,
-          "total_price": 256.0,
+          "price": 256,
+          "shipping": 0,
+          "total_price": 256,
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000576&fid=1169&url=https://www.interoptik.no/kontaktlinser/biotrue/biotrue-oneday/",
           "checked_at": "2026-12-23T02:58:18.390065+00:00"
         },
         {
           "merchant": "Lensit",
-          "price": 294.0,
-          "shipping": 0.0,
-          "total_price": 294.0,
+          "price": 294,
+          "shipping": 0,
+          "total_price": 294,
           "availability": "in_stock",
           "url": "https://www.lensit.no/products/biotrue-oneday-btod-1231?utm_source=kontaktlinserno&utm_medium=referral&utm_campaign=prissammenligning",
           "checked_at": "2026-12-23T03:01:07.040352+00:00"
         },
         {
           "merchant": "Lenson",
-          "price": 279.0,
+          "price": 279,
           "shipping": 50,
-          "total_price": 329.0,
+          "total_price": 329,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-2062)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fbiotrue-oneday-lens-2062)",
           "checked_at": "2026-12-23T02:58:54.599359+00:00"
         },
         {
           "merchant": "Synsam",
-          "price": 294.0,
+          "price": 294,
           "shipping": 39,
-          "total_price": 333.0,
+          "total_price": 333,
           "availability": "in_stock",
           "url": "https://www.synsam.no/biotrue-oneday-30-stk-pk?utm_source=kontaktlinserno&utm_medium=referral&utm_campaign=prissammenligning",
           "checked_at": "2026-12-23T03:01:08.903362+00:00"
         },
         {
           "merchant": "Lensway",
-          "price": 309.0,
+          "price": 309,
           "shipping": 50,
-          "total_price": 359.0,
+          "total_price": 359,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-2062)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fbiotrue-oneday-lens-2062)",
           "checked_at": "2026-12-23T02:58:26.974344+00:00"
@@ -2403,45 +2403,45 @@
       "offers": [
         {
           "merchant": "Synsam",
-          "price": 396.0,
+          "price": 396,
           "shipping": 39,
-          "total_price": 435.0,
+          "total_price": 435,
           "availability": "in_stock",
           "url": "https://www.synsam.no/ultra-6-stk-pk?utm_source=kontaktlinserno&utm_medium=referral&utm_campaign=prissammenligning",
           "checked_at": "2026-12-23T03:01:12.377727+00:00"
         },
         {
           "merchant": "Lenson",
-          "price": 423.0,
+          "price": 423,
           "shipping": 50,
-          "total_price": 473.0,
+          "total_price": 473,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-6649)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fultra-lens-6649)",
           "checked_at": "2026-12-23T02:58:53.977042+00:00"
         },
         {
           "merchant": "Shopping4net",
-          "price": 469.0,
+          "price": 469,
           "shipping": 39,
-          "total_price": 508.0,
+          "total_price": 508,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LUA)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FMaanedslinser%2FUltra.htm%3FsClickID%3DTradeDoubler-1-3)",
           "checked_at": "2026-12-23T02:59:02.419055+00:00"
         },
         {
           "merchant": "Lensway",
-          "price": 469.0,
+          "price": 469,
           "shipping": 50,
-          "total_price": 519.0,
+          "total_price": 519,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-6649)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fultra-lens-6649)",
           "checked_at": "2026-12-23T02:58:49.627968+00:00"
         },
         {
           "merchant": "Interoptik",
-          "price": 598.0,
-          "shipping": 0.0,
-          "total_price": 598.0,
+          "price": 598,
+          "shipping": 0,
+          "total_price": 598,
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000563&fid=1169&url=https://www.interoptik.no/kontaktlinser/ultra/ultra-svs/",
           "checked_at": "2026-12-23T02:58:18.390199+00:00"
@@ -2583,27 +2583,27 @@
       "offers": [
         {
           "merchant": "Shopping4net",
-          "price": 389.0,
+          "price": 389,
           "shipping": 39,
-          "total_price": 428.0,
+          "total_price": 428,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-BP)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FMaanedslinser%2FPurevision-6p.htm%3FsClickID%3DTradeDoubler-1-3)",
           "checked_at": "2026-12-23T02:59:01.021895+00:00"
         },
         {
           "merchant": "Lenson",
-          "price": 391.0,
+          "price": 391,
           "shipping": 50,
-          "total_price": 441.0,
+          "total_price": 441,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-191)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fpurevision-lens-191)",
           "checked_at": "2026-12-23T02:58:53.977107+00:00"
         },
         {
           "merchant": "Lensway",
-          "price": 429.0,
+          "price": 429,
           "shipping": 50,
-          "total_price": 479.0,
+          "total_price": 479,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-191)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fpurevision-lens-191)",
           "checked_at": "2026-12-23T02:58:43.443028+00:00"
@@ -2622,36 +2622,36 @@
       "offers": [
         {
           "merchant": "Synsam",
-          "price": 651.0,
+          "price": 651,
           "shipping": 39,
-          "total_price": 690.0,
+          "total_price": 690,
           "availability": "in_stock",
           "url": "https://www.synsam.no/purevision-multifocal-6-stk-pk?utm_source=kontaktlinserno&utm_medium=referral&utm_campaign=prissammenligning",
           "checked_at": "2026-12-23T03:01:24.788557+00:00"
         },
         {
           "merchant": "Shopping4net",
-          "price": 719.0,
-          "shipping": 0.0,
-          "total_price": 719.0,
+          "price": 719,
+          "shipping": 0,
+          "total_price": 719,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LP)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FBifokale-linser%2FPureVision-Multi-Focal.htm%3FsClickID%3DTradeDoubler-1-3)",
           "checked_at": "2026-12-23T02:59:01.021880+00:00"
         },
         {
           "merchant": "Lenson",
-          "price": 695.0,
+          "price": 695,
           "shipping": 50,
-          "total_price": 745.0,
+          "total_price": 745,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-198)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fpurevision-multifocal-lens-198)",
           "checked_at": "2026-12-23T02:58:53.977115+00:00"
         },
         {
           "merchant": "Lensway",
-          "price": 779.0,
+          "price": 779,
           "shipping": 50,
-          "total_price": 829.0,
+          "total_price": 829,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-198)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fpurevision-multifocal-lens-198)",
           "checked_at": "2026-12-23T02:58:43.443067+00:00"
@@ -2670,18 +2670,18 @@
       "offers": [
         {
           "merchant": "Shopping4net",
-          "price": 589.0,
+          "price": 589,
           "shipping": 39,
-          "total_price": 628.0,
+          "total_price": 628,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LH)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FToriske-linser%2FPureVision-2-HD-for-Astigmatism.htm%3FsClickID%3DTradeDoubler-1-3)",
           "checked_at": "2026-12-23T02:59:10.636768+00:00"
         },
         {
           "merchant": "Lenson",
-          "price": 591.0,
+          "price": 591,
           "shipping": 50,
-          "total_price": 641.0,
+          "total_price": 641,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-1691)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fpurevision2-for-astigmatism-lens-1691)",
           "checked_at": "2026-12-23T02:58:53.977135+00:00"
@@ -2700,36 +2700,36 @@
       "offers": [
         {
           "merchant": "Synsam",
-          "price": 607.0,
+          "price": 607,
           "shipping": 39,
-          "total_price": 646.0,
+          "total_price": 646,
           "availability": "in_stock",
           "url": "https://www.synsam.no/purevision-2-for-presbyopia-6-stk-pk?utm_source=kontaktlinserno&utm_medium=referral&utm_campaign=prissammenligning",
           "checked_at": "2026-12-23T03:01:31.373137+00:00"
         },
         {
           "merchant": "Lenson",
-          "price": 647.0,
+          "price": 647,
           "shipping": 50,
-          "total_price": 697.0,
+          "total_price": 697,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-3494)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fpurevision2-for-presbyopia-lens-3494)",
           "checked_at": "2026-12-23T02:58:53.977144+00:00"
         },
         {
           "merchant": "Shopping4net",
-          "price": 689.0,
+          "price": 689,
           "shipping": 39,
-          "total_price": 728.0,
+          "total_price": 728,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LP2P)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FBifokale-linser%2FPureVision2-For-Presbyopia.htm%3FsClickID%3DTradeDoubler-1-3)",
           "checked_at": "2026-12-23T02:59:10.636723+00:00"
         },
         {
           "merchant": "Interoptik",
-          "price": 785.0,
-          "shipping": 0.0,
-          "total_price": 785.0,
+          "price": 785,
+          "shipping": 0,
+          "total_price": 785,
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000568&fid=1169&url=https://www.interoptik.no/kontaktlinser/purevision/purevision-2-hd-presbyopia/",
           "checked_at": "2026-12-23T02:58:18.390140+00:00"
@@ -2748,45 +2748,45 @@
       "offers": [
         {
           "merchant": "Synsam",
-          "price": 298.0,
+          "price": 298,
           "shipping": 39,
-          "total_price": 337.0,
+          "total_price": 337,
           "availability": "in_stock",
           "url": "https://www.synsam.no/biotrue-oneday-for-astigmatism-30-stk-pk?utm_source=kontaktlinserno&utm_medium=referral&utm_campaign=prissammenligning",
           "checked_at": "2026-12-23T03:01:34.649629+00:00"
         },
         {
           "merchant": "Lenson",
-          "price": 319.0,
+          "price": 319,
           "shipping": 50,
-          "total_price": 369.0,
+          "total_price": 369,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-7067)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fbiotrue-oneday-for-astigmatism-lens-7067)",
           "checked_at": "2026-12-23T02:58:54.599367+00:00"
         },
         {
           "merchant": "Interoptik",
-          "price": 388.0,
-          "shipping": 0.0,
-          "total_price": 388.0,
+          "price": 388,
+          "shipping": 0,
+          "total_price": 388,
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000575&fid=1169&url=https://www.interoptik.no/kontaktlinser/biotrue/biotrue-oneday-astigmatism/",
           "checked_at": "2026-12-23T02:58:18.390094+00:00"
         },
         {
           "merchant": "Lensway",
-          "price": 359.0,
+          "price": 359,
           "shipping": 50,
-          "total_price": 409.0,
+          "total_price": 409,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-7067)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fbiotrue-oneday-for-astigmatism-lens-7067)",
           "checked_at": "2026-12-23T02:58:26.974355+00:00"
         },
         {
           "merchant": "Coptikk",
-          "price": 369.0,
+          "price": 369,
           "shipping": 50,
-          "total_price": 419.0,
+          "total_price": 419,
           "availability": "in_stock",
           "url": "https://www.coptikk.no/linsebutikk/toriske-linser/biotrue-oneday-astigmatism-30-linser?utm_source=kontaktlinserno&utm_medium=referral&utm_campaign=prissammenligning",
           "checked_at": "2026-12-23T03:01:35.316520+00:00"
@@ -2805,54 +2805,54 @@
       "offers": [
         {
           "merchant": "Synsam",
-          "price": 335.0,
+          "price": 335,
           "shipping": 39,
-          "total_price": 374.0,
+          "total_price": 374,
           "availability": "in_stock",
           "url": "https://www.synsam.no/biotrue-oneday-for-presbyopia-30-stk-pk?utm_source=kontaktlinserno&utm_medium=referral&utm_campaign=prissammenligning",
           "checked_at": "2026-12-23T03:01:37.791417+00:00"
         },
         {
           "merchant": "Interoptik",
-          "price": 388.0,
-          "shipping": 0.0,
-          "total_price": 388.0,
+          "price": 388,
+          "shipping": 0,
+          "total_price": 388,
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000572&fid=1169&url=https://www.interoptik.no/kontaktlinser/biotrue/biotrue-oneday-presbyopia/",
           "checked_at": "2026-12-23T02:58:18.390109+00:00"
         },
         {
           "merchant": "Shopping4net",
-          "price": 349.0,
+          "price": 349,
           "shipping": 39,
-          "total_price": 388.0,
+          "total_price": 388,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LBOP)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FBifokale-linser%2FBiotrue-ONEday-for-Presbyopia-30p.htm%3FsClickID%3DTradeDoubler-1-3)",
           "checked_at": "2026-12-23T02:59:00.414546+00:00"
         },
         {
           "merchant": "Lenson",
-          "price": 343.0,
+          "price": 343,
           "shipping": 50,
-          "total_price": 393.0,
+          "total_price": 393,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-5873)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fbiotrue-oneday-for-presbyopia-lens-5873)",
           "checked_at": "2026-12-23T02:58:54.598923+00:00"
         },
         {
           "merchant": "Lensway",
-          "price": 379.0,
+          "price": 379,
           "shipping": 50,
-          "total_price": 429.0,
+          "total_price": 429,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-5873)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fbiotrue-oneday-for-presbyopia-lens-5873)",
           "checked_at": "2026-12-23T02:58:26.974366+00:00"
         },
         {
           "merchant": "Coptikk",
-          "price": 399.0,
+          "price": 399,
           "shipping": 50,
-          "total_price": 449.0,
+          "total_price": 449,
           "availability": "in_stock",
           "url": "https://www.coptikk.no/linsebutikk/progressive-linser/biotrue-oneday-presbyopia-30-linser?utm_source=kontaktlinserno&utm_medium=referral&utm_campaign=prissammenligning",
           "checked_at": "2026-12-23T03:01:38.767841+00:00"
@@ -2871,27 +2871,27 @@
       "offers": [
         {
           "merchant": "Interoptik",
-          "price": 454.0,
-          "shipping": 0.0,
-          "total_price": 454.0,
+          "price": 454,
+          "shipping": 0,
+          "total_price": 454,
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000745&fid=1169&url=https://www.interoptik.no/kontaktlinser/ultra/ultra-one-day-sphere-30-pack/",
           "checked_at": "2026-12-23T02:58:18.390230+00:00"
         },
         {
           "merchant": "Lenson",
-          "price": 423.0,
+          "price": 423,
           "shipping": 50,
-          "total_price": 473.0,
+          "total_price": 473,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-9569)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fultra-one-day-lens-9569)",
           "checked_at": "2026-12-23T02:58:53.977076+00:00"
         },
         {
           "merchant": "Lensway",
-          "price": 465.0,
+          "price": 465,
           "shipping": 50,
-          "total_price": 515.0,
+          "total_price": 515,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-9569)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fultra-one-day-lens-9569)",
           "checked_at": "2026-12-23T02:58:49.627953+00:00"
@@ -2910,36 +2910,36 @@
       "offers": [
         {
           "merchant": "Lenson",
-          "price": 599.0,
+          "price": 599,
           "shipping": 50,
-          "total_price": 649.0,
+          "total_price": 649,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-8796)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fultra-for-astigmatism-lens-8796)",
           "checked_at": "2026-12-23T02:58:53.977051+00:00"
         },
         {
           "merchant": "Lensway",
-          "price": 659.0,
+          "price": 659,
           "shipping": 50,
-          "total_price": 709.0,
+          "total_price": 709,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-8796)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fultra-for-astigmatism-lens-8796)",
           "checked_at": "2026-12-23T02:58:49.627885+00:00"
         },
         {
           "merchant": "Interoptik",
-          "price": 862.0,
-          "shipping": 0.0,
-          "total_price": 862.0,
+          "price": 862,
+          "shipping": 0,
+          "total_price": 862,
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000566&fid=1169&url=https://www.interoptik.no/kontaktlinser/ultra/ultra-astigmatism/",
           "checked_at": "2026-12-23T02:58:18.390170+00:00"
         },
         {
           "merchant": "Synsam",
-          "price": 849.0,
+          "price": 849,
           "shipping": 39,
-          "total_price": 888.0,
+          "total_price": 888,
           "availability": "in_stock",
           "url": "https://www.synsam.no/ultra-for-astigmatism-6-stk-pk?utm_source=kontaktlinserno&utm_medium=referral&utm_campaign=prissammenligning",
           "checked_at": "2026-12-23T03:01:43.903827+00:00"
@@ -2958,45 +2958,45 @@
       "offers": [
         {
           "merchant": "Shopping4net",
-          "price": 749.0,
-          "shipping": 0.0,
-          "total_price": 749.0,
+          "price": 749,
+          "shipping": 0,
+          "total_price": 749,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LUAP)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FBifokale-linser%2FUltra-for-Presbyopia.htm%3FsClickID%3DTradeDoubler-1-3)",
           "checked_at": "2026-12-23T02:59:02.419095+00:00"
         },
         {
           "merchant": "Lenson",
-          "price": 743.0,
+          "price": 743,
           "shipping": 50,
-          "total_price": 793.0,
+          "total_price": 793,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-6666)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fultra-for-presbyopia-lens-6666)",
           "checked_at": "2026-12-23T02:58:53.977059+00:00"
         },
         {
           "merchant": "Lensway",
-          "price": 819.0,
+          "price": 819,
           "shipping": 50,
-          "total_price": 869.0,
+          "total_price": 869,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-6666)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fultra-for-presbyopia-lens-6666)",
           "checked_at": "2026-12-23T02:58:49.627924+00:00"
         },
         {
           "merchant": "Interoptik",
-          "price": 1013.0,
-          "shipping": 0.0,
-          "total_price": 1013.0,
+          "price": 1013,
+          "shipping": 0,
+          "total_price": 1013,
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000565&fid=1169&url=https://www.interoptik.no/kontaktlinser/ultra/ultra-presbyopia/",
           "checked_at": "2026-12-23T02:58:18.390184+00:00"
         },
         {
           "merchant": "Synsam",
-          "price": 1139.0,
+          "price": 1139,
           "shipping": 39,
-          "total_price": 1178.0,
+          "total_price": 1178,
           "availability": "in_stock",
           "url": "https://www.synsam.no/ultra-for-presbyopia-6-stk-pk?utm_source=kontaktlinserno&utm_medium=referral&utm_campaign=prissammenligning",
           "checked_at": "2026-12-23T03:01:47.038998+00:00"
@@ -3909,45 +3909,45 @@
       "offers": [
         {
           "merchant": "Shopping4net",
-          "price": 629.0,
+          "price": 629,
           "shipping": 39,
-          "total_price": 668.0,
+          "total_price": 668,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LBO2)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FDagslinser%2FBiotrue-ONEday-90p.htm%3FsClickID%3DTradeDoubler-1-3)",
           "checked_at": "2026-12-23T02:59:00.414566+00:00"
         },
         {
           "merchant": "Lenson",
-          "price": 663.0,
+          "price": 663,
           "shipping": 50,
-          "total_price": 713.0,
+          "total_price": 713,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-2063)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fbiotrue-oneday-lens-2063)",
           "checked_at": "2026-12-23T02:58:54.599351+00:00"
         },
         {
           "merchant": "Interoptik",
-          "price": 765.0,
-          "shipping": 0.0,
-          "total_price": 765.0,
+          "price": 765,
+          "shipping": 0,
+          "total_price": 765,
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000577&fid=1169&url=https://www.interoptik.no/kontaktlinser/biotrue/biotrue-oneday/",
           "checked_at": "2026-12-23T02:58:18.390079+00:00"
         },
         {
           "merchant": "Lensway",
-          "price": 729.0,
+          "price": 729,
           "shipping": 50,
-          "total_price": 779.0,
+          "total_price": 779,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-2063)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fbiotrue-oneday-lens-2063)",
           "checked_at": "2026-12-23T02:58:26.974331+00:00"
         },
         {
           "merchant": "Synsam",
-          "price": 765.0,
+          "price": 765,
           "shipping": 39,
-          "total_price": 804.0,
+          "total_price": 804,
           "availability": "in_stock",
           "url": "https://www.synsam.no/biotrue-oneday-90-stk-pk?utm_source=kontaktlinserno&utm_medium=referral&utm_campaign=prissammenligning",
           "checked_at": "2026-12-23T03:02:35.038700+00:00"
@@ -3966,27 +3966,27 @@
       "offers": [
         {
           "merchant": "Synsam",
-          "price": 765.0,
+          "price": 765,
           "shipping": 39,
-          "total_price": 804.0,
+          "total_price": 804,
           "availability": "in_stock",
           "url": "https://www.synsam.no/biotrue-oneday-for-presbyopia-90-stk-pk?utm_source=kontaktlinserno&utm_medium=referral&utm_campaign=prissammenligning",
           "checked_at": "2026-12-23T03:02:38.093656+00:00"
         },
         {
           "merchant": "Coptikk",
-          "price": 1129.0,
-          "shipping": 0.0,
-          "total_price": 1129.0,
+          "price": 1129,
+          "shipping": 0,
+          "total_price": 1129,
           "availability": "in_stock",
           "url": "https://www.coptikk.no/linsebutikk/progressive-linser/biotrue-oneday-presbyopia-90-linser?utm_source=kontaktlinserno&utm_medium=referral&utm_campaign=prissammenligning",
           "checked_at": "2026-12-23T03:02:39.037084+00:00"
         },
         {
           "merchant": "Interoptik",
-          "price": 1164.0,
-          "shipping": 0.0,
-          "total_price": 1164.0,
+          "price": 1164,
+          "shipping": 0,
+          "total_price": 1164,
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000574&fid=1169&url=https://www.interoptik.no/kontaktlinser/biotrue/biotrue-oneday-presbyopia/",
           "checked_at": "2026-12-23T02:58:18.390124+00:00"
@@ -4500,36 +4500,36 @@
       "offers": [
         {
           "merchant": "Shopping4net",
-          "price": 489.0,
+          "price": 489,
           "shipping": 39,
-          "total_price": 528.0,
+          "total_price": 528,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LSDB)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FDagslinser%2FSofLens-daily-disposable-90p.htm%3FsClickID%3DTradeDoubler-1-3)",
           "checked_at": "2026-12-23T02:59:01.641446+00:00"
         },
         {
           "merchant": "Lenson",
-          "price": 479.0,
+          "price": 479,
           "shipping": 50,
-          "total_price": 529.0,
+          "total_price": 529,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-83)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fsoflens-daily-disposable-lens-83)",
           "checked_at": "2026-12-23T02:58:53.977206+00:00"
         },
         {
           "merchant": "Synsam",
-          "price": 490.0,
+          "price": 490,
           "shipping": 39,
-          "total_price": 529.0,
+          "total_price": 529,
           "availability": "in_stock",
           "url": "https://www.synsam.no/soflens-daily-disposable-90-stk-pk?utm_source=kontaktlinserno&utm_medium=referral&utm_campaign=prissammenligning",
           "checked_at": "2026-12-23T03:03:09.196485+00:00"
         },
         {
           "merchant": "Lensway",
-          "price": 529.0,
+          "price": 529,
           "shipping": 50,
-          "total_price": 579.0,
+          "total_price": 579,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-83)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fsoflens-daily-disposable-lens-83)",
           "checked_at": "2026-12-23T02:58:45.864523+00:00"
@@ -4548,18 +4548,18 @@
       "offers": [
         {
           "merchant": "Lenson",
-          "price": 1119.0,
+          "price": 1119,
           "shipping": 50,
-          "total_price": 1169.0,
+          "total_price": 1169,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-10837)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fultra-one-day-lens-10837)",
           "checked_at": "2026-12-23T02:58:53.977068+00:00"
         },
         {
           "merchant": "Lensway",
-          "price": 1249.0,
-          "shipping": 0.0,
-          "total_price": 1249.0,
+          "price": 1249,
+          "shipping": 0,
+          "total_price": 1249,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-10837)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fultra-one-day-lens-10837)",
           "checked_at": "2026-12-23T02:58:49.627941+00:00"
@@ -5420,27 +5420,27 @@
       "offers": [
         {
           "merchant": "Lenson",
-          "price": 295.0,
+          "price": 295,
           "shipping": 50,
-          "total_price": 345.0,
+          "total_price": 345,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-85)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fsoflens-38-lens-85)",
           "checked_at": "2026-12-23T02:58:53.977189+00:00"
         },
         {
           "merchant": "Shopping4net",
-          "price": 309.0,
+          "price": 309,
           "shipping": 39,
-          "total_price": 348.0,
+          "total_price": 348,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-BD)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FMaanedslinser%2FSofLens-38.htm%3FsClickID%3DTradeDoubler-1-3)",
           "checked_at": "2026-12-23T02:59:01.641336+00:00"
         },
         {
           "merchant": "Lensway",
-          "price": 329.0,
+          "price": 329,
           "shipping": 50,
-          "total_price": 379.0,
+          "total_price": 379,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-85)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fsoflens-38-lens-85)",
           "checked_at": "2026-12-23T02:58:45.864471+00:00"
@@ -5459,36 +5459,36 @@
       "offers": [
         {
           "merchant": "Interoptik",
-          "price": 288.0,
-          "shipping": 0.0,
-          "total_price": 288.0,
+          "price": 288,
+          "shipping": 0,
+          "total_price": 288,
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000743&fid=1169&url=https://www.interoptik.no/kontaktlinser/soflens/soflens-daily-disposable-for-astigmatism-30-pack/",
           "checked_at": "2026-12-23T02:58:18.391502+00:00"
         },
         {
           "merchant": "Shopping4net",
-          "price": 249.0,
+          "price": 249,
           "shipping": 39,
-          "total_price": 288.0,
+          "total_price": 288,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-LS)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FToriske-linser%2FSofLens-Daily-Disposable-Toric-for-Astigmatism.htm%3FsClickID%3DTradeDoubler-1-3)",
           "checked_at": "2026-12-23T02:59:01.641394+00:00"
         },
         {
           "merchant": "Lenson",
-          "price": 303.0,
+          "price": 303,
           "shipping": 50,
-          "total_price": 353.0,
+          "total_price": 353,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-225)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fsoflens-daily-disposable-for-astigmatism-lens-225)",
           "checked_at": "2026-12-23T02:58:53.977222+00:00"
         },
         {
           "merchant": "Lensway",
-          "price": 339.0,
+          "price": 339,
           "shipping": 50,
-          "total_price": 389.0,
+          "total_price": 389,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-225)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fsoflens-daily-disposable-for-astigmatism-lens-225)",
           "checked_at": "2026-12-23T02:58:45.864544+00:00"
@@ -5507,36 +5507,36 @@
       "offers": [
         {
           "merchant": "Shopping4net",
-          "price": 509.0,
+          "price": 509,
           "shipping": 39,
-          "total_price": 548.0,
+          "total_price": 548,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-MC)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FKontaktlinser%2FBifokale-linser%2FSofLens-Multifocal.htm%3FsClickID%3DTradeDoubler-1-3)",
           "checked_at": "2026-12-23T02:59:01.641377+00:00"
         },
         {
           "merchant": "Lenson",
-          "price": 559.0,
+          "price": 559,
           "shipping": 50,
-          "total_price": 609.0,
+          "total_price": 609,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(64853)product(9560-252)ttid(19)url(https%3A%2F%2Fwww.lenson.com%2Fno%2Fsoflens-multifocal-lens-252)",
           "checked_at": "2026-12-23T02:58:53.977230+00:00"
         },
         {
           "merchant": "Lensway",
-          "price": 615.0,
+          "price": 615,
           "shipping": 50,
-          "total_price": 665.0,
+          "total_price": 665,
           "availability": "in_stock",
           "url": "https://pdt.tradedoubler.com/click?a(3494407)p(22008)product(6884-252)ttid(19)url(https%3A%2F%2Fwww.lensway.no%2Fsoflens-multifocal-lens-252)",
           "checked_at": "2026-12-23T02:58:45.864555+00:00"
         },
         {
           "merchant": "Interoptik",
-          "price": 871.0,
-          "shipping": 0.0,
-          "total_price": 871.0,
+          "price": 871,
+          "shipping": 0,
+          "total_price": 871,
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000767&fid=1169&url=https://www.interoptik.no/kontaktlinser/soflens/soflens-multifocal-6-pack/",
           "checked_at": "2026-12-23T02:58:18.391517+00:00"
@@ -7230,9 +7230,9 @@
       "offers": [
         {
           "merchant": "Interoptik",
-          "price": 779.0,
-          "shipping": 0.0,
-          "total_price": 779.0,
+          "price": 779,
+          "shipping": 0,
+          "total_price": 779,
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=40000765&fid=1169&url=https://www.interoptik.no/kontaktlinser/ultra/ultra-one-day-multifocal-30-pack/",
           "checked_at": "2026-12-23T02:58:18.390215+00:00"
