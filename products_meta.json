@@ -3063,6 +3063,10 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Nelfilcon A (hydrogel)"
         ],
@@ -3079,12 +3083,20 @@
           "14,0 mm"
         ],
         [
+          "Dk/t",
+          "26 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell, USA)",
+          "−15,00 til +8,00 D"
         ]
       ],
       "scrape_targets": [
@@ -3126,7 +3138,21 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/8/7/7/9/5/dailies-aquacomfort-plus-1362x795.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/8/7/7/9/5/dailies-aquacomfort-plus-1362x795.jpg",
-      "image_reviewed_at": "2026-12-10"
+      "image_reviewed_at": "2026-12-10",
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – modellinformasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/dailies-aquacomfort-plus/"
+        },
+        {
+          "label": "Alcon USA – teknisk modellspesifikasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-aquacomfort-plus/"
+        },
+        {
+          "label": "Alcon – produktguide 2021, Australia (PDF) (kontrollert 22.12.2026)",
+          "url": "https://www.optometry.org.au/wp-content/uploads/States/WA/ECOWA/Alcon-Product-Guide-2021.pdf#page=46"
+        }
+      ]
     },
     {
       "id": "total30-6pk",
@@ -3139,8 +3165,28 @@
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
-          "Lehfilcon A med vanngradient"
+          "Lehfilcon A (silikonhydrogel med vanngradient)"
+        ],
+        [
+          "Vanninnhold",
+          "55 % i kjernen; nær 100 % på overflaten (målt på ubrukt linse)"
+        ],
+        [
+          "Basiskurve",
+          "8,4 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "154 ved −3,00 D"
         ],
         [
           "Brukstid",
@@ -3149,6 +3195,14 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
+        ],
+        [
+          "Styrkeområde (modell, Canada)",
+          "−12,00 til +8,00 D"
         ]
       ],
       "scrape_targets": [
@@ -3182,7 +3236,17 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/6/6/3/1/6/lw-total30-original-image.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/6/6/3/1/6/lw-total30-original-image.jpg",
-      "image_reviewed_at": "2026-12-10"
+      "image_reviewed_at": "2026-12-10",
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – modellinformasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/monthly/total30/"
+        },
+        {
+          "label": "Alcon Canada – teknisk modellspesifikasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/ca/professional/contact-lenses/monthly/total30/"
+        }
+      ]
     },
     {
       "id": "precision1-30pk",
@@ -4525,8 +4589,28 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
-          "Lehfilcon A med vanngradient"
+          "Lehfilcon A (silikonhydrogel med vanngradient)"
+        ],
+        [
+          "Vanninnhold",
+          "55 % i kjernen; nær 100 % på overflaten (målt på ubrukt linse)"
+        ],
+        [
+          "Basiskurve",
+          "8,4 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "154 ved −3,00 D"
         ],
         [
           "Brukstid",
@@ -4535,6 +4619,14 @@
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
+        ],
+        [
+          "Addisjon",
+          "Se produsentens parameteroversikt"
         ]
       ],
       "scrape_targets": [
@@ -4568,7 +4660,13 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/4/4/1/1/2/total30-multifocal-image-original.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/4/4/1/1/2/total30-multifocal-image-original.jpg",
-      "image_reviewed_at": "2026-10-13"
+      "image_reviewed_at": "2026-10-13",
+      "spec_sources": [
+        {
+          "label": "Alcon Canada – teknisk modellspesifikasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/ca/professional/contact-lenses/monthly/total30-multifocal/"
+        }
+      ]
     },
     {
       "id": "total30-astigmatism-6pk",
@@ -4581,8 +4679,28 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
-          "Lehfilcon A med vanngradient"
+          "Lehfilcon A (silikonhydrogel med vanngradient)"
+        ],
+        [
+          "Vanninnhold",
+          "55 % i kjernen; nær 100 % på overflaten (målt på ubrukt linse)"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
+          "Dk/t",
+          "123 ved −3,00 D"
         ],
         [
           "Brukstid",
@@ -4591,6 +4709,10 @@
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "UV-filter",
+          "Klasse 1"
         ]
       ],
       "scrape_targets": [
@@ -4624,7 +4746,17 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/8/8/1/5/7/total30-for-astigmatism-lw-orignal-image-1.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/8/8/1/5/7/total30-for-astigmatism-lw-orignal-image-1.jpg",
-      "image_reviewed_at": "2026-12-10"
+      "image_reviewed_at": "2026-12-10",
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – modellinformasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/monthly/total30-for-astigmatism/"
+        },
+        {
+          "label": "Alcon USA – teknisk modellspesifikasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/professional/contact-lenses/monthly/total30-astigmatism/"
+        }
+      ]
     },
     {
       "id": "precision7-12pk",
@@ -5473,6 +5605,10 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Nelfilcon A (hydrogel)"
         ],
@@ -5489,12 +5625,20 @@
           "14,0 mm"
         ],
         [
+          "Dk/t",
+          "26 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell, USA)",
+          "−15,00 til +8,00 D"
         ]
       ],
       "scrape_targets": [
@@ -5534,8 +5678,16 @@
       "image_reviewed_at": "2026-12-10",
       "spec_sources": [
         {
-          "label": "Alcon: DAILIES AquaComfort Plus – produktspesifikasjoner",
+          "label": "Alcon Norge – modellinformasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/dailies-aquacomfort-plus/"
+        },
+        {
+          "label": "Alcon USA – teknisk modellspesifikasjon (kontrollert 22.12.2026)",
           "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-aquacomfort-plus/"
+        },
+        {
+          "label": "Alcon – produktguide 2021, Australia (PDF) (kontrollert 22.12.2026)",
+          "url": "https://www.optometry.org.au/wp-content/uploads/States/WA/ECOWA/Alcon-Product-Guide-2021.pdf#page=46"
         }
       ]
     },
@@ -6805,6 +6957,10 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Nelfilcon A (hydrogel)"
         ],
@@ -6821,12 +6977,20 @@
           "14,0 mm"
         ],
         [
+          "Dk/t",
+          "26 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (modell, USA)",
+          "−15,00 til +8,00 D"
         ]
       ],
       "scrape_targets": [
@@ -6842,6 +7006,20 @@
           "retailer": "coptikk",
           "slug": "linsebutikk/dagslinser/dailies-aquacomfort-plus-180-linser"
         }
+      ],
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – modellinformasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/dailies-aquacomfort-plus/"
+        },
+        {
+          "label": "Alcon USA – teknisk modellspesifikasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-aquacomfort-plus/"
+        },
+        {
+          "label": "Alcon – produktguide 2021, Australia (PDF) (kontrollert 22.12.2026)",
+          "url": "https://www.optometry.org.au/wp-content/uploads/States/WA/ECOWA/Alcon-Product-Guide-2021.pdf#page=46"
+        }
       ]
     },
     {
@@ -6855,6 +7033,10 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Nelfilcon A (hydrogel)"
         ],
@@ -6863,12 +7045,32 @@
           "69 %"
         ],
         [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,0 mm"
+        ],
+        [
+          "Dk/t",
+          "26 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell, USA)",
+          "−10,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "Lav / middels / høy"
         ]
       ],
       "scrape_targets": [
@@ -6893,7 +7095,17 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/5/1/2/1/1/dailies-aquacomfort-plus-multifocal-1362x795.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/5/1/2/1/1/dailies-aquacomfort-plus-multifocal-1362x795.jpg",
-      "image_reviewed_at": "2026-12-10"
+      "image_reviewed_at": "2026-12-10",
+      "spec_sources": [
+        {
+          "label": "Alcon USA – teknisk modellspesifikasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-aquacomfort-plus-multifocal/"
+        },
+        {
+          "label": "Alcon – produktguide 2021, Australia (PDF) (kontrollert 22.12.2026)",
+          "url": "https://www.optometry.org.au/wp-content/uploads/States/WA/ECOWA/Alcon-Product-Guide-2021.pdf#page=46"
+        }
+      ]
     },
     {
       "id": "dailies-aquacomfort-plus-multifocal-90pk",
@@ -6906,6 +7118,10 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Nelfilcon A (hydrogel)"
         ],
@@ -6914,12 +7130,32 @@
           "69 %"
         ],
         [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,0 mm"
+        ],
+        [
+          "Dk/t",
+          "26 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Multifokal"
+        ],
+        [
+          "Styrkeområde (modell, USA)",
+          "−10,00 til +6,00 D"
+        ],
+        [
+          "Addisjon",
+          "Lav / middels / høy"
         ]
       ],
       "scrape_targets": [
@@ -6940,7 +7176,17 @@
           "slug": "linsebutikk/dagslinser/dailies-aquacomfort-plus-multifocal-90-linser"
         }
       ],
-      "manual_image": "/static/products/dailies-aquacomfort-plus-multifocal-90pk.jpg"
+      "manual_image": "/static/products/dailies-aquacomfort-plus-multifocal-90pk.jpg",
+      "spec_sources": [
+        {
+          "label": "Alcon USA – teknisk modellspesifikasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-aquacomfort-plus-multifocal/"
+        },
+        {
+          "label": "Alcon – produktguide 2021, Australia (PDF) (kontrollert 22.12.2026)",
+          "url": "https://www.optometry.org.au/wp-content/uploads/States/WA/ECOWA/Alcon-Product-Guide-2021.pdf#page=46"
+        }
+      ]
     },
     {
       "id": "dailies-aquacomfort-plus-toric-30pk",
@@ -6953,6 +7199,10 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Nelfilcon A (hydrogel)"
         ],
@@ -6961,12 +7211,36 @@
           "69 %"
         ],
         [
+          "Basiskurve",
+          "8,8 mm"
+        ],
+        [
+          "Diameter",
+          "14,4 mm"
+        ],
+        [
+          "Dk/t",
+          "26 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell, USA)",
+          "−8,00 til +4,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 D (USA)"
+        ],
+        [
+          "Akse",
+          "Se produsentens kombinasjonstabell"
         ]
       ],
       "scrape_targets": [
@@ -6991,7 +7265,21 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/9/4/2/0/6/dailies-aquacomfort-plus-toric-1362x795.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/9/4/2/0/6/dailies-aquacomfort-plus-toric-1362x795.jpg",
-      "image_reviewed_at": "2026-12-10"
+      "image_reviewed_at": "2026-12-10",
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – modellinformasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/dailies-aquacomfort-plus-toric/"
+        },
+        {
+          "label": "Alcon USA – teknisk modellspesifikasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-aquacomfort-plus-toric/"
+        },
+        {
+          "label": "Alcon – produktguide 2021, Australia (PDF) (kontrollert 22.12.2026)",
+          "url": "https://www.optometry.org.au/wp-content/uploads/States/WA/ECOWA/Alcon-Product-Guide-2021.pdf#page=46"
+        }
+      ]
     },
     {
       "id": "dailies-aquacomfort-plus-toric-90pk",
@@ -7004,6 +7292,10 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Alcon"
+        ],
+        [
           "Materiale",
           "Nelfilcon A (hydrogel)"
         ],
@@ -7012,12 +7304,36 @@
           "69 %"
         ],
         [
+          "Basiskurve",
+          "8,8 mm"
+        ],
+        [
+          "Diameter",
+          "14,4 mm"
+        ],
+        [
+          "Dk/t",
+          "26 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
         [
           "Linsetype",
           "Torisk"
+        ],
+        [
+          "Styrkeområde (modell, USA)",
+          "−8,00 til +4,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 D (USA)"
+        ],
+        [
+          "Akse",
+          "Se produsentens kombinasjonstabell"
         ]
       ],
       "scrape_targets": [
@@ -7042,7 +7358,21 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/6/2/2/2/2/dailies-aquacomfort-plus-toric-1362x795.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/6/2/2/2/2/dailies-aquacomfort-plus-toric-1362x795.jpg",
-      "image_reviewed_at": "2026-12-10"
+      "image_reviewed_at": "2026-12-10",
+      "spec_sources": [
+        {
+          "label": "Alcon Norge – modellinformasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/no/professional/contact-lenses/daily/dailies-aquacomfort-plus-toric/"
+        },
+        {
+          "label": "Alcon USA – teknisk modellspesifikasjon (kontrollert 22.12.2026)",
+          "url": "https://www.myalcon.com/professional/contact-lenses/daily/dailies-aquacomfort-plus-toric/"
+        },
+        {
+          "label": "Alcon – produktguide 2021, Australia (PDF) (kontrollert 22.12.2026)",
+          "url": "https://www.optometry.org.au/wp-content/uploads/States/WA/ECOWA/Alcon-Product-Guide-2021.pdf#page=46"
+        }
+      ]
     },
     {
       "id": "dailies-total1-180pk",

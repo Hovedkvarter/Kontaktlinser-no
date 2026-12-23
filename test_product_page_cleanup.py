@@ -16,6 +16,36 @@ def render(p, by_id):
     return render_pack_comparison(p, by_id, NOW, rt.reconcile_product, rt.find_pack_siblings, rt._pack_size_from_id)
 
 class CleanupTests(unittest.TestCase):
+    def test_alcon_aquacomfort_and_total30_model_specs(self):
+        import re
+        meta = {p['id']: p for p in json.loads(Path('products_meta.json').read_text())['products']}
+        expected = {
+            'dailies-aquacomfort-plus': ('8,7 mm', '14,0 mm', '26', 'Sfærisk'),
+            'dailies-aquacomfort-plus-toric': ('8,8 mm', '14,4 mm', '26', 'Torisk'),
+            'dailies-aquacomfort-plus-multifocal': ('8,7 mm', '14,0 mm', '26', 'Multifokal'),
+            'total30': ('8,4 mm', '14,2 mm', '154', 'Sfærisk'),
+            'total30-astigmatism': ('8,6 mm', '14,5 mm', '123', 'Torisk'),
+            'total30-multifocal': ('8,4 mm', '14,2 mm', '154', 'Multifokal'),
+        }
+        seen = []
+        for pid, product in P.items():
+            model = re.sub(r'-\d+pk$', '', pid)
+            if model not in expected:
+                continue
+            seen.append(pid)
+            with self.subTest(pid=pid):
+                spec = dict(product['specs'])
+                bc, dia, dk, design = expected[model]
+                self.assertEqual((spec['Basiskurve'], spec['Diameter'], spec['Dk/t'].split()[0], spec['Linsetype']), (bc, dia, dk, design))
+                self.assertEqual(product['specs'], meta[pid]['specs'])
+                self.assertEqual(product['spec_sources'], meta[pid]['spec_sources'])
+                html = rt.render_product_page(product, C['categories'], P, [], NOW)
+                for source in product['spec_sources']:
+                    self.assertIn(source['url'], html)
+                self.assertIn(bc, html)
+                self.assertIn(dia, html)
+        self.assertEqual(len(seen), 10)
+
     def test_three_sizes_and_no_toric(self):
         h=render(P['dailies-aquacomfort-plus-90pk'],P)
         for n in (30,90,180):self.assertIn(f'>{n} linser',h)
