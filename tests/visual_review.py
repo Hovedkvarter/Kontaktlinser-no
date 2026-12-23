@@ -42,7 +42,7 @@ pages = {
  'gold-focus-dailies-30pk': 'kontaktlinser/dailies/focus-dailies-30-pack/',
  'gold-focus-dailies-180pk': 'kontaktlinser/dailies/focus-dailies-180-pack/',
  'gold-dailies-all-day-comfort-30pk': 'kontaktlinser/dailies/dailies-all-day-comfort-30-pack/',
- 'gold-dailies-all-day-comfort-90pk': 'kontaktlinser/dailies/dailies-all-day-comfort-90-pack/',
+ 'gold-focus-dailies-90pk': 'kontaktlinser/dailies/focus-dailies-90-pack/',
  'gold-miru-1day-upside-30pk': 'kontaktlinser/miru/miru-1day-upside-30-pack/',
  'gold-miru-1day-upside-astigmatism-30pk': 'kontaktlinser/miru/miru-1day-upside-astigmatism-30-pack/',
  'gold-miru-1day-upside-multifocal-30pk': 'kontaktlinser/miru/miru-1day-upside-multifocal-30-pack/',

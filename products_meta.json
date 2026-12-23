@@ -6915,6 +6915,10 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon (tidligere CIBA Vision)"
+        ],
+        [
           "Materiale",
           "Nelfilcon A (hydrogel)"
         ],
@@ -6937,6 +6941,10 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (historisk modellspesifikasjon)",
+          "−10,00 til −0,50 D / +0,50 til +6,00 D"
         ]
       ],
       "scrape_targets": [
@@ -6968,8 +6976,12 @@
       "image_reviewed_at": "2026-10-13",
       "spec_sources": [
         {
-          "label": "Brilleland: Focus Dailies All Day Comfort 90",
-          "url": "https://www.brilleland.no/kontaktlinser/dailies/dailies-all-day-comfort-90-pack/"
+          "label": "CIBA Vision – historisk pakningsvedlegg fra 2008, Focus Dailies (kontrollert 23.12.2026)",
+          "url": "https://www.lens.com/eyestyle/wp-content/uploads/Focus-Dailies-Package-Insert.pdf#page=1"
+        },
+        {
+          "label": "FDA – CIBA Vision, opprinnelig DAILIES-dokumentasjon K963487 (kontrollert 23.12.2026)",
+          "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf/K963487.pdf#page=2"
         }
       ]
     },
