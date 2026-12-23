@@ -23,6 +23,10 @@ import csv
 import io
 import json
 import re
+import time
+from decimal import Decimal, InvalidOperation
+from urllib.robotparser import RobotFileParser
+from bs4 import BeautifulSoup
 from urllib.parse import urlsplit, unquote, quote
 
 import requests
@@ -98,6 +102,111 @@ def map_adtraction_row(row: dict, product_match: dict[str, str], retailer_cfg: d
         return []  # logg og hopp over feilformede rader i stedet for å publisere feil data
 
 
+def _brilleland_nok(text: str | None) -> Decimal | None:
+    """Strict NOK amount; no guessing from malformed text."""
+    if not text:
+        return None
+    match = re.fullmatch(r"([0-9]+(?:[.,][0-9]{1,2})?)\s*(?:NOK|kr)", text.replace("\u00a0", "").replace(" ", "").strip(), re.I)
+    if not match:
+        return None
+    try:
+        value = Decimal(match[1].replace(",", "."))
+        return value if value > 0 else None
+    except InvalidOperation:
+        return None
+
+
+def parse_brilleland_listing_prices(html: str) -> dict[str, Decimal]:
+    """Observed price on public product cards, keyed by exact merchant URL."""
+    result = {}
+    for card in BeautifulSoup(html, "html.parser").select("article.product-block-outer"):
+        link = card.select_one("a[href]")
+        if not link:
+            continue
+        path = link["href"]
+        if not re.fullmatch(r"/kontaktlinser/[^/]+/[A-Z0-9]{8,}", path):
+            continue
+        prices = card.select('[data-t^="price-"]')
+        if len(prices) == 1 and prices[0].get("data-t") == "price-original":
+            current = prices[0]
+        else:
+            sale = [p for p in prices if p.get("data-t") in {"price-sale", "price-discounted"}]
+            if len(sale) != 1 or len(prices) != 2:
+                continue
+            current = sale[0]
+        price = _brilleland_nok(current.get_text(strip=True))
+        if price is not None:
+            result["https://www.brilleland.no" + path] = price
+    return result
+
+
+def fetch_brilleland_public_prices() -> dict[str, Decimal]:
+    """Bounded, read-only daily audit of the merchant's public lens listing.
+    No affiliate tracking requests, no redirects, no customer data.
+    """
+    origin = "https://www.brilleland.no"
+    agent = "kontaktlinser.no-feedbot/1.0"
+    headers = {"User-Agent": agent}
+    prices = {}
+    try:
+        robots = requests.get(origin + "/robots.txt", headers=headers, timeout=8, allow_redirects=False)
+        if robots.status_code != 200:
+            return {}
+        parser = RobotFileParser()
+        parser.parse(robots.text.splitlines())
+        delay = max(3, parser.crawl_delay(agent) or 0)
+        for page in range(1, 5):
+            path = "/kontaktlinser" + ("" if page == 1 else f"?page={page}")
+            target = origin + path
+            if not parser.can_fetch(agent, target):
+                break
+            time.sleep(delay)
+            resp = requests.get(target, headers=headers, timeout=12, allow_redirects=False)
+            if resp.status_code != 200:
+                break
+            found = parse_brilleland_listing_prices(resp.text)
+            if not found or set(found) <= set(prices):
+                break
+            prices.update(found)
+            if len(found) < 24:
+                break
+    except requests.RequestException:
+        pass
+    print(f"  [Brilleland price audit] {len(prices)} public product prices observed; no affiliate clicks")
+    return prices
+
+
+def choose_brilleland_price(row: dict, retailer_cfg: dict) -> dict | None:
+    """Select only a feed price supported by public evidence; regular price
+    is the conservative fallback if the listing cannot be observed.
+    """
+    if not retailer_cfg.get("public_price_verification"):
+        return row
+    sku = row.get("id")
+    regular = _brilleland_nok(row.get("price"))
+    sale = _brilleland_nok(row.get("sale_price"))
+    link = row.get("link", "")
+    target = next((unquote(part[4:]) for part in link.split("&") if part.startswith("url=")), "")
+    observed = retailer_cfg.get("_public_prices", {}).get(target)
+    if observed is not None:
+        if regular is not None and observed == regular:
+            if sale is not None and sale < regular:
+                print(f"  [Brilleland price audit] SKU {sku}: unverified feed discount ignored")
+            return dict(row, sale_price="")
+        if sale is not None and regular is not None and sale <= regular and observed == sale:
+            return row
+        print(f"  [Brilleland price audit] SKU {sku}: held; public price differs from feed")
+        return None
+    if sku in retailer_cfg.get("price_holds", {}):
+        print(f"  [Brilleland price audit] SKU {sku}: held pending verified feed price")
+        return None
+    if regular is None:
+        return None
+    if sale is not None and sale < regular:
+        print(f"  [Brilleland price audit] SKU {sku}: unverified feed discount ignored")
+    return dict(row, sale_price="")
+
+
 def map_brilleland_row(row: dict, product_match: dict, retailer_cfg: dict) -> list[Offer]:
     """Correct a verified stale destination without changing affiliate parameters.
 
@@ -131,7 +240,10 @@ def map_brilleland_row(row: dict, product_match: dict, retailer_cfg: dict) -> li
             else:
                 print(f"  [Brilleland URL] SKU {row.get('id')}: feed destination changed; review identity (no override)")
             break
-    return map_adtraction_row(row, product_match, retailer_cfg)
+    if row.get("id") not in product_match:
+        return []
+    selected = choose_brilleland_price(row, retailer_cfg)
+    return map_adtraction_row(selected, product_match, retailer_cfg) if selected is not None else []
 
 
 def map_partner_ads_row(row: dict, product_match: dict[str, str], retailer_cfg: dict) -> list[Offer]:
@@ -274,6 +386,8 @@ def _load_feed_rows(rows: csv.DictReader, network: str, product_match: dict[str,
             offers.extend(row_offers)
         else:
             skipped += 1
+            if network == "adtraction_brilleland" and row.get("id") in product_match and "_withheld_skus" in retailer_cfg:
+                retailer_cfg["_withheld_skus"].append(row["id"])
     if network == "adtraction_brilleland":
         print(f"  [Brilleland URL] Raw feed: {brilleland_legacy} matched rows using legacy URL format; "
               f"{brilleland_verified_new} already use a verified replacement. No affiliate clicks performed.")
@@ -308,6 +422,10 @@ def load_feed_url(url: str, network: str, product_match: dict[str, str], retaile
     except requests.RequestException as e:
         print(f"  [{network}] klarte ikke å hente feed fra URL: {e}")
         return []
+    if network == "adtraction_brilleland" and retailer_cfg.get("public_price_verification"):
+        # Share only the runtime hold list with build_catalog's dropout guard.
+        retailer_cfg["_withheld_skus"] = []
+        retailer_cfg = dict(retailer_cfg, _public_prices=fetch_brilleland_public_prices())
     return _load_feed_rows(csv.DictReader(io.StringIO(resp.text)), network, product_match, url, retailer_cfg)
 
 

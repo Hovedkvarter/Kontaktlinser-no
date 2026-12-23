@@ -23,6 +23,8 @@ class BrillelandFeedTests(unittest.TestCase):
         # Historical identity and pack coverage: do not discard the source evidence.
         baseline = dict(cls.config['brilleland'])
         baseline.pop('destination_holds', None)
+        baseline.pop('public_price_verification', None)
+        baseline.pop('price_holds', None)
         cls.offers = load_feed(str(ROOT / 'tests/fixtures/brilleland-adtraction.csv'), 'adtraction_brilleland', cls.match, baseline)
         cls.by_id = {o.product_id: o for o in cls.offers}
 
@@ -89,7 +91,7 @@ class BrillelandFeedTests(unittest.TestCase):
         cfg = self.config['brilleland']
         active = load_feed(str(ROOT / 'tests/fixtures/brilleland-adtraction.csv'), 'adtraction_brilleland', self.match, cfg)
         by_id = {o.product_id: o for o in active}
-        self.assertEqual(len(active), 64)
+        self.assertEqual(len(active), 63)
         catalog = json.loads((ROOT / 'site_generator/catalog_live.json').read_text())
         published = {p['id']: o for p in catalog['products'] for o in p.get('offers', []) if o['retailer'] == 'Brilleland'}
         for pid, offer in by_id.items():
@@ -110,6 +112,44 @@ class BrillelandFeedTests(unittest.TestCase):
                     self.assertEqual(map_brilleland_row(row, self.match, cfg), [])
                     altered = dict(row, link=row['link'].split('&url=')[0] + '&url=https://www.brilleland.no/kontaktlinser/new/UNKNOWN')
                     self.assertEqual(map_brilleland_row(altered, self.match, cfg), [])
+
+    def test_public_price_gate_does_not_publish_unverified_discounts(self):
+        import csv
+        from decimal import Decimal
+        from ingest_feed import parse_brilleland_listing_prices
+        from offer import compute_shipping_nok
+        with (ROOT / 'tests/fixtures/brilleland-adtraction.csv').open() as f:
+            rows = {r['id']: r for r in csv.DictReader(f)}
+        cfg = self.config['brilleland']
+        row = dict(rows['40000267'], price="219 NOK", sale_price="212.43 NOK")
+        target = cfg['destination_corrections']['40000267']['new_url']
+        self.assertEqual(map_brilleland_row(row, self.match, cfg)[0].price_nok, 219)
+        for actual, expected in [(Decimal("219"), 219), (Decimal("212.43"), 212.43)]:
+            verified = dict(cfg, _public_prices={target: actual})
+            offer = map_brilleland_row(row, self.match, verified)[0]
+            self.assertEqual(offer.price_nok, expected)
+            self.assertEqual(parse_qs(urlparse(offer.url).query)['url'], [target])
+        self.assertEqual(map_brilleland_row(row, self.match, dict(cfg, _public_prices={target: Decimal("199")})), [])
+        held = dict(rows['40000320'], price="709 NOK", sale_price="")
+        hold_target = cfg['destination_corrections']['40000320']['new_url']
+        self.assertEqual(map_brilleland_row(held, self.match, cfg), [])
+        self.assertEqual(map_brilleland_row(held, self.match, dict(cfg, _public_prices={hold_target: Decimal("519")})), [])
+        held["price"] = "519 NOK"
+        self.assertEqual(map_brilleland_row(held, self.match, dict(cfg, _public_prices={hold_target: Decimal("519")}))[0].price_nok, 519)
+        markup = '<article class="product-block-outer"><a href="/kontaktlinser/dailies-aquacomfort-plus-30-pack/ALALFDAPS030">Product</a><span data-t="price-original">219 kr</span></article>'
+        self.assertEqual(parse_brilleland_listing_prices(markup), {target: Decimal("219")})
+        self.assertEqual(parse_brilleland_listing_prices(markup.replace("219 kr", "1 219,50 kr")), {target: Decimal("1219.50")})
+        self.assertEqual(compute_shipping_nok(1199.99, cfg["shipping"]), 59)
+        self.assertEqual(compute_shipping_nok(1200, cfg["shipping"]), 0)
+
+    def test_intentional_price_holds_are_not_reintroduced_by_dropout(self):
+        from build_catalog import protect_against_dropouts
+        current = {}
+        # Five previous offers trigger the ordinary dropout safeguard.
+        held = self.by_id['biofinity-xr-6pk']
+        previous = {'products': [{'id': str(i), 'offers': [dict(asdict(held), product_id=str(i))]} for i in range(5)]}
+        protect_against_dropouts(current, {}, {'products': []}, self.config, False, previous, datetime.now(timezone.utc))
+        self.assertEqual(current, {})
 
     def test_iwear_miru_variants_and_pack_sizes(self):
         expected = {
