@@ -89,3 +89,12 @@ Oppdatert kandidat 861e974 bestod GitHub CI 51324151939 og visuell jobb 51324151
 PR #67 bekreftet i produksjon 51324896848 og live TOTAL30 6-pack. PR #68: bygg 51325038760 og visuell jobb 51325038759 (46/46) bestått, skjermbilder av ni representative modeller inspisert i to bredder. Godkjent av Kai, merget som c12514df9d69ab1f8f751bfe387902d06a2a55c7; produksjonskjøring kontrolleres separat. 110/176 ved publisering.
 
 Ny kandidat: ni pakningssider for seks modeller i Biomedics og Precision7. CooperVision Norge teknisk tabell rev. januar 2026 (modellspesifikke sider som tillegg); Alcon AU/NZ, Frankrike og USA. Motstridende UV- og akseopplysninger for Biomedics 1 day Extra Toric: UV-felt utelatt, akse henviser til kombinasjonstabell. Dk/t fra teknisk tabell. Biomedics Toric styrkeområde utelatt ved motstrid. Internasjonale Precision7-styrkeområder merket per marked. 843 tilbud og øvrige produktfelt uendret. 119/176 ved godkjenning. Ingen publisering før bestått test og visuell kontroll samt godkjenning.
+
+
+## 23. desember – Brilleland: ny nettbutikkadresse
+
+OBSERVERT: 77 lagrede Brilleland-tilbud har eldre URL-struktur. AquaComfort Plus 30: faktisk gammel klikkdestinasjon ga 404; ny produktadresse åpnet riktig 30-pakning med affiliate-parametre. Offisielle produktsider bekrefter også produktkodene for AquaComfort Plus Multifocal 30 og Acuvue Oasys HydraLuxe 90. Feedens gamle hash varierer over tid, også i testfixture. Endring i forhandlerens URL-system er sannsynlig, intern årsak ukjent. Pris og frakt må avstemmes mot fersk feed/forhandler (ikke endret i denne kandidaten).
+
+KANDIDAT: SKU-spesifikk rettelse for tre dokumenterte produkter, med avgrenset mønster for eldre AquaComfort-hash, nye feedadresser overstyrer rettelsen. Katalogens tre destinasjoner oppdatert uten å endre andre tilbudsfelt. Regresjon for tracking, kodet URL, varierende hash og ny feedadresse. Full kontroll av øvrige 74 tilbud, prisavvik og fraktgrense gjenstår. Ingen generalisering av produktkodene til andre forhandlere. Publisering avventer bestått CI og sluttkontroll.
+
+Daglig feedobservasjon: den eksisterende dagsimporten logger antall matchede rader med gammelt URL-format og antall allerede verifiserte nye destinasjoner, samt status per korrigert SKU. Ingen klikk eller forespørsler til affiliate-tracking utføres av kontrollen (CPC). En ny feedadresse beholdes uendret; avvik logges for identitetskontroll. Direkte landingssider for resten av katalogen må fortsatt verifiseres. 

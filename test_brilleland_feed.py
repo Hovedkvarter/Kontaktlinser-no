@@ -48,6 +48,39 @@ class BrillelandFeedTests(unittest.TestCase):
         corrected = map_brilleland_row(row, self.match, self.config['brilleland'])[0].url
         self.assertEqual(parse_qs(urlparse(corrected).query)['url'], [correction['new_url']])
 
+    def test_migrated_product_links_preserve_sku_and_allow_new_feed_urls(self):
+        import csv
+        from urllib.parse import quote
+        with (ROOT / 'tests/fixtures/brilleland-adtraction.csv').open() as f:
+            rows = {r['id']: r for r in csv.DictReader(f)}
+        cases = {
+            '40000267': ('dailies-aquacomfort-plus-30pk', 'ALALFDAPS030'),
+            '40000310': ('dailies-aquacomfort-plus-multifocal-30pk', 'ALALFDAPM030'),
+            '40000413': ('acuvue-oasys-1day-hydraluxe-90pk', 'JJJJACO1DHXS090'),
+        }
+        for sku, (pid, code) in cases.items():
+            row = dict(rows[sku])
+            original = row['link']
+            original_query = parse_qs(urlparse(original).query)
+            correction = self.config['brilleland']['destination_corrections'][sku]
+            corrected = self.by_id[pid]
+            self.assertTrue(corrected.url.endswith('/' + code))
+            new_query = parse_qs(urlparse(corrected.url).query)
+            self.assertEqual(new_query.pop('url'), [correction['new_url']])
+            old = original_query.pop('url')[0]
+            self.assertEqual(new_query, original_query)
+            prefix = correction.get('old_hash_prefix')
+            if prefix:
+                changed_hash = prefix + '0123abcd/'
+                for encoded in (changed_hash, quote(changed_hash, safe='')):
+                    row['link'] = original.replace(old, encoded)
+                    result = map_brilleland_row(row, self.match, self.config['brilleland'])[0]
+                    self.assertEqual(parse_qs(urlparse(result.url).query)['url'], [correction['new_url']])
+            for newer in (correction['new_url'], 'https://www.brilleland.no/kontaktlinser/new-product/NEWID',
+                          'https://www.brilleland.no/kontaktlinser/dailies/different-model-0123abcd/'):
+                row['link'] = original.replace(old, newer)
+                self.assertEqual(map_brilleland_row(row, self.match, self.config['brilleland'])[0].url, row['link'])
+
     def test_iwear_miru_variants_and_pack_sizes(self):
         expected = {
             '40000699': ('miru-1month-6pk', 395),
