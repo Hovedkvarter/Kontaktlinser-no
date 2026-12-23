@@ -25414,6 +25414,38 @@
       "size_ml": 60,
       "solution_type": "multipurpose",
       "solution_category": "linsevaeske",
+      "care_specs": [
+        [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
+          "Produkttype",
+          "Flerbruksløsning"
+        ],
+        [
+          "Pakningsinnhold",
+          "60 ml"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Rengjøring, skylling, desinfisering og oppbevaring av myke kontaktlinser"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Bausch + Lomb Norge – produktinformasjon",
+          "url": "https://www.bausch.no/produkter/linsevaske-til-myke-linser/renu-mps-multi-purpose-solution/"
+        },
+        {
+          "label": "Bausch + Lomb – bruksanvisning for ReNu MPS (PDF)",
+          "url": "https://www.bausch.no/siteassets/pdf/renu_mps.pdf"
+        },
+        {
+          "label": "Bausch + Lomb – pakningsoversikt med 1 × 60 ml",
+          "url": "https://ecp.bausch.co.uk/products/lens-care/for-soft-contact-lenses/renu-mps-multi-purpose/"
+        }
+      ],
       "description": "Multipurpose linsevæske fra Bausch + Lomb.",
       "long_description": "ReNu Multi-Purpose er en flerbruksløsning fra Bausch + Lomb for rengjøring, skylling, desinfeksjon og oppbevaring av myke kontaktlinser i ett trinn.",
       "manual_image": "/static/products/renu-multipurpose-60ml-hq.jpg",
@@ -25432,6 +25464,38 @@
       "size_ml": 240,
       "solution_type": "multipurpose",
       "solution_category": "linsevaeske",
+      "care_specs": [
+        [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
+          "Produkttype",
+          "Flerbruksløsning"
+        ],
+        [
+          "Pakningsinnhold",
+          "240 ml"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Rengjøring, skylling, desinfisering og oppbevaring av myke kontaktlinser"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Bausch + Lomb Norge – produktinformasjon",
+          "url": "https://www.bausch.no/produkter/linsevaske-til-myke-linser/renu-mps-multi-purpose-solution/"
+        },
+        {
+          "label": "Bausch + Lomb – bruksanvisning for ReNu MPS (PDF)",
+          "url": "https://www.bausch.no/siteassets/pdf/renu_mps.pdf"
+        },
+        {
+          "label": "Shopping4net – norsk pakningsinformasjon, 240 ml",
+          "url": "https://www.shopping4net.com/no/Kontaktlinser/Linsevaesker/ReNu-Multi-Purpose-240-ml.htm"
+        }
+      ],
       "description": "Multipurpose linsevæske fra Bausch + Lomb.",
       "long_description": "ReNu Multi-Purpose er en flerbruksløsning fra Bausch + Lomb for rengjøring, skylling, desinfeksjon og oppbevaring av myke kontaktlinser i ett trinn.",
       "manual_image": "/static/products/renu-multipurpose-240ml-hq.jpg",
@@ -25491,6 +25555,38 @@
       "size_ml": 360,
       "solution_type": "multipurpose",
       "solution_category": "linsevaeske",
+      "care_specs": [
+        [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
+          "Produkttype",
+          "Flerbruksløsning"
+        ],
+        [
+          "Pakningsinnhold",
+          "360 ml"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Rengjøring, skylling, desinfisering og oppbevaring av myke kontaktlinser"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Bausch + Lomb Norge – produktinformasjon",
+          "url": "https://www.bausch.no/produkter/linsevaske-til-myke-linser/renu-mps-multi-purpose-solution/"
+        },
+        {
+          "label": "Bausch + Lomb – bruksanvisning for ReNu MPS (PDF)",
+          "url": "https://www.bausch.no/siteassets/pdf/renu_mps.pdf"
+        },
+        {
+          "label": "Shopping4net – norsk pakningsinformasjon, 360 ml",
+          "url": "https://www.shopping4net.com/no/Kontaktlinser/Linsevaesker/ReNu-Multipurpose-355ml.htm"
+        }
+      ],
       "description": "Multipurpose linsevæske fra Bausch + Lomb.",
       "long_description": "ReNu Multi-Purpose er en flerbruksløsning fra Bausch + Lomb for rengjøring, skylling, desinfeksjon og oppbevaring av myke kontaktlinser i ett trinn.",
       "manual_image": "/static/products/renu-multipurpose-360ml-hq.jpg",

@@ -96,7 +96,9 @@ pages = {
  'gold-miru-1month-multifocal-6pk': 'kontaktlinser/miru/miru-1month-multifocal-6-pack/',
  'gold-miru-1day-flatpack-30pk': 'kontaktlinser/miru/miru-1day-flatpack-30-pack/',
  'unknown-shipping': 'kontaktlinser/clearlii/clearlii-daily-30-pack/',
- 'solution': 'linsevaeske/renu/renu-multi-purpose-360-ml/',
+ 'gold-care-renu-60': 'linsevaeske/renu/renu-multi-purpose-60-ml/',
+ 'gold-care-renu-240': 'linsevaeske/renu/renu-multi-purpose-240-ml/',
+ 'gold-care-renu-360': 'linsevaeske/renu/renu-multi-purpose-360-ml/',
  'news': 'nyheter/myday-toric-multifocal/',
  'index-news': 'nyheter/kontaktlinseindeksen-desember-2026/',
 }
@@ -139,6 +141,8 @@ with sync_playwright() as pw:
             assert page.locator('h1').is_visible(), name
             page.screenshot(path=str(out / f'{name}-{width}-top.png'), animations='disabled')
             details = page.locator('details.kz-accordion').filter(has=page.get_by_text('Produktspesifikasjoner', exact=True))
+            if name.startswith('gold-care-'):
+                assert details.count() == 1, (name, 'missing care specs accordion')
             if details.count():
                 details.locator('summary').click()
                 assert details.locator('.specs-table').is_visible()
