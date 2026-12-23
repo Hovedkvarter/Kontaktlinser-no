@@ -5590,6 +5590,28 @@ def render_family_price_insight(family_name: str, insight_by_pack: dict[int, dic
 </div>'''
 
 
+KNOWLEDGE_ACCORDION_STYLE = f"""
+.kz-accordion {{ background: white; border: 1px solid var(--border); border-radius: 14px; padding: 4px 18px; margin: 10px 0; }}
+.kz-accordion summary {{ display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; padding: 16px 0; font-family: 'Mulish', sans-serif; font-weight: 700; font-size: 0.98rem; color: var(--ink); }}
+.kz-accordion summary::-webkit-details-marker {{ display: none; }}
+.kz-accordion-chevron {{ flex-shrink: 0; width: 18px; height: 18px; color: var(--muted); transition: transform 0.15s; }}
+.kz-accordion[open] .kz-accordion-chevron {{ transform: rotate(180deg); }}
+.kz-accordion-body {{ padding-bottom: 16px; }}
+.kz-accordion-body .specs, .kz-accordion-body .methodology, .kz-accordion-body .related {{ margin-top: 0; }}
+.kz-accordion-body .specs h2, .kz-accordion-body .methodology h2, .kz-accordion-body .related h2 {{ display: none; }}
+.kz-accordion-body .faq-section .faq-accordion-item:first-child {{ border-top: none; }}
+""".strip()
+
+PRODUCT_SPEC_TABLE_STYLE = f"""
+.specs-table {{ width: 100%; background: white; border: 1px solid var(--border); border-radius: 12px; border-collapse: collapse; overflow: hidden; font-size: 0.88rem; }}
+.specs-table tr {{ border-bottom: 1px solid var(--border); }}
+.specs-table tr:last-child {{ border-bottom: none; }}
+.specs-table th, .specs-table td {{ padding: 10px 16px; }}
+.spec-label {{ text-align: left; font-weight: 400; color: var(--muted); }}
+.spec-value {{ text-align: right; font-family: 'Mulish', sans-serif; }}
+""".strip()
+
+
 def _kz_accordion(summary: str, inner_html: str, kz_id: str | None = None) -> str:
     """Generisk kollapset seksjon for produktsidens "kunnskapssone"
     (Product Mobile Gold Standard v1, 2026-09-27) -- ekte, server-rendret
@@ -6090,15 +6112,7 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
 .kz-break::before, .kz-break::after {{ content: ""; flex: 1; height: 1px; background: var(--border); }}
 .kz {{ display: flex; flex-direction: column; gap: 4px; }}
 .kz > h2 {{ font-family: 'Mulish', sans-serif; font-size: 1.1rem; margin: 0 0 4px; }}
-.kz-accordion {{ background: white; border: 1px solid var(--border); border-radius: 14px; padding: 4px 18px; margin: 10px 0; }}
-.kz-accordion summary {{ display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; padding: 16px 0; font-family: 'Mulish', sans-serif; font-weight: 700; font-size: 0.98rem; color: var(--ink); }}
-.kz-accordion summary::-webkit-details-marker {{ display: none; }}
-.kz-accordion-chevron {{ flex-shrink: 0; width: 18px; height: 18px; color: var(--muted); transition: transform 0.15s; }}
-.kz-accordion[open] .kz-accordion-chevron {{ transform: rotate(180deg); }}
-.kz-accordion-body {{ padding-bottom: 16px; }}
-.kz-accordion-body .specs, .kz-accordion-body .methodology, .kz-accordion-body .related {{ margin-top: 0; }}
-.kz-accordion-body .specs h2, .kz-accordion-body .methodology h2, .kz-accordion-body .related h2 {{ display: none; }}
-.kz-accordion-body .faq-section .faq-accordion-item:first-child {{ border-top: none; }}
+{KNOWLEDGE_ACCORDION_STYLE}
 /* _faq_accordion_item() (per-spørsmål-accordionen inni "Vanlige
    spørsmål"-boksen) er gjenbrukt fra brand-/serie-siden, men reglene som
    faktisk STØRRELSESBEGRENSER den (.faq-chevron m.fl.) lå kun i DE
@@ -6120,12 +6134,7 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
 .aliases-note a:hover {{ text-decoration: underline; }}
 .specs {{ margin-top: 32px; }}
 .specs h2 {{ font-family: 'Mulish', sans-serif; font-size: 1.05rem; margin: 0 0 12px; }}
-.specs-table {{ width: 100%; background: white; border: 1px solid var(--border); border-radius: 12px; border-collapse: collapse; overflow: hidden; font-size: 0.88rem; }}
-.specs-table tr {{ border-bottom: 1px solid var(--border); }}
-.specs-table tr:last-child {{ border-bottom: none; }}
-.specs-table th, .specs-table td {{ padding: 10px 16px; }}
-.spec-label {{ text-align: left; font-weight: 400; color: var(--muted); }}
-.spec-value {{ text-align: right; font-family: 'Mulish', sans-serif; }}
+{PRODUCT_SPEC_TABLE_STYLE}
 .specs-note {{ font-size: 0.76rem; color: var(--muted); margin-top: 10px; line-height: 1.5; }}
 .pack-size-callout {{ display: flex; align-items: center; justify-content: space-between; gap: 12px; background: white; border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin: 16px 0; text-decoration: none; color: inherit; font-size: 0.85rem; }}
 .pack-size-callout:hover {{ border-color: var(--blue); }}
@@ -11677,6 +11686,37 @@ def render_solution_product_page(product: dict, now: datetime | None = None, cli
     "offers": [{schema_offers}]
   }}'''
 
+    care_specs = product.get("care_specs", [])
+    care_sources = product.get("care_sources", [])
+    care_specs_html = ""
+    care_sources_html = ""
+    schema_props = ""
+    if care_specs:
+        rows = "\n".join(
+            f'<tr><th scope="row" class="spec-label">{escape(label)}</th>'
+            f'<td class="spec-value">{escape(value)}</td></tr>'
+            for label, value in care_specs
+        )
+        care_specs_html = _kz_accordion(
+            "Produktspesifikasjoner",
+            f'<table class="specs-table"><tbody>{rows}</tbody></table>',
+        )
+        properties = [
+            {"@type": "PropertyValue", "name": label, "value": value}
+            for label, value in care_specs
+        ]
+        schema_props = ',\n  "additionalProperty": ' + json.dumps(properties).replace("<", "\\u003c")
+    if care_sources:
+        links = "".join(
+            f'<p><a href="{escape(source["url"])}">{escape(source["label"])}</a></p>'
+            for source in care_sources
+        )
+        care_sources_html = _kz_accordion("Kilder og dokumentasjon", links)
+    care_style = (
+        f"{KNOWLEDGE_ACCORDION_STYLE}\n{PRODUCT_SPEC_TABLE_STYLE}\n"
+        if care_specs or care_sources else ""
+    )
+
     date_modified = max((o["checked_at"] for o in in_stock_offers), default=None)
     # BreadcrumbList (samme fiks som render_product_page 2026-09-05) --
     # speiler den synlige brødsmulen (Hjem > kategori > produktnavn, ingen
@@ -11692,10 +11732,13 @@ def render_solution_product_page(product: dict, now: datetime | None = None, cli
   "@type": "Product",
   "name": "{escape(product["name"])}",
   "description": "{escape(long_description)}",
-  "brand": {{"@type": "Brand", "name": "{escape(product["brand_label"])}"}}{f', "image": "{escape(_abs_url(image_url))}"' if image_url else ""}{f', "dateModified": "{date_modified}"' if date_modified else ""}{offers_schema}
+  "brand": {{"@type": "Brand", "name": "{escape(product["brand_label"])}"}}{f', "image": "{escape(_abs_url(image_url))}"' if image_url else ""}{f', "dateModified": "{date_modified}"' if date_modified else ""}{schema_props}{offers_schema}
   }}]
 }}"""
-    schema_json_html = f'<script type="application/ld+json">{schema_json}</script>' if in_stock_offers else ""
+    schema_json_html = (
+        f'<script type="application/ld+json">{schema_json}</script>'
+        if in_stock_offers or care_specs else ""
+    )
 
     # Samme dynamiske FAQ/Relatert-mønster som render_product_page, tilpasset
     # linsevæske/øyedråper sin datamodell (size_ml i stedet for pakning med
@@ -11764,7 +11807,7 @@ def render_solution_product_page(product: dict, now: datetime | None = None, cli
 {HERO_IMAGE_STYLE}
 {WINNER_WIDGET_STYLE}
 {PRICE_LIST_STYLE}
-.price-per-unit {{ font-size: 0.85rem; color: var(--muted); margin: 12px 0 0; }}
+{care_style}.price-per-unit {{ font-size: 0.85rem; color: var(--muted); margin: 12px 0 0; }}
 /* Flaske-/tubebilder er høye og smale: fast kvadratisk rute (som linsebildene)
    på mobil, i stedet for å la bildets egen høyde strekke hele hero-kortet.
    >=860px: HERO_IMAGE_STYLE sin .product-stage-grid setter en fast
@@ -11817,6 +11860,8 @@ def render_solution_product_page(product: dict, now: datetime | None = None, cli
   {price_per_unit_html}
   {ai_summary_html}
   {product_faq_html}
+  {care_specs_html}
+  {care_sources_html}
   {METHODOLOGY_HTML}
   {related_html}
 </div>
