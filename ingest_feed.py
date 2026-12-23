@@ -101,18 +101,30 @@ def map_adtraction_row(row: dict, product_match: dict[str, str], retailer_cfg: d
 def map_brilleland_row(row: dict, product_match: dict, retailer_cfg: dict) -> list[Offer]:
     """Correct a verified stale destination without changing affiliate parameters.
 
-    Only the documented old destination is replaced. A future feed URL wins.
+    Only a documented old destination (or its changing eight-hex suffix) is
+    replaced for the same SKU. A future feed URL wins.
     """
     correction = retailer_cfg.get("destination_corrections", {}).get(row.get("id"))
     link = row.get("link", "")
     if correction and urlsplit(link).hostname == "to.brilleland.no":
         parts = link.split("&")
         for i, part in enumerate(parts):
-            if part.startswith("url=") and unquote(part[4:]) == correction["old_url"]:
+            if not part.startswith("url="):
+                continue
+            target_old = unquote(part[4:])
+            prefix = correction.get("old_hash_prefix")
+            if (target_old == correction["old_url"] or
+                    (prefix and re.fullmatch(re.escape(prefix) + r"[0-9a-f]{8}/", target_old))):
                 target = correction["new_url"]
                 parts[i] = "url=" + (target if part[4:].startswith("https://") else quote(target, safe=""))
                 row = dict(row, link="&".join(parts))
+                print(f"  [Brilleland URL] SKU {row.get('id')}: temporary correction still needed")
                 break
+            if target_old == correction["new_url"]:
+                print(f"  [Brilleland URL] SKU {row.get('id')}: feed now supplies verified destination")
+            else:
+                print(f"  [Brilleland URL] SKU {row.get('id')}: feed destination changed; review identity (no override)")
+            break
     return map_adtraction_row(row, product_match, retailer_cfg)
 
 
@@ -240,13 +252,25 @@ def _load_feed_rows(rows: csv.DictReader, network: str, product_match: dict[str,
     offers = []
     skipped = 0
     total = 0
+    brilleland_legacy = 0
+    brilleland_verified_new = 0
     for row in rows:
         total += 1
+        if network == "adtraction_brilleland" and row.get("id") in product_match:
+            # Observe source URLs, before any correction; never request tracking URLs.
+            target = next((unquote(p[4:]) for p in row.get("link", "").split("&") if p.startswith("url=")), "")
+            if re.fullmatch(r"https://www\.brilleland\.no/kontaktlinser/[^/]+/[^/]+/", target):
+                brilleland_legacy += 1
+            elif target and target == retailer_cfg.get("destination_corrections", {}).get(row.get("id"), {}).get("new_url"):
+                brilleland_verified_new += 1
         row_offers = mapper(row, product_match, retailer_cfg)
         if row_offers:
             offers.extend(row_offers)
         else:
             skipped += 1
+    if network == "adtraction_brilleland":
+        print(f"  [Brilleland URL] Raw feed: {brilleland_legacy} matched rows using legacy URL format; "
+              f"{brilleland_verified_new} already use a verified replacement. No affiliate clicks performed.")
     if total == 0:
         # Skiller seg bevisst fra "alle rader hoppet over" (skipped == total,
         # men total > 0) under -- 0 rader i det hele tatt betyr feeden kom
