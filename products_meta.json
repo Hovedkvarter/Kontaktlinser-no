@@ -10794,11 +10794,15 @@
       "slug": "everclear-adm-30-pack",
       "name": "everclear ADM 30-pack",
       "description": "Dagslinse fra everclear.",
-      "long_description": "everclear ADM (All Day Moisturizing) er en dagslinse fra det taiwanske merket everclear, produsert av Visco Vision.",
+      "long_description": "everclear ADM er en sfærisk dagslinse i hydrogel. Kildene oppgir ulike produsentnavn og vanninnhold, derfor er de ikke angitt her. Pakningen inneholder 30 linser.",
       "brand_slug": "everclear",
       "brand_label": "everclear",
       "category_slug": "dagslinser",
       "specs": [
+        [
+          "Materiale",
+          "Hioxifilcon A (hydrogel)"
+        ],
         [
           "Basiskurve",
           "8,6 mm"
@@ -10814,6 +10818,14 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "UV-filter",
+          "Ja"
+        ],
+        [
+          "Pakningsstørrelse",
+          "30 linser"
         ]
       ],
       "scrape_targets": [],
@@ -10821,18 +10833,32 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/8/7/8/0/6/everclear-adm-1362x795.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/8/7/8/0/6/everclear-adm-1362x795.jpg",
-      "image_reviewed_at": "2026-10-13"
+      "image_reviewed_at": "2026-10-13",
+      "spec_sources": [
+        {
+          "label": "Lenson – ADM 5/30/90 – produsent og vanninnhold oppgitt ulikt av kildene (kontrollert 23.12.2026)",
+          "url": "https://www.lenson.com/no/everclear-adm-lens-6562"
+        },
+        {
+          "label": "Vision Direct – ADM, modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.visiondirect.ie/everclear-adm"
+        }
+      ]
     },
     {
       "id": "everclear-adm-90pk",
       "slug": "everclear-adm-90-pack",
       "name": "everclear ADM 90-pack",
       "description": "Dagslinse fra everclear.",
-      "long_description": "everclear ADM (All Day Moisturizing) er en dagslinse fra det taiwanske merket everclear, produsert av Visco Vision.",
+      "long_description": "everclear ADM er en sfærisk dagslinse i hydrogel. Kildene oppgir ulike produsentnavn og vanninnhold, derfor er de ikke angitt her. Pakningen inneholder 90 linser.",
       "brand_slug": "everclear",
       "brand_label": "everclear",
       "category_slug": "dagslinser",
       "specs": [
+        [
+          "Materiale",
+          "Hioxifilcon A (hydrogel)"
+        ],
         [
           "Basiskurve",
           "8,6 mm"
@@ -10848,6 +10874,14 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "UV-filter",
+          "Ja"
+        ],
+        [
+          "Pakningsstørrelse",
+          "90 linser"
         ]
       ],
       "scrape_targets": [],
@@ -10855,18 +10889,40 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/6/0/8/5/5/everclear-adm-1362x795.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/6/0/8/5/5/everclear-adm-1362x795.jpg",
-      "image_reviewed_at": "2026-10-13"
+      "image_reviewed_at": "2026-10-13",
+      "spec_sources": [
+        {
+          "label": "Lenson – ADM 5/30/90 – produsent og vanninnhold oppgitt ulikt av kildene (kontrollert 23.12.2026)",
+          "url": "https://www.lenson.com/no/everclear-adm-lens-6562"
+        },
+        {
+          "label": "Vision Direct – ADM, modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.visiondirect.ie/everclear-adm"
+        }
+      ]
     },
     {
       "id": "everclear-air-6pk",
       "slug": "everclear-air-6-pack",
       "name": "everclear AIR 6-pack",
       "description": "Månedslinse fra everclear.",
-      "long_description": "everclear AIR er en månedslinse fra det taiwanske merket everclear, produsert av Visco Vision.",
+      "long_description": "everclear AIR er en sfærisk månedslinse i Olifilcon A fra Visco Vision. Produsentens tekniske data og Vision Direct oppgir 47 % vanninnhold. Enkelte butikkoppføringer oppgir 53 %; kontroller pakningsvedlegget. Pakningen inneholder 6 linser.",
       "brand_slug": "everclear",
       "brand_label": "everclear",
       "category_slug": "manedslinser",
       "specs": [
+        [
+          "Produsent",
+          "Visco Vision"
+        ],
+        [
+          "Materiale",
+          "Olifilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "47 %"
+        ],
         [
           "Basiskurve",
           "8,7 mm"
@@ -10882,6 +10938,18 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "UV-filter",
+          "Ja"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +8,00 D"
+        ],
+        [
+          "Pakningsstørrelse",
+          "6 linser"
         ]
       ],
       "scrape_targets": [],
@@ -10889,18 +10957,48 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/5/7/9/5/7/everclear-air-1362x795.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/5/7/9/5/7/everclear-air-1362x795.jpg",
-      "image_reviewed_at": "2026-10-13"
+      "image_reviewed_at": "2026-10-13",
+      "spec_sources": [
+        {
+          "label": "Lensway – AIR 1/3/6 – pakninger og modell (kontrollert 23.12.2026)",
+          "url": "https://www.lensway.no/everclear-air-lens-6976"
+        },
+        {
+          "label": "Vision Direct – AIR, modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.visiondirect.ie/everclear-air"
+        },
+        {
+          "label": "Visco Vision – tekniske produktspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://viscovision.com.tw/tw/products_list.html"
+        },
+        {
+          "label": "Visco Vision – tekniske data for materialene Olifilcon A og B (FDA, Dk ikke Dk/t) (kontrollert 23.12.2026)",
+          "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf16/K160344.pdf#page=8"
+        }
+      ]
     },
     {
       "id": "everclear-elite-30pk",
       "slug": "everclear-elite-30-pack",
       "name": "everclear ELITE 30-pack",
       "description": "Dagslinse fra everclear.",
-      "long_description": "everclear ELITE er en dagslinse fra det taiwanske merket everclear, produsert av Visco Vision.",
+      "long_description": "everclear ELITE er en sfærisk dagslinse i Olifilcon B fra Visco Vision. Pakningen inneholder 30 linser.",
       "brand_slug": "everclear",
       "brand_label": "everclear",
       "category_slug": "dagslinser",
       "specs": [
+        [
+          "Produsent",
+          "Visco Vision"
+        ],
+        [
+          "Materiale",
+          "Olifilcon B (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "47 %"
+        ],
         [
           "Basiskurve",
           "8,8 mm"
@@ -10916,6 +11014,18 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "UV-filter",
+          "Ja"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +8,00 D"
+        ],
+        [
+          "Pakningsstørrelse",
+          "30 linser"
         ]
       ],
       "scrape_targets": [],
@@ -10923,18 +11033,48 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/0/3/5/2/2/everclear-elite-1362x795.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/0/3/5/2/2/everclear-elite-1362x795.jpg",
-      "image_reviewed_at": "2026-10-13"
+      "image_reviewed_at": "2026-10-13",
+      "spec_sources": [
+        {
+          "label": "Lensway – ELITE 5/30/90/180 – modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.lensway.no/everclear-elite-lens-6563"
+        },
+        {
+          "label": "Vision Direct – ELITE, modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.visiondirect.ie/everclear-elite"
+        },
+        {
+          "label": "Visco Vision – tekniske produktspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://viscovision.com.tw/tw/products_list.html"
+        },
+        {
+          "label": "Visco Vision – tekniske data for materialene Olifilcon A og B (FDA, Dk ikke Dk/t) (kontrollert 23.12.2026)",
+          "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf16/K160344.pdf#page=8"
+        }
+      ]
     },
     {
       "id": "everclear-elite-90pk",
       "slug": "everclear-elite-90-pack",
       "name": "everclear ELITE 90-pack",
       "description": "Dagslinse fra everclear.",
-      "long_description": "everclear ELITE er en dagslinse fra det taiwanske merket everclear, produsert av Visco Vision.",
+      "long_description": "everclear ELITE er en sfærisk dagslinse i Olifilcon B fra Visco Vision. Pakningen inneholder 90 linser.",
       "brand_slug": "everclear",
       "brand_label": "everclear",
       "category_slug": "dagslinser",
       "specs": [
+        [
+          "Produsent",
+          "Visco Vision"
+        ],
+        [
+          "Materiale",
+          "Olifilcon B (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "47 %"
+        ],
         [
           "Basiskurve",
           "8,8 mm"
@@ -10950,6 +11090,18 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "UV-filter",
+          "Ja"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +8,00 D"
+        ],
+        [
+          "Pakningsstørrelse",
+          "90 linser"
         ]
       ],
       "scrape_targets": [],
@@ -10957,18 +11109,48 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/7/0/8/8/1/everclear-elite-1362x795.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/7/0/8/8/1/everclear-elite-1362x795.jpg",
-      "image_reviewed_at": "2026-10-13"
+      "image_reviewed_at": "2026-10-13",
+      "spec_sources": [
+        {
+          "label": "Lensway – ELITE 5/30/90/180 – modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.lensway.no/everclear-elite-lens-6563"
+        },
+        {
+          "label": "Vision Direct – ELITE, modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.visiondirect.ie/everclear-elite"
+        },
+        {
+          "label": "Visco Vision – tekniske produktspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://viscovision.com.tw/tw/products_list.html"
+        },
+        {
+          "label": "Visco Vision – tekniske data for materialene Olifilcon A og B (FDA, Dk ikke Dk/t) (kontrollert 23.12.2026)",
+          "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf16/K160344.pdf#page=8"
+        }
+      ]
     },
     {
       "id": "everclear-plus-6pk",
       "slug": "everclear-plus-6-pack",
       "name": "everclear PLUS 6-pack",
-      "description": "Ukelinse fra everclear.",
-      "long_description": "everclear PLUS er en ukelinse fra det taiwanske merket everclear, produsert av Visco Vision.",
+      "description": "14-dagerslinse fra everclear. Pakningen inneholder 6 linser.",
+      "long_description": "everclear PLUS er en sfærisk 14-dagerslinse i Olifilcon A fra Visco Vision. Bytteintervallet er 14 dager, ikke 7; følg alltid optikerens anvisninger. Produsentens materialdata og Vision Direct oppgir 47 % vanninnhold. Kontroller pakningsvedlegget ved avvik. Pakningen inneholder 6 linser.",
       "brand_slug": "everclear",
       "brand_label": "everclear",
       "category_slug": "manedslinser",
       "specs": [
+        [
+          "Produsent",
+          "Visco Vision"
+        ],
+        [
+          "Materiale",
+          "Olifilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "47 %"
+        ],
         [
           "Basiskurve",
           "8,7 mm"
@@ -10979,11 +11161,23 @@
         ],
         [
           "Brukstid",
-          "Ukelinse"
+          "14-dagerslinse"
         ],
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "UV-filter",
+          "Ja"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +8,00 D"
+        ],
+        [
+          "Pakningsstørrelse",
+          "6 linser"
         ]
       ],
       "scrape_targets": [],
@@ -10991,21 +11185,55 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/5/4/7/5/5/everclear-plus-1362x795.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/5/4/7/5/5/everclear-plus-1362x795.jpg",
-      "image_reviewed_at": "2026-10-13"
+      "image_reviewed_at": "2026-10-13",
+      "spec_sources": [
+        {
+          "label": "Lensway – PLUS – modell og pakning (kontrollert 23.12.2026)",
+          "url": "https://www.lensway.no/everclear-plus-lens-6668"
+        },
+        {
+          "label": "Vision Direct UK – PLUS 6, modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.visiondirect.co.uk/everclear-plus"
+        },
+        {
+          "label": "Vision Direct UK – PLUS 1, modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.visiondirect.co.uk/everclear-plus-1-pack"
+        },
+        {
+          "label": "Visco Vision – tekniske produktspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://viscovision.com.tw/tw/products_list.html"
+        },
+        {
+          "label": "Visco Vision – tekniske data for materialene Olifilcon A og B (FDA, Dk ikke Dk/t) (kontrollert 23.12.2026)",
+          "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf16/K160344.pdf#page=8"
+        }
+      ]
     },
     {
       "id": "clear-1-day-30pk",
       "slug": "clear-1-day-30-pack",
       "name": "Clear 1-day 30-pack",
       "description": "Dagslinse fra ClearLab.",
-      "long_description": "Clear 1-day er en dagslinse fra det singaporske merket ClearLab.",
+      "long_description": "Clear 1-day er en sfærisk dagslinse fra Clearlab i Hioxifilcon A med 58 % vanninnhold. Basiskurve varierer med styrke. Pakningen inneholder 30 linser.",
       "brand_slug": "clearlab",
       "brand_label": "ClearLab",
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Clearlab"
+        ],
+        [
+          "Materiale",
+          "Hioxifilcon A (hydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "58 %"
+        ],
+        [
           "Basiskurve",
-          "8,7 mm"
+          "8,7 mm / 8,8 mm (+4,00 til +6,00 D)"
         ],
         [
           "Diameter",
@@ -11018,6 +11246,18 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Dk (materialets oksygenpermeabilitet)",
+          "25,38 ved 35 °C"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +6,00 D"
+        ],
+        [
+          "Pakningsstørrelse",
+          "30 linser"
         ]
       ],
       "scrape_targets": [],
@@ -11025,7 +11265,17 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/202/img2/prod/7/0/2/4/7/clear-1-day-1362x795.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/202/img2/prod/7/0/2/4/7/clear-1-day-1362x795.jpg",
-      "image_reviewed_at": "2026-10-13"
+      "image_reviewed_at": "2026-10-13",
+      "spec_sources": [
+        {
+          "label": "Clearlab – Clear 1-day, modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://sg.clearlab.com/index.php/671/"
+        },
+        {
+          "label": "Clearlab – pakningsvedlegg (kontrollert 23.12.2026)",
+          "url": "https://www.clearlab.com/wp-content/uploads/2023/11/clear1-day-PI-S-ASP-008_V09.pdf"
+        }
+      ]
     },
     {
       "id": "daysoft-silk-32pk",
@@ -11160,11 +11410,23 @@
       "slug": "queen-s-trilogy-2-pack",
       "name": "Queen's Trilogy 2-pack",
       "description": "Fargede månedslinser fra Soleko.",
-      "long_description": "Queen's Trilogy er en farget månedslinse fra det italienske merket Soleko, tilgjengelig i ni farger (Amber, Blue, Choco, Dark green, Light green, Ocean, Pearl, Violet, Yellow), med eller uten styrke.",
+      "long_description": "Queen’s Trilogy er en farget månedslinse fra Soleko. Produsenten oppgir åtte fargetoner for serien; tilgjengelige kombinasjoner av farge og styrke varierer hos forhandlerne. Pakningen inneholder 2 linser.",
       "brand_slug": "queens-trilogy",
       "brand_label": "Queen's Trilogy",
       "category_slug": "fargede-linser",
       "specs": [
+        [
+          "Produsent",
+          "Soleko"
+        ],
+        [
+          "Materiale",
+          "Ocufilcon A (hydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "43 %"
+        ],
         [
           "Basiskurve",
           "8,6 mm"
@@ -11180,6 +11442,10 @@
         [
           "Linsetype",
           "Farget, med og uten styrke"
+        ],
+        [
+          "Pakningsstørrelse",
+          "2 linser"
         ]
       ],
       "scrape_targets": [],
@@ -11187,7 +11453,13 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/9/4/2/0/2/queen-s-trilogy-1362x795.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/9/4/2/0/2/queen-s-trilogy-1362x795.jpg",
-      "image_reviewed_at": "2026-10-13"
+      "image_reviewed_at": "2026-10-13",
+      "spec_sources": [
+        {
+          "label": "Soleko – Queen’s Trilogy, tekniske data (kontrollert 23.12.2026)",
+          "url": "https://queens.soleko.it/trilogy/"
+        }
+      ]
     },
     {
       "id": "swati-coloured-lenses-1month-2pk",
@@ -11199,6 +11471,14 @@
       "brand_label": "SWATI",
       "category_slug": "fargede-linser",
       "specs": [
+        [
+          "Materiale",
+          "2-HEMA (hydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "42 %"
+        ],
         [
           "Basiskurve",
           "8,7 mm"
@@ -11214,6 +11494,18 @@
         [
           "Linsetype",
           "Farget, med og uten styrke"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−6,00 til 0,00 D"
+        ],
+        [
+          "Pakningsstørrelse",
+          "2 linser"
         ]
       ],
       "scrape_targets": [],
@@ -11221,7 +11513,21 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/5/0/3/3/8/7350100163154-02-front.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/5/0/3/3/8/7350100163154-02-front.jpg",
-      "image_reviewed_at": "2026-10-13"
+      "image_reviewed_at": "2026-10-13",
+      "spec_sources": [
+        {
+          "label": "SWATI – sammenligning av dags-, måneds- og halvårslinser (kontrollert 23.12.2026)",
+          "url": "https://www.swati.com/en-no/collections/recommended-lenses?page=1"
+        },
+        {
+          "label": "SWATI – tekniske materialopplysninger for måned og halvår (kontrollert 23.12.2026)",
+          "url": "https://support-in.swati.com/en-US/what-materials-are-the-lenses-made-of-161400"
+        },
+        {
+          "label": "SWATI – linsedimensjoner og styrkeområde (kontrollert 23.12.2026)",
+          "url": "https://support-se.swati.com/en-US/what-are-the-dimensions-of-the-lenses-161225"
+        }
+      ]
     },
     {
       "id": "swati-coloured-lenses-6months-2pk",
@@ -11233,6 +11539,14 @@
       "brand_label": "SWATI",
       "category_slug": "fargede-linser",
       "specs": [
+        [
+          "Materiale",
+          "Polymacon (hydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "38 %"
+        ],
         [
           "Basiskurve",
           "8,7 mm"
@@ -11248,6 +11562,18 @@
         [
           "Linsetype",
           "Farget, med og uten styrke"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−6,00 til 0,00 D"
+        ],
+        [
+          "Pakningsstørrelse",
+          "2 linser"
         ]
       ],
       "scrape_targets": [],
@@ -11255,7 +11581,21 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/5/0/1/0/8/7350100161303-02-front.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/5/0/1/0/8/7350100161303-02-front.jpg",
-      "image_reviewed_at": "2026-10-13"
+      "image_reviewed_at": "2026-10-13",
+      "spec_sources": [
+        {
+          "label": "SWATI – sammenligning av dags-, måneds- og halvårslinser (kontrollert 23.12.2026)",
+          "url": "https://www.swati.com/en-no/collections/recommended-lenses?page=1"
+        },
+        {
+          "label": "SWATI – tekniske materialopplysninger for måned og halvår (kontrollert 23.12.2026)",
+          "url": "https://support-in.swati.com/en-US/what-materials-are-the-lenses-made-of-161400"
+        },
+        {
+          "label": "SWATI – linsedimensjoner og styrkeområde (kontrollert 23.12.2026)",
+          "url": "https://support-se.swati.com/en-US/what-are-the-dimensions-of-the-lenses-161225"
+        }
+      ]
     },
     {
       "id": "clariti-1day-multifocal-30pk",
@@ -11551,11 +11891,23 @@
       "slug": "everclear-elite-180-pack",
       "name": "everclear ELITE 180-pack",
       "description": "Dagslinse fra everclear.",
-      "long_description": "everclear ELITE er en dagslinse fra det taiwanske merket everclear, produsert av Visco Vision.",
+      "long_description": "everclear ELITE er en sfærisk dagslinse i Olifilcon B fra Visco Vision. Pakningen inneholder 180 linser.",
       "brand_slug": "everclear",
       "brand_label": "everclear",
       "category_slug": "dagslinser",
       "specs": [
+        [
+          "Produsent",
+          "Visco Vision"
+        ],
+        [
+          "Materiale",
+          "Olifilcon B (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "47 %"
+        ],
         [
           "Basiskurve",
           "8,8 mm"
@@ -11571,6 +11923,18 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "UV-filter",
+          "Ja"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +8,00 D"
+        ],
+        [
+          "Pakningsstørrelse",
+          "180 linser"
         ]
       ],
       "scrape_targets": [
@@ -11587,7 +11951,25 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/5/4/2/9/3/lw-everclear-elite-180-image-original.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/5/4/2/9/3/lw-everclear-elite-180-image-original.jpg",
-      "image_reviewed_at": "2026-10-13"
+      "image_reviewed_at": "2026-10-13",
+      "spec_sources": [
+        {
+          "label": "Lensway – ELITE 5/30/90/180 – modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.lensway.no/everclear-elite-lens-6563"
+        },
+        {
+          "label": "Vision Direct – ELITE, modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.visiondirect.ie/everclear-elite"
+        },
+        {
+          "label": "Visco Vision – tekniske produktspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://viscovision.com.tw/tw/products_list.html"
+        },
+        {
+          "label": "Visco Vision – tekniske data for materialene Olifilcon A og B (FDA, Dk ikke Dk/t) (kontrollert 23.12.2026)",
+          "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf16/K160344.pdf#page=8"
+        }
+      ]
     },
     {
       "id": "clariti-1day-multifocal-3add-30pk",
@@ -12376,14 +12758,34 @@
       "slug": "everclear-adm-5-pack",
       "name": "everclear ADM 5-pack",
       "description": "Dagslinse fra everclear. Pakningen inneholder 5 linser.",
-      "long_description": "Dagslinse fra everclear. Pakningen inneholder 5 linser.",
+      "long_description": "everclear ADM er en sfærisk dagslinse i hydrogel. Kildene oppgir ulike produsentnavn og vanninnhold, derfor er de ikke angitt her. Pakningen inneholder 5 linser.",
       "brand_slug": "everclear",
       "brand_label": "everclear",
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Materiale",
+          "Hioxifilcon A (hydrogel)"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
+        ],
+        [
+          "Linsetype",
+          "Sfærisk"
+        ],
+        [
+          "UV-filter",
+          "Ja"
         ],
         [
           "Pakningsstørrelse",
@@ -12394,21 +12796,63 @@
       "manual_image": "/static/products/everclear-adm-5pk.jpg",
       "image_source": "affiliate_feed",
       "image_original_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_800,c_scale/v1/product/83/img2/6/8/4/9/0/everclear-adm-(5)-1362x795.jpg",
-      "product_source_url": "https://www.lenson.com/no/everclear-adm-lens-6975"
+      "product_source_url": "https://www.lenson.com/no/everclear-adm-lens-6975",
+      "spec_sources": [
+        {
+          "label": "Lenson – ADM 5/30/90 – produsent og vanninnhold oppgitt ulikt av kildene (kontrollert 23.12.2026)",
+          "url": "https://www.lenson.com/no/everclear-adm-lens-6562"
+        },
+        {
+          "label": "Vision Direct – ADM, modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.visiondirect.ie/everclear-adm"
+        }
+      ]
     },
     {
       "id": "everclear-air-3pk",
       "slug": "everclear-air-3-pack",
       "name": "everclear AIR 3-pack",
       "description": "Månedslinse fra everclear. Pakningen inneholder 3 linser.",
-      "long_description": "Månedslinse fra everclear. Pakningen inneholder 3 linser.",
+      "long_description": "everclear AIR er en sfærisk månedslinse i Olifilcon A fra Visco Vision. Produsentens tekniske data og Vision Direct oppgir 47 % vanninnhold. Enkelte butikkoppføringer oppgir 53 %; kontroller pakningsvedlegget. Pakningen inneholder 3 linser.",
       "brand_slug": "everclear",
       "brand_label": "everclear",
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "Visco Vision"
+        ],
+        [
+          "Materiale",
+          "Olifilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "47 %"
+        ],
+        [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,0 mm"
+        ],
+        [
           "Brukstid",
           "Månedslinse"
+        ],
+        [
+          "Linsetype",
+          "Sfærisk"
+        ],
+        [
+          "UV-filter",
+          "Ja"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +8,00 D"
         ],
         [
           "Pakningsstørrelse",
@@ -12419,21 +12863,71 @@
       "manual_image": "/static/products/everclear-air-3pk.jpg",
       "image_source": "affiliate_feed",
       "image_original_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_800,c_scale/v1/product/83/img2/5/1/7/6/9/everclear-air-1362x795.jpg",
-      "product_source_url": "https://www.lenson.com/no/everclear-air-lens-6669"
+      "product_source_url": "https://www.lenson.com/no/everclear-air-lens-6669",
+      "spec_sources": [
+        {
+          "label": "Lensway – AIR 1/3/6 – pakninger og modell (kontrollert 23.12.2026)",
+          "url": "https://www.lensway.no/everclear-air-lens-6976"
+        },
+        {
+          "label": "Vision Direct – AIR, modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.visiondirect.ie/everclear-air"
+        },
+        {
+          "label": "Visco Vision – tekniske produktspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://viscovision.com.tw/tw/products_list.html"
+        },
+        {
+          "label": "Visco Vision – tekniske data for materialene Olifilcon A og B (FDA, Dk ikke Dk/t) (kontrollert 23.12.2026)",
+          "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf16/K160344.pdf#page=8"
+        }
+      ]
     },
     {
       "id": "everclear-air-1pk",
       "slug": "everclear-air-1-pack",
       "name": "everclear AIR 1-pack",
       "description": "Månedslinse fra everclear. Pakningen inneholder 1 linse.",
-      "long_description": "Månedslinse fra everclear. Pakningen inneholder 1 linse.",
+      "long_description": "everclear AIR er en sfærisk månedslinse i Olifilcon A fra Visco Vision. Produsentens tekniske data og Vision Direct oppgir 47 % vanninnhold. Enkelte butikkoppføringer oppgir 53 %; kontroller pakningsvedlegget. Pakningen inneholder 1 linse.",
       "brand_slug": "everclear",
       "brand_label": "everclear",
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "Visco Vision"
+        ],
+        [
+          "Materiale",
+          "Olifilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "47 %"
+        ],
+        [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,0 mm"
+        ],
+        [
           "Brukstid",
           "Månedslinse"
+        ],
+        [
+          "Linsetype",
+          "Sfærisk"
+        ],
+        [
+          "UV-filter",
+          "Ja"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +8,00 D"
         ],
         [
           "Pakningsstørrelse",
@@ -12444,21 +12938,71 @@
       "manual_image": "/static/products/everclear-air-1pk.jpg",
       "image_source": "affiliate_feed",
       "image_original_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_800,c_scale/v1/product/83/img2/prod/6/0/7/7/1/everclear-air-1362x795.jpg",
-      "product_source_url": "https://www.lenson.com/no/everclear-air-lens-8220"
+      "product_source_url": "https://www.lenson.com/no/everclear-air-lens-8220",
+      "spec_sources": [
+        {
+          "label": "Lensway – AIR 1/3/6 – pakninger og modell (kontrollert 23.12.2026)",
+          "url": "https://www.lensway.no/everclear-air-lens-6976"
+        },
+        {
+          "label": "Vision Direct – AIR, modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.visiondirect.ie/everclear-air"
+        },
+        {
+          "label": "Visco Vision – tekniske produktspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://viscovision.com.tw/tw/products_list.html"
+        },
+        {
+          "label": "Visco Vision – tekniske data for materialene Olifilcon A og B (FDA, Dk ikke Dk/t) (kontrollert 23.12.2026)",
+          "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf16/K160344.pdf#page=8"
+        }
+      ]
     },
     {
       "id": "everclear-elite-5pk",
       "slug": "everclear-elite-5-pack",
       "name": "everclear ELITE 5-pack",
       "description": "Dagslinse fra everclear. Pakningen inneholder 5 linser.",
-      "long_description": "Dagslinse fra everclear. Pakningen inneholder 5 linser.",
+      "long_description": "everclear ELITE er en sfærisk dagslinse i Olifilcon B fra Visco Vision. Pakningen inneholder 5 linser.",
       "brand_slug": "everclear",
       "brand_label": "everclear",
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Visco Vision"
+        ],
+        [
+          "Materiale",
+          "Olifilcon B (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "47 %"
+        ],
+        [
+          "Basiskurve",
+          "8,8 mm"
+        ],
+        [
+          "Diameter",
+          "14,1 mm"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
+        ],
+        [
+          "Linsetype",
+          "Sfærisk"
+        ],
+        [
+          "UV-filter",
+          "Ja"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +8,00 D"
         ],
         [
           "Pakningsstørrelse",
@@ -12469,21 +13013,71 @@
       "manual_image": "/static/products/everclear-elite-5pk.jpg",
       "image_source": "affiliate_feed",
       "image_original_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_800,c_scale/v1/product/83/img2/4/8/2/0/2/everclear-elite-(5)-1362x795.jpg",
-      "product_source_url": "https://www.lenson.com/no/everclear-elite-lens-7066"
+      "product_source_url": "https://www.lenson.com/no/everclear-elite-lens-7066",
+      "spec_sources": [
+        {
+          "label": "Lensway – ELITE 5/30/90/180 – modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.lensway.no/everclear-elite-lens-6563"
+        },
+        {
+          "label": "Vision Direct – ELITE, modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.visiondirect.ie/everclear-elite"
+        },
+        {
+          "label": "Visco Vision – tekniske produktspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://viscovision.com.tw/tw/products_list.html"
+        },
+        {
+          "label": "Visco Vision – tekniske data for materialene Olifilcon A og B (FDA, Dk ikke Dk/t) (kontrollert 23.12.2026)",
+          "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf16/K160344.pdf#page=8"
+        }
+      ]
     },
     {
       "id": "everclear-plus-1pk",
       "slug": "everclear-plus-1-pack",
       "name": "everclear PLUS 1-pack",
-      "description": "Ukelinse fra everclear. Pakningen inneholder 1 linse.",
-      "long_description": "Ukelinse fra everclear. Pakningen inneholder 1 linse.",
+      "description": "14-dagerslinse fra everclear. Pakningen inneholder 1 linse.",
+      "long_description": "everclear PLUS er en sfærisk 14-dagerslinse i Olifilcon A fra Visco Vision. Bytteintervallet er 14 dager, ikke 7; følg alltid optikerens anvisninger. Produsentens materialdata og Vision Direct oppgir 47 % vanninnhold. Kontroller pakningsvedlegget ved avvik. Pakningen inneholder 1 linse.",
       "brand_slug": "everclear",
       "brand_label": "everclear",
       "category_slug": "manedslinser",
       "specs": [
         [
+          "Produsent",
+          "Visco Vision"
+        ],
+        [
+          "Materiale",
+          "Olifilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "47 %"
+        ],
+        [
+          "Basiskurve",
+          "8,7 mm"
+        ],
+        [
+          "Diameter",
+          "14,0 mm"
+        ],
+        [
           "Brukstid",
-          "Ukelinse"
+          "14-dagerslinse"
+        ],
+        [
+          "Linsetype",
+          "Sfærisk"
+        ],
+        [
+          "UV-filter",
+          "Ja"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til +8,00 D"
         ],
         [
           "Pakningsstørrelse",
@@ -12494,7 +13088,29 @@
       "manual_image": "/static/products/everclear-plus-1pk.jpg",
       "image_source": "affiliate_feed",
       "image_original_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_800,c_scale/v1/product/83/img2/prod/3/4/0/3/2/everclear-plus-1362x795.jpg",
-      "product_source_url": "https://www.lenson.com/no/everclear-plus-lens-8221"
+      "product_source_url": "https://www.lenson.com/no/everclear-plus-lens-8221",
+      "spec_sources": [
+        {
+          "label": "Lensway – PLUS – modell og pakning (kontrollert 23.12.2026)",
+          "url": "https://www.lensway.no/everclear-plus-lens-6668"
+        },
+        {
+          "label": "Vision Direct UK – PLUS 6, modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.visiondirect.co.uk/everclear-plus"
+        },
+        {
+          "label": "Vision Direct UK – PLUS 1, modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.visiondirect.co.uk/everclear-plus-1-pack"
+        },
+        {
+          "label": "Visco Vision – tekniske produktspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://viscovision.com.tw/tw/products_list.html"
+        },
+        {
+          "label": "Visco Vision – tekniske data for materialene Olifilcon A og B (FDA, Dk ikke Dk/t) (kontrollert 23.12.2026)",
+          "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf16/K160344.pdf#page=8"
+        }
+      ]
     },
     {
       "id": "clearcolor-1-day-phantom-2pk",
@@ -12507,8 +13123,36 @@
       "category_slug": "fargede-linser",
       "specs": [
         [
+          "Produsent",
+          "Clearlab"
+        ],
+        [
+          "Materiale",
+          "Polymacon (hydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "38 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
+        ],
+        [
+          "Linsetype",
+          "Farget"
+        ],
+        [
+          "Styrkeområde (forhandler)",
+          "−4,00 til 0,00 D"
         ],
         [
           "Pakningsstørrelse",
@@ -12519,7 +13163,17 @@
       "manual_image": "/static/products/clearcolor-1-day-phantom-2pk.jpg",
       "image_source": "affiliate_feed",
       "image_original_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_800,c_scale/v1/product/83/img2/prod/1/4/5/0/3/new-lw-clear-color-phantom-image-original.jpg",
-      "product_source_url": "https://www.lenson.com/no/halloween-clearcolor-1-day-phantom-lens-7824"
+      "product_source_url": "https://www.lenson.com/no/halloween-clearcolor-1-day-phantom-lens-7824",
+      "spec_sources": [
+        {
+          "label": "Lensway – clearcolor 1-day Phantom 2, norsk modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://www.lensway.no/halloween-clearcolor-1-day-phantom-lens-7824"
+        },
+        {
+          "label": "Vision Direct – Phantom 2, modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.visiondirect.es/clearcolor-1-day-phantom-2"
+        }
+      ]
     },
     {
       "id": "ultra-oneday-multifocal-30pk",
@@ -12607,6 +13261,10 @@
       "long_description": "Eyexpert Natural er sfæriske dagslinser som selges hos Interoptik. Pakningen inneholder 30 linser. Linsene har 56 % vanninnhold, basiskurve 8,6 mm og diameter 14,0 mm.",
       "specs": [
         [
+          "Materiale",
+          "Silikonhydrogel (materialnavn ikke oppgitt)"
+        ],
+        [
           "Vanninnhold",
           "56 %"
         ],
@@ -12625,20 +13283,42 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "UV-filter",
+          "Ja"
+        ],
+        [
+          "Styrkeområde (forhandler)",
+          "−10,00 til +8,00 D"
+        ],
+        [
+          "Pakningsstørrelse",
+          "30 linser"
         ]
       ],
       "scrape_targets": [],
       "manual_image": "/static/products/eyexpert-natural-30pk.jpg",
       "image_source": "affiliate_feed",
       "image_original_url": "https://www.interoptik.no/globalassets/from-pim/eyexpert-natural/40000607_20.jpg",
-      "product_source_url": "https://www.interoptik.no/kontaktlinser/eyexpert/eyexpert-natural/"
+      "product_source_url": "https://www.interoptik.no/kontaktlinser/eyexpert/eyexpert-natural/",
+      "spec_sources": [
+        {
+          "label": "Interoptik – Eyexpert Natural 30, materiale og vanninnhold (kontrollert 23.12.2026)",
+          "url": "https://www.interoptik.no/kontaktlinser/eyexpert-natural-30-pack/CVEQEQNS030"
+        },
+        {
+          "label": "Interoptik – Eyexpert Natural, modellparametere (kontrollert 23.12.2026)",
+          "url": "https://www.interoptik.no/kontaktlinser/eyexpert/eyexpert-natural/"
+        }
+      ]
     },
     {
       "id": "everclear-prime-30pk",
       "slug": "everclear-prime-30-pack",
       "name": "everclear PRIME 30-pack",
-      "description": "Dagslinse fra Menicon under merket everclear. Pakningen inneholder 30 linser.",
-      "long_description": "everclear PRIME er en sfærisk dagslinse fra Menicon. Pakningen inneholder 30 linser, og linsetypen er hydrogel. Dette er den sfæriske varianten av PRIME. Varianten for astigmatisme har en egen produktside. Her sammenligner du butikktilbud på samme 30-pakning. Kontroller at produktnavn, pakningsstørrelse og linseparametere samsvarer med linsene du har fått tilpasset.",
+      "description": "Sfærisk dagslinse fra Menicon. Pakningen inneholder 30 linser.",
+      "long_description": "everclear PRIME er en sfærisk dagslinse fra Menicon. Lenson oppgir basiskurve 8,6 mm og diameter 14,2 mm. Detaljert materiale og vanninnhold er ikke entydig bekreftet for denne sfæriske varianten. Pakningen inneholder 30 linser.",
       "brand_slug": "everclear",
       "brand_label": "everclear",
       "category_slug": "dagslinser",
@@ -12646,6 +13326,14 @@
         [
           "Produsent",
           "Menicon"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
         ],
         [
           "Brukstid",
@@ -12656,8 +13344,8 @@
           "Sfærisk"
         ],
         [
-          "Materialtype",
-          "Hydrogel"
+          "Styrkeområde (forhandler)",
+          "−10,00 til −0,50 D / +0,50 til +4,00 D"
         ],
         [
           "Pakningsstørrelse",
@@ -12670,7 +13358,17 @@
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/0/3/7/8/5/everclear-prime-image-original.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/0/3/7/8/5/everclear-prime-image-original.jpg",
       "image_reviewed_at": "2026-10-26",
-      "product_source_url": "https://www.lenson.com/no/everclear-prime-lens-10914"
+      "product_source_url": "https://www.lenson.com/no/everclear-prime-lens-10914",
+      "spec_sources": [
+        {
+          "label": "Lenson – PRIME 30/90 – observerte valg av BC, DIA og styrke (kontrollert 23.12.2026)",
+          "url": "https://www.lenson.com/no/everclear-prime-lens-10914"
+        },
+        {
+          "label": "Lensway – modell- og pakningsoversikt, everclear (kontrollert 23.12.2026)",
+          "url": "https://www.lensway.no/oppgrader-til-everclear"
+        }
+      ]
     },
     {
       "id": "everclear-prime-astigmatism-30pk",
@@ -12687,6 +13385,22 @@
           "Menicon"
         ],
         [
+          "Materiale",
+          "Hioxifilcon A (hydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "57 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
@@ -12695,8 +13409,16 @@
           "Torisk"
         ],
         [
-          "Materialtype",
-          "Hydrogel"
+          "Styrkeområde (modell)",
+          "−10,00 til +2,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 D"
+        ],
+        [
+          "Akse",
+          "15° / 90° / 165° / 180°"
         ],
         [
           "Pakningsstørrelse",
@@ -12709,7 +13431,17 @@
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/2/7/7/2/4/everclear-prime-for-astigmatism-image-original.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/2/7/7/2/4/everclear-prime-for-astigmatism-image-original.jpg",
       "image_reviewed_at": "2026-10-26",
-      "product_source_url": "https://www.lenson.com/no/everclear-prime-for-astigmatism-lens-10915"
+      "product_source_url": "https://www.lenson.com/no/everclear-prime-for-astigmatism-lens-10915",
+      "spec_sources": [
+        {
+          "label": "Lensway Finland – PRIME for Astigmatism 30/90, modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.lensway.fi/everclear-prime-for-astigmatism-lens-10915"
+        },
+        {
+          "label": "Lensway – modell- og pakningsoversikt, everclear (kontrollert 23.12.2026)",
+          "url": "https://www.lensway.no/oppgrader-til-everclear"
+        }
+      ]
     },
     {
       "id": "everclear-ultimate1-astigmatism-30pk",
@@ -12726,6 +13458,22 @@
           "Menicon"
         ],
         [
+          "Materiale",
+          "Midafilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "56 %"
+        ],
+        [
+          "Basiskurve",
+          "8,4 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
@@ -12734,8 +13482,12 @@
           "Torisk"
         ],
         [
-          "Materialtype",
-          "Silikonhydrogel"
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til 0,00 D"
         ],
         [
           "Pakningsstørrelse",
@@ -12748,7 +13500,17 @@
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/9/2/8/4/9/lw-everclear-ultimate1-for-astigmatism-image-original.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/9/2/8/4/9/lw-everclear-ultimate1-for-astigmatism-image-original.jpg",
       "image_reviewed_at": "2026-10-26",
-      "product_source_url": "https://www.lenson.com/no/everclear-ultimate1-for-astigmatism-lens-10917"
+      "product_source_url": "https://www.lenson.com/no/everclear-ultimate1-for-astigmatism-lens-10917",
+      "spec_sources": [
+        {
+          "label": "Vision Direct – ULTIMATE1 for Astigmatism, modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.visiondirect.ie/everclear-ultimate-1-astigmatism"
+        },
+        {
+          "label": "Lensway – modell- og pakningsoversikt, everclear (kontrollert 23.12.2026)",
+          "url": "https://www.lensway.no/oppgrader-til-everclear"
+        }
+      ]
     },
     {
       "id": "everclear-ultimate30-astigmatism-3pk",
@@ -12765,6 +13527,22 @@
           "Menicon"
         ],
         [
+          "Materiale",
+          "Asmofilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "40 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,0 mm"
+        ],
+        [
           "Brukstid",
           "Månedslinse"
         ],
@@ -12773,8 +13551,12 @@
           "Torisk"
         ],
         [
-          "Materialtype",
-          "Silikonhydrogel"
+          "Styrkeområde (modell)",
+          "−10,00 til +4,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Pakningsstørrelse",
@@ -12787,7 +13569,21 @@
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/8/3/8/5/0/everclear-ultimate30-for-astigmatism-image-original.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/8/3/8/5/0/everclear-ultimate30-for-astigmatism-image-original.jpg",
       "image_reviewed_at": "2026-10-26",
-      "product_source_url": "https://www.lenson.com/no/everclear-ultimate30-for-astigmatism-lens-10919"
+      "product_source_url": "https://www.lenson.com/no/everclear-ultimate30-for-astigmatism-lens-10919",
+      "spec_sources": [
+        {
+          "label": "Vision Direct – ULTIMATE30 for Astigmatism, modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.visiondirect.ie/everclear-ultimate-30-astigmatism"
+        },
+        {
+          "label": "Everclear – torisk ULTIMATE30, merkevareeier (kontrollert 23.12.2026)",
+          "url": "https://everclear.se/products/everclear-ultimate30-toric"
+        },
+        {
+          "label": "Lensway – modell- og pakningsoversikt, everclear (kontrollert 23.12.2026)",
+          "url": "https://www.lensway.no/oppgrader-til-everclear"
+        }
+      ]
     },
     {
       "id": "everclear-ultimate1-30pk",
@@ -12865,6 +13661,22 @@
           "Menicon"
         ],
         [
+          "Materiale",
+          "Midafilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "56 %"
+        ],
+        [
+          "Basiskurve",
+          "8,4 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
@@ -12873,8 +13685,12 @@
           "Sfærisk"
         ],
         [
-          "Materialtype",
-          "Silikonhydrogel"
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−13,00 til +6,00 D"
         ],
         [
           "Pakningsstørrelse",
@@ -12891,7 +13707,17 @@
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/0/1/9/6/1/everclear-ultimate1-3x30-pack.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/0/1/9/6/1/everclear-ultimate1-3x30-pack.jpg",
       "image_reviewed_at": "2026-11-09",
-      "product_source_url": "https://www.lensway.no/everclear-ultimate1-lens-10925"
+      "product_source_url": "https://www.lensway.no/everclear-ultimate1-lens-10925",
+      "spec_sources": [
+        {
+          "label": "Vision Direct – ULTIMATE1, modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.visiondirect.ie/everclear-ultimate-1"
+        },
+        {
+          "label": "Lensway – modell- og pakningsoversikt, everclear (kontrollert 23.12.2026)",
+          "url": "https://www.lensway.no/oppgrader-til-everclear"
+        }
+      ]
     },
     {
       "id": "everclear-ultimate30-3pk",
@@ -12908,6 +13734,22 @@
           "Menicon"
         ],
         [
+          "Materiale",
+          "Asmofilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "40 %"
+        ],
+        [
+          "Basiskurve",
+          "8,3 / 8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,0 mm"
+        ],
+        [
           "Brukstid",
           "Månedslinse"
         ],
@@ -12916,22 +13758,36 @@
           "Sfærisk"
         ],
         [
-          "Materialtype",
-          "Silikonhydrogel"
+          "Styrkeområde (modell)",
+          "−13,00 til +6,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Pakningsstørrelse",
           "3 linser"
         ]
       ],
-      "scrape_targets": []
+      "scrape_targets": [],
+      "spec_sources": [
+        {
+          "label": "Lensway – ULTIMATE30 3/6 – modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.lensway.no/everclear-ultimate30-lens-10928"
+        },
+        {
+          "label": "Vision Direct – ULTIMATE30, modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.visiondirect.ie/everclear-ultimate-30"
+        }
+      ]
     },
     {
       "id": "everclear-prime-90pk",
       "slug": "everclear-prime-90-pack",
       "name": "everclear PRIME 90-pack",
-      "description": "everclear PRIME fra Menicon er en sfærisk dagslinse i hydrogel. Sammenlign priser på 90 linser.",
-      "long_description": "everclear PRIME leveres her som 3 × 30 linser. Dette er den sfæriske varianten. Den toriske utgaven har «for Astigmatism» i navnet. Ved daglig bruk dekker 90 linser 90 dager for ett øye. Sammenlign med tre pakninger à 30 linser med samme styrke.",
+      "description": "Sfærisk dagslinse fra Menicon. Pakningen inneholder 90 linser.",
+      "long_description": "everclear PRIME er en sfærisk dagslinse fra Menicon. Lenson oppgir basiskurve 8,6 mm og diameter 14,2 mm. Detaljert materiale og vanninnhold er ikke entydig bekreftet for denne sfæriske varianten. Pakningen inneholder 90 linser.",
       "brand_slug": "everclear",
       "brand_label": "everclear",
       "category_slug": "dagslinser",
@@ -12939,6 +13795,14 @@
         [
           "Produsent",
           "Menicon"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
         ],
         [
           "Brukstid",
@@ -12949,8 +13813,8 @@
           "Sfærisk"
         ],
         [
-          "Materialtype",
-          "Hydrogel"
+          "Styrkeområde (forhandler)",
+          "−10,00 til −0,50 D / +0,50 til +4,00 D"
         ],
         [
           "Pakningsstørrelse",
@@ -12961,7 +13825,17 @@
           "3 × 30 linser"
         ]
       ],
-      "scrape_targets": []
+      "scrape_targets": [],
+      "spec_sources": [
+        {
+          "label": "Lenson – PRIME 30/90 – observerte valg av BC, DIA og styrke (kontrollert 23.12.2026)",
+          "url": "https://www.lenson.com/no/everclear-prime-lens-10914"
+        },
+        {
+          "label": "Lensway – modell- og pakningsoversikt, everclear (kontrollert 23.12.2026)",
+          "url": "https://www.lensway.no/oppgrader-til-everclear"
+        }
+      ]
     },
     {
       "id": "everclear-prime-astigmatism-90pk",
@@ -12978,6 +13852,22 @@
           "Menicon"
         ],
         [
+          "Materiale",
+          "Hioxifilcon A (hydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "57 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
@@ -12986,8 +13876,16 @@
           "Torisk"
         ],
         [
-          "Materialtype",
-          "Hydrogel"
+          "Styrkeområde (modell)",
+          "−10,00 til +2,00 D"
+        ],
+        [
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 D"
+        ],
+        [
+          "Akse",
+          "15° / 90° / 165° / 180°"
         ],
         [
           "Pakningsstørrelse",
@@ -12998,7 +13896,17 @@
           "3 × 30 linser"
         ]
       ],
-      "scrape_targets": []
+      "scrape_targets": [],
+      "spec_sources": [
+        {
+          "label": "Lensway Finland – PRIME for Astigmatism 30/90, modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.lensway.fi/everclear-prime-for-astigmatism-lens-10915"
+        },
+        {
+          "label": "Lensway – modell- og pakningsoversikt, everclear (kontrollert 23.12.2026)",
+          "url": "https://www.lensway.no/oppgrader-til-everclear"
+        }
+      ]
     },
     {
       "id": "everclear-ultimate1-180pk",
@@ -13015,6 +13923,22 @@
           "Menicon"
         ],
         [
+          "Materiale",
+          "Midafilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "56 %"
+        ],
+        [
+          "Basiskurve",
+          "8,4 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
@@ -13023,8 +13947,12 @@
           "Sfærisk"
         ],
         [
-          "Materialtype",
-          "Silikonhydrogel"
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−13,00 til +6,00 D"
         ],
         [
           "Pakningsstørrelse",
@@ -13035,7 +13963,17 @@
           "6 × 30 linser"
         ]
       ],
-      "scrape_targets": []
+      "scrape_targets": [],
+      "spec_sources": [
+        {
+          "label": "Vision Direct – ULTIMATE1, modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.visiondirect.ie/everclear-ultimate-1"
+        },
+        {
+          "label": "Lensway – modell- og pakningsoversikt, everclear (kontrollert 23.12.2026)",
+          "url": "https://www.lensway.no/oppgrader-til-everclear"
+        }
+      ]
     },
     {
       "id": "everclear-ultimate1-astigmatism-90pk",
@@ -13052,6 +13990,22 @@
           "Menicon"
         ],
         [
+          "Materiale",
+          "Midafilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "56 %"
+        ],
+        [
+          "Basiskurve",
+          "8,4 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
@@ -13060,8 +14014,12 @@
           "Torisk"
         ],
         [
-          "Materialtype",
-          "Silikonhydrogel"
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−10,00 til 0,00 D"
         ],
         [
           "Pakningsstørrelse",
@@ -13072,7 +14030,17 @@
           "3 × 30 linser"
         ]
       ],
-      "scrape_targets": []
+      "scrape_targets": [],
+      "spec_sources": [
+        {
+          "label": "Vision Direct – ULTIMATE1 for Astigmatism, modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.visiondirect.ie/everclear-ultimate-1-astigmatism"
+        },
+        {
+          "label": "Lensway – modell- og pakningsoversikt, everclear (kontrollert 23.12.2026)",
+          "url": "https://www.lensway.no/oppgrader-til-everclear"
+        }
+      ]
     },
     {
       "id": "everclear-ultimate30-6pk",
@@ -13089,6 +14057,22 @@
           "Menicon"
         ],
         [
+          "Materiale",
+          "Asmofilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "40 %"
+        ],
+        [
+          "Basiskurve",
+          "8,3 / 8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,0 mm"
+        ],
+        [
           "Brukstid",
           "Månedslinse"
         ],
@@ -13097,8 +14081,12 @@
           "Sfærisk"
         ],
         [
-          "Materialtype",
-          "Silikonhydrogel"
+          "Styrkeområde (modell)",
+          "−13,00 til +6,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Pakningsstørrelse",
@@ -13109,7 +14097,17 @@
           "2 × 3 linser"
         ]
       ],
-      "scrape_targets": []
+      "scrape_targets": [],
+      "spec_sources": [
+        {
+          "label": "Lensway – ULTIMATE30 3/6 – modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.lensway.no/everclear-ultimate30-lens-10928"
+        },
+        {
+          "label": "Vision Direct – ULTIMATE30, modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.visiondirect.ie/everclear-ultimate-30"
+        }
+      ]
     },
     {
       "id": "everclear-ultimate30-astigmatism-6pk",
@@ -13126,6 +14124,22 @@
           "Menicon"
         ],
         [
+          "Materiale",
+          "Asmofilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "40 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,0 mm"
+        ],
+        [
           "Brukstid",
           "Månedslinse"
         ],
@@ -13134,8 +14148,12 @@
           "Torisk"
         ],
         [
-          "Materialtype",
-          "Silikonhydrogel"
+          "Styrkeområde (modell)",
+          "−10,00 til +4,00 D"
+        ],
+        [
+          "UV-filter",
+          "Nei"
         ],
         [
           "Pakningsstørrelse",
@@ -13146,7 +14164,21 @@
           "2 × 3 linser"
         ]
       ],
-      "scrape_targets": []
+      "scrape_targets": [],
+      "spec_sources": [
+        {
+          "label": "Vision Direct – ULTIMATE30 for Astigmatism, modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.visiondirect.ie/everclear-ultimate-30-astigmatism"
+        },
+        {
+          "label": "Everclear – torisk ULTIMATE30, merkevareeier (kontrollert 23.12.2026)",
+          "url": "https://everclear.se/products/everclear-ultimate30-toric"
+        },
+        {
+          "label": "Lensway – modell- og pakningsoversikt, everclear (kontrollert 23.12.2026)",
+          "url": "https://www.lensway.no/oppgrader-til-everclear"
+        }
+      ]
     },
     {
       "id": "air-optix-aqua-6pk",
@@ -13228,12 +14260,16 @@
       "category_slug": "fargede-linser",
       "specs": [
         [
-          "Pakningsstørrelse",
-          "2 linser"
+          "Produsent",
+          "Alcon"
         ],
         [
-          "Brukstid",
-          "Månedslinse"
+          "Materiale",
+          "Phemfilcon A (hydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "55 %"
         ],
         [
           "Basiskurve",
@@ -13244,16 +14280,24 @@
           "14,5 mm"
         ],
         [
+          "Brukstid",
+          "Månedslinse"
+        ],
+        [
           "Linsetype",
           "Farget"
         ],
         [
-          "Materiale",
-          "Phemfilcon A"
+          "Dk/t",
+          "20 ved −3,00 D"
         ],
         [
-          "Væskeinnhold",
-          "55 %"
+          "Styrkeområde (modell)",
+          "−8,00 til +6,00 D"
+        ],
+        [
+          "Pakningsstørrelse",
+          "2 linser"
         ]
       ],
       "scrape_targets": [],
@@ -13261,7 +14305,17 @@
       "image_source": "affiliate_feed",
       "image_source_url": "http://www.shopping4net.com/Common/PCCs/Products/Grpx/L4Net/Img-CL_1.jpg",
       "image_retrieved_url": "https://www.shopping4net.com/Common/PCCs/Products/Grpx/L4Net/Img-CL_1.jpg",
-      "image_reviewed_at": "2026-12-20"
+      "image_reviewed_at": "2026-12-20",
+      "spec_sources": [
+        {
+          "label": "Alcon – regional produktkatalog 2024, FreshLook ColorBlends (kontrollert 23.12.2026)",
+          "url": "https://www.emea.si/wp-content/uploads/2024/05/Alcon-KATALOG-IZDELKOV-2024-high.pdf#page=42"
+        },
+        {
+          "label": "Lensit – norske modellspesifikasjoner (kontrollert 23.12.2026)",
+          "url": "https://www.lensit.no/products/freshlook-colorblends?variant=32871511883840"
+        }
+      ]
     },
     {
       "id": "supra-55-uv-tint-1pk",
@@ -13274,32 +14328,44 @@
       "category_slug": "fargede-linser",
       "specs": [
         [
-          "Pakningsstørrelse",
-          "1 linse"
+          "Produsent",
+          "Star-Lens AB"
         ],
         [
-          "Brukstid",
-          "Månedslinse"
+          "Materiale",
+          "Ocufilcon D (hydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "55 %"
         ],
         [
           "Basiskurve",
-          "8,6 / 8,8 / 8,9 mm"
+          "8,6 / 8,9 mm (minus); 8,8 mm (pluss)"
         ],
         [
           "Diameter",
           "14,2 mm"
         ],
         [
+          "Brukstid",
+          "Månedslinse"
+        ],
+        [
           "Linsetype",
-          "Farget"
+          "Farget, uten pupillåpning"
         ],
         [
-          "Materiale",
-          "Ocufilcon D"
+          "UV-filter",
+          "Ja"
         ],
         [
-          "Væskeinnhold",
-          "55 %"
+          "Styrkeområde (forhandler)",
+          "−10,00 til +8,00 D"
+        ],
+        [
+          "Pakningsstørrelse",
+          "1 linse"
         ]
       ],
       "scrape_targets": [],
@@ -13307,7 +14373,17 @@
       "image_source": "affiliate_feed",
       "image_source_url": "http://www.shopping4net.com/Common/PCCs/Products/Grpx/L4Net/Img-LB1_1.jpg",
       "image_retrieved_url": "https://www.shopping4net.com/Common/PCCs/Products/Grpx/L4Net/Img-LB1_1.jpg",
-      "image_reviewed_at": "2026-12-20"
+      "image_reviewed_at": "2026-12-20",
+      "spec_sources": [
+        {
+          "label": "Star-Lens – bruksanvisning for Supra 55 Tint og RX Tint (kontrollert 23.12.2026)",
+          "url": "https://cdn.starwebserver.se/shops/star-lens/files/webshop-instructions-for-use.pdf?_=1777271751#page=1"
+        },
+        {
+          "label": "Shopping4net – Supra 55 UV Tint uten pupillåpning (kontrollert 23.12.2026)",
+          "url": "https://www.shopping4net.com/no/Kontaktlinser/Fargede-linser/Biomedics-55-Evolution-Color-1p.htm"
+        }
+      ]
     },
     {
       "id": "swati-coloured-lenses-1day-10pk",
@@ -13320,12 +14396,12 @@
       "category_slug": "fargede-linser",
       "specs": [
         [
-          "Pakningsstørrelse",
-          "10 linser"
+          "Materiale",
+          "Hioxifilcon D (hydrogel)"
         ],
         [
-          "Brukstid",
-          "Dagslinse"
+          "Vanninnhold",
+          "54 %"
         ],
         [
           "Basiskurve",
@@ -13336,8 +14412,20 @@
           "14,2 mm"
         ],
         [
+          "Brukstid",
+          "Dagslinse"
+        ],
+        [
           "Linsetype",
-          "Farget"
+          "Farget, med og uten styrke"
+        ],
+        [
+          "Styrkeområde (modell)",
+          "−6,00 til 0,00 D"
+        ],
+        [
+          "Pakningsstørrelse",
+          "10 linser"
         ]
       ],
       "scrape_targets": [],
@@ -13345,7 +14433,17 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/202/img2/prod/6/1/0/3/1/7350100166728-01-front.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/202/img2/prod/6/1/0/3/1/7350100166728-01-front.jpg",
-      "image_reviewed_at": "2026-12-20"
+      "image_reviewed_at": "2026-12-20",
+      "spec_sources": [
+        {
+          "label": "SWATI – sammenligning av dags-, måneds- og halvårslinser (kontrollert 23.12.2026)",
+          "url": "https://www.swati.com/en-no/collections/recommended-lenses?page=1"
+        },
+        {
+          "label": "SWATI – linsedimensjoner og styrkeområde (kontrollert 23.12.2026)",
+          "url": "https://support-se.swati.com/en-US/what-are-the-dimensions-of-the-lenses-161225"
+        }
+      ]
     }
   ]
 }

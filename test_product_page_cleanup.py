@@ -16,6 +16,52 @@ def render(p, by_id):
     return render_pack_comparison(p, by_id, NOW, rt.reconcile_product, rt.find_pack_siblings, rt._pack_size_from_id)
 
 class CleanupTests(unittest.TestCase):
+    def test_gold_catalogue_completion(self):
+        from bs4 import BeautifulSoup
+        from annual_cost import LensPlan, annual_quantity
+        meta = {p['id']: p for p in json.loads(Path('products_meta.json').read_text())['products']}
+        self.assertGreaterEqual(len(meta), 176)
+        for pid, m in meta.items():
+            with self.subTest(product=pid):
+                p = P[pid]
+                self.assertTrue(m.get('spec_sources'), pid)
+                self.assertEqual(p['spec_sources'], m['spec_sources'])
+                self.assertEqual(p['specs'], m['specs'])
+                self.assertTrue(all(x['url'].startswith('https://') and x['label'] for x in m['spec_sources']))
+        candidates = ["everclear-adm-30pk","everclear-adm-90pk","everclear-air-6pk","everclear-elite-30pk","everclear-elite-90pk","everclear-plus-6pk","clear-1-day-30pk","queens-trilogy-2pk","swati-coloured-lenses-1month-2pk","swati-coloured-lenses-6months-2pk","everclear-elite-180pk","everclear-adm-5pk","everclear-air-3pk","everclear-air-1pk","everclear-elite-5pk","everclear-plus-1pk","clearcolor-1-day-phantom-2pk","eyexpert-natural-30pk","everclear-prime-30pk","everclear-prime-astigmatism-30pk","everclear-ultimate1-astigmatism-30pk","everclear-ultimate30-astigmatism-3pk","everclear-ultimate1-90pk","everclear-ultimate30-3pk","everclear-prime-90pk","everclear-prime-astigmatism-90pk","everclear-ultimate1-180pk","everclear-ultimate1-astigmatism-90pk","everclear-ultimate30-6pk","everclear-ultimate30-astigmatism-6pk","freshlook-colorblends-2pk","supra-55-uv-tint-1pk","swati-coloured-lenses-1day-10pk"]
+        for pid in candidates:
+            with self.subTest(page=pid):
+                p = P[pid]
+                specs = dict(p['specs'])
+                self.assertEqual(len(specs), len(p['specs']))
+                self.assertTrue(specs.get('Pakningsstørrelse'))
+                page = BeautifulSoup(rt.render_product_page(p, C['categories'], P, [], NOW), 'html.parser')
+                for source in p['spec_sources']:
+                    self.assertTrue(page.find('a', href=source['url']), pid)
+                graph = [node for tag in page.select('script[type="application/ld+json"]')
+                         for node in json.loads(tag.string).get('@graph', [])]
+                schema = next((node for node in graph if node.get('@type') == 'Product'), None)
+                if schema is not None:
+                    props = {prop['name']: prop['value'] for prop in schema['additionalProperty']}
+                    for key in ('Materiale', 'Vanninnhold', 'Basiskurve', 'Diameter', 'Brukstid'):
+                        if key in specs:
+                            self.assertEqual(props[key], specs[key])
+        for pid, pack in [('everclear-plus-1pk', 1), ('everclear-plus-6pk', 6)]:
+            p = P[pid]
+            self.assertEqual(dict(p['specs'])['Brukstid'], '14-dagerslinse')
+            self.assertEqual(annual_quantity(LensPlan(pack, 'fortnightly'))['packs'], 54 if pack == 1 else 10)
+            html = rt.render_product_page(p, C['categories'], P, [], NOW)
+            self.assertIn(f'{54 if pack == 1 else 10} esker à {pack} linser', html)
+        for size in (5, 30, 90):
+            specs = dict(P[f'everclear-adm-{size}pk']['specs'])
+            self.assertNotIn('Produsent', specs)
+            self.assertNotIn('Vanninnhold', specs)
+        for size in (30, 90):
+            self.assertEqual(dict(P[f'everclear-prime-{size}pk']['specs'])['Diameter'], '14,2 mm')
+            self.assertEqual(dict(P[f'everclear-prime-astigmatism-{size}pk']['specs'])['Diameter'], '14,5 mm')
+        self.assertEqual(dict(P['clearcolor-1-day-phantom-2pk']['specs'])['Materiale'], 'Polymacon (hydrogel)')
+        self.assertEqual(dict(P['clear-1-day-30pk']['specs'])['Materiale'], 'Hioxifilcon A (hydrogel)')
+
     def test_freshlook_verified_ten_lens_identity(self):
         from annual_cost import LensPlan, annual_quantity
         from generate_pages import build_public_catalog

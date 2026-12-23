@@ -6,11 +6,45 @@ from playwright.sync_api import sync_playwright
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
+from urllib.parse import urlsplit
 
 root = Path('site_generator/build').resolve()
 out = Path('visual-review')
 out.mkdir(exist_ok=True)
 pages = {
+ 'gold-final-everclear-adm-30pk': 'kontaktlinser/everclear/everclear-adm-30-pack/',
+ 'gold-final-everclear-adm-90pk': 'kontaktlinser/everclear/everclear-adm-90-pack/',
+ 'gold-final-everclear-air-6pk': 'kontaktlinser/everclear/everclear-air-6-pack/',
+ 'gold-final-everclear-elite-30pk': 'kontaktlinser/everclear/everclear-elite-30-pack/',
+ 'gold-final-everclear-elite-90pk': 'kontaktlinser/everclear/everclear-elite-90-pack/',
+ 'gold-final-everclear-plus-6pk': 'kontaktlinser/everclear/everclear-plus-6-pack/',
+ 'gold-final-clear-1-day-30pk': 'kontaktlinser/clearlab/clear-1-day-30-pack/',
+ 'gold-final-queens-trilogy-2pk': 'kontaktlinser/queens-trilogy/queen-s-trilogy-2-pack/',
+ 'gold-final-swati-coloured-lenses-1month-2pk': 'kontaktlinser/swati/swati-coloured-lenses-1-month-2-pack/',
+ 'gold-final-swati-coloured-lenses-6months-2pk': 'kontaktlinser/swati/swati-coloured-lenses-6-months-2-pack/',
+ 'gold-final-everclear-elite-180pk': 'kontaktlinser/everclear/everclear-elite-180-pack/',
+ 'gold-final-everclear-adm-5pk': 'kontaktlinser/everclear/everclear-adm-5-pack/',
+ 'gold-final-everclear-air-3pk': 'kontaktlinser/everclear/everclear-air-3-pack/',
+ 'gold-final-everclear-air-1pk': 'kontaktlinser/everclear/everclear-air-1-pack/',
+ 'gold-final-everclear-elite-5pk': 'kontaktlinser/everclear/everclear-elite-5-pack/',
+ 'gold-final-everclear-plus-1pk': 'kontaktlinser/everclear/everclear-plus-1-pack/',
+ 'gold-final-clearcolor-1-day-phantom-2pk': 'kontaktlinser/clearlab/clearcolor-1-day-phantom-2-pack/',
+ 'gold-final-eyexpert-natural-30pk': 'kontaktlinser/eyexpert/eyexpert-natural-30-pack/',
+ 'gold-final-everclear-prime-30pk': 'kontaktlinser/everclear/everclear-prime-30-pack/',
+ 'gold-final-everclear-prime-astigmatism-30pk': 'kontaktlinser/everclear/everclear-prime-astigmatism-30-pack/',
+ 'gold-final-everclear-ultimate1-astigmatism-30pk': 'kontaktlinser/everclear/everclear-ultimate1-astigmatism-30-pack/',
+ 'gold-final-everclear-ultimate30-astigmatism-3pk': 'kontaktlinser/everclear/everclear-ultimate30-astigmatism-3-pack/',
+ 'gold-final-everclear-ultimate1-90pk': 'kontaktlinser/everclear/everclear-ultimate1-90-pack/',
+ 'gold-final-everclear-ultimate30-3pk': 'kontaktlinser/everclear/everclear-ultimate30-3-pack/',
+ 'gold-final-everclear-prime-90pk': 'kontaktlinser/everclear/everclear-prime-90-pack/',
+ 'gold-final-everclear-prime-astigmatism-90pk': 'kontaktlinser/everclear/everclear-prime-astigmatism-90-pack/',
+ 'gold-final-everclear-ultimate1-180pk': 'kontaktlinser/everclear/everclear-ultimate1-180-pack/',
+ 'gold-final-everclear-ultimate1-astigmatism-90pk': 'kontaktlinser/everclear/everclear-ultimate1-astigmatism-90-pack/',
+ 'gold-final-everclear-ultimate30-6pk': 'kontaktlinser/everclear/everclear-ultimate30-6-pack/',
+ 'gold-final-everclear-ultimate30-astigmatism-6pk': 'kontaktlinser/everclear/everclear-ultimate30-astigmatism-6-pack/',
+ 'gold-final-freshlook-colorblends-2pk': 'kontaktlinser/freshlook/freshlook-colorblends-2-pack/',
+ 'gold-final-supra-55-uv-tint-1pk': 'kontaktlinser/starlens/supra-55-uv-tint-1-pack/',
+ 'gold-final-swati-coloured-lenses-1day-10pk': 'kontaktlinser/swati/swati-coloured-lenses-1-day-10-pack/',
  'precision1-toric': 'kontaktlinser/precision1/precision1-for-astigmatism-30-pack/',
  'avaira': 'kontaktlinser/avaira/avaira-vitality-6-pack/',
  'myday-toric': 'kontaktlinser/myday/myday-toric-30-pack/',
@@ -75,8 +109,20 @@ with sync_playwright() as pw:
     for width, height in [(390, 844), (1440, 1000)]:
         for name, path in pages.items():
             page = browser.new_page(viewport={'width':width,'height':height}, device_scale_factor=1)
-            # Prevent outbound affiliate/analytics/network calls during QA.
-            page.route('**/*', lambda route: route.continue_() if route.request.url.startswith(origin + '/') else route.abort())
+            # Allow existing product image CDN only; never send affiliate/analytics requests.
+            def route_review(route):
+                request = route.request
+                url = urlsplit(request.url)
+                product_image = (
+                    request.resource_type == 'image' and request.method == 'GET'
+                    and url.scheme == 'https' and url.netloc == 'lwg-res.cloudinary.com'
+                    and '/product/' in url.path and not url.query
+                )
+                if request.url.startswith(origin + '/') or product_image:
+                    route.continue_()
+                else:
+                    route.abort()
+            page.route('**/*', route_review)
             response = page.goto(origin+'/' + path, wait_until='networkidle')
             assert response.status == 200, path
             page.evaluate('document.fonts.ready')
