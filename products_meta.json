@@ -5816,6 +5816,10 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon (tidligere CIBA Vision)"
+        ],
+        [
           "Materiale",
           "Nelfilcon A (hydrogel)"
         ],
@@ -5838,7 +5842,21 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (historisk modellspesifikasjon)",
+          "−10,00 til −0,50 D / +0,50 til +6,00 D"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CIBA Vision – historisk pakningsvedlegg fra 2008, Focus Dailies (kontrollert 23.12.2026)",
+          "url": "https://www.lens.com/eyestyle/wp-content/uploads/Focus-Dailies-Package-Insert.pdf#page=1"
+        },
+        {
+          "label": "FDA – CIBA Vision, opprinnelig DAILIES-dokumentasjon K963487 (kontrollert 23.12.2026)",
+          "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf/K963487.pdf#page=2"
+        }
       ],
       "scrape_targets": [
         {
@@ -8465,6 +8483,10 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon (tidligere CIBA Vision)"
+        ],
+        [
           "Materiale",
           "Nelfilcon A (hydrogel)"
         ],
@@ -8487,7 +8509,21 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (historisk modellspesifikasjon)",
+          "−10,00 til −0,50 D / +0,50 til +6,00 D"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CIBA Vision – historisk pakningsvedlegg fra 2008, Focus Dailies (kontrollert 23.12.2026)",
+          "url": "https://www.lens.com/eyestyle/wp-content/uploads/Focus-Dailies-Package-Insert.pdf#page=1"
+        },
+        {
+          "label": "FDA – CIBA Vision, opprinnelig DAILIES-dokumentasjon K963487 (kontrollert 23.12.2026)",
+          "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf/K963487.pdf#page=2"
+        }
       ],
       "scrape_targets": []
     },
@@ -9557,6 +9593,10 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon (tidligere CIBA Vision)"
+        ],
+        [
           "Materiale",
           "Nelfilcon A (hydrogel)"
         ],
@@ -9579,7 +9619,21 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (historisk modellspesifikasjon)",
+          "−10,00 til −0,50 D / +0,50 til +6,00 D"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CIBA Vision – historisk pakningsvedlegg fra 2008, Focus Dailies (kontrollert 23.12.2026)",
+          "url": "https://www.lens.com/eyestyle/wp-content/uploads/Focus-Dailies-Package-Insert.pdf#page=1"
+        },
+        {
+          "label": "FDA – CIBA Vision, opprinnelig DAILIES-dokumentasjon K963487 (kontrollert 23.12.2026)",
+          "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf/K963487.pdf#page=2"
+        }
       ],
       "scrape_targets": [
         {
@@ -9624,6 +9678,10 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Alcon (tidligere CIBA Vision)"
+        ],
+        [
           "Materiale",
           "Nelfilcon A (hydrogel)"
         ],
@@ -9646,7 +9704,21 @@
         [
           "Linsetype",
           "Sfærisk"
+        ],
+        [
+          "Styrkeområde (historisk modellspesifikasjon)",
+          "−10,00 til −0,50 D / +0,50 til +6,00 D"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "CIBA Vision – historisk pakningsvedlegg fra 2008, Focus Dailies (kontrollert 23.12.2026)",
+          "url": "https://www.lens.com/eyestyle/wp-content/uploads/Focus-Dailies-Package-Insert.pdf#page=1"
+        },
+        {
+          "label": "FDA – CIBA Vision, opprinnelig DAILIES-dokumentasjon K963487 (kontrollert 23.12.2026)",
+          "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf/K963487.pdf#page=2"
+        }
       ],
       "scrape_targets": [
         {
@@ -9688,6 +9760,34 @@
       "category_slug": "dagslinser",
       "specs": [
         [
+          "Produsent",
+          "Menicon"
+        ],
+        [
+          "Materiale",
+          "Midafilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "56 %"
+        ],
+        [
+          "Basiskurve",
+          "8,4 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "91 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
@@ -9696,21 +9796,15 @@
           "Sfærisk"
         ],
         [
-          "Materiale",
-          "midafilcon A"
-        ],
-        [
-          "Vanninnhold",
-          "56 %"
-        ],
-        [
-          "Basekurve",
-          "8,4"
-        ],
-        [
-          "Diameter",
-          "14,2"
+          "Styrkeområde (modell, internasjonalt)",
+          "−13,00 til +6,00 D, uten plano"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Menicon – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://www.menicon.com/consumer/products/disposable-lenses/miru-1day-upside"
+        }
       ],
       "scrape_targets": [
         {
@@ -9734,6 +9828,34 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Menicon"
+        ],
+        [
+          "Materiale",
+          "Midafilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "56 %"
+        ],
+        [
+          "Basiskurve",
+          "8,4 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "80 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
@@ -9742,21 +9864,27 @@
           "Torisk"
         ],
         [
-          "Materiale",
-          "midafilcon A"
+          "Styrkeområde (opprinnelig modelltabell)",
+          "−10,00 til 0,00 D"
         ],
         [
-          "Vanninnhold",
-          "56 %"
+          "Sylinder (opprinnelig modelltabell)",
+          "−0,75 / −1,25 / −1,75 D"
         ],
         [
-          "Basekurve",
-          "8,4"
-        ],
-        [
-          "Diameter",
-          "14,2"
+          "Akse (opprinnelig modelltabell)",
+          "10–180° (trinn på 10°; se kombinasjonstabell)"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Menicon – modellspesifikasjon; nyere utvidelser kan variere mellom markeder (kontrollert 23.12.2026)",
+          "url": "https://www.menicon.com/consumer/products/disposable-lenses/miru-1day-upside-toric"
+        },
+        {
+          "label": "Menicon – parameterutvidelse 16.01.2026; gradvis lansering i Europa (kontrollert 23.12.2026)",
+          "url": "https://www.menicon.com/corporate/news/miru-wider-parameter-range?hs_amp=true"
+        }
       ],
       "scrape_targets": [
         {
@@ -9781,6 +9909,34 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Menicon"
+        ],
+        [
+          "Materiale",
+          "Midafilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "56 %"
+        ],
+        [
+          "Basiskurve",
+          "8,4 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "91 ved −3,00 D"
+        ],
+        [
+          "UV-filter",
+          "Klasse 2"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
@@ -9789,21 +9945,19 @@
           "Multifokal"
         ],
         [
-          "Materiale",
-          "midafilcon A"
+          "Styrkeområde (modell, internasjonalt)",
+          "−10,00 til +5,00 D"
         ],
         [
-          "Vanninnhold",
-          "56 %"
-        ],
-        [
-          "Basekurve",
-          "8,4"
-        ],
-        [
-          "Diameter",
-          "14,2"
+          "Addisjon",
+          "Low / High"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Menicon – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://www.menicon.com/professional/products/disposable-lenses/miru-1day-upside-multifocal"
+        }
       ],
       "scrape_targets": [
         {
@@ -9828,6 +9982,26 @@
       "category_slug": "toriske-linser",
       "specs": [
         [
+          "Produsent",
+          "Menicon"
+        ],
+        [
+          "Materiale",
+          "Hioxifilcon A (hydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "57 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,5 mm"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
@@ -9836,21 +10010,23 @@
           "Torisk"
         ],
         [
-          "Materiale",
-          "hioxifilcon A"
+          "Styrkeområde (modell, internasjonalt)",
+          "−10,00 til +2,00 D"
         ],
         [
-          "Vanninnhold",
-          "57 %"
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 D"
         ],
         [
-          "Basekurve",
-          "8,6"
-        ],
-        [
-          "Diameter",
-          "14,5"
+          "Akse",
+          "15°, 90°, 165°, 180°; −1,75 D bare 180°"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Menicon – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://www.menicon.com/consumer/products/disposable-lenses/miru-1day-flat-pack-toric"
+        }
       ],
       "scrape_targets": [
         {
@@ -9875,6 +10051,26 @@
       "category_slug": "multifokale-linser",
       "specs": [
         [
+          "Produsent",
+          "Menicon"
+        ],
+        [
+          "Materiale",
+          "Hioxifilcon A (hydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "57 %"
+        ],
+        [
+          "Basiskurve",
+          "8,4 mm"
+        ],
+        [
+          "Diameter",
+          "14,4 mm"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
@@ -9883,21 +10079,19 @@
           "Multifokal"
         ],
         [
-          "Materiale",
-          "hioxifilcon A"
+          "Styrkeområde (modell, internasjonalt)",
+          "−10,00 til +4,00 D"
         ],
         [
-          "Vanninnhold",
-          "57 %"
-        ],
-        [
-          "Basekurve",
-          "8,4"
-        ],
-        [
-          "Diameter",
-          "14,4"
+          "Addisjon",
+          "Low"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Menicon – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://www.menicon.com/consumer/products/disposable-lenses/miru-1day-flat-pack-multifocal"
+        }
       ],
       "scrape_targets": [
         {
@@ -11675,6 +11869,30 @@
       "long_description": "Miru 1month 6-pack er en sfærisk månedslinse fra Menicon, laget av asmofilcon A med 40 % vanninnhold. Pakningen inneholder 6 linser. Brilleland selger denne varianten under navnet iWear Connect.",
       "specs": [
         [
+          "Produsent",
+          "Menicon"
+        ],
+        [
+          "Materiale",
+          "Asmofilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "40 %"
+        ],
+        [
+          "Basiskurve",
+          "8,3 / 8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,0 mm"
+        ],
+        [
+          "Dk/t",
+          "161 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Månedslinse"
         ],
@@ -11683,21 +11901,19 @@
           "Sfærisk"
         ],
         [
-          "Materiale",
-          "asmofilcon A"
-        ],
-        [
-          "Vanninnhold",
-          "40 %"
-        ],
-        [
-          "Basekurve",
-          "8,3 / 8,6"
-        ],
-        [
-          "Diameter",
-          "14,0"
+          "Styrkeområde (modell, internasjonalt)",
+          "−13,00 til +6,00 D, uten plano"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Menicon – faglig modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://www.menicon.com/professional/products/disposable-lenses/miru-1month-menicon"
+        },
+        {
+          "label": "Menicon – teknisk 1month-katalog 2023 (kontrollert 23.12.2026)",
+          "url": "https://www.menicon.com/hubfs/00%20Global%20official%20website/Professional%20website/Dispo/Miru%201month/WJ5710%20Menicon%20-%20Miru%201month%20Brochure%20-%20Global%20September%202023.pdf?hsLang=en#page=12"
+        }
       ],
       "manual_image": "/static/products/miru-1month-6pk-interoptik-local-20261210.jpg",
       "image_source": "retailer_asset",
@@ -11722,6 +11938,30 @@
       "long_description": "Miru 1month Toric 6-pack er en torisk månedslinse fra Menicon, laget av asmofilcon A med 40 % vanninnhold. Pakningen inneholder 6 linser. Brilleland selger denne varianten under navnet iWear Connect Astigmatism.",
       "specs": [
         [
+          "Produsent",
+          "Menicon"
+        ],
+        [
+          "Materiale",
+          "Asmofilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "40 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,0 mm"
+        ],
+        [
+          "Dk/t",
+          "161 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Månedslinse"
         ],
@@ -11730,21 +11970,27 @@
           "Torisk"
         ],
         [
-          "Materiale",
-          "asmofilcon A"
+          "Styrkeområde (modell, internasjonalt)",
+          "−10,00 til +4,00 D"
         ],
         [
-          "Vanninnhold",
-          "40 %"
+          "Sylinder",
+          "−0,75 / −1,25 / −1,75 / −2,25 D"
         ],
         [
-          "Basekurve",
-          "8,6"
-        ],
-        [
-          "Diameter",
-          "14,0"
+          "Akse",
+          "10–180°; −2,25 D kun utvalgte akser"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Menicon – faglig modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://www.menicon.com/professional/products/disposable-lenses/miru-1month-menicon-toric"
+        },
+        {
+          "label": "Menicon – teknisk 1month-katalog 2023 (kontrollert 23.12.2026)",
+          "url": "https://www.menicon.com/hubfs/00%20Global%20official%20website/Professional%20website/Dispo/Miru%201month/WJ5710%20Menicon%20-%20Miru%201month%20Brochure%20-%20Global%20September%202023.pdf?hsLang=en#page=12"
+        }
       ],
       "manual_image": "/static/products/miru-1month-toric-6pk-interoptik-local-20261210.jpg",
       "image_source": "retailer_asset",
@@ -11769,6 +12015,30 @@
       "long_description": "Miru 1month Multifocal 6-pack er en multifokal månedslinse fra Menicon, laget av asmofilcon A med 40 % vanninnhold. Pakningen inneholder 6 linser. Brilleland selger denne varianten under navnet iWear Connect Multifocal.",
       "specs": [
         [
+          "Produsent",
+          "Menicon"
+        ],
+        [
+          "Materiale",
+          "Asmofilcon A (silikonhydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "40 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
+          "Dk/t",
+          "161 ved −3,00 D"
+        ],
+        [
           "Brukstid",
           "Månedslinse"
         ],
@@ -11777,21 +12047,23 @@
           "Multifokal"
         ],
         [
-          "Materiale",
-          "asmofilcon A"
+          "Styrkeområde (modell, internasjonalt)",
+          "−13,00 til +6,00 D"
         ],
         [
-          "Vanninnhold",
-          "40 %"
-        ],
-        [
-          "Basekurve",
-          "8,6"
-        ],
-        [
-          "Diameter",
-          "14,2"
+          "Addisjon",
+          "Low / High"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Menicon – faglig modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://www.menicon.com/professional/products/disposable-lenses/miru-1month-menicon-multifocal"
+        },
+        {
+          "label": "Menicon – teknisk 1month-katalog 2023 (kontrollert 23.12.2026)",
+          "url": "https://www.menicon.com/hubfs/00%20Global%20official%20website/Professional%20website/Dispo/Miru%201month/WJ5710%20Menicon%20-%20Miru%201month%20Brochure%20-%20Global%20September%202023.pdf?hsLang=en#page=12"
+        }
       ],
       "manual_image": "/static/products/miru-1month-multifocal-6pk-interoptik-local-20261210.jpg",
       "image_source": "retailer_asset",
@@ -11816,6 +12088,26 @@
       "long_description": "Miru 1day Flat Pack 30-pack er en sfærisk dagslinse fra Menicon, laget av hioxifilcon A med 57 % vanninnhold. Pakningen inneholder 30 linser. Brilleland selger denne varianten under navnet iWear Slim.",
       "specs": [
         [
+          "Produsent",
+          "Menicon"
+        ],
+        [
+          "Materiale",
+          "Hioxifilcon A (hydrogel)"
+        ],
+        [
+          "Vanninnhold",
+          "57 %"
+        ],
+        [
+          "Basiskurve",
+          "8,6 mm"
+        ],
+        [
+          "Diameter",
+          "14,2 mm"
+        ],
+        [
           "Brukstid",
           "Dagslinse"
         ],
@@ -11824,21 +12116,15 @@
           "Sfærisk"
         ],
         [
-          "Materiale",
-          "hioxifilcon A"
-        ],
-        [
-          "Vanninnhold",
-          "57 %"
-        ],
-        [
-          "Basekurve",
-          "8,6"
-        ],
-        [
-          "Diameter",
-          "14,2"
+          "Styrkeområde (modell, internasjonalt)",
+          "−10,00 til −0,50 D / +0,50 til +4,00 D"
         ]
+      ],
+      "spec_sources": [
+        {
+          "label": "Menicon – modellspesifikasjon (kontrollert 23.12.2026)",
+          "url": "https://www.menicon.com/consumer/products/disposable-lenses/miru-1day-flat-pack"
+        }
       ],
       "manual_image": "/static/products/miru-1day-flatpack-30pk-interoptik-local-20261210.png",
       "image_source": "retailer_asset",
