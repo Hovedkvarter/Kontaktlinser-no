@@ -43,6 +43,13 @@ class CleanupTests(unittest.TestCase):
             "systane-ultra-10ml": "10 ml (1 flerdoseflaske)",
             "systane-complete-10ml": "10 ml (1 flerdoseflaske)",
             "systane-hydration-10ml": "10 ml (1 flerdoseflaske)",
+            "hylo-care-10ml": "10 ml (1 flerdoseflaske)",
+            "hylo-gel-10ml": "10 ml (1 flerdoseflaske)",
+            "hylo-fresh-10ml": "10 ml (1 flerdoseflaske)",
+            "hylo-comod-10ml": "10 ml (1 flerdoseflaske)",
+            "hylo-dual-10ml": "10 ml (1 flerdoseflaske)",
+            "hylo-dual-intense-10ml": "10 ml (1 flerdoseflaske)",
+            "hylo-night-5g": "5 g (1 tube)",
             "everclear-refresh-250ml": "250 ml (1 flaske)",
             "everclear-refresh-x3-750ml": "3 flasker à 250 ml (750 ml totalt)",
             "clearlii-multipurpose-100ml": "100 ml (1 flaske)",
@@ -67,6 +74,16 @@ class CleanupTests(unittest.TestCase):
                 ]
                 schema = next(item for item in graphs if item["@type"] == "Product")
                 self.assertEqual(visible, {p["name"]: p["value"] for p in schema["additionalProperty"]})
+                if pid.startswith("hylo-"):
+                    expected_use = (
+                        "Skal ikke brukes mens kontaktlinsene sitter på"
+                        if pid in {"hylo-dual-intense-10ml", "hylo-night-5g"}
+                        else "Kan brukes med linser. Produsenten anbefaler å vente ca. 30 minutter etter innsetting."
+                    )
+                    self.assertEqual(visible["Bruk med kontaktlinser"], expected_use)
+                if pid == "hylo-night-5g":
+                    self.assertIsNotNone(page.find(string="Hvor mange gram er det i Hylo Night 5 g?"))
+                    self.assertIsNone(page.find(string="Hvor mange ml er det i Hylo Night 5 g?"))
                 if pid.startswith("systane-"):
                     expected_use = (
                         "Brukes før linsene settes inn eller etter at de er tatt ut"
