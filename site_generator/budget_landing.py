@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from html import escape
 
 import render_templates as t
+from lens_replacement import REPLACEMENT_LABELS, replacement_key
 
 PATH = '/billige-linser-pa-nett/'
 TITLE = 'Billige linser på nett – Sammenlign priser'
@@ -90,6 +91,7 @@ STYLE = '''
 .budget-note { color: var(--muted); font-size: .86rem; max-width: 850px; }
 .budget-products [hidden] { display: none !important; }
 .budget-filters { margin: 16px 0 10px; }
+#budget-replacement { margin-inline-start: 5px; min-height: 44px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: white; color: var(--ink); font: inherit; }
 .budget-count { font-size: .82rem; color: var(--muted); }
 .budget-guide { max-width: 760px; margin: 48px auto 0; padding-top: 28px; border-top: 1px solid var(--border); }
 .budget-guide h2 { font-size: 1.7rem; line-height: 1.2; }
@@ -116,13 +118,27 @@ SCRIPT = '''
  const filters = document.querySelector('.budget-filters');
  const cards = [...document.querySelectorAll('#budget-products .product-tile')];
  const count = document.getElementById('budget-count');
+ const interval = document.getElementById('budget-replacement');
+ let category = 'all';
+ function applyFilters() {
+   cards.forEach(card => {
+     const categoryMatches = category === 'all' || card.dataset.category === category;
+     const intervalMatches = !interval?.value || card.dataset.replacement === interval.value;
+     card.hidden = !categoryMatches || !intervalMatches;
+   });
+   count.textContent = cards.filter(card => !card.hidden).length + ' produkter i utvalget';
+ }
  filters.hidden = false;
+ if (interval) {
+   interval.closest('label').hidden = false;
+   interval.addEventListener('change', applyFilters);
+ }
  filters.addEventListener('click', event => {
    const button = event.target.closest('button[data-category]');
    if (!button) return;
    filters.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-   cards.forEach(card => { card.hidden = button.dataset.category !== 'all' && card.dataset.category !== button.dataset.category; });
-   count.textContent = cards.filter(card => !card.hidden).length + ' produkter i utvalget';
+   category = button.dataset.category;
+   applyFilters();
  });
 })();
 '''
@@ -133,19 +149,33 @@ def render_budget_landing(catalog, now=None):
     rows = select_products(catalog, now)
     cards = []
     items = []
+    intervals = set()
     for row in rows:
         p = row['product']
+        replacement = replacement_key(p.get('specs', []))
+        intervals.add(replacement)
+        interval = REPLACEMENT_LABELS.get(replacement)
         href = f'/kontaktlinser/{p["brand_slug"]}/{p["slug"]}/'
         cards.append(t._render_product_tile(
             href=href, name=p['name'], image_url=row['image'],
-            fallback_initials=p['brand_label'][:2], category_label=catalog['categories'][p['category_slug']]['label'],
+            fallback_initials=p['brand_label'][:2], category_label=f"Bytte: {interval.lower()}" if interval else None,
             secondary_line_html=f'<span class="product-tile-manufacturer">{row["pack"][1]} linser per eske</span>',
             lowest=row['lowest'], other_count=0, comparison_offers=row['offers'],
-            data_attr=f' data-category="{escape(p["category_slug"])}" data-product-id="{escape(p["id"])}"'))
+            data_attr=f' data-category="{escape(p["category_slug"])}" data-replacement="{replacement or ""}" data-product-id="{escape(p["id"])}"'))
         items.append({'@type': 'ListItem', 'position': len(items)+1, 'name': p['name'], 'url': t.BASE_URL+href})
     links = ''.join(f'<a href="/kontaktlinser/{key}/">{escape(catalog["categories"][key]["label"])}</a>' for key in CATEGORIES)
     filters = '<button type="button" data-category="all" aria-pressed="true">Alle typer</button>' + ''.join(
         f'<button type="button" data-category="{key}" aria-pressed="false">{escape(catalog["categories"][key]["label"])}</button>' for key in CATEGORIES)
+    interval_options = [
+        f'<option value="{key}">{escape(label)}</option>'
+        for key, label in REPLACEMENT_LABELS.items() if key in intervals
+    ]
+    interval_filter = ''
+    if len(interval_options) > 1:
+        interval_filter = (
+            '<label hidden>Bytteintervall <select id="budget-replacement">'
+            '<option value="">Alle intervaller</option>' + ''.join(interval_options) + '</select></label>'
+        )
     schema = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'CollectionPage', '@id': t.BASE_URL+PATH, 'url': t.BASE_URL+PATH,
          'name': TITLE, 'description': DESCRIPTION, 'inLanguage': 'nb',
@@ -176,6 +206,7 @@ def render_budget_landing(catalog, now=None):
 <h2 id="product-heading">Finn et produkt å sammenligne</h2>
 <p class="budget-note">Et utvalg på tvers av linsetyper, sortert etter flest butikker med ferske tilbud på lager. Ved likt antall vises laveste eskepris først. Prisene er uten frakt.</p>
 <div class="budget-filters" role="group" aria-label="Filtrer produktutvalget" hidden>{filters}</div>
+{interval_filter}
 <p class="budget-count" id="budget-count" role="status" aria-live="polite">{len(rows)} produkter i utvalget</p>
 <div id="budget-products" class="product-tile-grid">{''.join(cards)}</div>
 {'' if rows else '<p>Ingen ferske priser er tilgjengelige i utvalget akkurat nå. Søk etter linsen din eller gå til en kategori over.</p>'}

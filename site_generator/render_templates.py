@@ -28,6 +28,7 @@ from template_assets import responsive_image, GUIDE_SIZES
 from offer import compute_shipping_nok
 from price_guides import PRICE_GUIDES
 from lens_news import home_news, HOME_STYLE
+from lens_replacement import REPLACEMENT_LABELS, replacement_key
 from store_history_chart import product_store_days
 
 # New content gets a new URL so browsers/CDNs cannot reuse an older chart.
@@ -3347,12 +3348,8 @@ CALENDAR_ICON_SVG = '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
 SUN_ICON_SVG = '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
 
 # Badger på produktsidens hero -- KUN utledet fra verifiserte spesifikasjons-
-# felt (Linsetype/Brukstid i products_meta.json), aldri egne påstander eller
-# markedsføringsord (se brukerens eksplisitte "ikke uverifiserte slagord"-
-# tilbakemelding 2026-08-29). Nøkkelord-basert i stedet for eksakt verdi-match,
-# siden feltene er fritekst med reell variasjon ("Ukelinse (7 dager)",
-# "Månedslinse (godkjent for kontinuerlig bruk)", "Multifokal og torisk" osv.)
-# -- bekreftet mot samtlige verdier i products_meta.json 2026-08-29.
+# felt (Linsetype/Brukstid i products_meta.json). Linsetype bruker nøkkelord
+# fordi flere typer kan stå i samme verdi, som "Multifokal og torisk".
 # "Sfærisk" alene gir bevisst INGEN badge -- det er standard-tilfellet for
 # de fleste linser, ikke en differensierende egenskap å fremheve.
 _TYPE_BADGE_KEYWORDS = [
@@ -3361,30 +3358,16 @@ _TYPE_BADGE_KEYWORDS = [
     ("Farget", "Fargede linser"),
     ("myopikontroll", "Myopikontroll"),
 ]
-_USAGE_BADGE_KEYWORDS = [
-    ("Dagslinse", "Dagslinser"),
-    ("Ukelinse", "Ukelinser"),
-    ("14-dagerslinse", "14-dagerslinser"),
-    ("Månedslinse", "Månedslinser"),
-    ("3 måneder", "3-månederslinser"),
-]
 
 
 def _product_type_badges(specs: list[tuple[str, str]]) -> list[tuple[str, str]]:
-    """Returnerer (ikon, tekst)-par for hero-badgene, utledet fra Linsetype/
-    Brukstid-radene i specs -- se modulnivå-kommentaren over listene for
-    hvorfor nøkkelord-match i stedet for eksakt verdi."""
+    """Linsetype fra produktets dokumenterte egenskaper."""
     badges: list[tuple[str, str]] = []
     spec_dict = dict(specs)
     linsetype = spec_dict.get("Linsetype", "")
     for keyword, label in _TYPE_BADGE_KEYWORDS:
         if keyword.lower() in linsetype.lower():
             badges.append((DROPLET_ICON_SVG, label))
-    brukstid = spec_dict.get("Brukstid", "")
-    for keyword, label in _USAGE_BADGE_KEYWORDS:
-        if keyword.lower() in brukstid.lower():
-            badges.append((CALENDAR_ICON_SVG, label))
-            break  # kun én brukstid-badge -- feltet beskriver ett og samme faktum
     return badges
 
 
@@ -3410,9 +3393,6 @@ def _hero_facts_html(specs: list[tuple[str, str]], pack_size: int | None) -> str
     en er upåvirket uansett."""
     spec_dict = dict(specs)
     facts: list[str] = []
-    brukstid = spec_dict.get("Brukstid")
-    if brukstid:
-        facts.append(escape(brukstid))
     if pack_size:
         facts.append(f"{pack_size} linser")
     materiale = spec_dict.get("Materiale")
@@ -5734,7 +5714,15 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
     low_price = min((o["price_nok"] for o in in_stock_offers), default=0)
     high_price = max((o["price_nok"] for o in in_stock_offers), default=0)
 
-    specs = product.get("specs", [])
+    specs = list(product.get("specs", []))
+    interval = REPLACEMENT_LABELS.get(replacement_key(specs))
+    hero_interval_html = ""
+    if interval:
+        specs.append(("Bytteintervall", interval))
+        hero_interval_html = (
+            f'<div class="hero-badges"><span class="hero-badge">{CALENDAR_ICON_SVG}'
+            f'<span>Bytteintervall: {escape(interval.lower())}</span></span></div>'
+        )
     schema_props = ""
     if specs:
         schema_props = ',\n  "additionalProperty": [' + ",\n    ".join(
@@ -5823,7 +5811,7 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
         specs_html = f"""<div class="specs">
     <h2>Spesifikasjoner</h2>
     <table class="specs-table"><tbody>{rows}</tbody></table>
-    <p class="specs-note">Veiledende tall, satt sammen fra forhandlernes egne spesifikasjoner og produsentens produktinformasjon. Bekreft alltid mot din synsresept og pakningsvedlegget før kjøp.</p>
+    <p class="specs-note">{'Bytteintervallet gjelder dagbruk. ' if interval else ''}Veiledende tall, satt sammen fra forhandlernes egne spesifikasjoner og produsentens produktinformasjon. Bekreft alltid mot din synsresept og pakningsvedlegget før kjøp.</p>
   </div>"""
     specs_html += manufacturer_link_html
 
@@ -6185,6 +6173,7 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
           <p class="hero-kicker">{escape(product["brand_label"])}</p>
           <h1>{escape(product["name"])}</h1>
           <p class="hero-subtitle">Sammenlign priser</p>
+          {hero_interval_html}
           {hero_facts_html}
         </div>
         <div class="hero-media-row">
@@ -6224,6 +6213,17 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
 </html>"""
 
 
+def _lens_type_label(product: dict, categories: dict) -> str:
+    category = product["category_slug"]
+    if category == "manedslinser":
+        interval = replacement_key(product.get("specs", []))
+        if interval == "weekly":
+            return "Ukelinser"
+        if interval == "fortnightly":
+            return "14-dagerslinser"
+    return categories.get(category, {}).get("label", "")
+
+
 def _brand_family_summary(family: dict, member_products: list[dict], categories: dict, now: datetime) -> dict | None:
     """Samme type per-produkt-oppsummering som render_family_page() sin
     rows/table_groups bygger, men skalert ned til det merke-siden faktisk
@@ -6239,7 +6239,7 @@ def _brand_family_summary(family: dict, member_products: list[dict], categories:
         pack = _pack_size_from_id(p["id"])
         rows.append({
             "product": p, "best": best, "eligible": eligible,
-            "category_label": categories.get(p["category_slug"], {}).get("label", ""),
+            "category_label": _lens_type_label(p, categories),
             "material": specs.get("Materiale"),
             "wc": _parse_spec_numbers(specs.get("Vanninnhold")),
             "pack_size": pack[1] if pack else None,
@@ -6624,7 +6624,7 @@ def render_brand_page(brand_slug: str, brand_label: str, products: list[dict], c
         pack = _pack_size_from_id(p["id"])
         rows.append({
             "product": p, "lowest": lowest, "image_url": image_url, "eligible": eligible,
-            "category_label": categories.get(p["category_slug"], {}).get("label", ""),
+            "category_label": _lens_type_label(p, categories),
             "material": specs.get("Materiale"), "pack_size": pack[1] if pack else None,
         })
 
@@ -6675,12 +6675,13 @@ def render_brand_page(brand_slug: str, brand_label: str, products: list[dict], c
 
     def render_grid_card(r: dict) -> str:
         p, lowest = r["product"], r["lowest"]
+        interval = REPLACEMENT_LABELS.get(replacement_key(p.get("specs", [])))
         return _render_product_tile(
             href=f'/kontaktlinser/{p["brand_slug"]}/{p["slug"]}/',
             name=p["name"],
             image_url=r["image_url"],
             fallback_initials=p["brand_label"][:2].upper(),
-            category_label=categories[p["category_slug"]]["label"],
+            category_label=f"Bytte: {interval.lower()}" if interval else None,
             secondary_line_html=manufacturer_card_line,
             lowest=lowest,
             other_count=len(p["offers"]) - 1,
@@ -7359,11 +7360,12 @@ def render_manufacturer_page(manufacturer_slug: str, brand_counts: dict[str, int
         offers = reconcile_product(product["offers"], now)
         valid = [o for o in offers if o["in_stock"] and not o["is_stale"]]
         lowest = min(valid, key=lambda o: (o["price_nok"], o["total"]), default=None)
+        interval = REPLACEMENT_LABELS.get(replacement_key(product.get("specs", [])))
         card = _render_product_tile(
             href=f'/kontaktlinser/{product["brand_slug"]}/{product["slug"]}/',
             name=product["name"], image_url=_product_image(product),
             fallback_initials=product["brand_label"][:2].upper(),
-            category_label=categories[product["category_slug"]]["label"],
+            category_label=f"Bytte: {interval.lower()}" if interval else None,
             secondary_line_html=f'<a class="product-tile-manufacturer" href="/merke/{escape(product["brand_slug"])}/">{escape(product["brand_label"])}</a>',
             lowest=lowest, other_count=len(offers)-1, comparison_offers=offers,
         )
@@ -7633,16 +7635,20 @@ def build_search_index(products: list[dict], private_labels: list[dict] | None =
     skal IKKE vises der (samme regel som resten av siden), men "search"
     (kun brukt til å MATCHE, aldri vist) beholder det, siden en bruker som
     søker "Synsam" fortsatt bør finne EyeQ."""
-    entries = [
-        {
+    entries = []
+    for p in products:
+        replacement = replacement_key(p.get("specs", []))
+        interval = REPLACEMENT_LABELS.get(replacement)
+        entry = {
             "name": p["name"],
-            "meta": p["brand_label"],
+            "meta": f'{p["brand_label"]} · Bytte: {interval.lower()}' if interval else p["brand_label"],
             "href": f'/kontaktlinser/{p["brand_slug"]}/{p["slug"]}/',
             "image": _product_image(p),
             "search": f'{p["name"]} {p["brand_label"]}'.lower(),
         }
-        for p in products
-    ]
+        if replacement:
+            entry["replacement"] = replacement
+        entries.append(entry)
     entries += [
         {
             "name": p["name"],
@@ -10955,6 +10961,9 @@ def render_category_page(category_slug: str, category: dict, products: list[dict
     wc_values, wc_by_id = _fit_filter_values(products, "Vanninnhold")
     bc_values, bc_by_id = _fit_filter_values(products, "Basiskurve")
     dia_values, dia_by_id = _fit_filter_values(products, "Diameter")
+    replacement_by_id = {p["id"]: replacement_key(p.get("specs", [])) for p in products}
+    intervals_present = set(replacement_by_id.values())
+    interval_values = [key for key in REPLACEMENT_LABELS if key in intervals_present]
 
     def spec_row_html_for(p: dict) -> str:
         # Kompakt spesifikasjonsrad på selve produktkortet -- eksplisitte
@@ -10975,6 +10984,8 @@ def render_category_page(category_slug: str, category: dict, products: list[dict
 
     def render_row(r: dict) -> str:
         p, lowest = r["product"], r["lowest"]
+        replacement = replacement_by_id[p["id"]]
+        interval = REPLACEMENT_LABELS.get(replacement)
         # På kategorisider (i motsetning til merkesider) er MERKET det som
         # faktisk varierer/skiller kortene fra hverandre -- produsent er ofte
         # konstant på tvers av flere merker (CooperVision -> Biofinity/Avaira/
@@ -10991,12 +11002,12 @@ def render_category_page(category_slug: str, category: dict, products: list[dict
             name=p["name"],
             image_url=r["image_url"],
             fallback_initials=p["brand_label"][:2].upper(),
-            category_label=category["label"],
+            category_label=f"Bytte: {interval.lower()}" if interval else None,
             secondary_line_html=brand_link,
             lowest=lowest,
             other_count=len(p["offers"]) - 1,
             comparison_offers=reconcile_product(p["offers"], now),
-            data_attr=f' data-brand="{escape(p["brand_slug"])}"{fit_attrs}',
+            data_attr=f' data-brand="{escape(p["brand_slug"])}" data-replacement="{replacement or ""}"{fit_attrs}',
             specs_row_html=spec_row_html_for(p),
         )
 
@@ -11065,7 +11076,8 @@ def render_category_page(category_slug: str, category: dict, products: list[dict
     bc_dd_html = fit_dropdown_html("bc", "Basiskurve (BC)", bc_values, lambda v: f"{v.replace('.', ',')} mm", BASISKURVE_ICON_SVG)
     dia_dd_html = fit_dropdown_html("dia", "Diameter (DIA)", dia_values, lambda v: f"{v.replace('.', ',')} mm", DIAMETER_ICON_SVG)
     wc_dd_html = fit_dropdown_html("wc", "Vanninnhold", wc_values, lambda v: f"{v.replace('.', ',')} %", DROPLET_ICON_SVG, optional=True)
-    filter_dd_html = bc_dd_html + dia_dd_html + wc_dd_html
+    interval_dd_html = fit_dropdown_html("replacement", "Bytteintervall", interval_values, REPLACEMENT_LABELS.__getitem__, CALENDAR_ICON_SVG)
+    filter_dd_html = interval_dd_html + bc_dd_html + dia_dd_html + wc_dd_html
 
     guides_html = "\n".join(
         f'<li><a href="/guide/{escape(g["slug"])}/">{escape(g["title"])}</a></li>' for g in category.get("guides", [])
@@ -11079,6 +11091,10 @@ def render_category_page(category_slug: str, category: dict, products: list[dict
         "fra alle merker vi følger",
         f"fra {n_brands} merker og {n_products} produkter",
     )
+
+    interval_note_html = ""
+    if category_slug == "manedslinser" and intervals_present.intersection({"weekly", "fortnightly"}):
+        interval_note_html = "<p>Kategorien omfatter også linser med kortere bytteintervall. Bruk filteret «Bytteintervall» for å velge intervall.</p>"
 
     # "Hva er X?"-boks: kort, faktabasert forklaring + lenke til første guide
     # i kategoriens egen guide-liste (ingen hardkodet guide-slug her). Egen
@@ -11226,6 +11242,7 @@ def render_category_page(category_slug: str, category: dict, products: list[dict
       <div class="kicker">Kategori</div>
       <h1>{escape(category["label"])}</h1>
       <p>{escape(intro_text)}</p>
+      {interval_note_html}
       <div class="category-stats">
         <span class="category-stat">{BOX_ICON_SVG}<span>{n_products} produkter</span></span>
         <span class="category-stat">{TAG_ICON_SVG}<span>{n_brands} merker</span></span>
@@ -11308,8 +11325,8 @@ def render_category_page(category_slug: str, category: dict, products: list[dict
 (function () {{
   const list = document.getElementById('product-list');
   const resultCount = document.getElementById('result-count');
-  const groupLabels = {{ brand: 'Merke', bc: 'Basiskurve', dia: 'Diameter', wc: 'Vanninnhold' }};
-  const selections = {{ brand: new Set(), bc: new Set(), dia: new Set(), wc: new Set() }};
+  const groupLabels = {{ brand: 'Merke', replacement: 'Bytteintervall', bc: 'Basiskurve', dia: 'Diameter', wc: 'Vanninnhold' }};
+  const selections = Object.fromEntries(Object.keys(groupLabels).map(group => [group, new Set()]));
   const activeFiltersWrap = document.getElementById('active-filters-wrap');
   const activeChipsEl = document.getElementById('active-filters');
 
@@ -11317,7 +11334,8 @@ def render_category_page(category_slug: str, category: dict, products: list[dict
     if (key === 'wc') return v.replace('.', ',') + ' %';
     if (key === 'bc' || key === 'dia') return v.replace('.', ',') + ' mm';
     const chip = document.querySelector('.chip[data-group="' + key + '"][data-value="' + CSS.escape(v) + '"]');
-    return chip ? chip.textContent.replace(/\\s*\\d+\\s*$/, '').trim() : v;
+    if (!chip) return v;
+    return key === 'brand' ? chip.textContent.replace(/\\s*\\d+\\s*$/, '').trim() : chip.textContent.trim();
   }}
 
   function syncChipsFor(group, value) {{
@@ -11348,7 +11366,7 @@ def render_category_page(category_slug: str, category: dict, products: list[dict
   }}
 
   function updateFilterBadge() {{
-    const count = selections.bc.size + selections.dia.size + selections.wc.size;
+    const count = Object.keys(filterDdSubtitles).reduce((total, key) => total + selections[key].size, 0);
     const badge = document.getElementById('filter-trigger-badge');
     if (badge) {{ badge.textContent = count; badge.hidden = count === 0; }}
   }}
@@ -11420,7 +11438,7 @@ def render_category_page(category_slug: str, category: dict, products: list[dict
     }});
   }});
 
-  // Kun BC/DIA/Vanninnhold ligger i "Filtrer produkter"-arket på mobil --
+  // Dropdown-filtrene ligger i "Filtrer produkter"-arket på mobil --
   // merke-chipsene er allerede direkte synlige/trykkbare på selve siden.
   const sheetTrigger = document.getElementById('filter-trigger');
   const filterPanel = document.getElementById('category-filters');
@@ -12858,8 +12876,9 @@ def render_family_page(
             "eligible": eligible,
             "n_offers": len(eligible),
             "pack_size": pack[1] if pack else None,
+            "replacement": replacement_key(specs.items()),
             "category_slug": product["category_slug"],
-            "category_label": categories.get(product["category_slug"], {}).get("label", ""),
+            "category_label": _lens_type_label(product, categories),
             "specs": specs,
             "wc": _parse_spec_numbers(specs.get("Vanninnhold")),
             "bc": _parse_spec_numbers(specs.get("Basiskurve")),
@@ -12905,7 +12924,10 @@ def render_family_page(
         group_prices = [r["best"]["price_nok"] for r in group if r["best"]]
         has_cyl = any(r["specs"].get("Sylinder") or r["specs"].get("Akse") for r in group)
         has_add = any(r["specs"].get("Addisjon") for r in group)
+        keys = {r["replacement"] for r in group}
+        intervals = [label for key, label in REPLACEMENT_LABELS.items() if key in keys]
         table_groups.append({
+            "interval": " / ".join(intervals) if None not in keys else "",
             "name": re.sub(r"\s+\d+-pack$", "", rep["display_name"]),
             "href": rep["href"],
             "product": rep["product"],
@@ -12922,6 +12944,7 @@ def render_family_page(
 
     show_diameter = any(g["diameter"] for g in table_groups)
     show_power_dim = any(g["power_dim"] != "–" for g in table_groups)
+    show_interval = any(g["interval"] for g in table_groups)
 
     def table_row(g: dict) -> str:
         wc_txt = " / ".join(f"{v.replace('.', ',')} %" for v in g["wc"]) if g["wc"] else "–"
@@ -12929,7 +12952,8 @@ def render_family_page(
         dia_txt = " / ".join(f"{v.replace('.', ',')} mm" for v in g["diameter"]) if g["diameter"] else "–"
         material_txt = escape(g["material"]) if g["material"] else "–"
         price_txt = _fmt_kr(g["price"]) if g["price"] else "Ingen pris"
-        cells = f'''<td class="spec-value">{escape(g["need_label"])}</td>'''
+        cells = f'<td class="spec-value">{escape(g["interval"] or "–")}</td>' if show_interval else ""
+        cells += f'<td class="spec-value">{escape(g["need_label"])}</td>'
         if show_material:
             cells += f'\n    <td class="spec-value">{material_txt}</td>'
         if show_wc:
@@ -12949,6 +12973,7 @@ def render_family_page(
     <td class="spec-value">{price_txt}</td>
   </tr>'''
 
+    interval_header = "<th>Bytteintervall</th>" if show_interval else ""
     table_header_extra = ""
     if show_material:
         table_header_extra += "<th>Materiale</th>"
@@ -12964,7 +12989,7 @@ def render_family_page(
     comparison_table = f'''<div style="overflow-x:auto;">
   <table class="spec-table">
     <thead>
-      <tr><th>Variant</th><th>For</th>{table_header_extra}<th>Pakninger</th><th>Fra pris (uten frakt)</th></tr>
+      <tr><th>Variant</th>{interval_header}<th>For</th>{table_header_extra}<th>Pakninger</th><th>Fra pris (uten frakt)</th></tr>
     </thead>
     <tbody>
       {"".join(table_row(g) for g in table_groups)}
@@ -12977,10 +13002,11 @@ def render_family_page(
     # IKKE et nytt kortdesign -- Kai sitt eksplisitte ønske 2026-09-27: "de som
     # vi bruker selv og har i dag", ikke mock-designet.
     def product_tile(r: dict) -> str:
+        interval = REPLACEMENT_LABELS.get(r["replacement"])
         return _render_product_tile(
             href=r["href"], name=r["display_name"], image_url=r["image_url"],
             fallback_initials=r["product"]["brand_label"][:2].upper(),
-            category_label=r["category_label"], secondary_line_html="",
+            category_label=f"Bytte: {interval.lower()}" if interval else None, secondary_line_html="",
             lowest=r["best"], other_count=max(0, r["n_offers"] - 1),
             comparison_offers=reconcile_product(r["product"]["offers"], now),
         )
@@ -13128,17 +13154,16 @@ def render_family_page(
     # resten av siden -- f.eks. UV-filter er et reelt specs-felt, men finnes
     # ikke i det hele tatt for enkelte familier, og utelates da helt i stedet
     # for å late som det er sjekket).
-    brukstid_values = {r["specs"].get("Brukstid") for r in rows if r["specs"].get("Brukstid")}
+    replacement_values = {r["replacement"] for r in rows}
     uv_values = {r["specs"].get("UV-filter") for r in rows if r["specs"].get("UV-filter")}
     # Hver rad: (ikon, hovedverdi, undertekst/etikett) -- delt datagrunnlag for
     # BÅDE "Kort om X" (sjekkliste, ved Prisinnsikt) og "Felles for hele
     # serien" (ikon-rutenett, ved Relevante guider lenger ned) -- samme fakta,
     # to ulike visuelle roller, se Kai sin tilbakemelding 2026-09-27.
     fact_rows = []
-    if len(brukstid_values) == 1:
-        bt = next(iter(brukstid_values))
-        bt_sub = {"Dagslinse": "Ny linse hver dag", "Månedslinse": "Skiftes månedlig", "Ukelinse": "Skiftes ukentlig"}.get(bt, "")
-        fact_rows.append((CALENDAR_ICON_SVG, bt, bt_sub))
+    if len(replacement_values) == 1 and None not in replacement_values:
+        interval = REPLACEMENT_LABELS[next(iter(replacement_values))]
+        fact_rows.append((CALENDAR_ICON_SVG, interval, "Bytteintervall"))
     if show_material and len(materials_present) == 1:
         fact_rows.append((BOX_ICON_SVG, next(iter(materials_present)), "Materiale"))
     if len(wc_values_stat) == 1:

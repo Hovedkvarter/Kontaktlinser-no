@@ -26,6 +26,63 @@ class AnnualCostTests(unittest.TestCase):
         q = annual_quantity(LensPlan(6, 'fortnightly'))
         self.assertEqual((q['used'], q['packs']), (54, 10))
 
+    def test_documented_interval_matches_product_search_and_annual_purchase(self):
+        from bs4 import BeautifulSoup
+        from render_templates import build_search_index
+
+        catalogue = json.loads(Path('site_generator/catalog_live.json').read_text())
+        lenses = [p for p in catalogue['products'] if not p.get('solution_category')]
+        by_id = {p['id']: p for p in lenses}
+        index = {p['href']: p for p in build_search_index(lenses)}
+        affected = {
+            'acuvue-oasys-6pk': (6, 'fortnightly', '14 dager', 10),
+            'acuvue-oasys-astigmatism-6pk': (6, 'fortnightly', '14 dager', 10),
+            'acuvue-oasys-multifocal-6pk': (6, 'fortnightly', '14 dager', 10),
+            'everclear-plus-1pk': (1, 'fortnightly', '14 dager', 54),
+            'everclear-plus-6pk': (6, 'fortnightly', '14 dager', 10),
+            'precision7-12pk': (12, 'weekly', '7 dager', 10),
+            'precision7-27pk': (27, 'weekly', '7 dager', 4),
+            'precision7-astigmatism-12pk': (12, 'weekly', '7 dager', 10),
+            'precision7-astigmatism-27pk': (27, 'weekly', '7 dager', 4),
+        }
+        cases = {
+            **affected,
+            'dailies-total1-90pk': (90, 'daily', 'Daglig', 10),
+            'biofinity-6pk': (6, 'monthly', 'Månedlig', 4),
+        }
+        now = datetime(2026, 12, 24, tzinfo=timezone.utc)
+        offer = {
+            "retailer": "Eksempelbutikk", "price_nok": 100, "shipping_nok": 0,
+            "in_stock": True, "checked_at": now.isoformat(),
+            "source": "scraper", "url": "https://example.com/product",
+        }
+        for pid, (pack, key, label, annual_packs) in cases.items():
+            with self.subTest(product=pid):
+                product = {**by_id[pid], 'offers': [offer]}
+                url = f'/kontaktlinser/{product["brand_slug"]}/{product["slug"]}/'
+                self.assertEqual(index[url]['replacement'], key)
+                self.assertIn(label.lower(), index[url]['meta'])
+                self.assertTrue(product['spec_sources'])
+                page = BeautifulSoup(render_product_page(product, catalogue['categories'], now=now), 'html.parser')
+                self.assertTrue(any(b.get_text(strip=True) == f'Bytteintervall: {label.lower()}'
+                                    for b in page.select('.product-stage .hero-badge')))
+                schema = next(g for tag in page.select('script[type="application/ld+json"]')
+                              for g in json.loads(tag.string).get('@graph', []) if g['@type'] == 'Product')
+                self.assertEqual(next(p['value'] for p in schema['additionalProperty']
+                                      if p['name'] == 'Bytteintervall'), label)
+                specs = {r.th.get_text(strip=True): r.td.get_text(strip=True)
+                         for r in page.select('table.specs-table tr')}
+                self.assertEqual(specs['Bytteintervall'], label)
+                widget = page.select_one('[data-annual-cost]')
+                self.assertIsNotNone(widget)
+                self.assertIn(f'{annual_packs} esker à {pack} linser',
+                              widget.select_one('[data-annual-field="description"]').get_text())
+                self.assertIn('Uten frakt', widget.select_one('[data-annual-field="basis"]').get_text())
+
+    def test_unknown_interval_is_not_inferred_from_legacy_category(self):
+        from lens_replacement import replacement_key
+        self.assertIsNone(replacement_key([['Brukstid', 'Ubekreftet']]))
+
     def test_shipping_recomputed_for_whole_order(self):
         offers = [AnnualOffer('A', 10000, 'NOK', 5000, 100000), AnnualOffer('B', 10500, 'NOK', 0)]
         r = annual_cost(LensPlan(90, 'daily'), offers, currency='NOK', include_shipping=True)

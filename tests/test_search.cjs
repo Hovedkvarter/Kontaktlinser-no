@@ -94,3 +94,31 @@ test('all names in the actually built site retain their original destinations', 
  assert(sets[0].length>0);assert.deepEqual(sets[0],sets[1]);assert.deepEqual(sets[1],sets[2]);
  console.log('Current built search entries checked: '+current.length);
 });
+
+test('documented interval phrases narrow the built search without treating pack numbers as intervals',
+  {skip:!fs.existsSync(builtIndex)}, () => {
+    const current = JSON.parse(fs.readFileSync(builtIndex, 'utf8'));
+    const index = engine.createIndex(current);
+    const search = query => engine.search(index, query);
+    for (const [query, key] of [
+      ['dagslinser', 'daily'], ['ukelinser', 'weekly'],
+      ['14 dager', 'fortnightly'], ['månedslinser', 'monthly'],
+      ['3 måneder', 'quarterly'], ['6 måneder', 'half_yearly'],
+    ]) {
+      const matches = search(query);
+      const expected = current.filter(r => r.replacement === key).map(r => r.href);
+      assert(expected.length > 0);
+      assert.deepEqual(matches.results.map(r => r.item.href), expected);
+      assert.equal(engine.directMatch(matches), null);
+    }
+    for (const [query, end] of [
+      ['precision7 12 pk 7 dager', 'precision7-12-pack/'],
+      ['precision7 27 pk ukelinse', 'precision7-27-pack/'],
+      ['precision7 for astigmatism 12 pack 7-dagerslinser', 'precision7-for-astigmatism-12-pack/'],
+      ['everclear plus 6 pk 14-dagerslinse', 'everclear-plus-6-pack/'],
+      ['everclear plus 1 pk 14 dager', 'everclear-plus-1-pack/'],
+    ]) assert(search(query).results.some(r => r.item.href.endsWith(end)), query);
+    assert.equal(search('everclear plus 14 pk').results.length, 0);
+    assert.equal(search('everclear plus 6 pk 7 dager').results.length, 0);
+    assert.equal(search('14 dager ukelinser').results.length, 0);
+  });

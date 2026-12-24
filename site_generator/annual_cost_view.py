@@ -9,10 +9,9 @@ from decimal import Decimal, InvalidOperation
 from html import escape
 from pathlib import Path
 from annual_cost import AnnualOffer, LensPlan, annual_cost
+from lens_replacement import replacement_key
 
 STATIC = Path(__file__).resolve().parents[1] / 'static'
-REPLACEMENTS = {'Ukelinse': 'weekly', 'Ukelinse (7 dager)': 'weekly', '3 måneder': 'quarterly', '6-månederslinse': 'half_yearly', 'Dagslinse': 'daily', '14-dagerslinse': 'fortnightly',
-                'Månedslinse': 'monthly', 'Månedslinse (godkjent for kontinuerlig bruk)': 'monthly'}
 
 
 def minor(value):
@@ -82,7 +81,7 @@ def result_copy(result, pack_size, mode, days, replacement):
 
 
 def render_annual_cost(product, offers, pack_size, checked_label, comparison_product=None):
-    replacement = REPLACEMENTS.get(dict(product.get('specs', [])).get('Brukstid'))
+    replacement = replacement_key(product.get('specs', []))
     if not replacement or not pack_size:
         return ''
     adapted = adapt_offers(offers)
