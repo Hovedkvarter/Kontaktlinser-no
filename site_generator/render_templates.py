@@ -11715,6 +11715,8 @@ def render_solution_product_page(product: dict, now: datetime | None = None, cli
     care_style = (
         f"{KNOWLEDGE_ACCORDION_STYLE}\n{PRODUCT_SPEC_TABLE_STYLE}\n"
         ".specs-table th, .specs-table td { overflow-wrap: anywhere; }\n"
+        "@media (max-width: 480px) { .specs-table { table-layout: fixed; } "
+        ".specs-table th, .specs-table td { padding-inline: 8px; } }\n"
         if care_specs or care_sources else ""
     )
     care_documentation_html = "".join(
