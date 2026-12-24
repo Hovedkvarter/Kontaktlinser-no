@@ -55,6 +55,10 @@ class CleanupTests(unittest.TestCase):
             "oxyal-triple-action-10ml": "10 ml (1 flaske)",
             "oxyal-care-gel-10g": "10 g (1 tube)",
             "oxyal-total-care-spray-17ml": "17 ml (1 sprayflaske)",
+            "thealoz-duo-10ml": "10 ml (1 flaske)",
+            "thealoz-duo-gel-30x04g": "30 endosebeholdere à 0,4 g",
+            "evotears-3ml": "3 ml (1 flaske)",
+            "evotears-omega-3ml": "3 ml (1 flaske)",
             "everclear-refresh-250ml": "250 ml (1 flaske)",
             "everclear-refresh-x3-750ml": "3 flasker à 250 ml (750 ml totalt)",
             "clearlii-multipurpose-100ml": "100 ml (1 flaske)",
@@ -79,6 +83,14 @@ class CleanupTests(unittest.TestCase):
                 ]
                 schema = next(item for item in graphs if item["@type"] == "Product")
                 self.assertEqual(visible, {p["name"]: p["value"] for p in schema["additionalProperty"]})
+                if pid.startswith(("thealoz-", "evotears-")):
+                    expected_use = {
+                        "thealoz-duo-10ml": "Kan brukes med kontaktlinser",
+                        "thealoz-duo-gel-30x04g": "Ta ut linsene før bruk. Vent minst 30 minutter før de settes inn igjen.",
+                        "evotears-3ml": "Produsenten fraråder bruk for kontaktlinsebrukere.",
+                        "evotears-omega-3ml": "Produsenten fraråder bruk for kontaktlinsebrukere.",
+                    }
+                    self.assertEqual(visible["Bruk med kontaktlinser"], expected_use[pid])
                 if pid.startswith("oxyal-"):
                     expected_use = {
                         "oxyal-triple-action-10ml": "Ta ut linsene før bruk. Vent ca. 15 minutter før de settes inn igjen.",

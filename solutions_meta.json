@@ -1491,7 +1491,39 @@
       "size_ml": 10,
       "solution_category": "oyedraper",
       "description": "Konserveringsmiddelfrie øyedråper for tørre øyne.",
-      "long_description": "Thealoz Duo er konserveringsmiddelfrie øyedråper mot tørre øyne, i praktisk 10 ml flaske.",
+      "long_description": "Thealoz Duo er øyedråper i en 10 ml flaske. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Merkevare",
+          "Thealoz"
+        ],
+        [
+          "Produkttype",
+          "Øyedråper"
+        ],
+        [
+          "Pakningsinnhold",
+          "10 ml (1 flaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Fukting og smøring av øyets overflate ved tørre øyne"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Kan brukes med kontaktlinser"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Théa Nordic – Thealoz Duo",
+          "url": "https://thealozduo.no/thealoz-duo/"
+        },
+        {
+          "label": "Théa – bruksanvisning (PDF, engelsk)",
+          "url": "https://www.thea-pharmaceuticals.co.uk/assets/products/Thealoz-Duo-10ml-PIL-January-2023-FINAL.pdf"
+        }
+      ],
       "scrape_targets": [
         {
           "retailer": "lenson",
@@ -1933,7 +1965,39 @@
       "size_ml": 3,
       "solution_category": "oyedraper",
       "description": "Øyedråper for tørre øyne ved lipidmangel.",
-      "long_description": "EvoTears er øyedråper som erstatter tårefilmens lipidlag, beregnet for tørre øyne forårsaket av lipidmangel (MGD), i praktisk 3 ml flaske.",
+      "long_description": "EvoTears er øyedråper i en 3 ml flaske. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Merkevare",
+          "EvoTears"
+        ],
+        [
+          "Produkttype",
+          "Øyedråper"
+        ],
+        [
+          "Pakningsinnhold",
+          "3 ml (1 flaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Fukting av øyets overflate ved tørre, irriterte øyne"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Produsenten fraråder bruk for kontaktlinsebrukere."
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "URSAPHARM Norge – EvoTears",
+          "url": "https://ursapharm.no/produkter/hylo-evo-tears/"
+        },
+        {
+          "label": "URSAPHARM – bruksanvisning (PDF)",
+          "url": "https://dxsat.ursapharm.de/mediaportal/live/_storage/asset/77348/storage/master/download/77348.pdf"
+        }
+      ],
       "scrape_targets": [],
       "manual_image": "/static/products/evotears-3ml-hq.jpg",
       "image_source": "affiliate_feed",
@@ -2553,7 +2617,39 @@
       "unit_singular": "pakke",
       "unit_plural": "pakker",
       "description": "Øyegel i pakke med 30 doser fra Théa.",
-      "long_description": "Thealoz Duo Gel er en øyegel fra Théa, i pakke med 30 doser à 0,4 g.",
+      "long_description": "Thealoz Duo Gel er en øyegel i 30 endosebeholdere à 0,4 g. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Merkevare",
+          "Thealoz"
+        ],
+        [
+          "Produkttype",
+          "Øyegel"
+        ],
+        [
+          "Pakningsinnhold",
+          "30 endosebeholdere à 0,4 g"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Fukting og smøring av øyets overflate ved tørre øyne"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Ta ut linsene før bruk. Vent minst 30 minutter før de settes inn igjen."
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Théa Nordic – Thealoz Duo Gel",
+          "url": "https://thealozduo.no/thealoz-duo-gel/"
+        },
+        {
+          "label": "Laboratorios Théa – bruksanvisning (PDF, spansk)",
+          "url": "https://www.laboratoriosthea.com/medias/instrucciones_de_uso_thealoz_duo_gel.pdf"
+        }
+      ],
       "scrape_targets": [],
       "manual_image": "/static/products/thealoz-duo-gel-30x04g-hq.jpg",
       "image_source": "affiliate_feed",
@@ -2738,7 +2834,39 @@
       "unit_singular": "flaske",
       "unit_plural": "flasker",
       "description": "Vannfrie øyedråper med omega-3 fra URSAPHARM.",
-      "long_description": "EvoTears OMEGA er vannfrie øyedråper med perfluoroheksyloktan og omega-3-fettsyrer fra alger. Flasken inneholder 3 ml. OMEGA er en egen variant og sammenlignes separat fra vanlig EvoTears. Følg bruksanvisningen på pakningen.",
+      "long_description": "EvoTears OMEGA er øyedråper med omega-3 i en 3 ml flaske. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Merkevare",
+          "EvoTears"
+        ],
+        [
+          "Produkttype",
+          "Øyedråper"
+        ],
+        [
+          "Pakningsinnhold",
+          "3 ml (1 flaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Fukting av tørre, irriterte øyne"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Produsenten fraråder bruk for kontaktlinsebrukere."
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "URSAPHARM – EvoTears OMEGA",
+          "url": "https://ursapharm.de/en/products/dry-eye-syndrome/evotears-omega/"
+        },
+        {
+          "label": "URSAPHARM – bruksanvisning (PDF)",
+          "url": "https://dxsat.ursapharm.de/mediaportal/live/_storage/asset/77323/storage/master/download/77323.pdf"
+        }
+      ],
       "scrape_targets": [],
       "manual_image": "/static/products/evotears-omega-3ml.jpg",
       "image_source": "affiliate_feed",
