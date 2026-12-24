@@ -40,6 +40,9 @@ class CleanupTests(unittest.TestCase):
             "acuvue-revitalens-100ml": "100 ml (1 flaske)",
             "acuvue-revitalens-300ml": "300 ml (1 flaske)",
             "swati-lens-solution-100ml": "100 ml (1 flaske)",
+            "systane-ultra-10ml": "10 ml (1 flerdoseflaske)",
+            "systane-complete-10ml": "10 ml (1 flerdoseflaske)",
+            "systane-hydration-10ml": "10 ml (1 flerdoseflaske)",
             "everclear-refresh-250ml": "250 ml (1 flaske)",
             "everclear-refresh-x3-750ml": "3 flasker à 250 ml (750 ml totalt)",
             "clearlii-multipurpose-100ml": "100 ml (1 flaske)",
@@ -64,6 +67,14 @@ class CleanupTests(unittest.TestCase):
                 ]
                 schema = next(item for item in graphs if item["@type"] == "Product")
                 self.assertEqual(visible, {p["name"]: p["value"] for p in schema["additionalProperty"]})
+                if pid.startswith("systane-"):
+                    expected_use = (
+                        "Brukes før linsene settes inn eller etter at de er tatt ut"
+                        if pid == "systane-complete-10ml"
+                        else "Kan brukes mens kontaktlinsene sitter på"
+                    )
+                    self.assertEqual(visible["Bruk med kontaktlinser"], expected_use)
+                    self.assertEqual(visible["Konserveringsmiddel"], "Uten konserveringsmiddel")
                 if product.get("solution_type") == "peroxide":
                     self.assertIsNotNone(page.select_one(".safety-notice"))
                     self.assertIn("Nøytralisering", visible)
