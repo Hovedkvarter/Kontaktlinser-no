@@ -86,6 +86,7 @@ class CleanupTests(unittest.TestCase):
             "posiforlid-eye-spray-15ml": "15 ml (1 sprayflaske)",
             "desodrop-8ml": "8 ml (1 flaske)",
             "cleye-10ml": "10 ml (1 flaske)",
+            "euphrasia-pollendraper-10ml": "10 ml (1 flaske)",
             "drop-it-20x5ml": "20 engangspipetter à 5 ml",
             "swati-lens-case-tweezers": "1 linseetui og 1 pinsett",
             "ezy-drop-eye-drop-guide": "1 dråpestøtte med propp",
@@ -152,6 +153,14 @@ class CleanupTests(unittest.TestCase):
                 if pid == "blephacura-70ml":
                     self.assertEqual(visible["Produsent"], "Optima Pharmazeutische GmbH")
                     self.assertEqual(visible["Norsk distributør"], "Circius Pharma AS")
+                if pid == "euphrasia-pollendraper-10ml":
+                    self.assertEqual(visible, {
+                        "Pakningsinnhold": "10 ml (1 flaske)",
+                        "Ingredienser ifølge Bioflora": "Saltvannsløsning og vannuttrekk av øyentrøst",
+                    })
+                    self.assertEqual(len(product["care_sources"]), 1)
+                    self.assertEqual(product["care_sources"][0]["url"], "https://www.bioflora.no/produkt/forkjolelse-1/euphrasia-pollendraper")
+                    self.assertIn("bruk med kontaktlinser er ikke bekreftet", product["long_description"])
                 if pid == "drop-it-20x5ml":
                     self.assertEqual(visible["Innhold"], "Natriumklorid 0,9 %")
                     self.assertNotIn("Bruk med kontaktlinser", visible)

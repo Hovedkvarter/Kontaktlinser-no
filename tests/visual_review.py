@@ -151,7 +151,7 @@ pages = {
  'gold-care-desodrop-8ml': 'oyedraper/desodrop/desodrop-oyedraper-8-ml/',
  'gold-care-cleye-10ml': 'oyedraper/cleye/cleye-oyedraper-10-ml/',
  'gold-care-drop-it-20x5ml': 'oyedraper/drop-it/drop-it-oyedraper-20-x-5-ml/',
- 'euphrasia-documentation-gap': 'oyedraper/euphrasia-pollendraper/euphrasia-pollendraper-10-ml/',
+ 'gold-care-euphrasia-10ml': 'oyedraper/euphrasia-pollendraper/euphrasia-pollendraper-10-ml/',
  'gold-care-blephaclean-20stk': 'tilbehor/blephaclean/blephaclean-20-stk/',
  'gold-care-blephasol-duo': 'tilbehor/blephasol/blephasol-duo-100-ml-100-pads/',
  'gold-care-blephagel-30g': 'tilbehor/blephagel/blephagel-30-g/',
