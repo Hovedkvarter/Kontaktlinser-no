@@ -11775,8 +11775,9 @@ def render_solution_product_page(product: dict, now: datetime | None = None, cli
         })
 
     if size_ml:
+        question_unit = "gram" if size_unit == "g" else size_unit
         product_faq.append({
-            "question": f'Hvor mange ml er det i {product["name"]}?',
+            "question": f'Hvor mange {question_unit} er det i {product["name"]}?',
             "answer": f'{unit_singular.capitalize()}n inneholder {size_ml:.0f} {size_unit}.',
         })
 
