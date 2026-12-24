@@ -87,6 +87,11 @@ class CleanupTests(unittest.TestCase):
             "desodrop-8ml": "8 ml (1 flaske)",
             "cleye-10ml": "10 ml (1 flaske)",
             "drop-it-20x5ml": "20 engangspipetter à 5 ml",
+            "blephaclean-20stk": "20 våtservietter",
+            "blephasol-duo-100ml-100pads": "100 ml rensevæske og 100 bomullspads",
+            "blephagel-30g": "30 g (1 tube)",
+            "posiforlid-eye-wipes-20stk": "20 individuelt pakkede servietter",
+            "posiforlid-oyemaske-1stk": "1 øyemaske",
             "everclear-refresh-250ml": "250 ml (1 flaske)",
             "everclear-refresh-x3-750ml": "3 flasker à 250 ml (750 ml totalt)",
             "clearlii-multipurpose-100ml": "100 ml (1 flaske)",
@@ -123,6 +128,9 @@ class CleanupTests(unittest.TestCase):
                     "add1-10ml": "Kan brukes med myke, harde og silikonlinser. Vent minst 30 minutter etter innsetting før drypping.",
                     "bevita-eye-pro-forte-10ml": "Kompatibel med myke kontaktlinser",
                     "posiforlid-eye-spray-15ml": "Produsenten fraråder samtidig bruk med kontaktlinser.",
+                    "blephaclean-20stk": "Ta ut kontaktlinsene før bruk.",
+                    "posiforlid-eye-wipes-20stk": "Skal ikke brukes mens kontaktlinsene er på.",
+                    "posiforlid-oyemaske-1stk": "Ta ut kontaktlinsene før bruk.",
                 }
                 if pid in eye_care_lens_use:
                     self.assertEqual(visible["Bruk med kontaktlinser"], eye_care_lens_use[pid])

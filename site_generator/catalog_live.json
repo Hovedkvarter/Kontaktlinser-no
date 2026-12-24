@@ -31331,7 +31331,7 @@
       "unit_singular": "pakke",
       "unit_plural": "pakker",
       "description": "Sterile renseservietter til øyelokk fra Théa.",
-      "long_description": "Blephaclean er sterile våtservietter for rengjøring av øyelokk og huden rundt øynene. Pakningen inneholder 20 servietter. Følg bruksanvisningen på pakningen.",
+      "long_description": "Blephaclean er sterile våtservietter til rengjøring av øyelokk og øyevipper. Pakningen inneholder 20 servietter til engangsbruk. Følg bruksanvisningen på pakningen.",
       "manual_image": "/static/products/blephaclean-20stk.jpg",
       "image_source": "affiliate_feed",
       "image_original_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_600,c_scale/v1/product/83/img2/prod/0/8/8/4/1/blephaclena-image-original.jpg",
@@ -31393,6 +31393,38 @@
           "image_source": "affiliate_feed",
           "product_id": "blephaclean-20stk",
           "shipping_policy": null
+        }
+      ],
+      "care_specs": [
+        [
+          "Produsent",
+          "Laboratoires Théa"
+        ],
+        [
+          "Produkttype",
+          "Sterile våtservietter til engangsbruk"
+        ],
+        [
+          "Pakningsinnhold",
+          "20 våtservietter"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Rengjøring av øyelokk og øyevipper"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Ta ut kontaktlinsene før bruk."
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Théa Nordic – Blephaclean",
+          "url": "https://thea-nordic.no/product/blephaclean/"
+        },
+        {
+          "label": "Laboratoires Théa – nordisk bruksanvisning for Blephaclean (PDF)",
+          "url": "https://thea-nordic.no/wp-content/uploads/2025/12/Leaflet_1179LG20L25-0325-2505-V1-20250421-dk-is-no.pdf#page=2"
         }
       ]
     },
@@ -31560,7 +31592,7 @@
       "unit_singular": "sett",
       "unit_plural": "sett",
       "description": "Rensevæske med bomullspads for øyelokk fra Théa.",
-      "long_description": "Blephasol Duo er et sett med 100 ml micellær rensevæske og 100 bomullspads for rengjøring av øyelokk og området rundt øynene. Prisen gjelder hele settet. Følg bruksanvisningen på pakningen.",
+      "long_description": "Blephasol Duo er et sett til rengjøring av øyelokk med 100 ml micellær rensevæske og 100 bomullspads. Prisen gjelder hele settet.",
       "manual_image": "/static/products/blephasol-duo-100ml-100pads.jpg",
       "image_source": "affiliate_feed",
       "image_original_url": "https://www.apotekhjem.no/images/thumbs/0029086_blephaclean-blephasol-duo-100-ml-med-100-servietter_400.jpg",
@@ -31623,6 +31655,34 @@
           "product_id": "blephasol-duo-100ml-100pads",
           "shipping_policy": null
         }
+      ],
+      "care_specs": [
+        [
+          "Produsent",
+          "Laboratoires Théa"
+        ],
+        [
+          "Produkttype",
+          "Micellær rensevæske med bomullspads"
+        ],
+        [
+          "Pakningsinnhold",
+          "100 ml rensevæske og 100 bomullspads"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Utvortes rengjøring av øyelokk"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Théa Nordic – pakningsinnhold for Blephasol Duo",
+          "url": "https://thea-nordic.no/product/blephasol-duo/"
+        },
+        {
+          "label": "Laboratoires Théa – nordisk bruksanvisning for Blephasol Duo (PDF)",
+          "url": "https://thea-nordic.no/wp-content/uploads/2025/12/IFU_DA_NO_IS_SE_FI_N1170LDUOL05-0124-2401-V4-20240214_validated_LH.pdf#page=1"
+        }
       ]
     },
     {
@@ -31635,7 +31695,7 @@
       "unit_singular": "pakke",
       "unit_plural": "pakker",
       "description": "Sterile renseservietter for øyelokk fra URSAPHARM.",
-      "long_description": "POSIFORLID Eye Wipes er sterile engangsservietter for rengjøring av øyelokk og øyevipper. Pakningen inneholder 20 individuelt pakkede servietter. Følg bruksanvisningen på pakningen.",
+      "long_description": "POSIFORLID Eye Wipes er sterile engangsservietter for rengjøring av øyelokk og øyevipper. Pakningen inneholder 20 individuelt pakkede servietter.",
       "manual_image": "/static/products/posiforlid-eye-wipes-20stk.jpg",
       "image_source": "affiliate_feed",
       "image_original_url": "https://www.apotekhjem.no/images/thumbs/0044191_posiforlid-eye-wipes-20-servietter_400.jpg",
@@ -31678,6 +31738,38 @@
           "product_id": "posiforlid-eye-wipes-20stk",
           "shipping_policy": null
         }
+      ],
+      "care_specs": [
+        [
+          "Merkevare",
+          "POSIFORLID"
+        ],
+        [
+          "Produkttype",
+          "Sterile våtservietter til engangsbruk"
+        ],
+        [
+          "Pakningsinnhold",
+          "20 individuelt pakkede servietter"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Utvortes rengjøring av øyelokk og øyevipper"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Skal ikke brukes mens kontaktlinsene er på."
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "URSAPHARM – POSIFORLID Eye Wipes, 20 stk",
+          "url": "https://ursapharm.de/en/products/eyelid-inflammation/posiforlid-eyelid-hygiene-wipes/"
+        },
+        {
+          "label": "URSAPHARM – europeisk bruksanvisning for øyelokksserviettene (PDF)",
+          "url": "https://dxsat.ursapharm.de/mediaportal/live/_storage/asset/108491/storage/master/download/108491.pdf"
+        }
       ]
     },
     {
@@ -31690,7 +31782,7 @@
       "unit_singular": "maske",
       "unit_plural": "masker",
       "description": "Gjenbrukbar, selvoppvarmende øyemaske fra URSAPHARM.",
-      "long_description": "POSIFORLID øyemaske er en gjenbrukbar, selvoppvarmende maske for øyelokkene. Pakningen inneholder én maske. Følg den medfølgende bruksanvisningen for aktivering, rengjøring og gjenbruk.",
+      "long_description": "POSIFORLID øyemaske er en selvoppvarmende, gjenbrukbar maske til utvortes varme over lukkede øyelokk. Pakningen inneholder én maske. Følg pakningens bruksanvisning for klargjøring og gjenbruk.",
       "manual_image": "/static/products/posiforlid-oyemaske-1stk.jpg",
       "image_source": "affiliate_feed",
       "image_original_url": "https://www.apotekhjem.no/images/thumbs/0044159_posiforlid-oyemaske-1-stk_400.jpg",
@@ -31732,6 +31824,38 @@
           "image_source": "affiliate_feed",
           "product_id": "posiforlid-oyemaske-1stk",
           "shipping_policy": null
+        }
+      ],
+      "care_specs": [
+        [
+          "Merkevare",
+          "POSIFORLID"
+        ],
+        [
+          "Produkttype",
+          "Selvoppvarmende, gjenbrukbar øyemaske"
+        ],
+        [
+          "Pakningsinnhold",
+          "1 øyemaske"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Utvortes varme over lukkede øyelokk"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Ta ut kontaktlinsene før bruk."
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "URSAPHARM – POSIFORLID øyemaske, 1 stk",
+          "url": "https://ursapharm.de/en/products/eyelid-inflammation/posiforlid-eye-mask/"
+        },
+        {
+          "label": "URSAPHARM – europeisk bruksanvisning for øyemasken (PDF)",
+          "url": "https://dxsat.ursapharm.de/mediaportal/live/_storage/asset/106610/storage/master/download/106610.pdf#page=1"
         }
       ]
     },
@@ -31833,7 +31957,7 @@
       "unit_singular": "tube",
       "unit_plural": "tuber",
       "description": "Rensegel til øyelokk og øyevipper fra Théa.",
-      "long_description": "Blephagel er en gel til daglig rengjøring av øyelokk og øyevipper. Pakningen inneholder 30 g. Følg bruksanvisningen på pakningen.",
+      "long_description": "Blephagel er en gel til rengjøring av øyelokk og øyevipper. Tuben inneholder 30 g. Gelen skal ikke påføres direkte på øynene.",
       "manual_image": "/static/products/blephagel-30g.jpg",
       "image_source": "affiliate_feed",
       "image_original_url": "https://www.interoptik.no/globalassets/from-pim/blephagel-rengjoringsgel-30-gr/3662042000553_20.jpg",
@@ -31858,6 +31982,38 @@
             "free_over": 0,
             "fee_nok": 0
           }
+        }
+      ],
+      "care_specs": [
+        [
+          "Produsent",
+          "Laboratoires Théa"
+        ],
+        [
+          "Produkttype",
+          "Rensegel til øyelokk og øyevipper"
+        ],
+        [
+          "Pakningsinnhold",
+          "30 g (1 tube)"
+        ],
+        [
+          "Konserveringsmiddel",
+          "Uten konserveringsmiddel"
+        ],
+        [
+          "Påføring",
+          "Utvortes. Skal ikke påføres direkte på øynene."
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Théa Nordic – Blephagel",
+          "url": "https://thea-nordic.no/product/blephagel/"
+        },
+        {
+          "label": "Laboratoires Théa – nordisk bruksanvisning for Blephagel (PDF)",
+          "url": "https://thea-nordic.no/wp-content/uploads/2025/12/Blephagel_DK_NO_IS_SV_FI_IFU_N687G30L06-1123-2311-V5-20240201_LH_validation.pdf#page=1"
         }
       ]
     }
