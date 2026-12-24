@@ -1,6 +1,7 @@
 """Read-only mobile/desktop browser review of candidate pages."""
 import json
 import os
+from datetime import date
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -303,10 +304,27 @@ with sync_playwright() as pw:
                         disclosure.screenshot(path=str(out / f'{name}-{width}-price-faq.png'), animations='disabled')
                     assert 'uten frakt' in faq.inner_text(), (name, width)
                 prices.screenshot(path=str(out / f'{name}-{width}-price-summary.png'), animations='disabled')
+            if name in ('gold-final-everclear-plus-6pk', 'gold-care-systane-ultra-10ml'):
+                history = page.locator('.price-intel')
+                periods = ['30d', '90d', 'all'] if name == 'gold-final-everclear-plus-6pk' else ['all']
+                for period in periods:
+                    history.locator(f'button[data-period="{period}"]').click()
+                    chart = history.locator(f'.price-intel-chart-panel[data-period="{period}"]')
+                    assert chart.is_visible(), (name, width, period)
+                    chart.locator('.store-chart-endpoints:visible').wait_for()
+                    raw = chart.locator('.store-chart-data').text_content()
+                    rows = json.loads(raw)['lowest']
+                    start = date.fromisoformat(rows[0]['date'])
+                    end = date.fromisoformat(rows[-1]['date'])
+                    span = (end - start).days + 1
+                    assert f'{len(rows)} av {span} dager' in chart.inner_text()
+                    if period != 'all':
+                        assert len(rows) == span == int(period[:-1])
+                    chart.screenshot(path=str(out / f'{name}-{width}-history-{period}.png'), animations='disabled')
             if name in ('news','index-news'):
-                date = page.locator('time').first
-                assert date.is_visible(), name
-                assert date.get_attribute('datetime') in page.locator('script[type="application/ld+json"]').all_text_contents().__str__()
+                published_date = page.locator('time').first
+                assert published_date.is_visible(), name
+                assert published_date.get_attribute('datetime') in page.locator('script[type="application/ld+json"]').all_text_contents().__str__()
             # Confirm no missing images rendered in the initial viewport, and no horizontal page scroll.
             stats=page.evaluate("""() => ({width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth,
              brokenVisibleImages: Array.from(document.images).filter(i => {let r=i.getBoundingClientRect();return r.width>0&&r.height>0&&r.top<innerHeight&&r.bottom>0&&i.complete&&i.naturalWidth===0}).map(i=>i.src)})""")
