@@ -16,18 +16,25 @@ def render(p, by_id):
     return render_pack_comparison(p, by_id, NOW, rt.reconcile_product, rt.find_pack_siblings, rt._pack_size_from_id)
 
 class CleanupTests(unittest.TestCase):
-    def test_renu_care_documentation_matches_catalogue_and_product_schema(self):
+    def test_care_documentation_matches_catalogue_and_product_schema(self):
         from bs4 import BeautifulSoup
         meta = {
             p["id"]: p for p in json.loads(Path("solutions_meta.json").read_text())["products"]
         }
-        for size in (60, 240, 360):
-            pid = f"renu-multipurpose-{size}ml"
+        packs = {
+            "renu-multipurpose-60ml": "60 ml",
+            "renu-multipurpose-240ml": "240 ml",
+            "renu-multipurpose-360ml": "360 ml",
+            "renu-flight-pack-100ml": "100 ml (1 flaske) og linseetui",
+            "biotrue-solution-300ml": "300 ml (1 flaske) og linseetui",
+            "biotrue-flight-pack-100ml": "100 ml (1 flaske) og linseetui",
+        }
+        for pid, pack in packs.items():
             with self.subTest(product=pid):
                 product = P[pid]
                 self.assertEqual(product["care_specs"], meta[pid]["care_specs"])
                 self.assertEqual(product["care_sources"], meta[pid]["care_sources"])
-                self.assertEqual(dict(product["care_specs"])["Pakningsinnhold"], f"{size} ml")
+                self.assertEqual(dict(product["care_specs"])["Pakningsinnhold"], pack)
                 page = BeautifulSoup(rt.render_solution_product_page(product, NOW), "html.parser")
                 table = page.select_one("table.specs-table")
                 visible = {r.th.get_text(): r.td.get_text() for r in table.select("tr")}
