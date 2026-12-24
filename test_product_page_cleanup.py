@@ -16,6 +16,18 @@ def render(p, by_id):
     return render_pack_comparison(p, by_id, NOW, rt.reconcile_product, rt.find_pack_siblings, rt._pack_size_from_id)
 
 class CleanupTests(unittest.TestCase):
+    def test_eye_care_uses_reviewed_local_feed_photos(self):
+        for pid in ("cleye-10ml", "euphrasia-pollendraper-10ml"):
+            with self.subTest(product=pid):
+                product = P[pid]
+                self.assertTrue(product["offers"])
+                image = f"/static/products/{pid}.jpg"
+                self.assertTrue(Path(image.lstrip("/")).is_file())
+                self.assertEqual(rt._product_image(product), image)
+                self.assertEqual(product["image_source"], "affiliate_feed")
+                self.assertTrue(any(o["image_url"] == product["image_source_url"] for o in product["offers"]))
+                self.assertNotIn(product["image_source_url"], rt.render_solution_product_page(product, NOW))
+
     def test_care_documentation_matches_catalogue_and_product_schema(self):
         from bs4 import BeautifulSoup
         meta = {
@@ -72,6 +84,9 @@ class CleanupTests(unittest.TestCase):
             "add1-10ml": "10 ml (1 flaske)",
             "bevita-eye-pro-forte-10ml": "10 ml (1 flaske)",
             "posiforlid-eye-spray-15ml": "15 ml (1 sprayflaske)",
+            "desodrop-8ml": "8 ml (1 flaske)",
+            "cleye-10ml": "10 ml (1 flaske)",
+            "drop-it-20x5ml": "20 engangspipetter à 5 ml",
             "everclear-refresh-250ml": "250 ml (1 flaske)",
             "everclear-refresh-x3-750ml": "3 flasker à 250 ml (750 ml totalt)",
             "clearlii-multipurpose-100ml": "100 ml (1 flaske)",
@@ -111,6 +126,16 @@ class CleanupTests(unittest.TestCase):
                 }
                 if pid in eye_care_lens_use:
                     self.assertEqual(visible["Bruk med kontaktlinser"], eye_care_lens_use[pid])
+                if pid == "cleye-10ml":
+                    self.assertEqual(visible["Virkestoff og styrke"], "Nafazolinhydroklorid 0,12 mg/ml")
+                    self.assertEqual(visible["Bruk med kontaktlinser"], "Ta ut linsene før bruk. Vent 15 minutter før de settes inn igjen.")
+                    self.assertNotIn("tørre", product["long_description"])
+                if pid == "desodrop-8ml":
+                    self.assertIn("PHMB", visible["Innhold"])
+                    self.assertNotIn("uten konserveringsmidler", product["long_description"])
+                if pid == "drop-it-20x5ml":
+                    self.assertEqual(visible["Innhold"], "Natriumklorid 0,9 %")
+                    self.assertNotIn("Bruk med kontaktlinser", visible)
                 if pid == "posiforlid-eye-spray-15ml":
                     self.assertEqual(visible["Påføring"], "På lukkede øyelokk ved direkte spraying")
                 if pid.startswith("eyz-"):
