@@ -205,7 +205,11 @@ with sync_playwright() as pw:
                     page.screenshot(path=str(out / f'consent-{width}.png'))
                 reject.click()
                 assert not page.locator('#consent-overlay').is_visible()
-            page.evaluate("Promise.all(Array.from(document.images).filter(i=>i.getBoundingClientRect().top<innerHeight).map(i=>i.decode().catch(()=>{})))")
+            page.evaluate("""Promise.all(Array.from(document.images).filter(i => {
+                const r = i.getBoundingClientRect();
+                return r.width > 0 && r.height > 0 && r.top < innerHeight && r.bottom > 0
+                    && r.left < innerWidth && r.right > 0;
+            }).map(i => i.decode().catch(() => {})))""")
             initial = page.evaluate("() => Array.from(document.images).filter(i=>{let r=i.getBoundingClientRect();return r.width>0&&r.height>0&&r.top<innerHeight&&r.bottom>0&&i.complete&&i.naturalWidth===0}).map(i=>i.src)")
             assert not initial, (name, width, initial)
             assert page.locator('h1').count() == 1, name

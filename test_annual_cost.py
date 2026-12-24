@@ -50,14 +50,19 @@ class AnnualCostTests(unittest.TestCase):
             'dailies-total1-90pk': (90, 'daily', 'Daglig', 10),
             'biofinity-6pk': (6, 'monthly', 'Månedlig', 4),
         }
+        now = datetime(2026, 12, 24, tzinfo=timezone.utc)
+        offer = {
+            "retailer": "Eksempelbutikk", "price_nok": 100, "shipping_nok": 0,
+            "in_stock": True, "checked_at": now.isoformat(),
+            "source": "scraper", "url": "https://example.com/product",
+        }
         for pid, (pack, key, label, annual_packs) in cases.items():
             with self.subTest(product=pid):
-                product = by_id[pid]
+                product = {**by_id[pid], 'offers': [offer]}
                 url = f'/kontaktlinser/{product["brand_slug"]}/{product["slug"]}/'
                 self.assertEqual(index[url]['replacement'], key)
                 self.assertIn(label.lower(), index[url]['meta'])
                 self.assertTrue(product['spec_sources'])
-                now = datetime.fromisoformat(max(o['checked_at'] for o in product['offers']))
                 page = BeautifulSoup(render_product_page(product, catalogue['categories'], now=now), 'html.parser')
                 self.assertTrue(any(b.get_text(strip=True) == f'Bytteintervall: {label.lower()}'
                                     for b in page.select('.hero-badge')))
