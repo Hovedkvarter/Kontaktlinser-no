@@ -62,6 +62,10 @@ class CleanupTests(unittest.TestCase):
             "tearsagain-10ml": "10 ml (1 flerdoseflaske)",
             "tearsagain-spray-10ml": "10 ml (1 sprayflaske)",
             "tearsagain-sensitive-spray-10ml": "10 ml (1 sprayflaske)",
+            "eyz-plus-10ml": "10 ml (1 flaske)",
+            "eyz-protect-10ml": "10 ml (1 flaske)",
+            "eyz-night-5g": "5 g (1 tube)",
+            "eyz-clean-20pk": "20 sterile engangsservietter",
             "everclear-refresh-250ml": "250 ml (1 flaske)",
             "everclear-refresh-x3-750ml": "3 flasker à 250 ml (750 ml totalt)",
             "clearlii-multipurpose-100ml": "100 ml (1 flaske)",
@@ -86,6 +90,14 @@ class CleanupTests(unittest.TestCase):
                 ]
                 schema = next(item for item in graphs if item["@type"] == "Product")
                 self.assertEqual(visible, {p["name"]: p["value"] for p in schema["additionalProperty"]})
+                if pid.startswith("eyz-"):
+                    expected = {
+                        "eyz-plus-10ml": ("Øyedråper", "Kan brukes med kontaktlinser"),
+                        "eyz-protect-10ml": ("Øyedråper", "Ta ut linsene før bruk. Vent minst 15 minutter før de settes inn igjen."),
+                        "eyz-night-5g": ("Øyesalve", "Ta ut linsene før bruk. Vent minst 30 minutter før de settes inn igjen."),
+                        "eyz-clean-20pk": ("Øyeservietter", "Egnet for kontaktlinsebrukere"),
+                    }
+                    self.assertEqual((visible["Produkttype"], visible["Bruk med kontaktlinser"]), expected[pid])
                 if pid.startswith("tearsagain-"):
                     is_spray = pid != "tearsagain-10ml"
                     self.assertEqual(visible["Bruk med kontaktlinser"], "Kan brukes med harde og myke kontaktlinser")

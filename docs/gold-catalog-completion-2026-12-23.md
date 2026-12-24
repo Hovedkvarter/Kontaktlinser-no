@@ -95,3 +95,10 @@
 - **Publisert:** tre produktsider fikk dokumentert pakningsinnhold, produktform og bruk med kontaktlinser. Katalogdifferansen bevarer de ti tilbudene, priser, frakt, lager, adresser, bilder og affiliate-lenker.
 - **Kontroll:** [PR #89](https://github.com/Hovedkvarter/Kontaktlinser-no/pull/89) ble slått sammen som `23cde27`. Bygget og [262 av 262 nettleserkontroller](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51555530159) besto. Skjermbilder av alle tre sider er gjennomgått ved 390 og 1440 px. [Produksjonsjobben](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51556673110) hoppet over prishenting og tilbakeskriving av prisdata. [Pages-utrullingen](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51557281926) fra `9295267` var grønn. Pakningsinnhold, linsebruk og to dokumentasjonslenker per side er verifisert på det offentlige domenet.
 - **Neste:** 45 av 68 oppføringer er dokumentert og publisert, inkludert 22 av 36 i øyedråpekategorien. 23 oppføringer gjenstår. Neste batch kan kontrollere EYZ-variantene, med særskilt skille mellom dråper, salve og renseservietter.
+
+## 24.12.2026 – EYZ, sjette øyedråpebatch i #77
+
+- **Observert:** De nordiske pakningene og bruksanvisningene skiller Plus og Protect (10 ml øyedråper), Night (5 g øyesalve) og Clean (20 sterile engangsservietter til utvortes rengjøring). Plus kan brukes med kontaktlinser. Clean er egnet for kontaktlinsebrukere, med utvortes bruk på øyelokk og øyevipper.
+- **Kildeavvik:** Produktsiden for Protect omtaler kompatibilitet med kontaktlinser generelt. Den norske bruksanvisningen krever at linsene tas ut før drypping og settes inn igjen etter minst 15 minutter. Den norske bruksanvisningen for Night angir minst 30 minutter etter påføring. De variantspesifikke bruksanvisningene styrer produktteksten. Dosering utelates.
+- **Kandidat:** fire sider får kildebaserte spesifikasjoner. Katalogdifferansen bevarer alle 15 butikktilbud, priser, frakt, lager, adresser, kategoritilknytning, bilder og affiliate-lenker.
+- **Neste:** etter verifisert publisering er 49 av 68 dokumentert, inkludert 26 av 36 oppføringer i øyedråpekategorien.

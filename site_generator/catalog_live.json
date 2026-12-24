@@ -28949,7 +28949,39 @@
       "size_ml": 10,
       "solution_category": "oyedraper",
       "description": "Øyedråper for tørre øyne.",
-      "long_description": "EYZ Plus er øyedråper mot tørre øyne, i praktisk 10 ml flaske.",
+      "long_description": "EYZ Plus er øyedråper i en 10 ml flaske. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Merkevare",
+          "EYZ"
+        ],
+        [
+          "Produkttype",
+          "Øyedråper"
+        ],
+        [
+          "Pakningsinnhold",
+          "10 ml (1 flaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Smøring av øyets overflate ved tørre øyne"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Kan brukes med kontaktlinser"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "EYZ – Plus",
+          "url": "https://eyz.no/eyz-plus/"
+        },
+        {
+          "label": "EYZ – nordisk bruksanvisning (PDF)",
+          "url": "https://eyz.se/wp-content/uploads/2025/05/EYZ_Plus_instructions_for_use.pdf#page=2"
+        }
+      ],
       "manual_image": "/static/products/eyz-plus-10ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/4/5/4/1/1/eyz-plus-image-original.jpg",
@@ -29044,7 +29076,39 @@
       "size_ml": 10,
       "solution_category": "oyedraper",
       "description": "Øyedråper for tørre øyne.",
-      "long_description": "EYZ Protect er øyedråper mot tørre øyne, i praktisk 10 ml flaske.",
+      "long_description": "EYZ Protect er øyedråper i en 10 ml flaske. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Merkevare",
+          "EYZ"
+        ],
+        [
+          "Produkttype",
+          "Øyedråper"
+        ],
+        [
+          "Pakningsinnhold",
+          "10 ml (1 flaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Fukting av øyets overflate ved tørre, irriterte øyne"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Ta ut linsene før bruk. Vent minst 15 minutter før de settes inn igjen."
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "EYZ – Protect",
+          "url": "https://eyz.se/eyz-protect/"
+        },
+        {
+          "label": "EYZ – nordisk bruksanvisning (PDF)",
+          "url": "https://eyz.se/wp-content/uploads/2025/05/EYZ_Protect_instructions_for_use.pdf#page=1"
+        }
+      ],
       "manual_image": "/static/products/eyz-protect-10ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/1/0/0/8/5/eyz-protect-image-original.jpg",
@@ -30324,7 +30388,39 @@
       "unit_singular": "tube",
       "unit_plural": "tuber",
       "description": "Smørende øyesalve med vitamin A, uten lanolin.",
-      "long_description": "EYZ Night er en smørende øyesalve med A-vitamin (retinylpalmitat) som er fri for lanolin, i praktisk 5 g tube.",
+      "long_description": "EYZ Night er en øyesalve i en 5 g tube. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Merkevare",
+          "EYZ"
+        ],
+        [
+          "Produkttype",
+          "Øyesalve"
+        ],
+        [
+          "Pakningsinnhold",
+          "5 g (1 tube)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Smøring av øyets overflate ved tørre øyne"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Ta ut linsene før bruk. Vent minst 30 minutter før de settes inn igjen."
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "EYZ – Night",
+          "url": "https://eyz.se/eyz-night/"
+        },
+        {
+          "label": "EYZ – nordisk bruksanvisning (PDF)",
+          "url": "https://eyz.se/wp-content/uploads/2025/05/EYZ_Night_instructions_for_use.pdf#page=2"
+        }
+      ],
       "manual_image": "/static/products/eyz-night-5g-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/8/1/3/8/8/eyz-night-image-original.jpg",
@@ -30400,7 +30496,39 @@
       "unit_singular": "pakke",
       "unit_plural": "pakker",
       "description": "Sterile øyeservietter for daglig rengjøring.",
-      "long_description": "EYZ Clean er sterile øyeservietter for daglig rengjøring av øyne, øyevipper og øyelokk, 20 servietter i pakken.",
+      "long_description": "EYZ Clean er sterile engangsservietter til rengjøring av øyelokk og øyevipper. Pakken inneholder 20 servietter. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Merkevare",
+          "EYZ"
+        ],
+        [
+          "Produkttype",
+          "Øyeservietter"
+        ],
+        [
+          "Pakningsinnhold",
+          "20 sterile engangsservietter"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Utvortes rengjøring av øyelokk og øyevipper"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Egnet for kontaktlinsebrukere"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "EYZ – Clean",
+          "url": "https://eyz.no/eyz-clean/"
+        },
+        {
+          "label": "EYZ – nordisk bruksanvisning (PDF)",
+          "url": "https://eyz.se/wp-content/uploads/2025/05/EYZ_Clean_instructions_for_use.pdf#page=2"
+        }
+      ],
       "manual_image": "/static/products/eyz-clean-20pk-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/1/5/9/7/6/eyz-clean-image-original.jpg",
