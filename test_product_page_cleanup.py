@@ -32,6 +32,10 @@ class CleanupTests(unittest.TestCase):
             "optifree-puremoist-300ml": "300 ml",
             "optifree-express-355ml": "355 ml",
             "optifree-express-120ml": "120 ml",
+            "aosept-plus-360ml": "360 ml",
+            "easysept-120ml": "120 ml (1 flaske) og spesialetui",
+            "easysept-360ml": "360 ml (1 flaske) og spesialetui",
+            "oxysept-1step-300ml": "300 ml",
         }
         for pid, pack in packs.items():
             with self.subTest(product=pid):
@@ -51,6 +55,14 @@ class CleanupTests(unittest.TestCase):
                 ]
                 schema = next(item for item in graphs if item["@type"] == "Product")
                 self.assertEqual(visible, {p["name"]: p["value"] for p in schema["additionalProperty"]})
+                if product.get("solution_type") == "peroxide":
+                    self.assertIsNotNone(page.select_one(".safety-notice"))
+                    self.assertIn("Nøytralisering", visible)
+                    if pid == "oxysept-1step-300ml":
+                        self.assertIn("nøytraliseringstablett", visible["Nøytralisering"])
+                        self.assertNotIn("timer", visible["Nøytralisering"])
+                    else:
+                        self.assertTrue(visible["Nøytralisering"].startswith("Minst 6 timer"))
                 if not product["offers"]:
                     self.assertNotIn("offers", schema)
                     self.assertIsNone(page.select_one(".offer-main"))

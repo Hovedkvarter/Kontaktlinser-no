@@ -103,6 +103,10 @@ pages = {
  'gold-care-optifree-puremoist-300ml': 'linsevaeske/opti-free/opti-free-puremoist-300-ml/',
  'gold-care-optifree-express-355ml': 'linsevaeske/opti-free/opti-free-express-355-ml/',
  'gold-care-optifree-express-120ml': 'linsevaeske/opti-free/opti-free-express-120-ml/',
+ 'gold-care-peroxide-easysept-120ml': 'linsevaeske/easysept/easysept-120-ml/',
+ 'gold-care-peroxide-easysept-360ml': 'linsevaeske/easysept/easysept-360-ml/',
+ 'gold-care-peroxide-aosept-plus-360ml': 'linsevaeske/aosept/aosept-plus-360-ml/',
+ 'gold-care-peroxide-oxysept-1step-300ml': 'linsevaeske/oxysept/oxysept-1-step-300-ml/',
  'gold-care-renu-60': 'linsevaeske/renu/renu-multi-purpose-60-ml/',
  'gold-care-renu-240': 'linsevaeske/renu/renu-multi-purpose-240-ml/',
  'gold-care-renu-360': 'linsevaeske/renu/renu-multi-purpose-360-ml/',
@@ -147,6 +151,11 @@ with sync_playwright() as pw:
             assert page.locator('h1').count() == 1, name
             assert page.locator('h1').is_visible(), name
             page.screenshot(path=str(out / f'{name}-{width}-top.png'), animations='disabled')
+            if name.startswith('gold-care-peroxide-'):
+                notice = page.locator('.safety-notice')
+                assert notice.is_visible(), (name, width, 'missing peroxide warning')
+                notice.screenshot(path=str(out / f'{name}-{width}-safety.png'), animations='disabled')
+                assert notice.evaluate('(e) => e.scrollWidth <= e.clientWidth + 1'), (name, width, 'warning overflow')
             details = page.locator('details.kz-accordion').filter(has=page.get_by_text('Produktspesifikasjoner', exact=True))
             if name.startswith('gold-care-'):
                 assert details.count() == 1, (name, 'missing care specs accordion')
