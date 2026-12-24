@@ -255,6 +255,7 @@ with sync_playwright() as pw:
             if name == 'interval-family':
                 table = page.locator('table.spec-table').filter(has_text='Bytteintervall')
                 assert table.locator('td', has_text='7 dager').count() == 2
+                assert 'Månedslinser' not in page.locator('.serie-facts').inner_text()
                 table.scroll_into_view_if_needed()
                 page.screenshot(path=str(out / f'{name}-{width}-table.png'), animations='disabled')
             if name.startswith('interval-oasys'):

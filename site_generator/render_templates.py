@@ -6210,6 +6210,17 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
 </html>"""
 
 
+def _lens_type_label(product: dict, categories: dict) -> str:
+    category = product["category_slug"]
+    if category == "manedslinser":
+        interval = replacement_key(product.get("specs", []))
+        if interval == "weekly":
+            return "Ukelinser"
+        if interval == "fortnightly":
+            return "14-dagerslinser"
+    return categories.get(category, {}).get("label", "")
+
+
 def _brand_family_summary(family: dict, member_products: list[dict], categories: dict, now: datetime) -> dict | None:
     """Samme type per-produkt-oppsummering som render_family_page() sin
     rows/table_groups bygger, men skalert ned til det merke-siden faktisk
@@ -6225,7 +6236,7 @@ def _brand_family_summary(family: dict, member_products: list[dict], categories:
         pack = _pack_size_from_id(p["id"])
         rows.append({
             "product": p, "best": best, "eligible": eligible,
-            "category_label": categories.get(p["category_slug"], {}).get("label", ""),
+            "category_label": _lens_type_label(p, categories),
             "material": specs.get("Materiale"),
             "wc": _parse_spec_numbers(specs.get("Vanninnhold")),
             "pack_size": pack[1] if pack else None,
@@ -6610,7 +6621,7 @@ def render_brand_page(brand_slug: str, brand_label: str, products: list[dict], c
         pack = _pack_size_from_id(p["id"])
         rows.append({
             "product": p, "lowest": lowest, "image_url": image_url, "eligible": eligible,
-            "category_label": categories.get(p["category_slug"], {}).get("label", ""),
+            "category_label": _lens_type_label(p, categories),
             "material": specs.get("Materiale"), "pack_size": pack[1] if pack else None,
         })
 
@@ -12864,7 +12875,7 @@ def render_family_page(
             "pack_size": pack[1] if pack else None,
             "replacement": replacement_key(specs.items()),
             "category_slug": product["category_slug"],
-            "category_label": categories.get(product["category_slug"], {}).get("label", ""),
+            "category_label": _lens_type_label(product, categories),
             "specs": specs,
             "wc": _parse_spec_numbers(specs.get("Vanninnhold")),
             "bc": _parse_spec_numbers(specs.get("Basiskurve")),
