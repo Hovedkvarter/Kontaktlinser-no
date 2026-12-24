@@ -26375,7 +26375,35 @@
       "solution_type": "multipurpose",
       "solution_category": "linsevaeske",
       "description": "Multipurpose linsevæske fra Menicon.",
-      "long_description": "SoloCare Aqua er Menicons flerbruksløsning for rengjøring, desinfeksjon og oppbevaring av myke kontaktlinser.",
+      "long_description": "SoloCare Aqua er Menicons flerbruksløsning for rengjøring, skylling, desinfisering og oppbevaring av myke kontaktlinser. Pakningen inneholder én flaske på 360 ml og et MicroBlock-linseetui. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Produsent",
+          "Menicon"
+        ],
+        [
+          "Produkttype",
+          "Flerbruksløsning"
+        ],
+        [
+          "Pakningsinnhold",
+          "360 ml (1 flaske) og MicroBlock-linseetui"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Rengjøring, skylling, desinfisering og oppbevaring av myke kontaktlinser"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Menicon – SoloCare Aqua og pakningsstørrelser",
+          "url": "https://www.menicon.com/consumer/products/lens-care-products/solocare-aqua"
+        },
+        {
+          "label": "Menicon – SoloCare Aqua, bruksanvisning (PDF)",
+          "url": "https://cdn.menicon.nl/ca/pdfs/en-consumer/IFU_menicon_SOLOCARE_1_1025ol_en.pdf#page=1"
+        }
+      ],
       "manual_image": "/static/products/solocare-aqua-360ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/202/img2/prod/9/9/0/5/3/lo-solocare-aqua-image-original.jpg",
@@ -26675,7 +26703,39 @@
       "solution_type": "multipurpose",
       "solution_category": "linsevaeske",
       "description": "Flerbruksvæske til rengjøring, desinfeksjon og oppbevaring av myke kontaktlinser.",
-      "long_description": "Acuvue RevitaLens er en flerbruksvæske for myke kontaktlinser. Bruk den til å rengjøre, skylle, desinfisere og oppbevare linsene etter bruksanvisningen.",
+      "long_description": "ACUVUE RevitaLens fra Johnson & Johnson Vision er en flerbruksløsning for rengjøring, skylling, desinfisering og oppbevaring av myke kontaktlinser, inkludert silikonhydrogel. Denne oppføringen gjelder én flaske på 100 ml. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Produsent",
+          "Johnson & Johnson Vision"
+        ],
+        [
+          "Produkttype",
+          "Flerbruksløsning"
+        ],
+        [
+          "Pakningsinnhold",
+          "100 ml (1 flaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Rengjøring, skylling, desinfisering og oppbevaring av myke kontaktlinser"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "ACUVUE Norge – RevitaLens og sikkerhetsinformasjon",
+          "url": "https://www.acuvue.com/nb-no/revitalens-multi-purpose-disinfecting-contact-lens-solution/"
+        },
+        {
+          "label": "Johnson & Johnson Vision Norge – RevitaLens",
+          "url": "https://www.jnjvisionpro.com/en-no/products/revitalens-multi-purpose-disinfecting-contact-lens-solution/"
+        },
+        {
+          "label": "More-Lenses Sveits – pakningsinformasjon, 100 ml",
+          "url": "https://www.more-lenses.com/en/commande-de-lentilles-de-contact/lens-care-products/multipurpose-solutions/acuvue-revitalens-100-ml/"
+        }
+      ],
       "manual_image": "/static/products/acuvue-revitalens-100ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/7/6/1/5/3/lo-acuvue-revitalens-100-image-original.jpg",
@@ -26734,7 +26794,39 @@
       "solution_type": "multipurpose",
       "solution_category": "linsevaeske",
       "description": "Flerbruksvæske til rengjøring, desinfeksjon og oppbevaring av myke kontaktlinser.",
-      "long_description": "Acuvue RevitaLens er en flerbruksvæske for myke kontaktlinser. Bruk den til å rengjøre, skylle, desinfisere og oppbevare linsene etter bruksanvisningen.",
+      "long_description": "ACUVUE RevitaLens fra Johnson & Johnson Vision er en flerbruksløsning for rengjøring, skylling, desinfisering og oppbevaring av myke kontaktlinser, inkludert silikonhydrogel. Denne oppføringen gjelder én flaske på 300 ml. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Produsent",
+          "Johnson & Johnson Vision"
+        ],
+        [
+          "Produkttype",
+          "Flerbruksløsning"
+        ],
+        [
+          "Pakningsinnhold",
+          "300 ml (1 flaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Rengjøring, skylling, desinfisering og oppbevaring av myke kontaktlinser"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "ACUVUE Norge – RevitaLens og sikkerhetsinformasjon",
+          "url": "https://www.acuvue.com/nb-no/revitalens-multi-purpose-disinfecting-contact-lens-solution/"
+        },
+        {
+          "label": "Johnson & Johnson Vision Norge – RevitaLens",
+          "url": "https://www.jnjvisionpro.com/en-no/products/revitalens-multi-purpose-disinfecting-contact-lens-solution/"
+        },
+        {
+          "label": "More-Lenses Sveits – pakningsinformasjon, 300 ml",
+          "url": "https://www.more-lenses.com/en/commande-de-lentilles-de-contact/lens-care-products/multipurpose-solutions/acuvue-revitalens-300-ml/"
+        }
+      ],
       "manual_image": "/static/products/acuvue-revitalens-300ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/7/5/6/9/8/lw-acuvue-revitalens-300-image-original.jpg",
@@ -26793,7 +26885,35 @@
       "solution_type": "multipurpose",
       "solution_category": "linsevaeske",
       "description": "Multipurpose linsevæske, reisestørrelse.",
-      "long_description": "SWATI Lens Solution er en flerbruksløsning i reisestørrelse, praktisk som suppleringsflaske eller på kortere turer.",
+      "long_description": "SWATI Lens Solution er en flerbruksløsning utviklet for stell av fargede kontaktlinser. Pakningen inneholder én flaske på 100 ml. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Merkevare",
+          "SWATI Cosmetics"
+        ],
+        [
+          "Produkttype",
+          "Flerbruksløsning"
+        ],
+        [
+          "Pakningsinnhold",
+          "100 ml (1 flaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Stell av fargede kontaktlinser"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "SWATI Cosmetics Norge – Multi-Purpose Lens Solution",
+          "url": "https://www.swati.com/nb-no/products/multi-purpose-contact-lens-solution"
+        },
+        {
+          "label": "KICKS Norge – pakningsinformasjon, 100 ml",
+          "url": "https://www.kicks.no/swati-cosmetics-lens-solution-100-ml"
+        }
+      ],
       "manual_image": "/static/products/swati-lens-solution-100ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/8/1/6/9/9/lens-solution-100ml-original-image-2.jpg",

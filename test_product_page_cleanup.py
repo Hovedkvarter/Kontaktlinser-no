@@ -36,6 +36,10 @@ class CleanupTests(unittest.TestCase):
             "easysept-120ml": "120 ml (1 flaske) og spesialetui",
             "easysept-360ml": "360 ml (1 flaske) og spesialetui",
             "oxysept-1step-300ml": "300 ml",
+            "solocare-aqua-360ml": "360 ml (1 flaske) og MicroBlock-linseetui",
+            "acuvue-revitalens-100ml": "100 ml (1 flaske)",
+            "acuvue-revitalens-300ml": "300 ml (1 flaske)",
+            "swati-lens-solution-100ml": "100 ml (1 flaske)",
         }
         for pid, pack in packs.items():
             with self.subTest(product=pid):
