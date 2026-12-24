@@ -322,9 +322,9 @@ with sync_playwright() as pw:
                         assert len(rows) == span == int(period[:-1])
                     chart.screenshot(path=str(out / f'{name}-{width}-history-{period}.png'), animations='disabled')
             if name in ('news','index-news'):
-                date = page.locator('time').first
-                assert date.is_visible(), name
-                assert date.get_attribute('datetime') in page.locator('script[type="application/ld+json"]').all_text_contents().__str__()
+                published_date = page.locator('time').first
+                assert published_date.is_visible(), name
+                assert published_date.get_attribute('datetime') in page.locator('script[type="application/ld+json"]').all_text_contents().__str__()
             # Confirm no missing images rendered in the initial viewport, and no horizontal page scroll.
             stats=page.evaluate("""() => ({width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth,
              brokenVisibleImages: Array.from(document.images).filter(i => {let r=i.getBoundingClientRect();return r.width>0&&r.height>0&&r.top<innerHeight&&r.bottom>0&&i.complete&&i.naturalWidth===0}).map(i=>i.src)})""")
