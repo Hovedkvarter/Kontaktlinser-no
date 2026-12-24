@@ -26046,7 +26046,47 @@
       "solution_type": "peroxide",
       "solution_category": "linsevaeske",
       "description": "Peroksidbasert linsevæske fra Alcon.",
-      "long_description": "AOSept Plus er en peroksidbasert oppbevaringsløsning fra Alcon. Krever et etui med nøytraliseringssystem -- linsene kan IKKE settes rett i øyet fra ufortynnet peroksidløsning.",
+      "long_description": "AOSept Plus er en peroksidbasert linsevæske fra Alcon. Pakningsbildet viser HydraGlyde-varianten. Alcon oppgir at AOSept Plus skal nøytraliseres i det tilhørende spesialetuiet før linsene kan settes i øynene. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Produsent",
+          "Alcon"
+        ],
+        [
+          "Produkttype",
+          "Peroksidbasert linsevæske"
+        ],
+        [
+          "Pakningsinnhold",
+          "360 ml"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Rengjøring, desinfisering og oppbevaring av kontaktlinser"
+        ],
+        [
+          "Nøytralisering",
+          "Minst 6 timer i det tilhørende spesialetuiet"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Alcon Norge – AOSEPT PLUS med HydraGlyde",
+          "url": "https://www.myalcon.com/no/contact-lenses/contact-lens-solutions/aosept-plus-with-hydraglyde/"
+        },
+        {
+          "label": "Alcon – AOSEPT PLUS med HydraGlyde, bruksanvisning (PDF)",
+          "url": "https://e-leclerc.scene7.com/is/content/gtinternet/Optique_Leclerc_Site/NOTICES%20PRODUITS/ALCON/Aosept%20plus%20Hydraglyde.pdf#page=2"
+        },
+        {
+          "label": "Alcon – AOSEPT PLUS og AOSEPT PLUS med HydraGlyde",
+          "url": "https://www.myalcon.com/au/contact-lenses/contact-lens-solutions/aosept-plus/"
+        },
+        {
+          "label": "Lenson – norsk pakningsinformasjon, 360 ml",
+          "url": "https://www.lenson.com/no/tilbehor?p_brand=alcon"
+        }
+      ],
       "manual_image": "/static/products/aosept-plus-360ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/0/4/9/7/9/aosept-plus-1362x795.jpg",
@@ -26105,7 +26145,43 @@
       "solution_type": "peroxide",
       "solution_category": "linsevaeske",
       "description": "Peroksidbasert linsevæske.",
-      "long_description": "EasySept er en peroksidbasert oppbevaringsløsning. Krever et etui med nøytraliseringssystem -- linsene kan IKKE settes rett i øyet fra ufortynnet peroksidløsning.",
+      "long_description": "EasySept fra Bausch + Lomb er en peroksidbasert løsning for desinfisering og oppbevaring av myke kontaktlinser. Pakningen inneholder én flaske på 360 ml og EasySept-etuiet med nøytraliseringsskive. Bruk det medfølgende etuiet og følg bruksanvisningen. Løsningen skal være fullstendig nøytralisert før linsene settes i øynene.",
+      "care_specs": [
+        [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
+          "Produkttype",
+          "Peroksidbasert linsevæske"
+        ],
+        [
+          "Pakningsinnhold",
+          "360 ml (1 flaske) og spesialetui"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Desinfisering og oppbevaring av myke kontaktlinser"
+        ],
+        [
+          "Nøytralisering",
+          "Minst 6 timer i EasySept-etuiet med nøytraliseringsskive"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Bausch + Lomb Norge – EasySept",
+          "url": "https://www.bausch.no/produkter/linsevaske-til-myke-linser/easysept-peroxide-solution/"
+        },
+        {
+          "label": "Bausch + Lomb – nordisk bruksanvisning (PDF)",
+          "url": "https://www.bausch.se/siteassets/pdf/easysept_bruksanvisning_sw.pdf#page=2"
+        },
+        {
+          "label": "Bausch + Lomb – pakningsstørrelser og innhold",
+          "url": "https://www.bausch-lomb.de/produkte/kontaktlinsenpflegemittel/easyseptr/"
+        }
+      ],
       "manual_image": "/static/products/easysept-360ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/9/9/5/7/6/easysept360-image-original.jpg",
@@ -26184,7 +26260,43 @@
       "solution_type": "peroxide",
       "solution_category": "linsevaeske",
       "description": "Peroksidbasert linsevæske.",
-      "long_description": "EasySept er en peroksidbasert oppbevaringsløsning. Krever et etui med nøytraliseringssystem -- linsene kan IKKE settes rett i øyet fra ufortynnet peroksidløsning. Denne reisestørrelsen er praktisk for kortere turer.",
+      "long_description": "EasySept fra Bausch + Lomb er en peroksidbasert løsning for desinfisering og oppbevaring av myke kontaktlinser. Pakningen inneholder én flaske på 120 ml og EasySept-etuiet med nøytraliseringsskive. Bruk det medfølgende etuiet og følg bruksanvisningen. Løsningen skal være fullstendig nøytralisert før linsene settes i øynene.",
+      "care_specs": [
+        [
+          "Produsent",
+          "Bausch + Lomb"
+        ],
+        [
+          "Produkttype",
+          "Peroksidbasert linsevæske"
+        ],
+        [
+          "Pakningsinnhold",
+          "120 ml (1 flaske) og spesialetui"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Desinfisering og oppbevaring av myke kontaktlinser"
+        ],
+        [
+          "Nøytralisering",
+          "Minst 6 timer i EasySept-etuiet med nøytraliseringsskive"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Bausch + Lomb Norge – EasySept",
+          "url": "https://www.bausch.no/produkter/linsevaske-til-myke-linser/easysept-peroxide-solution/"
+        },
+        {
+          "label": "Bausch + Lomb – nordisk bruksanvisning (PDF)",
+          "url": "https://www.bausch.se/siteassets/pdf/easysept_bruksanvisning_sw.pdf#page=2"
+        },
+        {
+          "label": "Bausch + Lomb – pakningsstørrelser og innhold",
+          "url": "https://www.bausch-lomb.de/produkte/kontaktlinsenpflegemittel/easyseptr/"
+        }
+      ],
       "manual_image": "/static/products/easysept-120ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/6/9/1/9/3/easysept120-image-original.jpg",
@@ -26476,7 +26588,35 @@
       "solution_type": "peroxide",
       "solution_category": "linsevaeske",
       "description": "Peroksidbasert linsevæske i ett trinn.",
-      "long_description": "Oxysept 1-Step er en peroksidbasert oppbevaringsløsning i ett trinn. Krever et etui med nøytraliseringssystem -- linsene kan IKKE settes rett i øyet fra ufortynnet peroksidløsning.",
+      "long_description": "Oxysept 1-Step er et peroksidbasert system for desinfisering og oppbevaring av myke kontaktlinser. Systemet krever Oxysept-spesialetuiet og en Oxysept-nøytraliseringstablett. Følg pakningens bruksanvisning og vent til løsningen er fullstendig nøytralisert før linsene settes i øynene.",
+      "care_specs": [
+        [
+          "Produkttype",
+          "Peroksidbasert linsevæske"
+        ],
+        [
+          "Pakningsinnhold",
+          "300 ml"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Desinfisering og oppbevaring av myke kontaktlinser"
+        ],
+        [
+          "Nøytralisering",
+          "Oxysept-spesialetui og Oxysept-nøytraliseringstablett"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Johnson & Johnson Vision – Oxysept-systemet",
+          "url": "https://www.jnjvisionpro.com/en-gb/products/oxysept-disinfecting-solution/"
+        },
+        {
+          "label": "Feel Good Contacts Irland – pakningsinformasjon, 300 ml",
+          "url": "https://www.feelgoodcontacts.ie/solutions/oxysept-1-step-1-month-supply"
+        }
+      ],
       "manual_image": "/static/products/oxysept-1step-300ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/5/3/4/9/7/lo-oxysept-image-original.jpg",
