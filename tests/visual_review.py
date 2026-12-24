@@ -307,6 +307,22 @@ with sync_playwright() as pw:
                         disclosure.screenshot(path=str(out / f'{name}-{width}-price-faq.png'), animations='disabled')
                     assert 'uten frakt' in faq.inner_text(), (name, width)
                 prices.screenshot(path=str(out / f'{name}-{width}-price-summary.png'), animations='disabled')
+            if name in ('precision1-toric', 'gold-final-everclear-plus-6pk'):
+                annual = page.locator('[data-annual-cost]')
+                if annual.count():
+                    data = json.loads(annual.locator('[data-annual-data]').text_content())
+                    price = annual.locator('[data-annual-field="price"]')
+                    basis = annual.locator('[data-annual-field="basis"]')
+                    assert price.inner_text() == data['different-7-0']['price']
+                    assert basis.inner_text() == data['different-7-0']['basis']
+                    annual.locator('details > summary').click()
+                    annual.locator('[data-annual-mode]').select_option('one')
+                    assert price.inner_text() == data['one-7-0']['price']
+                    assert basis.inner_text() == data['one-7-0']['basis']
+                    annual.locator('[data-annual-shipping]').select_option('1')
+                    assert price.inner_text() == data['one-7-1']['price']
+                    assert basis.inner_text() == data['one-7-1']['basis']
+                    annual.screenshot(path=str(out / f'{name}-{width}-annual.png'), animations='disabled')
             if name in ('gold-final-everclear-plus-6pk', 'gold-care-systane-ultra-10ml'):
                 history = page.locator('.price-intel')
                 periods = ['30d', '90d', 'all'] if name == 'gold-final-everclear-plus-6pk' else ['all']

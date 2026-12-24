@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).parent / 'site_generator'))
 from annual_cost import AnnualOffer, LensPlan, annual_cost, annual_quantity
 from annual_cost_view import adapt_offers, render_annual_cost
 from render_templates import render_product_page, reconcile_product
+from test_annual_cost_contract import AnnualCostContractTests
 
 
 class AnnualCostTests(unittest.TestCase):
