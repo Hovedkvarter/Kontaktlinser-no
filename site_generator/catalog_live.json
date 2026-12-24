@@ -29203,7 +29203,51 @@
       "size_ml": 10,
       "solution_category": "oyedraper",
       "description": "Komfortdråper fra Consol.",
-      "long_description": "Add1 er komfortdråper fra Consol for tørre øyne, i praktisk 10 ml flaske.",
+      "long_description": "Add1 er konserveringsfrie øyedråper med natriumhyaluronat i en 10 ml flaske. Se bruksanvisningen for flasken du har.",
+      "care_specs": [
+        [
+          "Merkevare",
+          "Add1"
+        ],
+        [
+          "Produsent",
+          "Consol AB"
+        ],
+        [
+          "Produkttype",
+          "Øyedråper"
+        ],
+        [
+          "Pakningsinnhold",
+          "10 ml (1 flaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Fukting og smøring ved tørre øyne"
+        ],
+        [
+          "Innhold",
+          "Natriumhyaluronat 2,1 mg/ml"
+        ],
+        [
+          "Konserveringsmiddel",
+          "Uten konserveringsmiddel"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Kan brukes med myke, harde og silikonlinser. Vent minst 30 minutter etter innsetting før drypping."
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Consol – Add1 produktinformasjon",
+          "url": "https://www.consol.se/en/eye-drops-add1/"
+        },
+        {
+          "label": "Consol – Add1 bruksanvisning på norsk (PDF)",
+          "url": "https://assets.consol.se/products/add1/ifu/000223-11_add1_bipacksedel_presentation.pdf#page=2"
+        }
+      ],
       "manual_image": "/static/products/add1-10ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/1/1/5/4/6/lo-add1-image-original.jpg",
@@ -29664,7 +29708,51 @@
       "size_ml": 10,
       "solution_category": "oyedraper",
       "description": "Fuktende øyedråper for moderat til alvorlig tørre øyne.",
-      "long_description": "Bevita Eye Pro Forte er fuktende, beskyttende og smørende øyedråper for moderate til alvorlige tørre øyne, uten konserveringsmidler, i praktisk 10 ml flaske.",
+      "long_description": "Bevita Eye Pro Forte er konserveringsfrie øyedråper i en 10 ml flaske. Se den norske bruksanvisningen for Pro Forte.",
+      "care_specs": [
+        [
+          "Merkevare",
+          "Bevita"
+        ],
+        [
+          "Produsent",
+          "Farmigea S.p.A."
+        ],
+        [
+          "Produkttype",
+          "Øyedråper"
+        ],
+        [
+          "Pakningsinnhold",
+          "10 ml (1 flaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Fukting og smøring ved tørre øyne"
+        ],
+        [
+          "Innhold",
+          "Natriumhyaluronat 0,4 % og TS-polysakkarid 0,2 %"
+        ],
+        [
+          "Konserveringsmiddel",
+          "Uten konserveringsmiddel"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Kompatibel med myke kontaktlinser"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Orion Pharma – Bevita Eye Pro Forte",
+          "url": "https://www.orionpharma.no/egenpleie/bevita-eye/pro-forte/"
+        },
+        {
+          "label": "Farmigea – norsk bruksanvisning hos Orion Pharma",
+          "url": "https://www.orionpharma.no/egenpleie/bevita-eye/bruksanvisninger/"
+        }
+      ],
       "manual_image": "/static/products/bevita-eye-pro-forte-10ml-hq.png",
       "image_source": "affiliate_feed",
       "image_source_url": "https://www.apotekhjem.no/images/thumbs/0044831_bevita-eye-pro-forte-oyedraper-10-ml-intensiv-fukt-til-torre-oyne.png",
@@ -29700,7 +29788,47 @@
       "size_ml": 15,
       "solution_category": "oyedraper",
       "description": "Øyespray for pleie av øyelokk.",
-      "long_description": "POSIFORLID øyespray er beregnet for daglig hygiene og pleie av irriterte øyelokk og øyelokkskanter, i praktisk 15 ml flaske.",
+      "long_description": "POSIFORLID Eye Spray er en 15 ml spray til utvortes pleie og rengjøring av øyelokk og øyelokkskanter. Følg bruksanvisningen ved påføring.",
+      "care_specs": [
+        [
+          "Merkevare",
+          "POSIFORLID"
+        ],
+        [
+          "Produsent",
+          "URSAPHARM Arzneimittel GmbH"
+        ],
+        [
+          "Produkttype",
+          "Øyelokkspray"
+        ],
+        [
+          "Pakningsinnhold",
+          "15 ml (1 sprayflaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Daglig rengjøring og pleie av øyelokkskantene"
+        ],
+        [
+          "Påføring",
+          "På lukkede øyelokk ved direkte spraying"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Produsenten fraråder samtidig bruk med kontaktlinser."
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "URSAPHARM – POSIFORLID Eye Spray 15 ml",
+          "url": "https://ursapharm.de/en/products/eyelid-inflammation/posiforlid-eye-spray/"
+        },
+        {
+          "label": "URSAPHARM – flerspråklig bruksanvisning (PDF)",
+          "url": "https://dxsat.ursapharm.de/mediaportal/live/_storage/asset/108328/storage/master/download/108328.pdf"
+        }
+      ],
       "manual_image": "/static/products/posiforlid-eye-spray-15ml-hq.jpeg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://www.apotekhjem.no/images/thumbs/0044516_posiforlid-eye-spray-15-ml.jpeg",
