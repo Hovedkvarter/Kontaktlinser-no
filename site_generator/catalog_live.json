@@ -29983,6 +29983,9 @@
           "label": "Direktoratet for medisinske produkter – preparatomtale (PDF)",
           "url": "https://produktinformasjon.legemiddelsok.no/preparatomtaler/12-9368.pdf"
         }
+      ],
+      "excluded_image_urls": [
+        "https://www.apotekhjem.no/images/thumbs/0024244_cleye-oyedraper-012-mgml-10-ml_400.jpg"
       ]
     },
     {
@@ -30013,6 +30016,9 @@
           "product_id": "euphrasia-pollendraper-10ml",
           "shipping_policy": null
         }
+      ],
+      "excluded_image_urls": [
+        "https://www.apotekhjem.no/images/thumbs/0043951_euphrasia-pollendraper-oyedraper-10ml_400.jpg"
       ]
     },
     {

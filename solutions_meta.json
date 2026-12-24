@@ -2575,6 +2575,9 @@
           "label": "Direktoratet for medisinske produkter – preparatomtale (PDF)",
           "url": "https://produktinformasjon.legemiddelsok.no/preparatomtaler/12-9368.pdf"
         }
+      ],
+      "excluded_image_urls": [
+        "https://www.apotekhjem.no/images/thumbs/0024244_cleye-oyedraper-012-mgml-10-ml_400.jpg"
       ]
     },
     {
@@ -2587,7 +2590,10 @@
       "solution_category": "oyedraper",
       "description": "Euphrasia Pollendråper i 10 ml flaske.",
       "long_description": "Denne pakningen inneholder 10 ml. Vi har ikke kunnet bekrefte produsentens bruksanvisning for denne pakningen.",
-      "scrape_targets": []
+      "scrape_targets": [],
+      "excluded_image_urls": [
+        "https://www.apotekhjem.no/images/thumbs/0043951_euphrasia-pollendraper-oyedraper-10ml_400.jpg"
+      ]
     },
     {
       "id": "extend-355ml",
