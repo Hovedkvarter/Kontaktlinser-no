@@ -106,8 +106,8 @@ def test_two_pack_group_and_single_pack_products_are_unchanged():
 
 def test_price_per_lens_comparison_is_kept():
     html = render(LENS_BY_ID["everclear-elite-90pk"])
-    assert re.search(r"Finnes også i <strong>30-pakning</strong> — \d+,\d\d kr/linse \(\d+ % dyrere per linse\)", html), html[:0]
-    assert re.search(r"Finnes også i <strong>180-pakning</strong> — \d+,\d\d kr/linse \(\d+ % billigere per linse\)", html)
+    assert re.search(r"Finnes også i <strong>30-pakning</strong> — \d+,\d\d kr/linse uten frakt \(\d+ % dyrere per linse\)", html), html[:0]
+    assert re.search(r"Finnes også i <strong>180-pakning</strong> — \d+,\d\d kr/linse uten frakt \(\d+ % billigere per linse\)", html)
 
 
 def test_no_unrelated_products_become_siblings_synthetic():

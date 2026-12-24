@@ -417,6 +417,77 @@ class CleanupTests(unittest.TestCase):
         q['offers'][0]['shipping_nok']=0
         self.assertEqual(h,render(p,{p['id']:p,q['id']:q}))
 
+    def test_price_answers_use_current_offers_and_confirmed_shipping_across_page_types(self):
+        from bs4 import BeautifulSoup
+
+        base = {
+            "retailer": "Butikk A", "price_nok": 100, "in_stock": True,
+            "shipping_nok": 0, "shipping_policy": None, "source": "scraper",
+            "checked_at": NOW.isoformat(), "url": "https://example.org/a",
+        }
+        available = [
+            base,
+            {**base, "retailer": "butikk a", "price_nok": 109},
+            {**base, "retailer": "Butikk B", "price_nok": 112, "shipping_nok": 40,
+             "shipping_policy": {"fee_nok": 40, "free_over": 150}},
+            {**base, "retailer": "Butikk C", "price_nok": 150,
+             "shipping_policy": {"fee_nok": 35, "free_over": 150}},
+            {**base, "retailer": "Utsolgt", "price_nok": 80, "in_stock": False},
+            {**base, "retailer": "Utløpt", "price_nok": 70,
+             "checked_at": (NOW - timedelta(days=10)).isoformat()},
+        ]
+
+        lens = {**P["everclear-plus-6pk"], "offers": available}
+        care = {**P["hylo-night-5g"], "offers": available}
+        label = {"name": "Et annet merkenavn", "slug": "annet-navn", "chain": "Eksempel"}
+        renderers = (
+            (lambda offers: rt.render_product_page({**lens, "offers": offers}, C["categories"], now=NOW), "16,67 kr per linse"),
+            (lambda offers: rt.render_solution_product_page({**care, "offers": offers}, now=NOW), "2 000 kr per 100 g"),
+            (lambda offers: rt.render_private_label_page(label, {**lens, "offers": offers}, C["categories"], now=NOW), "16,67 kr per linse"),
+        )
+
+        def answers(html):
+            page = BeautifulSoup(html, "html.parser")
+            schema = next(data for tag in page.select('script[type="application/ld+json"]')
+                          if (data := json.loads(tag.string)).get("@type") == "FAQPage")
+            return page, {item["name"]: item["acceptedAnswer"]["text"] for item in schema["mainEntity"]}
+
+        for render_page, expected_unit in renderers:
+            with self.subTest(unit=expected_unit):
+                page, faq = answers(render_page(available))
+                summary = page.select_one(".product-ai-summary").get_text(" ", strip=True)
+                self.assertIn("100 kr uten frakt", summary)
+                self.assertIn("4 ferske tilbud på lager fra 3 butikker", summary)
+                cheapest = next(a for q, a in faq.items() if q.startswith("Hvor er "))
+                self.assertIn("Butikk A har lavest produktpris", cheapest)
+                self.assertIn("150 kr hos Butikk C", cheapest)
+                self.assertIn("For øvrige tilbud beregnes frakten i kassen", cheapest)
+                cost = next(a for q, a in faq.items() if q.startswith("Hva koster "))
+                self.assertIn(expected_unit + " uten frakt", cost)
+                self.assertIn(cheapest, page.select_one(".faq-section").get_text(" ", strip=True))
+
+                _, unknown_faq = answers(render_page([base]))
+                cheapest = next(a for q, a in unknown_faq.items() if q.startswith("Hvor er "))
+                self.assertIn("100 kr uten frakt", cheapest)
+                self.assertIn("totalprisen er ukjent", cheapest)
+
+                _, unavailable_faq = answers(render_page(available[-2:]))
+                self.assertFalse(any(q.startswith(("Hvor er ", "Hva koster ")) for q in unavailable_faq))
+
+    def test_datadriven_answers_count_only_consistent_shipping_as_known(self):
+        base = {"retailer": "A", "price_nok": 99, "shipping_nok": 0, "in_stock": True,
+                "total": 99, "checked_at": NOW.isoformat(), "source": "scraper"}
+        for policy in (None, {}, {"fee_nok": 35, "free_over": 100}):
+            with self.subTest(policy=policy):
+                offer = {**base, "shipping_policy": policy}
+                self.assertIsNone(rt._confirmed_shipping_rate(offer))
+                _, faq = rt._product_price_copy("Linse", [offer])
+                self.assertIn("totalprisen er ukjent", faq[0]["answer"])
+        free = {**base, "shipping_policy": {"fee_nok": 0, "free_over": None}}
+        self.assertEqual(rt._confirmed_shipping_rate(free), 0)
+        self.assertIn("99 kr hos A", rt._product_price_copy("Linse", [free])[1][0]["answer"])
+        self.assertEqual(rt._unit_price_text([base], 750, "ml", scale=100), "13,20 kr per 100 ml")
+
     def test_stale_and_out_of_stock_cannot_generate_savings(self):
         p=copy.deepcopy(P['dailies-total1-180pk']);q=copy.deepcopy(P['dailies-total1-90pk'])
         q['offers']=[{**q['offers'][0],'price_nok':1,'shipping_nok':0,'checked_at':(NOW-timedelta(days=10)).isoformat(),'in_stock':True}]

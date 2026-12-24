@@ -167,6 +167,7 @@ pages = {
  'interval-category': 'kontaktlinser/manedslinser/',
  'interval-comparison': 'billige-linser-pa-nett/',
  'interval-family': 'serie/precision7/',
+ 'price-answers-private-label': 'private-label/iwear-oxygen/',
  'interval-oasys': 'kontaktlinser/acuvue/acuvue-oasys-6-pack/',
  'interval-oasys-toric': 'kontaktlinser/acuvue/acuvue-oasys-for-astigmatism-6-pack/',
  'interval-oasys-multifocal': 'kontaktlinser/acuvue/acuvue-oasys-multifocal-6-pack/',
@@ -281,6 +282,27 @@ with sync_playwright() as pw:
                     assert sources.locator('a').count() > 0
                     sources.screenshot(path=str(out / f'{name}-{width}-sources.png'), animations='disabled')
                     assert sources.evaluate('(e) => e.scrollWidth <= e.clientWidth + 1'), (name,width,'sources overflow')
+            if name in (
+                'gold-care-hylo-night-5g', 'gold-care-oxyal-trehalos-duo-action-10ml',
+                'gold-care-euphrasia-10ml', 'gold-final-everclear-plus-6pk',
+                'price-answers-private-label',
+            ):
+                prices = page.locator('.product-ai-summary')
+                assert prices.count() == 1, (name, width)
+                if 'fallback' not in (prices.get_attribute('class') or ''):
+                    assert 'uten frakt' in prices.inner_text(), (name, width)
+                    faq = page.locator('.faq-section').filter(has_text='Hva koster')
+                    if not faq.is_visible():
+                        page.locator('details.kz-accordion').filter(has=faq).locator('summary').first.click()
+                    first = faq.locator('.faq-item').filter(has_text='Hvor er')
+                    if first.count():
+                        first.screenshot(path=str(out / f'{name}-{width}-price-faq.png'), animations='disabled')
+                    else:
+                        disclosure = faq.locator('details').filter(has_text='Hvor er')
+                        disclosure.locator('summary').click()
+                        disclosure.screenshot(path=str(out / f'{name}-{width}-price-faq.png'), animations='disabled')
+                    assert 'uten frakt' in faq.inner_text(), (name, width)
+                prices.screenshot(path=str(out / f'{name}-{width}-price-summary.png'), animations='disabled')
             if name in ('news','index-news'):
                 date = page.locator('time').first
                 assert date.is_visible(), name

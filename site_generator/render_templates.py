@@ -35,15 +35,21 @@ from store_history_chart import product_store_days
 _STORE_CHART_VERSION = hashlib.sha256((Path(__file__).resolve().parents[1] / "static/store-history-chart.js").read_bytes()).hexdigest()[:12]
 
 
+def _confirmed_shipping_rate(offer: dict) -> float | None:
+    """Shipping for one pack with a verified policy and a matching rate."""
+    policy = offer.get("shipping_policy")
+    if not isinstance(policy, dict) or policy.get("fee_nok") is None:
+        return None
+    rate = offer.get("shipping_nok")
+    if type(rate) not in (int, float) or not math.isfinite(rate) or rate < 0:
+        return None
+    return rate if rate == compute_shipping_nok(offer["price_nok"], policy) else None
+
+
 def _schema_shipping(offer: dict) -> str:
     """Optional JSON-LD member for one pack. Zero alone can mean unknown."""
-    policy = offer.get("shipping_policy")
-    rate = offer.get("shipping_nok")
-    if not isinstance(policy, dict) or policy.get("fee_nok") is None:
-        return ""
-    if type(rate) not in (int, float) or not math.isfinite(rate) or rate < 0:
-        return ""
-    if rate != compute_shipping_nok(offer["price_nok"], policy):
+    rate = _confirmed_shipping_rate(offer)
+    if rate is None:
         return ""
     details = {
         "@type": "OfferShippingDetails",
@@ -4255,6 +4261,76 @@ def order_by_product_price(offers: list[dict]) -> list[dict]:
     return sorted(offers, key=lambda o: (o["price_nok"], o["total"]) + _tie_break_key(o))
 
 
+def _current_product_offers(offers: list[dict]) -> list[dict]:
+    return order_by_product_price([
+        offer for offer in _savings_eligible_offers(offers, incl=False)
+        if math.isfinite(offer["price_nok"]) and offer["price_nok"] > 0
+    ])
+
+
+def _product_price_copy(name: str, current: list[dict], unit_price: str = "",
+                        alias: str | None = None) -> tuple[str, list[dict]]:
+    """Render the same current prices in the summary and existing FAQ."""
+    subject = f"<strong>{escape(name)}</strong>"
+    if alias:
+        subject += f" (solgt som {escape(alias)})"
+    if not current:
+        return (
+            '<section class="product-ai-summary fallback" aria-label="Status">'
+            f'<p>Vi har ingen ferske priser fra butikker med {subject} på lager. Prisene oppdateres daglig.</p></section>',
+            [],
+        )
+
+    best = current[0]
+    product_price = _fmt_kr(best["price_nok"])
+    retailer = best["retailer"]
+    store_count = len({o["retailer"].strip().casefold() for o in current})
+    n_offers = len(current)
+    store_label = "butikk" if store_count == 1 else "butikker"
+    coverage = f"{n_offers} ferske tilbud på lager fra {store_count} {store_label}"
+    summary = (
+        '<section class="product-ai-summary" aria-label="Prisoppsummering">'
+        f'<p>Laveste pris for én pakning av {subject} er <strong>{product_price} uten frakt</strong> '
+        f'hos {escape(retailer)}. Prisgrunnlag: {coverage}. '
+        f'Laveste pris kontrollert {_verified_tag(best["checked_at"])}.</p></section>'
+    )
+
+    known_totals = []
+    for offer in current:
+        shipping = _confirmed_shipping_rate(offer)
+        if shipping is not None:
+            known_totals.append((offer["price_nok"] + shipping, offer["retailer"]))
+    cheapest = f"{retailer} har lavest produktpris for én pakning: {product_price} uten frakt."
+    if known_totals:
+        total, total_retailer = min(known_totals, key=lambda quote: quote[0])
+        cheapest += (
+            f" Laveste totalpris for én pakning blant tilbud med beregnbar frakt er {_fmt_kr(total)} "
+            f"hos {total_retailer}."
+        )
+        if len(known_totals) < n_offers:
+            cheapest += " For øvrige tilbud beregnes frakten i kassen."
+    else:
+        cheapest += " Frakt beregnes i kassen, så totalprisen er ukjent."
+
+    cost = f"Laveste produktpris for én pakning er {product_price} uten frakt."
+    if unit_price:
+        cost += f" Det tilsvarer {unit_price} uten frakt."
+    comparison_name = f"{name} ({alias})" if alias else name
+    return summary, [
+        {"question": f"Hvor er {comparison_name} billigst?", "answer": cheapest},
+        {"question": f"Hva koster {name}?", "answer": cost},
+    ]
+
+
+def _unit_price_text(current: list[dict], size: float | None, unit: str, scale: int = 1) -> str:
+    if not current or not size or size <= 0:
+        return ""
+    amount = current[0]["price_nok"] * scale / size
+    price = f"{amount:,.2f}".replace(",", " ").replace(".", ",").removesuffix(",00")
+    label = f"{scale} {unit}" if scale != 1 else unit
+    return f"{price} kr per {label}"
+
+
 def render_price_list(offers: list[dict], product_name: str, product_id: str, clickouts: dict | None,
                       title: str = "Sammenlign priser og butikker", show_ship_chip: bool = True,
                       qty_unit_label: str | None = None, collapse_after: int | None = None,
@@ -5611,7 +5687,7 @@ def _kz_accordion(summary: str, inner_html: str, kz_id: str | None = None) -> st
 def render_product_page(product: dict, categories: dict, products_by_id: dict | None = None, price_history: list[dict] | None = None, now: datetime | None = None, aliases: list[dict] | None = None, family: dict | None = None, clickouts: dict | None = None, show_annual_cost: bool = True) -> str:
     now = now or datetime.now(timezone.utc)
     offers = reconcile_product(product["offers"], now)
-    best = next((o for o in offers if o["is_lowest"]), None)
+    current = _current_product_offers(offers)
     image_url = _product_image(product)
     annual_cost_html = ""
     if show_annual_cost:
@@ -5626,18 +5702,17 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
     pack_size_callout = ""
     parsed = _pack_size_from_id(product["id"])
     siblings: list[tuple[int, dict]] = []
-    if parsed and best and products_by_id:
+    if parsed and current and products_by_id:
         _, pack_size = parsed
         siblings = find_pack_siblings(product, products_by_id)
-        this_per_lens = best["total"] / pack_size
+        this_per_lens = current[0]["price_nok"] / pack_size
         callout_rows: list[str] = []
         for sibling_pack_size, sibling in siblings:
             sibling_offers = reconcile_product(sibling["offers"], now)
-            sibling_eligible = [o for o in sibling_offers if o["in_stock"]]
-            sibling_best = min(sibling_eligible, key=lambda o: o["total"], default=None)
-            if not sibling_best:
+            sibling_current = _current_product_offers(sibling_offers)
+            if not sibling_current:
                 continue
-            sibling_per_lens = sibling_best["total"] / sibling_pack_size
+            sibling_per_lens = sibling_current[0]["price_nok"] / sibling_pack_size
             sibling_href = f'/kontaktlinser/{sibling["brand_slug"]}/{sibling["slug"]}/'
             diff_pct = abs(sibling_per_lens - this_per_lens) / this_per_lens * 100
             if diff_pct < 1:
@@ -5648,7 +5723,7 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
             per_lens_str = f"{sibling_per_lens:.2f}".replace(".", ",") + " kr/linse"
             callout_rows.append(f"""<a class="pack-size-callout" href="{escape(sibling_href)}">
   <div class="pack-size-callout-text">
-    Finnes også i <strong>{sibling_pack_size}-pakning</strong> — {per_lens_str} ({comparison})
+    Finnes også i <strong>{sibling_pack_size}-pakning</strong> — {per_lens_str} uten frakt ({comparison})
   </div>
   <div class="pack-size-callout-arrow">→</div>
 </a>""")
@@ -5682,14 +5757,8 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
     ship_chip_html = _ship_chip_boxed_html("ship-chip") if offers else ""
     offers_block, ex_best = render_price_list(offers, product["name"], product["id"], clickouts, show_ship_chip=False, qty_unit_label="1 eske", collapse_after=10, product_ship_chip_html=ship_chip_html)
 
-    if best:
-        ai_summary_html = f"""<section class="product-ai-summary" aria-label="Prisoppsummering">
-  <p>Vi sammenligner priser på <strong>{escape(product["name"])}</strong> hos norske nettbutikker. Fra <strong>{_fmt_kr(ex_best["price_nok"])}</strong> hos {escape(ex_best["retailer"])} (ekskl. frakt). Kontaktlinser.no er en uavhengig sammenligningstjeneste - slå på «Pris inkludert frakt» under for å se totalprisen med frakt. Priser sist bekreftet {_verified_tag(_newest_checked(offers))}.</p>
-</section>"""
-    else:
-        ai_summary_html = f"""<section class="product-ai-summary fallback" aria-label="Status">
-  <p>Vi følger prisen på <strong>{escape(product["name"])}</strong>, men ingen av forhandlerne vi sammenligner har en bekreftet pris for denne linsen akkurat nå. Prisene oppdateres daglig.</p>
-</section>"""
+    unit_price = _unit_price_text(current, parsed[1] if parsed else None, "linse")
+    ai_summary_html, product_faq = _product_price_copy(product["name"], current, unit_price)
 
     winner_html, qty_html, qty_multi_html = render_winner_widget(ex_best, offers, product["name"], product_id=product["id"], clickouts=clickouts, qty_multi_inline=False, qty_choices=(1, 2, 4, 6, 8, 10), include_custom_pill=False)
     badges_html = _render_product_badges(product.get("specs", []))
@@ -5833,35 +5902,7 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
     <a href="/private-label/">Om optikerkjedenes egne merker →</a>
   </div>"""
 
-    # Dynamisk FAQ bygget fra SAMME beregnede data som resten av siden
-    # (best/in_stock_offers/parsed) -- aldri hardkodet forhandler/pris, og
-    # aldri flere spørsmål enn det finnes et pålitelig svar på (f.eks.
-    # "hvor lenge varer den" krever KJENT pakningsstørrelse OG at det
-    # faktisk er en dagslinse -- ellers utelates spørsmålet helt i stedet
-    # for å gjette).
-    product_faq: list[dict] = []
-    if best:
-        cheapest_product_offer = min(in_stock_offers, key=lambda o: o["price_nok"])
-        if cheapest_product_offer["retailer"] != best["retailer"]:
-            billigst_svar = (
-                f'{cheapest_product_offer["retailer"]} har lavest produktpris: {_fmt_kr(cheapest_product_offer["price_nok"])} uten frakt. '
-                f'Regner du med frakt, blir {best["retailer"]} billigst: {_fmt_kr(best["total"])} totalt inkludert frakt. '
-                f'Velger du flere esker, kan en annen butikk bli billigst, siden fraktgrenser varierer mellom butikkene.'
-            )
-        else:
-            billigst_svar = (
-                f'{best["retailer"]} har lavest pris, både uten og med frakt: {_fmt_kr(best["price_nok"])} uten frakt '
-                f'({_fmt_kr(best["total"])} inkludert frakt).'
-            )
-        product_faq.append({"question": f'Hvor er {product["name"]} billigst?', "answer": billigst_svar})
-
-        laveste_produktpris = min(o["price_nok"] for o in in_stock_offers)
-        product_faq.append({
-            "question": f'Hva koster {product["name"]}?',
-            "answer": f'Laveste produktpris på {product["name"]} er {_fmt_kr(laveste_produktpris)} uten frakt akkurat nå. '
-                      f'Totalprisen avhenger av hvilken butikk du velger og fraktkostnaden der.',
-        })
-
+    # Suppler prissvarene med dokumentert pakningsstørrelse og brukstid.
     if parsed:
         _, pack_size = parsed
         product_faq.append({
@@ -11626,7 +11667,7 @@ def render_solution_product_page(product: dict, now: datetime | None = None, cli
     _retailer_badge_html osv. er delt kode uendret fra kontaktlinse-sidene)."""
     now = now or datetime.now(timezone.utc)
     offers = reconcile_product(product["offers"], now)
-    best = next((o for o in offers if o["is_lowest"]), None)
+    current = _current_product_offers(offers)
     # Boksete frakt-vippebryter i prislisteheaderen i stedet for den gamle,
     # enkle prikke-chippen -- samme "samme hero-/quantity-redesign"-runde
     # (2026-09-28) som resten av denne funksjonen.
@@ -11645,15 +11686,6 @@ def render_solution_product_page(product: dict, now: datetime | None = None, cli
     base_url_path = f"/{cat_slug}/{product['brand_slug']}/{product['slug']}/"
     image_url = _product_image(product)
 
-    if best:
-        ai_summary_html = f"""<section class="product-ai-summary" aria-label="Prisoppsummering">
-  <p>Vi sammenligner priser på <strong>{escape(product["name"])}</strong> hos norske nettbutikker. Fra <strong>{_fmt_kr(ex_best["price_nok"])}</strong> hos {escape(ex_best["retailer"])} (ekskl. frakt). Kontaktlinser.no er en uavhengig sammenligningstjeneste - slå på «Pris inkludert frakt» under for å se totalprisen med frakt. Priser sist bekreftet {_verified_tag(_newest_checked(offers))}.</p>
-</section>"""
-    else:
-        ai_summary_html = f"""<section class="product-ai-summary fallback" aria-label="Status">
-  <p>Vi følger prisen på <strong>{escape(product["name"])}</strong>, men ingen av forhandlerne vi sammenligner har en bekreftet pris for denne akkurat nå. Prisene oppdateres daglig.</p>
-</section>"""
-
     # Samme delte vinner-widget som render_product_page/render_private_label_page
     # -- gir trofé-ikonet, heldekkende klikkbar ramme og antallsvelger også her
     # (samme behandling for alle produkttyper). "flaske"/"flasker" i stedet for
@@ -11668,10 +11700,12 @@ def render_solution_product_page(product: dict, now: datetime | None = None, cli
     # samme funksjon, samme CSS (nå i SHARED_STYLE, se der).
     price_history_html = render_price_intelligence(price_history or [], product["name"], unit_singular, unit_plural, offers=offers, product_id=product["id"])
     size_ml = product.get("size_ml")
-    price_per_unit_html = ""
-    if size_ml and ex_best:
-        per_100 = ex_best["price_nok"] / size_ml * 100
-        price_per_unit_html = f'<p class="price-per-unit">{_fmt_kr(per_100)} per 100 {size_unit}, ved laveste pris (uten frakt)</p>'
+    unit_price = _unit_price_text(current, size_ml, size_unit, scale=100)
+    price_per_unit_html = (
+        f'<p class="price-per-unit">{escape(unit_price)}, ved laveste pris (uten frakt)</p>'
+        if unit_price else ""
+    )
+    ai_summary_html, product_faq = _product_price_copy(product["name"], current, unit_price)
     thumb = _product_hero_visual(product, image_url)
 
     safety_notice = ""
@@ -11764,34 +11798,7 @@ def render_solution_product_page(product: dict, now: datetime | None = None, cli
         if in_stock_offers or care_specs else ""
     )
 
-    # Samme dynamiske FAQ/Relatert-mønster som render_product_page, tilpasset
-    # linsevæske/øyedråper sin datamodell (size_ml i stedet for pakning med
-    # linseantall, ingen merkeside/produsentside å lenke til for disse
-    # merkene -- se egen kommentar i render_solution_category_page om
-    # hvorfor). "Hvor lenge varer" utelates bevisst -- vi har ikke pålitelig
-    # data på forbruk per dag for linsevæske/øyedråper.
-    product_faq: list[dict] = []
-    if best:
-        cheapest_product_offer = min(in_stock_offers, key=lambda o: o["price_nok"])
-        if cheapest_product_offer["retailer"] != best["retailer"]:
-            billigst_svar = (
-                f'{cheapest_product_offer["retailer"]} har lavest produktpris: {_fmt_kr(cheapest_product_offer["price_nok"])} uten frakt. '
-                f'Regner du med frakt, blir {best["retailer"]} billigst: {_fmt_kr(best["total"])} totalt inkludert frakt.'
-            )
-        else:
-            billigst_svar = (
-                f'{best["retailer"]} har lavest pris, både uten og med frakt: {_fmt_kr(best["price_nok"])} uten frakt '
-                f'({_fmt_kr(best["total"])} inkludert frakt).'
-            )
-        product_faq.append({"question": f'Hvor er {product["name"]} billigst?', "answer": billigst_svar})
-
-        laveste_produktpris = min(o["price_nok"] for o in in_stock_offers)
-        product_faq.append({
-            "question": f'Hva koster {product["name"]}?',
-            "answer": f'Laveste produktpris på {product["name"]} er {_fmt_kr(laveste_produktpris)} uten frakt akkurat nå. '
-                      f'Totalprisen avhenger av hvilken butikk du velger og fraktkostnaden der.',
-        })
-
+    # Dokumentert pakningsmengde kan vises uten å anslå forbruk.
     if size_ml:
         question_unit = "gram" if size_unit == "g" else size_unit
         product_faq.append({
@@ -12561,7 +12568,7 @@ def render_private_label_page(label: dict, real_product: dict, categories: dict,
         pack = _pack_size_from_id(real_product["id"])
         annual_cost_html = render_annual_cost(real_product, offers, pack[1] if pack else None,
             oslo_date(now.isoformat()).strftime("%d.%m.%Y"), comparison_product=real_product["name"])
-    best = next((o for o in offers if o["is_lowest"]), None)
+    current = _current_product_offers(offers)
     ship_chip_html = _ship_chip_boxed_html("ship-chip") if offers else ""
     offers_block, ex_best = render_price_list(offers, real_product["name"], real_product["id"], clickouts,
                                               title=f"Sammenlign priser på {real_product['name']}",
@@ -12638,22 +12645,9 @@ def render_private_label_page(label: dict, real_product: dict, categories: dict,
         f'{_fmt_kr(ex_best["price_nok"])} hos {ex_best["retailer"]}. Oppdatert daglig.'
     ) if ex_best else f'Sammenlign priser på {private_name} blant norske nettbutikker.'
 
-    # Synlig, CRAWLBAR tekst med de samme fakta som SERP-teksten over
-    # (pris/antall butikker/oppdateringsfrekvens) -- Google genererer ofte
-    # selve snippeten fra INNHOLDET på siden, ikke meta-beskrivelsen (kun
-    # brukt når Google selv mener den passer bedre), så disse fakta bør stå
-    # som ekte tekst her også, ikke bare i en meta-tag. Samme mønster som
-    # .product-ai-summary på render_product_page/render_solution_product_
-    # page (lagt til her 2026-09-05 -- private label-sidene manglet denne
-    # boksen helt).
-    if best:
-        ai_summary_html = f"""<section class="product-ai-summary" aria-label="Prisoppsummering">
-  <p>Vi sammenligner priser på <strong>{escape(real_name)}</strong> (solgt som {escape(private_name)} hos denne kjeden) hos norske nettbutikker. Laveste pris akkurat nå er <strong>{_fmt_kr(ex_best["price_nok"])}</strong> hos {escape(ex_best["retailer"])} (ekskl. frakt). Prisene oppdateres daglig, sist bekreftet {_verified_tag(_newest_checked(offers))}.</p>
-</section>"""
-    else:
-        ai_summary_html = f"""<section class="product-ai-summary fallback" aria-label="Status">
-  <p>Vi følger prisen på <strong>{escape(real_name)}</strong> ({escape(private_name)}), men ingen av forhandlerne vi sammenligner har en bekreftet pris for denne linsen akkurat nå. Prisene oppdateres daglig.</p>
-</section>"""
+    parsed = _pack_size_from_id(real_product["id"])
+    unit_price = _unit_price_text(current, parsed[1] if parsed else None, "linse")
+    ai_summary_html, product_faq = _product_price_copy(real_name, current, unit_price, alias=private_name)
 
     about_type = "Product" if in_stock_offers else "Thing"
     date_modified = max((o["checked_at"] for o in in_stock_offers), default=None)
@@ -12677,34 +12671,6 @@ def render_private_label_page(label: dict, real_product: dict, categories: dict,
   "@context": "https://schema.org",
   "@graph": [{breadcrumb_schema}, {webpage_schema}]
 }}"""
-
-    # Samme dynamiske FAQ-mønster som render_product_page/render_solution_
-    # product_page, men spørsmålene refererer til det EKTE produktnavnet
-    # (real_name) siden det er det tilbudene faktisk gjelder -- "hvorfor har
-    # den to navn"-spørsmålet er bevisst IKKE med her, det er allerede
-    # grundig dekket av private-label-explainer-boksen over, ville bare
-    # vært en duplisering.
-    product_faq: list[dict] = []
-    if best:
-        cheapest_product_offer = min(in_stock_offers, key=lambda o: o["price_nok"])
-        if cheapest_product_offer["retailer"] != best["retailer"]:
-            billigst_svar = (
-                f'{cheapest_product_offer["retailer"]} har lavest produktpris: {_fmt_kr(cheapest_product_offer["price_nok"])} uten frakt. '
-                f'Regner du med frakt, blir {best["retailer"]} billigst: {_fmt_kr(best["total"])} totalt inkludert frakt.'
-            )
-        else:
-            billigst_svar = (
-                f'{best["retailer"]} har lavest pris, både uten og med frakt: {_fmt_kr(best["price_nok"])} uten frakt '
-                f'({_fmt_kr(best["total"])} inkludert frakt).'
-            )
-        product_faq.append({"question": f'Hvor er {real_name} ({private_name}) billigst?', "answer": billigst_svar})
-
-        laveste_produktpris = min(o["price_nok"] for o in in_stock_offers)
-        product_faq.append({
-            "question": f'Hva koster {real_name}?',
-            "answer": f'Laveste produktpris på {real_name} er {_fmt_kr(laveste_produktpris)} uten frakt akkurat nå. '
-                      f'Totalprisen avhenger av hvilken butikk du velger og fraktkostnaden der.',
-        })
 
     product_faq.append({
         "question": "Hvor ofte oppdateres prisene?",
