@@ -164,6 +164,12 @@ pages = {
  'gold-care-renu-60': 'linsevaeske/renu/renu-multi-purpose-60-ml/',
  'gold-care-renu-240': 'linsevaeske/renu/renu-multi-purpose-240-ml/',
  'gold-care-renu-360': 'linsevaeske/renu/renu-multi-purpose-360-ml/',
+ 'interval-category': 'kontaktlinser/manedslinser/',
+ 'interval-comparison': 'billige-linser-pa-nett/',
+ 'interval-family': 'serie/precision7/',
+ 'interval-oasys': 'kontaktlinser/acuvue/acuvue-oasys-6-pack/',
+ 'interval-oasys-toric': 'kontaktlinser/acuvue/acuvue-oasys-for-astigmatism-6-pack/',
+ 'interval-oasys-multifocal': 'kontaktlinser/acuvue/acuvue-oasys-multifocal-6-pack/',
  'news': 'nyheter/myday-toric-multifocal/',
  'index-news': 'nyheter/kontaktlinseindeksen-desember-2026/',
 }
@@ -205,6 +211,48 @@ with sync_playwright() as pw:
             assert page.locator('h1').count() == 1, name
             assert page.locator('h1').is_visible(), name
             page.screenshot(path=str(out / f'{name}-{width}-top.png'), animations='disabled')
+            if name == 'interval-category':
+                cards = page.locator('#product-list .product-tile')
+                initial_count = cards.count()
+                fortnightly_count = page.locator('#product-list .product-tile[data-replacement=fortnightly]').count()
+                assert fortnightly_count >= 3
+                if width == 390:
+                    page.locator('#filter-trigger').click()
+                dropdown = page.locator('[data-filter-dd="replacement"]')
+                dropdown.locator('summary').click()
+                dropdown.locator('[data-value="fortnightly"]').click()
+                page.screenshot(path=str(out / f'{name}-{width}-filter.png'), animations='disabled')
+                if width == 390:
+                    page.locator('#sheet-show-count').click()
+                visible = page.locator('#product-list .product-tile:visible')
+                assert visible.count() == fortnightly_count
+                assert visible.locator('text=Bytte: 14 dager').count() == fortnightly_count
+                page.locator('.active-filter-chip[data-remove-group="replacement"]').click()
+                assert visible.count() == initial_count
+                assert visible.locator('text=Bytte: 7 dager').count() >= 2
+            if name == 'interval-comparison':
+                selector = page.locator('#budget-replacement')
+                selector.select_option('daily')
+                results = page.locator('#budget-products .product-tile:visible')
+                assert results.count() > 0
+                assert results.count() == results.locator('text=Bytte: daglig').count()
+                page.screenshot(path=str(out / f'{name}-{width}-filter.png'), animations='disabled')
+                selector.select_option('')
+                search = page.locator('.budget-hero .search-input')
+                search.fill('everclear plus 14 dager')
+                suggestions = page.locator('.budget-hero .search-suggestion:visible')
+                suggestions.first.wait_for()
+                assert suggestions.count() == 2
+                assert suggestions.locator('text=Bytte: 14 dager').count() == 2
+                page.screenshot(path=str(out / f'{name}-{width}-search.png'), animations='disabled')
+                search.press('Escape')
+            if name == 'interval-family':
+                table = page.locator('table.spec-table').filter(has_text='Bytteintervall')
+                assert table.locator('td', has_text='7 dager').count() == 2
+                table.scroll_into_view_if_needed()
+                page.screenshot(path=str(out / f'{name}-{width}-table.png'), animations='disabled')
+            if name.startswith('interval-oasys'):
+                assert page.locator('.hero-badge', has_text='Bytteintervall: 14 dager').is_visible()
             if name.startswith('gold-care-peroxide-'):
                 notice = page.locator('.safety-notice')
                 assert notice.is_visible(), (name, width, 'missing peroxide warning')
