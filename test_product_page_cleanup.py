@@ -28,6 +28,10 @@ class CleanupTests(unittest.TestCase):
             "renu-flight-pack-100ml": "100 ml (1 flaske) og linseetui",
             "biotrue-solution-300ml": "300 ml (1 flaske) og linseetui",
             "biotrue-flight-pack-100ml": "100 ml (1 flaske) og linseetui",
+            "optifree-puremoist-90ml": "90 ml",
+            "optifree-puremoist-300ml": "300 ml",
+            "optifree-express-355ml": "355 ml",
+            "optifree-express-120ml": "120 ml",
         }
         for pid, pack in packs.items():
             with self.subTest(product=pid):
