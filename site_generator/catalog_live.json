@@ -28586,7 +28586,39 @@
       "size_ml": 10,
       "solution_category": "oyedraper",
       "description": "Øyedråper for tørre øyne.",
-      "long_description": "Tearsagain er øyedråper mot tørre øyne, i praktisk 10 ml flaske.",
+      "long_description": "Tearsagain øyedråper leveres i en 10 ml flerdoseflaske. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Merkevare",
+          "Tearsagain"
+        ],
+        [
+          "Produkttype",
+          "Øyedråper"
+        ],
+        [
+          "Pakningsinnhold",
+          "10 ml (1 flerdoseflaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Fukting av øyets overflate ved tørre øyne"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Kan brukes med harde og myke kontaktlinser"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Tearsagain Norge – Øyedråper",
+          "url": "https://www.tearsagain.no/oyedraper/"
+        },
+        {
+          "label": "Tearsagain – norsk bruksanvisning",
+          "url": "https://www.tearsagain.no/wp-content/uploads/sites/4/2024/01/ARTW-1234-v.5.0-TearsAgain-Ogondroppar-IFU-SE-NO_Sida_2.jpg"
+        }
+      ],
       "manual_image": "/static/products/tearsagain-10ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/2/3/5/7/3/tearsagain-ogondroppar-image-original.jpg",
@@ -28664,7 +28696,47 @@
       "size_ml": 10,
       "solution_category": "oyedraper",
       "description": "Øyespray for tørre øyne, sprayes på lukket øyelokk.",
-      "long_description": "Tearsagain Spray er en lipidbasert øyespray mot tørre øyne, som sprayes på lukket øyelokk, i praktisk 10 ml flaske.",
+      "long_description": "Tearsagain Spray er en øyespray med liposomer i en 10 ml flaske. Den påføres på lett lukkede øyne. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Merkevare",
+          "Tearsagain"
+        ],
+        [
+          "Produkttype",
+          "Øyespray"
+        ],
+        [
+          "Pakningsinnhold",
+          "10 ml (1 sprayflaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Fukting av øyets overflate og øyelokk ved tørre øyne"
+        ],
+        [
+          "Innhold",
+          "Liposomer"
+        ],
+        [
+          "Påføring",
+          "På lett lukkede øyne"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Kan brukes med harde og myke kontaktlinser"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Tearsagain Norge – Lipidspray",
+          "url": "https://www.tearsagain.no/lipidspray-2/"
+        },
+        {
+          "label": "Tearsagain – nordisk bruksanvisning for lipidspray (PDF)",
+          "url": "https://www.tearsagain.se/wp-content/uploads/2025/01/IFU-92010-02-TA-no-preservative_SE-DK-NO-FI.pdf#page=2"
+        }
+      ],
       "manual_image": "/static/products/tearsagain-spray-10ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/1/6/0/9/2/tearsagain10.jpg",
@@ -28742,7 +28814,47 @@
       "size_ml": 10,
       "solution_category": "oyedraper",
       "description": "Øyespray for sensitive, tørre øyne, sprayes på lukket øyelokk.",
-      "long_description": "Tearsagain Sensitive Spray er en lipidbasert øyespray for sensitive, tørre øyne, som sprayes på lukket øyelokk, i praktisk 10 ml flaske.",
+      "long_description": "Tearsagain Sensitive Spray er en øyespray med liposomer og dekspantenol i en 10 ml flaske. Den påføres på lett lukkede øyne. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Merkevare",
+          "Tearsagain"
+        ],
+        [
+          "Produkttype",
+          "Øyespray"
+        ],
+        [
+          "Pakningsinnhold",
+          "10 ml (1 sprayflaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Fukting av øyets overflate og øyelokk ved tørre øyne"
+        ],
+        [
+          "Innhold",
+          "Liposomer og dekspantenol"
+        ],
+        [
+          "Påføring",
+          "På lett lukkede øyne"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Kan brukes med harde og myke kontaktlinser"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Tearsagain Norge – Lipidspray og Sensitive",
+          "url": "https://www.tearsagain.no/lipidspray-2/"
+        },
+        {
+          "label": "Tearsagain – nordisk bruksanvisning for Sensitive (PDF)",
+          "url": "https://www.tearsagain.no/wp-content/uploads/sites/4/2025/01/IFU-92030-02-TAS_SE-DK-NO-FI.pdf#page=2"
+        }
+      ],
       "manual_image": "/static/products/tearsagain-sensitive-spray-10ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/3/0/8/8/4/tearsagain-sensitive.jpg",

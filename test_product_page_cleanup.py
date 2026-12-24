@@ -59,6 +59,9 @@ class CleanupTests(unittest.TestCase):
             "thealoz-duo-gel-30x04g": "30 endosebeholdere à 0,4 g",
             "evotears-3ml": "3 ml (1 flaske)",
             "evotears-omega-3ml": "3 ml (1 flaske)",
+            "tearsagain-10ml": "10 ml (1 flerdoseflaske)",
+            "tearsagain-spray-10ml": "10 ml (1 sprayflaske)",
+            "tearsagain-sensitive-spray-10ml": "10 ml (1 sprayflaske)",
             "everclear-refresh-250ml": "250 ml (1 flaske)",
             "everclear-refresh-x3-750ml": "3 flasker à 250 ml (750 ml totalt)",
             "clearlii-multipurpose-100ml": "100 ml (1 flaske)",
@@ -83,6 +86,13 @@ class CleanupTests(unittest.TestCase):
                 ]
                 schema = next(item for item in graphs if item["@type"] == "Product")
                 self.assertEqual(visible, {p["name"]: p["value"] for p in schema["additionalProperty"]})
+                if pid.startswith("tearsagain-"):
+                    is_spray = pid != "tearsagain-10ml"
+                    self.assertEqual(visible["Bruk med kontaktlinser"], "Kan brukes med harde og myke kontaktlinser")
+                    self.assertEqual(visible["Produkttype"], "Øyespray" if is_spray else "Øyedråper")
+                    self.assertEqual(visible.get("Påføring"), "På lett lukkede øyne" if is_spray else None)
+                    if pid == "tearsagain-sensitive-spray-10ml":
+                        self.assertEqual(visible["Innhold"], "Liposomer og dekspantenol")
                 if pid.startswith(("thealoz-", "evotears-")):
                     expected_use = {
                         "thealoz-duo-10ml": "Kan brukes med kontaktlinser",

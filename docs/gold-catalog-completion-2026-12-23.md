@@ -87,3 +87,10 @@
 - **Publisert:** fire sider fikk kilder, produktform, pakningsinnhold og variantspesifikk informasjon om linsebruk. Katalogdifferansen bevarer tilbud, priser, frakt, lager, adresser, bilder og affiliate-lenker.
 - **Kontroll:** [PR #88](https://github.com/Hovedkvarter/Kontaktlinser-no/pull/88) ble slått sammen som `8d88d24`. Ordinært bygg og [256 av 256 nettleserkontroller](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51545809808) besto. Skjermbilder av alle fire sider er gjennomgått ved 390 og 1440 px. [Produksjonsjobben](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51546940202) hoppet over prishenting og tilbakeskriving av prisdata. [Pages-utrullingen](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51547417049) fra `d835df3` var grønn. Pakningsinnhold, linsebruk og to produsentlenker per side er kontrollert på det offentlige domenet.
 - **Neste:** 42 av 68 er dokumentert og publisert, inkludert 19 av 36 øyedråpeoppføringer. 26 oppføringer gjenstår. Neste batch kan ta Tearsagain-variantene med særskilt kontroll av pakning og produktidentitet.
+
+## 24.12.2026 – Tearsagain, femte øyedråpebatch i #77
+
+- **Observert:** Nordiske pakningsbilder og produktdokumentasjon skiller øyedråper, standard lipidspray og Sensitive med dekspantenol. Alle tre pakninger er på 10 ml. De norske delene av bruksanvisningene beskriver bruk med harde og myke kontaktlinser. Begge sprayene påføres lett lukkede øyne.
+- **Avgrensning:** Den norske bruksanvisningen for øyedråpene er publisert som bilde. Sprayene har egne nordiske PDF-er. Dosering og sammenlignende effekt utelates.
+- **Kandidat:** tre produktsider får dokumentert pakningsinnhold, produktform og bruk med kontaktlinser. Katalogdifferansen bevarer de ti tilbudene, priser, frakt, lager, adresser, bilder og affiliate-lenker.
+- **Neste:** etter verifisert publisering er 45 av 68 oppføringer dokumentert, inkludert 22 av 36 i øyedråpekategorien.
