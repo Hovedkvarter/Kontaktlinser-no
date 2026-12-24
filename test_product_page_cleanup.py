@@ -69,6 +69,9 @@ class CleanupTests(unittest.TestCase):
             "artelac-10ml": "10 ml (1 flaske)",
             "viscotears-10ml": "10 g (1 tube)",
             "hyprosan-10ml": "10 ml (1 flaske)",
+            "add1-10ml": "10 ml (1 flaske)",
+            "bevita-eye-pro-forte-10ml": "10 ml (1 flaske)",
+            "posiforlid-eye-spray-15ml": "15 ml (1 sprayflaske)",
             "everclear-refresh-250ml": "250 ml (1 flaske)",
             "everclear-refresh-x3-750ml": "3 flasker à 250 ml (750 ml totalt)",
             "clearlii-multipurpose-100ml": "100 ml (1 flaske)",
@@ -101,6 +104,15 @@ class CleanupTests(unittest.TestCase):
                     }
                     self.assertEqual((visible["Virkestoff og styrke"], visible["Bruk med kontaktlinser"], visible["Konserveringsmiddel"]), expected[pid])
                     self.assertIn("Les pakningsvedlegget", product["long_description"])
+                eye_care_lens_use = {
+                    "add1-10ml": "Kan brukes med myke, harde og silikonlinser. Vent minst 30 minutter etter innsetting før drypping.",
+                    "bevita-eye-pro-forte-10ml": "Kompatibel med myke kontaktlinser",
+                    "posiforlid-eye-spray-15ml": "Produsenten fraråder samtidig bruk med kontaktlinser.",
+                }
+                if pid in eye_care_lens_use:
+                    self.assertEqual(visible["Bruk med kontaktlinser"], eye_care_lens_use[pid])
+                if pid == "posiforlid-eye-spray-15ml":
+                    self.assertEqual(visible["Påføring"], "På lukkede øyelokk ved direkte spraying")
                 if pid.startswith("eyz-"):
                     expected = {
                         "eyz-plus-10ml": ("Øyedråper", "Kan brukes med kontaktlinser"),
