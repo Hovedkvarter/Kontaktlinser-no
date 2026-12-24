@@ -27320,7 +27320,35 @@
       "size_ml": 10,
       "solution_category": "oyedraper",
       "description": "Konserveringsmiddelfrie øyedråper for tørre øyne.",
-      "long_description": "Hylo-Care er konserveringsmiddelfrie øyedråper mot tørre øyne, i praktisk 10 ml flaske.",
+      "long_description": "HYLO CARE fra URSAPHARM er smørende øyedråper i en flerdoseflaske på 10 ml. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Produsent",
+          "URSAPHARM"
+        ],
+        [
+          "Produkttype",
+          "Øyedråper"
+        ],
+        [
+          "Pakningsinnhold",
+          "10 ml (1 flerdoseflaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Smøring og pleie av tørre, anstrengte øyne"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Kan brukes med linser. Produsenten anbefaler å vente ca. 30 minutter etter innsetting."
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "URSAPHARM – HYLO CARE, norsk produktinformasjon",
+          "url": "https://hylo.no/produkter/hylo-care"
+        }
+      ],
       "manual_image": "/static/products/hylo-care-10ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/8/7/8/8/7/hylo-care.jpg",
@@ -27435,7 +27463,35 @@
       "size_ml": 10,
       "solution_category": "oyedraper",
       "description": "Konserveringsmiddelfrie øyegel-dråper for tørre øyne.",
-      "long_description": "Hylo-Gel er konserveringsmiddelfrie øyedråper med gel-konsistens mot tørre øyne, i praktisk 10 ml flaske.",
+      "long_description": "HYLO GEL fra URSAPHARM er smørende øyedråper i en flerdoseflaske på 10 ml. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Produsent",
+          "URSAPHARM"
+        ],
+        [
+          "Produkttype",
+          "Øyedråper"
+        ],
+        [
+          "Pakningsinnhold",
+          "10 ml (1 flerdoseflaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Smøring av svært tørre øyne"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Kan brukes med linser. Produsenten anbefaler å vente ca. 30 minutter etter innsetting."
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "URSAPHARM – HYLO GEL, norsk produktinformasjon",
+          "url": "https://hylo.no/produkter/hylo-gel"
+        }
+      ],
       "manual_image": "/static/products/hylo-gel-10ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/8/3/2/9/0/hylo-gel.jpg",
@@ -27550,7 +27606,35 @@
       "size_ml": 10,
       "solution_category": "oyedraper",
       "description": "Konserveringsmiddelfrie øyedråper for tørre øyne.",
-      "long_description": "Hylo Fresh er konserveringsmiddelfrie øyedråper mot tørre øyne, i praktisk 10 ml flaske.",
+      "long_description": "HYLO FRESH fra URSAPHARM er smørende øyedråper i en flerdoseflaske på 10 ml. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Produsent",
+          "URSAPHARM"
+        ],
+        [
+          "Produkttype",
+          "Øyedråper"
+        ],
+        [
+          "Pakningsinnhold",
+          "10 ml (1 flerdoseflaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Smøring av tørre øyne og lindring av irritasjon"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Kan brukes med linser. Produsenten anbefaler å vente ca. 30 minutter etter innsetting."
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "URSAPHARM – HYLO FRESH, norsk produktinformasjon",
+          "url": "https://hylo.no/produkter/hylo-fresh"
+        }
+      ],
       "manual_image": "/static/products/hylo-fresh-10ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/7/1/5/6/3/hylo-fresh.jpg",
@@ -27645,7 +27729,35 @@
       "size_ml": 10,
       "solution_category": "oyedraper",
       "description": "Konserveringsmiddelfrie øyedråper for tørre øyne.",
-      "long_description": "Hylo Comod er konserveringsmiddelfrie øyedråper mot tørre øyne, i praktisk 10 ml flaske.",
+      "long_description": "HYLO COMOD fra URSAPHARM er smørende øyedråper i en flerdoseflaske på 10 ml. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Produsent",
+          "URSAPHARM"
+        ],
+        [
+          "Produkttype",
+          "Øyedråper"
+        ],
+        [
+          "Pakningsinnhold",
+          "10 ml (1 flerdoseflaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Smøring av tørre øyne"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Kan brukes med linser. Produsenten anbefaler å vente ca. 30 minutter etter innsetting."
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "URSAPHARM – HYLO COMOD, norsk produktinformasjon",
+          "url": "https://hylo.no/produkter/hylo-comod"
+        }
+      ],
       "manual_image": "/static/products/hylo-comod-10ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/4/4/4/9/2/hylo-comod.jpg",
@@ -27760,7 +27872,35 @@
       "size_ml": 10,
       "solution_category": "oyedraper",
       "description": "Smørende øyedråper for tørre øyne.",
-      "long_description": "Hylo Dual er smørende øyedråper mot tørre øyne, i praktisk 10 ml flaske.",
+      "long_description": "HYLO DUAL fra URSAPHARM er smørende øyedråper i en flerdoseflaske på 10 ml. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Produsent",
+          "URSAPHARM"
+        ],
+        [
+          "Produkttype",
+          "Øyedråper"
+        ],
+        [
+          "Pakningsinnhold",
+          "10 ml (1 flerdoseflaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Smøring av tørre øyne og lindring av irritasjon"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Kan brukes med linser. Produsenten anbefaler å vente ca. 30 minutter etter innsetting."
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "URSAPHARM – HYLO DUAL, norsk produktinformasjon",
+          "url": "https://hylo.no/produkter/hylo-dual"
+        }
+      ],
       "manual_image": "/static/products/hylo-dual-10ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/4/3/7/9/8/hylo-dual.jpg",
@@ -27835,7 +27975,35 @@
       "size_ml": 10,
       "solution_category": "oyedraper",
       "description": "Smørende øyedråper for tørre og irriterte øyne.",
-      "long_description": "Hylo Dual Intense er smørende øyedråper mot tørre og irriterte øyne, i praktisk 10 ml flaske.",
+      "long_description": "HYLO DUAL INTENSE fra URSAPHARM er smørende øyedråper i en flerdoseflaske på 10 ml. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Produsent",
+          "URSAPHARM"
+        ],
+        [
+          "Produkttype",
+          "Øyedråper"
+        ],
+        [
+          "Pakningsinnhold",
+          "10 ml (1 flerdoseflaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Smøring av kronisk tørre, irriterte øyne"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Skal ikke brukes mens kontaktlinsene sitter på"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "URSAPHARM – HYLO DUAL INTENSE, norsk produktinformasjon",
+          "url": "https://hylo.no/produkter/hylo-dual-intense"
+        }
+      ],
       "manual_image": "/static/products/hylo-dual-intense-10ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/9/6/0/3/8/hylo-dual-intense.jpg",
@@ -29726,7 +29894,35 @@
       "unit_singular": "tube",
       "unit_plural": "tuber",
       "description": "Steril øyesalve med vitamin A, til bruk om natten.",
-      "long_description": "Hylo Night er en steril øyesalve med vitamin A, beregnet for bruk i øyet om natten for å lindre tørre øyne, i praktisk 5 g tube.",
+      "long_description": "HYLO NIGHT fra URSAPHARM er en øyesalve i en tube på 5 g. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Produsent",
+          "URSAPHARM"
+        ],
+        [
+          "Produkttype",
+          "Øyesalve"
+        ],
+        [
+          "Pakningsinnhold",
+          "5 g (1 tube)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Smøring og beskyttelse av øyets overflate om natten"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Skal ikke brukes mens kontaktlinsene sitter på"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "URSAPHARM – HYLO NIGHT, norsk produktinformasjon",
+          "url": "https://hylo.no/produkter/hylo-night"
+        }
+      ],
       "manual_image": "/static/products/hylo-night-5g-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/0/4/1/5/2/hylo-night.jpg",
