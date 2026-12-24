@@ -29863,8 +29863,8 @@
       "brand_label": "Desodrop",
       "size_ml": 8,
       "solution_category": "oyedraper",
-      "description": "Fuktighetsgivende øyedråper uten konserveringsmidler.",
-      "long_description": "Desodrop er fuktighetsgivende øyedråper uten konserveringsmidler som lindrer tørre, irriterte øyne, i praktisk 8 ml flaske.",
+      "description": "Smørende øyeløsning i 8 ml flaske.",
+      "long_description": "Desodrop er en smørende og beskyttende øyeløsning i en 8 ml flaske. Se bruksanvisningen i pakningen.",
       "manual_image": "/static/products/desodrop-8ml-hq.png",
       "image_source": "affiliate_feed",
       "image_source_url": "https://www.apotekhjem.no/images/thumbs/0044220_desodrop-oyedraper-8-ml-fuktighet-og-lindring-for-torre-oyne.png",
@@ -29889,6 +29889,34 @@
           "product_id": "desodrop-8ml",
           "shipping_policy": null
         }
+      ],
+      "care_specs": [
+        [
+          "Produsent",
+          "FB Vision S.p.A."
+        ],
+        [
+          "Produkttype",
+          "Øyedråper"
+        ],
+        [
+          "Pakningsinnhold",
+          "8 ml (1 flaske)"
+        ],
+        [
+          "Innhold",
+          "LipozonEye (ozonisert solsikkeolje og soyafosfolipider) og PHMB"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Bausch + Lomb Norge – Desodrop",
+          "url": "https://ecp.bausch.no/produkter/oyebetennelseroyeinfeksjoner/desodrop/"
+        },
+        {
+          "label": "FB Vision – europeisk bruksanvisning for Desodrop 8 ml (PDF)",
+          "url": "https://www.desodrop.cz/assets/files/P1CSSI02_DSDskslczF001020_Desodrop%20EyeDR%208ml_CZ_SK_SI_110821_04.fin.pdf#page=1"
+        }
       ]
     },
     {
@@ -29899,8 +29927,8 @@
       "brand_label": "Cleye",
       "size_ml": 10,
       "solution_category": "oyedraper",
-      "description": "Smørende øyedråper for tørre øyne.",
-      "long_description": "Cleye er smørende og fuktgivende øyedråper (0,12 mg/ml) for tørre, irriterte eller trøtte øyne, i praktisk 10 ml flaske.",
+      "description": "Reseptfrie øyedråper med nafazolinhydroklorid 0,12 mg/ml.",
+      "long_description": "Cleye 0,12 mg/ml er et reseptfritt legemiddel til kortvarig lindring av sporadisk lett rødhet og irritasjon i øynene. Denne pakningen inneholder 10 ml. Les pakningsvedlegget før bruk.",
       "offers": [
         {
           "retailer": "Apotekhjem",
@@ -29919,6 +29947,42 @@
           "product_id": "cleye-10ml",
           "shipping_policy": null
         }
+      ],
+      "care_specs": [
+        [
+          "Tilvirker",
+          "Tubilux Pharma S.p.A."
+        ],
+        [
+          "Produkttype",
+          "Øyedråper, oppløsning (reseptfritt legemiddel)"
+        ],
+        [
+          "Pakningsinnhold",
+          "10 ml (1 flaske)"
+        ],
+        [
+          "Virkestoff og styrke",
+          "Nafazolinhydroklorid 0,12 mg/ml"
+        ],
+        [
+          "Konserveringsmiddel",
+          "Inneholder benzalkoniumklorid"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Ta ut linsene før bruk. Vent 15 minutter før de settes inn igjen."
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Cleye – norsk pakningsvedlegg (Felleskatalogen)",
+          "url": "https://www.felleskatalogen.no/medisin/pasienter/pas-cleye-elara-pharmaservices-613770"
+        },
+        {
+          "label": "Direktoratet for medisinske produkter – preparatomtale (PDF)",
+          "url": "https://produktinformasjon.legemiddelsok.no/preparatomtaler/12-9368.pdf"
+        }
       ]
     },
     {
@@ -29929,8 +29993,8 @@
       "brand_label": "Euphrasia Pollendråper",
       "size_ml": 10,
       "solution_category": "oyedraper",
-      "description": "Naturlig øyedråpe basert på øyentrøst.",
-      "long_description": "Euphrasia Pollendråper er en øyedråpe basert på øyentrøst (Euphrasia), tradisjonelt brukt ved pollenplager og øyeirritasjon, i praktisk 10 ml flaske.",
+      "description": "Euphrasia Pollendråper i 10 ml flaske.",
+      "long_description": "Denne pakningen inneholder 10 ml. Vi har ikke kunnet bekrefte produsentens bruksanvisning for denne pakningen.",
       "offers": [
         {
           "retailer": "Apotekhjem",
@@ -31166,8 +31230,8 @@
       "solution_category": "oyedraper",
       "unit_singular": "pakke",
       "unit_plural": "pakker",
-      "description": "Steril saltvannsløsning i engangspipetter.",
-      "long_description": "Drop-it er en steril saltvannsløsning (0,9 % natriumklorid) uten konserveringsmiddel, i engangspipetter (20 × 5 ml). Fukter øynene ved midlertidig tørrhet og skyller bort støv, skitt og pollen.",
+      "description": "Steril saltvannsløsning i 20 engangspipetter à 5 ml.",
+      "long_description": "Drop-it inneholder steril saltvannsløsning til rengjøring av øyne og nese. Pakningen har 20 engangspipetter à 5 ml. Bruk en ny pipette til hvert bruksområde.",
       "manual_image": "/static/products/drop-it-20x5ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://www.apotekhjem.no/images/thumbs/0039303_drop-it-oyedraper-engangspipetter_400.jpg",
@@ -31210,6 +31274,42 @@
           "image_source": "affiliate_feed",
           "product_id": "drop-it-20x5ml",
           "shipping_policy": null
+        }
+      ],
+      "care_specs": [
+        [
+          "Produsent",
+          "Laboratoire Unither"
+        ],
+        [
+          "Produkttype",
+          "Steril saltvannsløsning i engangspipetter"
+        ],
+        [
+          "Pakningsinnhold",
+          "20 engangspipetter à 5 ml"
+        ],
+        [
+          "Innhold",
+          "Natriumklorid 0,9 %"
+        ],
+        [
+          "Konserveringsmiddel",
+          "Uten konserveringsmiddel"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Rengjøring av øyne og nese"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Laboratoire Unither – nordisk bruksanvisning for Drop-it (PDF)",
+          "url": "https://imagecache.nomeco.dk/mud/221458#page=1"
+        },
+        {
+          "label": "Midsona – produktinformasjon for Drop-it engangspipetter",
+          "url": "https://www.midsona.se/drop-it/drop-it-endospipetter/"
         }
       ]
     },
