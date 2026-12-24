@@ -2102,7 +2102,47 @@
       "size_ml": 10,
       "solution_category": "oyedraper",
       "description": "Fuktighetsdråper for tørre øyne.",
-      "long_description": "Artelac er øyedråper mot tørre øyne ved nedsatt tåreproduksjon, i praktisk 10 ml flaske.",
+      "long_description": "Artelac 3,2 mg/ml er øyedråper i en 10 ml flaske, ikke endosebeholdere. Les pakningsvedlegget før bruk.",
+      "care_specs": [
+        [
+          "Merkevare",
+          "Artelac"
+        ],
+        [
+          "Produkttype",
+          "Øyedråper (reseptfritt legemiddel)"
+        ],
+        [
+          "Pakningsinnhold",
+          "10 ml (1 flaske)"
+        ],
+        [
+          "Virkestoff og styrke",
+          "Hypromellose 3,2 mg/ml"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Ved nedsatt tåreproduksjon"
+        ],
+        [
+          "Konserveringsmiddel",
+          "Inneholder cetrimid"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Ta ut linsene før drypping. Vent minst 15 minutter før de settes inn igjen."
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Bausch + Lomb – norsk produktinformasjon",
+          "url": "https://ecp.bausch.no/produkter/torre-oyne/artelac/"
+        },
+        {
+          "label": "Artelac – norsk pakningsvedlegg (Felleskatalogen)",
+          "url": "https://www.felleskatalogen.no/medisin/pasienter/pas-artelac-bausch-and-lomb-546478"
+        }
+      ],
       "scrape_targets": [],
       "manual_image": "/static/products/artelac-10ml-hq.png",
       "image_source": "affiliate_feed",
@@ -2120,7 +2160,47 @@
       "size_ml": 10,
       "solution_category": "oyedraper",
       "description": "Øyegel for tørre øyne.",
-      "long_description": "Viscotears er en øyegel mot tørre øyne ved nedsatt tåreproduksjon, i praktisk 10 g tube.",
+      "long_description": "Viscotears 2 mg/g er øyegel i en tube på 10 g. Les pakningsvedlegget før bruk.",
+      "care_specs": [
+        [
+          "Merkevare",
+          "Viscotears"
+        ],
+        [
+          "Produkttype",
+          "Øyegel (reseptfritt legemiddel)"
+        ],
+        [
+          "Pakningsinnhold",
+          "10 g (1 tube)"
+        ],
+        [
+          "Virkestoff og styrke",
+          "Karbomer 2 mg/g"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Ved nedsatt tåreproduksjon"
+        ],
+        [
+          "Konserveringsmiddel",
+          "Inneholder cetrimid"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Ta ut linsene før bruk. Vent 30 minutter før de settes inn igjen."
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Bausch + Lomb – norsk preparatomtale (PDF)",
+          "url": "https://ecp.bausch.no/siteassets/pdf/no-viscotears-eye-gel-smpc.pdf#page=1"
+        },
+        {
+          "label": "Viscotears – norsk pakningsvedlegg for plasttube (Felleskatalogen)",
+          "url": "https://www.felleskatalogen.no/medisin/pasienter/pil-viscotears-dr-gerhard-mann-565243"
+        }
+      ],
       "scrape_targets": [],
       "size_unit": "g",
       "unit_singular": "tube",
@@ -2190,7 +2270,47 @@
       "size_ml": 10,
       "solution_category": "oyedraper",
       "description": "Reseptfrie øyedråper mot tørre øyne.",
-      "long_description": "Hyprosan er reseptfrie øyedråper (3,2 mg/ml) som erstatter naturlige tårer og fukter øynene, i praktisk 10 ml flaske.",
+      "long_description": "Hyprosan 3,2 mg/ml er øyedråper i en 10 ml flaske. Les pakningsvedlegget før bruk.",
+      "care_specs": [
+        [
+          "Merkevare",
+          "Hyprosan"
+        ],
+        [
+          "Produkttype",
+          "Øyedråper (reseptfritt legemiddel)"
+        ],
+        [
+          "Pakningsinnhold",
+          "10 ml (1 flaske)"
+        ],
+        [
+          "Virkestoff og styrke",
+          "Hypromellose 3,2 mg/ml"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Ved symptomer på tørre øyne hos voksne"
+        ],
+        [
+          "Konserveringsmiddel",
+          "Uten konserveringsmiddel"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Kan brukes med kontaktlinser"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Santen – godkjent norsk preparatomtale (DMP, PDF)",
+          "url": "https://produktinformasjon.legemiddelsok.no/preparatomtaler/12-8859.pdf#page=1"
+        },
+        {
+          "label": "Hyprosan – norsk pakningsvedlegg (Felleskatalogen)",
+          "url": "https://www.felleskatalogen.no/medisin/pasienter/pil-hyprosan-santen-587463"
+        }
+      ],
       "scrape_targets": [],
       "manual_image": "/static/products/hyprosan-10ml-hq.jpeg",
       "image_source": "affiliate_feed",
