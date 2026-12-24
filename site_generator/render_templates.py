@@ -11714,6 +11714,7 @@ def render_solution_product_page(product: dict, now: datetime | None = None, cli
         care_sources_html = _kz_accordion("Kilder og dokumentasjon", links)
     care_style = (
         f"{KNOWLEDGE_ACCORDION_STYLE}\n{PRODUCT_SPEC_TABLE_STYLE}\n"
+        ".specs-table th, .specs-table td { overflow-wrap: anywhere; }\n"
         if care_specs or care_sources else ""
     )
     care_documentation_html = "".join(
