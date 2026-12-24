@@ -993,7 +993,39 @@
       "size_ml": 10,
       "solution_category": "oyedraper",
       "description": "Fuktighetsdråper for tørre øyne.",
-      "long_description": "Systane Ultra er øyedråper mot tørre øyne, i praktisk 10 ml flaske.",
+      "long_description": "Systane Ultra fra Alcon er konserveringsfrie øyedråper for lindring av symptomer på tørre øyne. Denne oppføringen gjelder én flerdoseflaske på 10 ml. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Produsent",
+          "Alcon"
+        ],
+        [
+          "Produkttype",
+          "Øyedråper"
+        ],
+        [
+          "Pakningsinnhold",
+          "10 ml (1 flerdoseflaske)"
+        ],
+        [
+          "Konserveringsmiddel",
+          "Uten konserveringsmiddel"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Lindring av symptomer på tørre øyne"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Kan brukes mens kontaktlinsene sitter på"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Alcon Norge – Systane Ultra uten konserveringsmiddel",
+          "url": "https://systane.myalcon.com/no/products/systane-ultra-preservative-free/"
+        }
+      ],
       "scrape_targets": [
         {
           "retailer": "lenson",
@@ -1019,7 +1051,39 @@
       "size_ml": 10,
       "solution_category": "oyedraper",
       "description": "Fuktighetsdråper for tørre øyne.",
-      "long_description": "Systane Complete er øyedråper mot tørre øyne, i praktisk 10 ml flaske.",
+      "long_description": "Systane Complete fra Alcon er konserveringsfrie øyedråper for lindring av symptomer på tørre øyne. Denne oppføringen gjelder én flerdoseflaske på 10 ml. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Produsent",
+          "Alcon"
+        ],
+        [
+          "Produkttype",
+          "Øyedråper"
+        ],
+        [
+          "Pakningsinnhold",
+          "10 ml (1 flerdoseflaske)"
+        ],
+        [
+          "Konserveringsmiddel",
+          "Uten konserveringsmiddel"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Lindring av symptomer på tørre øyne"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Brukes før linsene settes inn eller etter at de er tatt ut"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Alcon Norge – Systane Complete uten konserveringsmiddel",
+          "url": "https://systane.myalcon.com/no/products/systane-complete-preservative-free/"
+        }
+      ],
       "scrape_targets": [
         {
           "retailer": "lenson",
@@ -1045,7 +1109,39 @@
       "size_ml": 10,
       "solution_category": "oyedraper",
       "description": "Fuktighetsdråper for tørre øyne.",
-      "long_description": "Systane Hydration er øyedråper mot tørre øyne, i praktisk 10 ml flaske.",
+      "long_description": "Systane Hydration fra Alcon er konserveringsfrie øyedråper for lindring av symptomer på tørre øyne. Denne oppføringen gjelder én flerdoseflaske på 10 ml. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Produsent",
+          "Alcon"
+        ],
+        [
+          "Produkttype",
+          "Øyedråper"
+        ],
+        [
+          "Pakningsinnhold",
+          "10 ml (1 flerdoseflaske)"
+        ],
+        [
+          "Konserveringsmiddel",
+          "Uten konserveringsmiddel"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Lindring av symptomer på tørre øyne"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Kan brukes mens kontaktlinsene sitter på"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Alcon Norge – Systane Hydration uten konserveringsmiddel",
+          "url": "https://systane.myalcon.com/no/products/systane-hydration-preservative-free/"
+        }
+      ],
       "scrape_targets": [
         {
           "retailer": "lenson",
