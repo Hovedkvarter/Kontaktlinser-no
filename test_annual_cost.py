@@ -65,7 +65,7 @@ class AnnualCostTests(unittest.TestCase):
                 self.assertTrue(product['spec_sources'])
                 page = BeautifulSoup(render_product_page(product, catalogue['categories'], now=now), 'html.parser')
                 self.assertTrue(any(b.get_text(strip=True) == f'Bytteintervall: {label.lower()}'
-                                    for b in page.select('.hero-badge')))
+                                    for b in page.select('.product-stage .hero-badge')))
                 schema = next(g for tag in page.select('script[type="application/ld+json"]')
                               for g in json.loads(tag.string).get('@graph', []) if g['@type'] == 'Product')
                 self.assertEqual(next(p['value'] for p in schema['additionalProperty']
@@ -81,10 +81,7 @@ class AnnualCostTests(unittest.TestCase):
 
     def test_unknown_interval_is_not_inferred_from_legacy_category(self):
         from lens_replacement import replacement_key
-        from render_templates import _product_type_badges
-        specs = [['Brukstid', 'Ubekreftet']]
-        self.assertIsNone(replacement_key(specs))
-        self.assertEqual(_product_type_badges(specs), [])
+        self.assertIsNone(replacement_key([['Brukstid', 'Ubekreftet']]))
 
     def test_shipping_recomputed_for_whole_order(self):
         offers = [AnnualOffer('A', 10000, 'NOK', 5000, 100000), AnnualOffer('B', 10500, 'NOK', 0)]

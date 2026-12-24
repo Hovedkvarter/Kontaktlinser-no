@@ -259,7 +259,7 @@ with sync_playwright() as pw:
                 table.scroll_into_view_if_needed()
                 page.screenshot(path=str(out / f'{name}-{width}-table.png'), animations='disabled')
             if name.startswith('interval-oasys'):
-                assert page.locator('.hero-badge', has_text='Bytteintervall: 14 dager').is_visible()
+                assert page.locator('.product-stage .hero-badge', has_text='Bytteintervall: 14 dager').is_visible()
             if name.startswith('gold-care-peroxide-'):
                 notice = page.locator('.safety-notice')
                 assert notice.is_visible(), (name, width, 'missing peroxide warning')

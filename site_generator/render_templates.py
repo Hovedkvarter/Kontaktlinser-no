@@ -3361,16 +3361,13 @@ _TYPE_BADGE_KEYWORDS = [
 
 
 def _product_type_badges(specs: list[tuple[str, str]]) -> list[tuple[str, str]]:
-    """Linsetype og dokumentert bytteintervall i produktets toppfelt."""
+    """Linsetype fra produktets dokumenterte egenskaper."""
     badges: list[tuple[str, str]] = []
     spec_dict = dict(specs)
     linsetype = spec_dict.get("Linsetype", "")
     for keyword, label in _TYPE_BADGE_KEYWORDS:
         if keyword.lower() in linsetype.lower():
             badges.append((DROPLET_ICON_SVG, label))
-    interval = REPLACEMENT_LABELS.get(replacement_key(specs))
-    if interval:
-        badges.append((CALENDAR_ICON_SVG, f"Bytteintervall: {interval.lower()}"))
     return badges
 
 
@@ -5719,8 +5716,13 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
 
     specs = list(product.get("specs", []))
     interval = REPLACEMENT_LABELS.get(replacement_key(specs))
+    hero_interval_html = ""
     if interval:
         specs.append(("Bytteintervall", interval))
+        hero_interval_html = (
+            f'<div class="hero-badges"><span class="hero-badge">{CALENDAR_ICON_SVG}'
+            f'<span>Bytteintervall: {escape(interval.lower())}</span></span></div>'
+        )
     schema_props = ""
     if specs:
         schema_props = ',\n  "additionalProperty": [' + ",\n    ".join(
@@ -6171,6 +6173,7 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
           <p class="hero-kicker">{escape(product["brand_label"])}</p>
           <h1>{escape(product["name"])}</h1>
           <p class="hero-subtitle">Sammenlign priser</p>
+          {hero_interval_html}
           {hero_facts_html}
         </div>
         <div class="hero-media-row">
@@ -12949,9 +12952,8 @@ def render_family_page(
         dia_txt = " / ".join(f"{v.replace('.', ',')} mm" for v in g["diameter"]) if g["diameter"] else "–"
         material_txt = escape(g["material"]) if g["material"] else "–"
         price_txt = _fmt_kr(g["price"]) if g["price"] else "Ingen pris"
-        cells = f'''<td class="spec-value">{escape(g["need_label"])}</td>'''
-        if show_interval:
-            cells += f'<td class="spec-value">{escape(g["interval"] or "–")}</td>'
+        cells = f'<td class="spec-value">{escape(g["interval"] or "–")}</td>' if show_interval else ""
+        cells += f'<td class="spec-value">{escape(g["need_label"])}</td>'
         if show_material:
             cells += f'\n    <td class="spec-value">{material_txt}</td>'
         if show_wc:
@@ -12971,7 +12973,8 @@ def render_family_page(
     <td class="spec-value">{price_txt}</td>
   </tr>'''
 
-    table_header_extra = "<th>Bytteintervall</th>" if show_interval else ""
+    interval_header = "<th>Bytteintervall</th>" if show_interval else ""
+    table_header_extra = ""
     if show_material:
         table_header_extra += "<th>Materiale</th>"
     if show_wc:
@@ -12986,7 +12989,7 @@ def render_family_page(
     comparison_table = f'''<div style="overflow-x:auto;">
   <table class="spec-table">
     <thead>
-      <tr><th>Variant</th><th>For</th>{table_header_extra}<th>Pakninger</th><th>Fra pris (uten frakt)</th></tr>
+      <tr><th>Variant</th>{interval_header}<th>For</th>{table_header_extra}<th>Pakninger</th><th>Fra pris (uten frakt)</th></tr>
     </thead>
     <tbody>
       {"".join(table_row(g) for g in table_groups)}
