@@ -148,6 +148,7 @@ def family_lookup_entry(family: dict) -> dict:
 def build(catalog_path: Path = CATALOG_PATH, now: datetime | None = None,
           clickouts: dict | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
+    lens_news.validate_publication_dates(oslo_date(now.isoformat()))
     catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
 
     # Chillout-clickouts, hentet EN gang for hele bygget. `None` betyr "sporr
@@ -422,7 +423,7 @@ def build(catalog_path: Path = CATALOG_PATH, now: datetime | None = None,
 
     write_file(BUILD_DIR / "guider" / "index.html", render_guides_index_page())
     print("  guider   -> /guider/")
-    for path in lens_news.PAGES:
+    for path in lens_news.page_paths():
         write_file(BUILD_DIR / path.strip("/") / "index.html", lens_news.render(path))
 
     write_file(BUILD_DIR / "personvern" / "index.html", render_privacy_page())
@@ -478,7 +479,7 @@ def update_site_content(catalog: dict, now: datetime) -> None:
     solution_categories = sorted({p["solution_category"] for p in solution_products})
     private_labels = json.loads(PRIVATE_LABELS_PATH.read_text(encoding="utf-8"))["labels"] if PRIVATE_LABELS_PATH.exists() else []
 
-    static_paths = list(lens_news.PAGES) + [
+    static_paths = list(lens_news.page_paths()) + [
         "/", "/billige-linser-pa-nett/", "/black-friday-kontaktlinser/", "/personvern/", "/om-oss/", "/slik-sammenligner-vi-priser/", "/slik-matcher-vi-produkter/",
         "/redaksjonelle-prinsipper/", "/affiliate-og-finansiering/", "/meld-feil/", "/om-produktillustrasjoner/", "/vilkar/",
     ] + [f"/{cat_slug}/" for cat_slug in solution_categories] + (["/private-label/"] if private_labels else [])
@@ -503,6 +504,7 @@ def update_site_content(catalog: dict, now: datetime) -> None:
         + list(product_paths.values()) + list(solution_paths.values()) + label_paths + family_paths
     )
     fixed = {f"/guide/{s}/": GUIDE_CONTENT.get(s, {}).get("updated", today) for s in guide_slugs}
+    fixed.update({path: article.lastmod for path, article in lens_news.ARTICLES.items()})
 
     # Datoen prisene sist ble bekreftet (nyeste checked_at) for sider med prisdata.
     def verified_date(products: list[dict]) -> str | None:
