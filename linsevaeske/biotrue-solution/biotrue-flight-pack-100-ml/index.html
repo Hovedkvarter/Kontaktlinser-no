@@ -1180,6 +1180,8 @@ a { color: inherit; }
 .specs-table th, .specs-table td { padding: 10px 16px; }
 .spec-label { text-align: left; font-weight: 400; color: var(--muted); }
 .spec-value { text-align: right; font-family: 'Mulish', sans-serif; }
+.specs-table th, .specs-table td { overflow-wrap: anywhere; }
+@media (max-width: 480px) { .specs-table { table-layout: fixed; } .specs-table th, .specs-table td { padding-inline: 8px; } }
 .price-per-unit { font-size: 0.85rem; color: var(--muted); margin: 12px 0 0; }
 /* Flaske-/tubebilder er høye og smale: fast kvadratisk rute (som linsebildene)
    på mobil, i stedet for å la bildets egen høyde strekke hele hero-kortet.
