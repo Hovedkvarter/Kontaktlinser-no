@@ -3227,7 +3227,7 @@
       "unit_singular": "sett",
       "unit_plural": "sett",
       "description": "Linseetui med pinsett fra SWATI.",
-      "long_description": "SWATI Lens Case & Tweezers er et sett med linseetui og pinsett fra SWATI, for enklere og mer hygienisk håndtering av kontaktlinsene.",
+      "long_description": "Dette SWATI-settet inneholder ett linseetui og én pinsett til oppbevaring og håndtering av fargede kontaktlinser.",
       "scrape_targets": [
         {
           "retailer": "lenson",
@@ -3242,7 +3242,31 @@
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/4/5/6/5/0/lens-case-original-image-1.jpg",
       "image_retrieved_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_900,c_scale/v1/product/83/img2/prod/4/5/6/5/0/lens-case-original-image-1.jpg",
-      "image_reviewed_at": "2026-10-13"
+      "image_reviewed_at": "2026-10-13",
+      "care_specs": [
+        [
+          "Merkevare",
+          "SWATI"
+        ],
+        [
+          "Produkttype",
+          "Linseetui med pinsett"
+        ],
+        [
+          "Pakningsinnhold",
+          "1 linseetui og 1 pinsett"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Oppbevaring og håndtering av fargede kontaktlinser"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "SWATI – Lens Case and Tweezers",
+          "url": "https://www.swati.com/products/lens-case-and-tweezers"
+        }
+      ]
     },
     {
       "id": "ezy-drop-eye-drop-guide",
@@ -3254,14 +3278,50 @@
       "unit_singular": "stk",
       "unit_plural": "stk",
       "description": "Dråpestøtte som gjør det enklere å ta øyedråper.",
-      "long_description": "Ezy-Drop er en dråpestøtte i myk silikon som holder øyedråpeflasken stødig i riktig stilling, slik at dråpene treffer øyet. Til flergangsbruk, og passer til de fleste øyedråpeflasker.",
+      "long_description": "Ezy-Drop er en gjenbrukbar dråpestøtte med propp til øyedråpeflasken. Følg bruksanvisningen for plassering og rengjøring.",
       "scrape_targets": [],
       "manual_image": "/static/products/ezy-drop-eye-drop-guide-hq.jpeg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://www.apotekhjem.no/images/thumbs/0041374_ezy-drop-eye-drop-guide.jpeg",
       "image_retrieved_url": "https://www.apotekhjem.no/images/thumbs/0041374_ezy-drop-eye-drop-guide.jpeg",
       "image_reviewed_at": "2026-10-13",
-      "image_source_page": "https://www.apotekhjem.no/ezy-drop-dr%C3%A5pe-drypper"
+      "image_source_page": "https://www.apotekhjem.no/ezy-drop-dr%C3%A5pe-drypper",
+      "care_specs": [
+        [
+          "Produkttype",
+          "Gjenbrukbar dråpestøtte"
+        ],
+        [
+          "Pakningsinnhold",
+          "1 dråpestøtte med propp"
+        ],
+        [
+          "Materiale",
+          "Myk silikon ifølge importøren"
+        ],
+        [
+          "Norsk importør",
+          "Transforma AS, ifølge bruksanvisningen"
+        ],
+        [
+          "Norsk varenummer",
+          "966397"
+        ],
+        [
+          "Forholdsregel",
+          "Flasketuppen skal ikke berøre øyet."
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Transforma – Ezy-Drop dråpestøtte",
+          "url": "https://www.transforma.no/products/ezy-drop-drapestotte"
+        },
+        {
+          "label": "Transforma – norsk bruksanvisning for varenummer 966397 (PDF)",
+          "url": "https://cdn.shopify.com/s/files/1/0432/9973/3667/files/Ezy-Drop_bruksanvisning.pdf?v=1651563986"
+        }
+      ]
     },
     {
       "id": "drop-it-20x5ml",
@@ -3376,12 +3436,48 @@
       "unit_singular": "maske",
       "unit_plural": "masker",
       "description": "Gjenbrukbar øyemaske for varme og kulde fra Medilens.",
-      "long_description": "MediPearl er en gjenbrukbar øyemaske med temperaturbevarende perler. Pakningen inneholder én maske som kan brukes varm eller kald. Følg pakningens anvisninger for oppvarming, nedkjøling og bruk.",
+      "long_description": "MediPearl er en gjenbrukbar øyemaske med perlefyll som kan brukes varm eller kald. Pakningen inneholder én maske. Følg anvisningene på pakningen.",
       "scrape_targets": [],
       "manual_image": "/static/products/medipearl-oyemaske-1stk.jpg",
       "image_source": "affiliate_feed",
       "image_original_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_600,c_scale/v1/product/83/img2/prod/8/5/5/3/0/medipearl-image-original.jpg",
-      "product_source_url": "https://medilensnordic.com/medipearl/"
+      "product_source_url": "https://medilensnordic.com/medipearl/",
+      "care_specs": [
+        [
+          "Merkevare",
+          "MediPearl"
+        ],
+        [
+          "Produkttype",
+          "Gjenbrukbar øyemaske for varme og kulde"
+        ],
+        [
+          "Pakningsinnhold",
+          "1 øyemaske"
+        ],
+        [
+          "Påføring",
+          "Utvortes på lukkede øyne"
+        ],
+        [
+          "Forholdsregel",
+          "Sjekk temperaturen før bruk."
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "MediPearl – produktinformasjon og bruk",
+          "url": "https://medipearl.net/fr%C3%A5gor-och-svar"
+        },
+        {
+          "label": "Medilens Nordic – MediPearl øyemaske",
+          "url": "https://medilensnordic.com/medipearl/"
+        },
+        {
+          "label": "ProCornea – norsk produktinformasjon og bruksanvisning",
+          "url": "https://procornea.no/produkter/friske-oyne/medipearl-oyemaske/"
+        }
+      ]
     },
     {
       "id": "blephacura-70ml",
@@ -3393,13 +3489,45 @@
       "unit_singular": "flaske",
       "unit_plural": "flasker",
       "description": "Rensevæske for øyelokk fra Circius Pharma.",
-      "long_description": "BlephaCura er en rensevæske for pleie og rengjøring av øyelokkskantene. Flasken inneholder 70 ml. Produktet er til rengjøring av øyelokk, og skal ikke brukes som øyedråper. Følg bruksanvisningen på pakningen.",
+      "long_description": "BlephaCura er en liposomal rensevæske til utvortes rengjøring av øyelokkskantene. Flasken inneholder 70 ml. Væsken skal ikke dryppes i øynene.",
       "scrape_targets": [],
       "manual_image": "/static/products/blephacura-70ml.jpg",
       "image_source": "affiliate_feed",
       "image_original_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_600,c_scale/v1/product/83/img2/prod/1/3/7/4/6/blephacura-image-original.jpg",
       "product_source_url": "https://www.tearsagain.no/blephacura/",
-      "size_ml": 70
+      "size_ml": 70,
+      "care_specs": [
+        [
+          "Produsent",
+          "Optima Pharmazeutische GmbH"
+        ],
+        [
+          "Norsk distributør",
+          "Circius Pharma AS"
+        ],
+        [
+          "Produkttype",
+          "Liposomal rensevæske for øyelokk"
+        ],
+        [
+          "Pakningsinnhold",
+          "70 ml (1 flaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Utvortes rengjøring av øyelokkskanter"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Bruksanvisningen anbefaler å sette inn linsene etter bruk."
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Optima og Circius Pharma – nordisk bruksanvisning for BlephaCura (PDF)",
+          "url": "https://www.tearsagain.no/wp-content/uploads/sites/4/2025/01/IFU-92020-03_SE_FI_DK_NO_BlephaCura_Cosmetica.pdf#page=2"
+        }
+      ]
     },
     {
       "id": "blephasol-duo-100ml-100pads",

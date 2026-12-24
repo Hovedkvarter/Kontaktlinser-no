@@ -87,6 +87,10 @@ class CleanupTests(unittest.TestCase):
             "desodrop-8ml": "8 ml (1 flaske)",
             "cleye-10ml": "10 ml (1 flaske)",
             "drop-it-20x5ml": "20 engangspipetter à 5 ml",
+            "swati-lens-case-tweezers": "1 linseetui og 1 pinsett",
+            "ezy-drop-eye-drop-guide": "1 dråpestøtte med propp",
+            "medipearl-oyemaske-1stk": "1 øyemaske",
+            "blephacura-70ml": "70 ml (1 flaske)",
             "blephaclean-20stk": "20 våtservietter",
             "blephasol-duo-100ml-100pads": "100 ml rensevæske og 100 bomullspads",
             "blephagel-30g": "30 g (1 tube)",
@@ -141,6 +145,13 @@ class CleanupTests(unittest.TestCase):
                 if pid == "desodrop-8ml":
                     self.assertIn("PHMB", visible["Innhold"])
                     self.assertNotIn("uten konserveringsmidler", product["long_description"])
+                if pid == "ezy-drop-eye-drop-guide":
+                    self.assertEqual(visible["Norsk varenummer"], "966397")
+                    self.assertEqual(visible["Norsk importør"], "Transforma AS, ifølge bruksanvisningen")
+                    self.assertNotIn("Produsent", visible)
+                if pid == "blephacura-70ml":
+                    self.assertEqual(visible["Produsent"], "Optima Pharmazeutische GmbH")
+                    self.assertEqual(visible["Norsk distributør"], "Circius Pharma AS")
                 if pid == "drop-it-20x5ml":
                     self.assertEqual(visible["Innhold"], "Natriumklorid 0,9 %")
                     self.assertNotIn("Bruk med kontaktlinser", visible)
