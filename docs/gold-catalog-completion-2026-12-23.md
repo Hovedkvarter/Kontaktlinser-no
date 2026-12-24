@@ -99,6 +99,6 @@
 ## 24.12.2026 – EYZ, sjette øyedråpebatch i #77
 
 - **Observert:** De nordiske pakningene og bruksanvisningene skiller Plus og Protect (10 ml øyedråper), Night (5 g øyesalve) og Clean (20 sterile engangsservietter til utvortes rengjøring). Plus kan brukes med kontaktlinser. Clean er egnet for kontaktlinsebrukere, med utvortes bruk på øyelokk og øyevipper.
-- **Kildeavvik:** Produktsiden for Protect omtaler kompatibilitet med kontaktlinser generelt. Den norske bruksanvisningen krever at linsene tas ut før drypping og settes inn igjen etter minst 15 minutter. Den norske bruksanvisningen for Night angir minst 30 minutter etter påføring. De variantspesifikke bruksanvisningene styrer produktteksten. Dosering utelates.
+- **Kildeavvik:** Produktsiden for Protect omtaler kompatibilitet med kontaktlinser generelt. Søkeindeksen viste en Protect-tekst med 15 minutter. Den nå tilgjengelige PDF-en (Rev00, 07/2024) angir 30 minutter etter drypping før innsetting. Den norske bruksanvisningen for Night angir minst 30 minutter etter påføring av salven. Produktteksten følger de tilgjengelige variantspesifikke PDF-ene. Dosering utelates.
 - **Kandidat:** fire sider får kildebaserte spesifikasjoner. Katalogdifferansen bevarer alle 15 butikktilbud, priser, frakt, lager, adresser, kategoritilknytning, bilder og affiliate-lenker.
 - **Neste:** etter verifisert publisering er 49 av 68 dokumentert, inkludert 26 av 36 oppføringer i øyedråpekategorien.

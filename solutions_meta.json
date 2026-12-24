@@ -1991,7 +1991,7 @@
         ],
         [
           "Bruk med kontaktlinser",
-          "Ta ut linsene før bruk. Vent minst 15 minutter før de settes inn igjen."
+          "Vent 30 minutter etter drypping før kontaktlinsene settes inn."
         ]
       ],
       "care_sources": [
@@ -2001,7 +2001,7 @@
         },
         {
           "label": "EYZ – nordisk bruksanvisning (PDF)",
-          "url": "https://eyz.se/wp-content/uploads/2025/05/EYZ_Protect_instructions_for_use.pdf#page=1"
+          "url": "https://eyz.se/wp-content/uploads/2025/05/EYZ_Protect_instructions_for_use.pdf#page=2"
         }
       ],
       "scrape_targets": [

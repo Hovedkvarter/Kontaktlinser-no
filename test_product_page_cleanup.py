@@ -93,7 +93,7 @@ class CleanupTests(unittest.TestCase):
                 if pid.startswith("eyz-"):
                     expected = {
                         "eyz-plus-10ml": ("Øyedråper", "Kan brukes med kontaktlinser"),
-                        "eyz-protect-10ml": ("Øyedråper", "Ta ut linsene før bruk. Vent minst 15 minutter før de settes inn igjen."),
+                        "eyz-protect-10ml": ("Øyedråper", "Vent 30 minutter etter drypping før kontaktlinsene settes inn."),
                         "eyz-night-5g": ("Øyesalve", "Ta ut linsene før bruk. Vent minst 30 minutter før de settes inn igjen."),
                         "eyz-clean-20pk": ("Øyeservietter", "Egnet for kontaktlinsebrukere"),
                     }
