@@ -19,7 +19,8 @@ import math
 import re
 import statistics
 import struct
-from datetime import datetime, timedelta, timezone
+from calendar import monthrange
+from datetime import date, datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 from urllib.parse import parse_qsl, unquote, urlencode, urlsplit, urlunsplit
@@ -4287,7 +4288,8 @@ def _product_price_copy(name: str, current: list[dict], unit_price: str = "",
     store_count = len({o["retailer"].strip().casefold() for o in current})
     n_offers = len(current)
     store_label = "butikk" if store_count == 1 else "butikker"
-    coverage = f"{n_offers} ferske tilbud på lager fra {store_count} {store_label}"
+    offers_label = "ferskt tilbud" if n_offers == 1 else "ferske tilbud"
+    coverage = f"{n_offers} {offers_label} på lager fra {store_count} {store_label}"
     summary = (
         '<section class="product-ai-summary" aria-label="Prisoppsummering">'
         f'<p>Laveste pris for én pakning av {subject} er <strong>{product_price} uten frakt</strong> '
@@ -4480,23 +4482,17 @@ def _format_no_date(date_str: str, with_year: bool = True) -> str:
     return f"{text} {year}" if with_year else text
 
 
-# Price Intelligence (Product Gold Standard v1, 2026-09-27) -- gjenbrukbart
-# rammeverk for prisutviklings-modulen, IKKE produktspesifikk kode (Kai,
-# absolutt regel 8). Periodene som faktisk kan velges avhenger av hvor mye
-# historikk vi FAKTISK har for produktet (se _price_intelligence_eligible_
-# periods()) -- i dag (2026-09-27) har INGEN produkt mer enn 45 dagers
-# historikk (price_history.json sjekket direkte), så 90 dager/6 måneder/1 år
-# er deaktivert for absolutt alle produkter ennå. Dette er IKKE hardkodet
-# noe sted -- rammeverket aktiverer periodene automatisk etter hvert som
-# price_history.json vokser med én dag per bygging (record_price() i
-# price_history.py), uten kodeendring.
-PRICE_INTELLIGENCE_PERIODS: list[tuple[str, str, int | None]] = [
-    ("30d", "30 dager", 30),
-    ("90d", "90 dager", 90),
-    ("6m", "6 måneder", 182),
-    ("1y", "1 år", 365),
-    ("all", "All historikk", None),
+# Faste perioder krever en observasjon for hver kalenderdato i vinduet.
+PRICE_INTELLIGENCE_PERIODS = [
+    ("30d", "30 dager"),
+    ("90d", "90 dager"),
+    ("6m", "6 måneder"),
+    ("1y", "1 år"),
+    ("all", "All historikk"),
 ]
+
+_ONE_DAY = timedelta(days=1)
+
 
 # Toleranse for "stabil pris" (regel 6: "Avoid meaningless claims caused by
 # 1 kr fluctuations") -- en endring innenfor +-STATUS_STABLE_TOLERANCE_PCT
@@ -4508,18 +4504,34 @@ STATUS_STABLE_TOLERANCE_PCT = 3.0
 STATUS_FLAT_MIN_DAYS = 7
 
 
-def _price_intelligence_eligible_periods(coverage_days: int) -> list[tuple[str, str, int | None]]:
-    """Hvilke av PRICE_INTELLIGENCE_PERIODS vi faktisk har nok data til å
-    vise (regel 7/21/22 -- "Only enable periods for which sufficient data
-    exists", data-kvalitetsport). "All historikk" er alltid tilgjengelig
-    (den viser uansett bare det vi faktisk har)."""
-    return [(key, label, days) for key, label, days in PRICE_INTELLIGENCE_PERIODS if days is None or coverage_days >= days]
+def _history_period_start(end: date, key: str) -> date:
+    """Første inkluderte dato i et kalenderintervall som slutter på end."""
+    if key in ("30d", "90d"):
+        return end - timedelta(days=int(key[:-1]) - 1)
+    months = 6 if key == "6m" else 12
+    year, month_index = divmod(end.year * 12 + end.month - 1 - months, 12)
+    month = month_index + 1
+    comparison_date = date(year, month, min(end.day, monthrange(year, month)[1]))
+    return comparison_date + _ONE_DAY
 
 
-def _price_intelligence_window(history: list[dict], days: int | None) -> list[dict]:
-    """Historikken for det siste `days`-vinduet (None = alt vi har). `history`
-    er alltid sortert eldst->nyest (garantert av record_price())."""
-    return history if days is None else history[-days:]
+def _price_intelligence_windows(history: list[dict]) -> dict[str, list[dict]]:
+    """Målinger er sortert, med én rad per dato i prisarkivet."""
+    windows = {"all": history}
+    if not history:
+        return windows
+    end = date.fromisoformat(history[-1]["date"])
+    for key, _ in PRICE_INTELLIGENCE_PERIODS[:-1]:
+        start = _history_period_start(end, key)
+        start_iso = start.isoformat()
+        window = [row for row in history if row["date"] >= start_iso]
+        if len(window) == (end - start).days + 1:
+            windows[key] = window
+    return windows
+
+
+def _history_adjacent(previous: str, following: str) -> bool:
+    return date.fromisoformat(following) - date.fromisoformat(previous) == _ONE_DAY
 
 
 def _price_intelligence_status(window: list[dict]) -> dict:
@@ -4549,12 +4561,11 @@ def _price_intelligence_status(window: list[dict]) -> dict:
     period_low, period_high = min(prices), max(prices)
     period_start = prices[0]
 
-    flat_days = 0
-    for p in reversed(prices):
-        if p == current:
-            flat_days += 1
-        else:
+    flat_days = 1
+    for previous, following in zip(reversed(window[:-1]), reversed(window[1:])):
+        if previous["price"] != current or not _history_adjacent(previous["date"], following["date"]):
             break
+        flat_days += 1
 
     pct_change = ((current - period_start) / period_start * 100) if period_start else 0.0
     range_pct = ((period_high - period_low) / period_low * 100) if period_low else 0.0
@@ -4576,7 +4587,8 @@ def _price_intelligence_status(window: list[dict]) -> dict:
     return {
         "kind": kind,
         "current": current,
-        "period_start": period_start,
+        "start_date": window[0]["date"],
+        "end_date": window[-1]["date"],
         "period_low": period_low,
         "period_high": period_high,
         "pct_change": pct_change,
@@ -4585,20 +4597,12 @@ def _price_intelligence_status(window: list[dict]) -> dict:
     }
 
 
-def _price_intelligence_metrics(history: list[dict], period_days: int | None) -> dict | None:
-    """Alle tallene ETT periode-panel trenger, for ETT produkts historikk.
-    Returnerer None hvis vinduet er tomt (skal ikke skje i praksis siden
-    perioden allerede er filtrert til kvalifiserte via
-    _price_intelligence_eligible_periods(), men lar aldri en tom liste
-    krasje videre ned i statistics.median())."""
-    window = _price_intelligence_window(history, period_days)
-    if not window:
-        return None
+def _price_intelligence_metrics(window: list[dict]) -> dict:
+    """Beregn nøkkeltall fra de samme observasjonene som grafen."""
     prices = [h["price"] for h in window]
     status = _price_intelligence_status(window)
     return {
         "window": window,
-        "n_days": len(window),
         "current": prices[-1],
         "low": min(prices),
         "low_date": min(window, key=lambda h: h["price"])["date"],
@@ -4800,19 +4804,33 @@ def _render_price_intelligence_chart(window: list[dict], gradient_id: str, mobil
     def y_for(price: float) -> float:
         return pad_top + (1 - (price - min_price) / price_range) * plot_h
 
+    dates = [date.fromisoformat(row["date"]) for row in window]
+    span = max(1, (dates[-1] - dates[0]).days)
+
     def x_for(i: int) -> float:
-        return pad_left + (i / (n - 1) if n > 1 else 0) * plot_w
+        return pad_left + (dates[i] - dates[0]).days / span * plot_w
 
     def short_date(date_str: str) -> str:
         _, month, day = date_str.split("-")
         return f"{day}.{month}"
 
-    line_points = " ".join(f"{x_for(i):.1f},{y_for(h['price']):.1f}" for i, h in enumerate(window))
-    area_path = (
-        f"M{x_for(0):.1f},{baseline_y:.1f} "
-        + " ".join(f"L{x_for(i):.1f},{y_for(h['price']):.1f}" for i, h in enumerate(window))
-        + f" L{x_for(n - 1):.1f},{baseline_y:.1f} Z"
-    )
+    segments = [[0]]
+    for i in range(1, n):
+        if dates[i] - dates[i - 1] != _ONE_DAY:
+            segments.append([])
+        segments[-1].append(i)
+    traces = []
+    for indices in segments:
+        first, end = indices[0], indices[-1]
+        if len(indices) == 1:
+            if first != n - 1:
+                traces.append(f'<circle cx="{x_for(first):.1f}" cy="{y_for(prices[first]):.1f}" r="2" class="price-history-dot" />')
+            continue
+        points = " ".join(f"{x_for(i):.1f},{y_for(prices[i]):.1f}" for i in indices)
+        area_path = f"M{x_for(first):.1f},{baseline_y:.1f} L{points} L{x_for(end):.1f},{baseline_y:.1f} Z"
+        traces.append(f'<path d="{area_path}" class="price-history-area" fill="url(#{gradient_id})" />')
+        traces.append(f'<polyline points="{points}" class="price-history-line" />')
+    trace_html = "".join(traces)
     hit_targets = "\n      ".join(
         f'<circle cx="{x_for(i):.1f}" cy="{y_for(h["price"]):.1f}" r="9" class="price-intel-hit">'
         f'<title>{escape(_format_no_date(h["date"], with_year=False))}: {_fmt_kr(h["price"])}{" hos " + escape(h["store"]) if h.get("store") else ""}</title></circle>'
@@ -4865,8 +4883,7 @@ def _render_price_intelligence_chart(window: list[dict], gradient_id: str, mobil
         </linearGradient>
       </defs>
       {axis_html}
-      <path d="{area_path}" class="price-history-area" fill="url(#{gradient_id})" />
-      <polyline points="{line_points}" class="price-history-line" />
+      {trace_html}
       <circle cx="{x_for(n - 1):.1f}" cy="{y_for(last['price']):.1f}" r="3.2" class="price-history-dot price-history-dot-last" />
       {hit_targets}
       <text x="{x_for(n - 1):.1f}" y="{last_label_y:.1f}" text-anchor="{last_label_anchor}" class="price-history-current-label">{escape(_fmt_kr(last["price"]))}</text>
@@ -4884,10 +4901,8 @@ _PRICE_INTEL_STATUS_ICONS = {
 }
 
 
-def _vs_median_text(current: float, median: float, n_days: int) -> str | None:
-    """"Dagens laveste pris er 479 kr, 5,5 % over 30-dagers medianen paa 454 kr."
-    -- regnet dynamisk, aldri hardkodet. None naar median mangler/er 0 eller
-    avviket avrundes til 0,0 %."""
+def _vs_median_text(current: float, median: float) -> str | None:
+    """Sammenlign siste observasjon med medianen for valgte målinger."""
     if not median:
         return None
     pct = (current - median) / median * 100
@@ -4895,75 +4910,47 @@ def _vs_median_text(current: float, median: float, n_days: int) -> str | None:
         return None
     pct_txt = f"{abs(pct):.1f}".replace(".", ",")
     dir_txt = "over" if pct > 0 else "under"
-    return f"Dagens laveste pris er {_fmt_kr(current)}, {pct_txt} % {dir_txt} {n_days}-dagers medianen på {_fmt_kr(median)}."
+    return f"Sist registrerte pris er {_fmt_kr(current)}, {pct_txt} % {dir_txt} medianen på {_fmt_kr(median)} i perioden."
 
 
-def _price_intelligence_status_text(status: dict, n_days: int, period_label: str, median: float | None = None) -> tuple[str, str, str]:
-    """(css-modifikator, kort tittel, forklarende setning) for statuskortet
-    -- ALLTID fra de deterministiske reglene i _price_intelligence_status(),
-    ALDRI en generert kommentar (Kai, regel 5: "Do not use an LLM to invent
-    price commentary").
+def _observed_price_change(status: dict) -> str:
+    direction = "falt" if status["kind"] == "down" else "steg"
+    start = _format_no_date(status["start_date"])
+    end = _format_no_date(status["end_date"])
+    return (f"Laveste registrerte produktpris {direction} {abs(status['pct_change']):.0f} % "
+            f"fra {start} til {end}.")
 
-    "historical_high" sin tittel er bevisst "Høyt prisnivå", IKKE "Høyeste
-    registrerte pris" (logikk-/semantikk-runden 2026-09-29, Kai: "these
-    are NOT the same thing" -- historisk-serie-maks og dagens
-    butikk-maks/-median i "Prisforskjell mellom butikkene"-kortet må ha
-    synlig ulike etiketter, ellers leses de lett som samme tall). Siden
-    statusen nå også krever et MATERIELT spenn (se
-    _price_intelligence_status()), utløses denne kun når dagens pris
-    faktisk er nær en reell topp, ikke ved en 1 kr-svingning som
-    tilfeldigvis traff periodens tak. "historical_low" beholder sin
-    faktiske, ikke-selgende tittel "Laveste registrerte pris" (Kai:
-    unngå promoterende språk som "Fantastisk pris" -- et rent faktautsagn
-    er riktig her uansett)."""
+
+def _price_intelligence_status_text(status: dict, median: float) -> tuple[str, str, str]:
+    """Klassifisering og faktatekst for målingene i valgt periode."""
     kind = status["kind"]
     current = status["current"]
     if kind == "flat":
-        return "flat", "Stabil pris", f"Laveste produktpris har vært {_fmt_kr(current)} i {status['flat_days']} dager."
-    vs_median = _vs_median_text(current, median, n_days) if median is not None else None
+        return "flat", "Stabil pris", f"Vi har registrert {_fmt_kr(current)} {status['flat_days']} dager på rad."
+    vs_median = _vs_median_text(current, median)
     if kind == "historical_low":
-        return "low", "Laveste registrerte pris", vs_median or f"Dagens pris er den laveste vi har registrert i denne perioden ({period_label})."
+        return "low", "Laveste registrerte pris", vs_median or "Siste måling er den laveste i perioden."
     if kind == "historical_high":
-        return "high", "Høyt prisnivå", vs_median or f"Dagens pris er nær det høyeste nivået vi har registrert i denne perioden ({period_label})."
+        return "high", "Høyt prisnivå", vs_median or "Siste måling ligger på høyeste registrerte nivå i perioden."
     if kind == "down":
-        return "down", "Pris ned", f"Laveste produktpris har falt {abs(status['pct_change']):.0f} % de siste {n_days} dagene."
+        return "down", "Pris ned", _observed_price_change(status)
     if kind == "up":
-        return "up", "Pris opp", f"Laveste produktpris er {abs(status['pct_change']):.0f} % høyere enn for {n_days} dager siden."
-    return "stable", "Stabil pris", f"Laveste produktpris har endret seg lite de siste {n_days} dagene."
+        return "up", "Pris opp", _observed_price_change(status)
+    return "stable", "Liten prisendring", "Første og siste måling i perioden ligger nær hverandre."
 
 
-def _price_intelligence_summary_text(product_name: str, metrics: dict, period_label: str, spread: dict | None = None) -> str:
-    """"Kort oppsummert" -- fra strukturerte, deterministiske maler (Kai,
-    regel 20: "generated from structured deterministic templates, not
-    free-form AI"), aldri fritekst fra en språkmodell. `spread` (fra
-    _price_intelligence_merchant_spread(), CURRENT tilbud, IKKE historikk)
-    er valgfri og legger til én ekstra, faktabasert setning når den
-    finnes -- matcher regel 20 sitt eget eksempel ("Det er 32 %
-    prisforskjell mellom billigste og dyreste butikk akkurat nå")."""
+def _price_intelligence_summary_text(product_name: str, metrics: dict, spread: dict | None = None) -> str:
+    """Oppsummer prisobservasjonene og dagens butikkspredning."""
     status = metrics["status"]
-    kind, n_days = status["kind"], metrics["n_days"]
     name = escape(product_name)
     spread_sentence = f" Det er {spread['spread_pct']} % prisforskjell mellom billigste og dyreste butikk akkurat nå." if spread else ""
-    if kind == "flat":
-        flat_days = status["flat_days"]
-        # VIKTIG: bruk flat_days (den faktiske, sammenhengende
-        # uendret-strekken), IKKE hele periodens n_days -- prisen kan ha
-        # vært flat de siste 7 dagene inni et 30-dagers vindu der den
-        # FAKTISK endret seg tidligere i perioden. Å påstå at dagens pris
-        # er "både laveste og høyeste" for HELE perioden i et slikt
-        # tilfelle ville vært en usann påstand (regel 2/3: aldri finn på/
-        # feilrepresenter tall) -- selv om flat_days>=7 riktig utløser
-        # "flat"-status, må selve SETNINGEN referere til det som faktisk
-        # er flatt, ikke til en periode den ikke gjelder for.
-        if flat_days >= n_days:
-            return f"Prisen på {name} har vært stabil i {period_label.lower()}, med {_fmt_kr(status['current'])} som både laveste og høyeste registrerte pris i perioden.{spread_sentence}"
-        return f"Prisen på {name} har vært uendret på {_fmt_kr(status['current'])} de siste {flat_days} dagene.{spread_sentence}"
-    if kind in ("down", "up"):
-        retning = "falt" if kind == "down" else "steget"
-        lavere_hoyere = "lavere" if kind == "down" else "høyere"
-        return (f"Laveste registrerte pris har {retning} fra {_fmt_kr(status['period_start'])} til {_fmt_kr(status['current'])} de siste {n_days} dagene. "
-                f"Dagens laveste pris er {abs(status['pct_change']):.0f} % {lavere_hoyere} enn ved starten av perioden.{spread_sentence}")
-    return f"Laveste produktpris for {name} har ligget mellom {_fmt_kr(metrics['low'])} og {_fmt_kr(metrics['high'])} de siste {n_days} dagene.{spread_sentence}"
+    if status["kind"] == "flat":
+        return (f"Laveste registrerte pris for {name} var {_fmt_kr(status['current'])} "
+                f"{status['flat_days']} dager på rad fram til {_format_no_date(status['end_date'])}.{spread_sentence}")
+    if status["kind"] in ("down", "up"):
+        return _observed_price_change(status) + spread_sentence
+    return (f"Laveste registrerte produktpris for {name} har ligget mellom "
+            f"{_fmt_kr(metrics['low'])} og {_fmt_kr(metrics['high'])} i perioden.{spread_sentence}")
 
 
 def _price_intelligence_merchant_spread(offers: list[dict]) -> dict | None:
@@ -5008,16 +4995,16 @@ def _price_intelligence_merchant_winners(history: list[dict], all_retailers: set
     fraværende. Kun ekte, faktisk-selgende butikker legges til på denne
     måten, aldri en oppdiktet liste."""
     wins: dict[str, int] = {}
-    prev_winner: str | None = None
-    changes = 0
     for entry in history:
         store = entry.get("store")
-        if not store:
-            continue
-        wins[store] = wins.get(store, 0) + 1
-        if prev_winner is not None and store != prev_winner:
-            changes += 1
-        prev_winner = store
+        if store:
+            wins[store] = wins.get(store, 0) + 1
+    changes = sum(
+        bool(previous.get("store") and following.get("store"))
+        and previous["store"] != following["store"]
+        and _history_adjacent(previous["date"], following["date"])
+        for previous, following in zip(history, history[1:])
+    )
 
     if not wins:
         return None
@@ -5035,27 +5022,6 @@ def _price_intelligence_merchant_winners(history: list[dict], all_retailers: set
     total_wins = sum(c for _, c in ranked)
     return {"ranked": ranked, "n_days": n_days, "changes": changes, "top_store": ranked[0][0], "top_count": top_count,
             "top_stores": top_stores, "total_wins": total_wins}
-
-
-def _price_intelligence_recent_winner_count(history: list[dict], window_days: int = 90) -> dict | None:
-    """"N butikker har vært prisvinner siste {vindu} dager" -- egen-data-
-    stripen (v2-redesign, regel 16). Bevisst et ANNET, kortere vindu enn
-    "Prisvinner over tid"-kortet (som alltid bruker HELE historikken) --
-    et eget, kort vindu er mer relevant som en "hvor konkurranseutsatt er
-    dette produktet nylig"-indikator. Vinduet er `min(window_days,
-    len(history))`, ALDRI en påstått lengde vi ikke faktisk har data for
-    -- samme "ikke lov til å hevde en periode vi ikke dekker"-prinsipp
-    som resten av modulen (se `_price_intelligence_eligible_periods()`).
-    Ingen `all_retailers` her (i motsetning til `_price_intelligence_
-    merchant_winners()` sin bruk andre steder) -- denne tellingen skal
-    KUN telle butikker som faktisk har vunnet minst én dag i vinduet, en
-    0-dagers-butikk ville gitt en misvisende "flere konkurrenter" enn
-    det som faktisk er observert der."""
-    window = history[-window_days:] if len(history) >= window_days else history
-    w = _price_intelligence_merchant_winners(window)
-    if not w:
-        return None
-    return {"n_stores": len(w["ranked"]), "n_days": len(window)}
 
 
 def _price_intelligence_quantity_table(offers: list[dict], unit_singular: str, unit_plural: str, qty_choices: tuple[int, ...] = (1, 2, 4, 6, 8, 10)) -> dict | None:
@@ -5218,18 +5184,7 @@ def render_price_intelligence(history: list[dict], product_name: str, unit_singu
          zero-value merchants create visual clutter" -- løst med
          dempning, ikke fjerning, for å ikke motsi den tidligere,
          eksplisitte avgjørelsen).
-      4. Ny "egen-data"-stripe nederst (regel 16,
-         `.price-intel-stat-strip`) -- fem redaksjonelle statistikker
-         (dager siden prisendring, antall prisvinnerbytter, antall
-         distinkte prisvinnere de siste `min(90, coverage_days)` dagene
-         via ny `_price_intelligence_recent_winner_count()`,
-         periodens prisvariasjon i prosent, periodens laveste pris) --
-         KUN elementer der underliggende data faktisk finnes (adaptiv,
-         regel 16: "Only display metrics that are meaningful and
-         supported"). Periode-avhengig som resten av modulen (bytter med
-         fanene), bortsett fra prisvinner-tallet som bruker sitt eget,
-         faste 90-dagers-vindu (samme "ikke la et helt annet tall late
-         som det følger den valgte fanen"-prinsipp som resten av siden).
+      4. Nøkkeltallene ved oppsummeringen følger valgt periode.
       5. Bevisst IKKE implementert: mockupens "Sist oppdatert: ... kl.
          HH:MM"-klokkeslett. Samme lærdom som allerede dokumentert for
          merke-siden samme dag ("Fase 16... et KLOKKESLETT-basert
@@ -5251,7 +5206,12 @@ def render_price_intelligence(history: list[dict], product_name: str, unit_singu
             return ""
         last = history[-1]
         stamp = datetime.fromisoformat(last["date"]).strftime("%d.%m.%Y")
-        chart = _render_price_history_chart(history, show_heading=False)
+        chart = ""
+        if len(history) >= 7:
+            chart = (
+                _render_price_intelligence_chart(history, "archivedPriceFade")
+                + _render_price_intelligence_chart(history, "archivedPriceFadeMobile", mobile=True)
+            )
         return f"""<section class="price-intel" aria-label="Historiske priser">
           <h2>Prisutvikling</h2>
           <p>Sist registrert {stamp} · <strong>{_fmt_kr(last["price"])}</strong> uten frakt.</p>
@@ -5264,9 +5224,8 @@ def render_price_intelligence(history: list[dict], product_name: str, unit_singu
     coverage_days = len(history)
     coverage_start = history[0]["date"]
     latest_date = history[-1]["date"]
-    periods = _price_intelligence_eligible_periods(coverage_days)
-    period_keys = {key for key, _, _ in periods}
-    default_key = "30d" if "30d" in period_keys else "all"
+    windows = _price_intelligence_windows(history)
+    default_key = "30d" if "30d" in windows else "all"
     spread = _price_intelligence_merchant_spread(offers) if offers else None
     all_retailers = {o["retailer"] for o in offers} if offers else set()
     # Den gamle antallsinnsikten erstattes av historisk prisfrekvens.
@@ -5286,21 +5245,17 @@ def render_price_intelligence(history: list[dict], product_name: str, unit_singu
     # Oppdaget 2026-09-29 ved å faktisk sjekke et produkt med færre enn 90
     # dagers historikk i browser-panelet, ikke antatt.
     tabs, primary_strips, chart_panels, stat_strips, summary_strips, history_table_rows, winner_panels, frequency_panels = [], [], [], [], [], [], [], []
-    n_enabled = 0
-    for key, label, days in PRICE_INTELLIGENCE_PERIODS:
-        if key not in period_keys:
-            tabs.append(f'<button type="button" class="price-intel-period-tab" disabled title="Ikke nok historikk ennå">{escape(label)}</button>')
+    for key, label in PRICE_INTELLIGENCE_PERIODS:
+        if key not in windows:
+            tabs.append(f'<button type="button" class="price-intel-period-tab" disabled title="Krever prisdata for hver dag i perioden">{escape(label)}</button>')
             continue
-        metrics = _price_intelligence_metrics(history, days)
-        if metrics is None:
-            continue
-        n_enabled += 1
+        metrics = _price_intelligence_metrics(windows[key])
         active = key == default_key
         active_cls = " active" if active else ""
         tabs.append(f'<button type="button" class="price-intel-period-tab{active_cls}" data-period="{key}">{escape(label)}</button>')
         status = metrics["status"]
-        status_mod, status_title, status_msg = _price_intelligence_status_text(status, metrics["n_days"], label, metrics["median"])
-        summary_text = _price_intelligence_summary_text(product_name, metrics, label, spread)
+        status_mod, status_title, status_msg = _price_intelligence_status_text(status, metrics["median"])
+        summary_text = _price_intelligence_summary_text(product_name, metrics, spread)
         chart_svg = _render_price_intelligence_chart(metrics["window"], gradient_id=f"priceIntelFade-{key}")
         chart_svg_mobile = _render_price_intelligence_chart(metrics["window"], gradient_id=f"priceIntelFadeMobile-{key}", mobile=True)
         period_phrase = "i hele perioden" if key == "all" else f"siste {label}"
@@ -5311,6 +5266,7 @@ def render_price_intelligence(history: list[dict], product_name: str, unit_singu
         equal_days = sum(p == reference_price for p in observed_prices)
         higher_days = sum(p > reference_price for p in observed_prices)
         observed_days = len(observed_prices)
+        calendar_days = (date.fromisoformat(status["end_date"]) - date.fromisoformat(status["start_date"])).days + 1
         frequency_segments = "".join(
             f'<span class="price-intel-frequency-{klass}" style="flex:{count}" aria-hidden="true"></span>'
             for count, klass in ((lower_days, "lower"), (equal_days, "equal"), (higher_days, "higher"))
@@ -5321,7 +5277,7 @@ def render_price_intelligence(history: list[dict], product_name: str, unit_singu
             for count, klass, caption in ((lower_days, "lower", "Lavere"), (equal_days, "equal", "Samme"), (higher_days, "higher", "Høyere"))
         )
         frequency_panels.append(f'''<div class="price-intel-card price-intel-frequency-panel{active_cls}" data-period="{key}">
-          <div class="price-intel-card-head"><h3>Hvor vanlig er dagens pris?</h3><span class="price-intel-card-head-note">{escape(label)}</span></div>
+          <div class="price-intel-card-head"><h3>Hvor vanlig er sist registrerte pris?</h3><span class="price-intel-card-head-note">{escape(label)}</span></div>
           <div class="price-intel-frequency-number">{lower_days + equal_days} av {observed_days}</div>
           <p class="price-intel-frequency-description">Prisen har vært på siste registrerte nivå eller lavere i {lower_days + equal_days} av {observed_days} observerte dager.</p>
           <div class="price-intel-frequency-bar" role="img" aria-label="Lavere: {lower_days} dager. Samme: {equal_days} dager. Høyere: {higher_days} dager.">{frequency_segments}</div>
@@ -5333,8 +5289,8 @@ def render_price_intelligence(history: list[dict], product_name: str, unit_singu
     <div class="price-intel-metrics-row">
       <div class="price-intel-metric-col price-intel-metric-current">
         <span class="price-intel-value-lg">{_fmt_kr(metrics["current"])}</span>
-        <span class="price-intel-metric-label">Pris nå</span>
-        <span class="price-intel-current-dot"><i></i>Laveste pris akkurat nå</span>
+        <span class="price-intel-metric-label">Sist registrert</span>
+        <span class="price-intel-current-dot"><i></i>{_format_no_date(latest_date)}</span>
       </div>
       <div class="price-intel-metric-col">
         <span class="price-intel-value">{_fmt_kr(metrics["low"])}</span>
@@ -5348,13 +5304,14 @@ def render_price_intelligence(history: list[dict], product_name: str, unit_singu
       </div>
       <div class="price-intel-metric-col" title="Medianen av den laveste registrerte produktprisen for hver dag i perioden.">
         <span class="price-intel-value">{_fmt_kr(metrics["median"])}</span>
-        <span class="price-intel-metric-label">{metrics["n_days"]}-dagers median <span class="price-intel-metric-info" aria-hidden="true">&#9432;</span></span>
+        <span class="price-intel-metric-label">Median i perioden <span class="price-intel-metric-info" aria-hidden="true">&#9432;</span></span>
         <span class="price-intel-metric-desc">Medianen av den laveste registrerte produktprisen for hver dag i perioden.</span>
       </div>
     </div>
     <div class="price-intel-status-pill price-intel-status-{status_mod}"><span class="price-intel-status-icon">{_PRICE_INTEL_STATUS_ICONS[status["kind"]]}</span><span><strong>{escape(status_title)}</strong>{escape(status_msg)}</span></div>
   </div>''')
         chart_panels.append(f'''<div class="price-intel-chart-panel{active_cls}" data-period="{key}">
+    <p class="store-chart-caption">Pris registrert på {observed_days} av {calendar_days} dager &middot; {_format_no_date(status["start_date"])} – {_format_no_date(status["end_date"])}</p>
     <div class="price-intel-chart-shell">
       <script type="application/json" class="store-chart-data">{json.dumps({"lowest": metrics["window"], "stores": {name: [row for row in rows if metrics["window"][0]["date"] <= row["date"] <= metrics["window"][-1]["date"]] for name, rows in store_days.items()}}, ensure_ascii=True).replace("<", "\\u003c")}</script>
       <div class="price-intel-chart-wrap">{chart_svg}{chart_svg_mobile}</div>
@@ -5364,9 +5321,8 @@ def render_price_intelligence(history: list[dict], product_name: str, unit_singu
         # underliggende data faktisk finnes/er meningsfull, se
         # docstringen over for hvert elements datakilde.
         stat_parts = []
-        if status["flat_days"] >= 1:
-            n = status["flat_days"]
-            stat_parts.append((CALENDAR_ICON_SVG, f'{n} {"dag" if n == 1 else "dager"}', 'siden siste prisendring'))
+        if status["flat_days"] > 1:
+            stat_parts.append((CALENDAR_ICON_SVG, f'{status["flat_days"]} dager', 'med samme pris på rad'))
         if period_winners and period_winners["changes"] > 0:
             n = period_winners["changes"]
             stat_parts.append((_swap_icon, f'{n} {"gang" if n == 1 else "ganger"}', f'har prisvinneren skiftet {period_phrase}'))
@@ -5433,7 +5389,7 @@ def render_price_intelligence(history: list[dict], product_name: str, unit_singu
         # faner. Kun perioder med faktisk nok historikk rendres.
         price_changes = sum(
             1 for prev, cur in zip(metrics["window"], metrics["window"][1:])
-            if prev["price"] != cur["price"]
+            if prev["price"] != cur["price"] and _history_adjacent(prev["date"], cur["date"])
         )
         winner_changes = period_winners["changes"] if period_winners else 0
         distinct_winners = (
@@ -5451,9 +5407,6 @@ def render_price_intelligence(history: list[dict], product_name: str, unit_singu
             f'<td>{winner_changes}</td>'
             f'<td>{distinct_winners}</td></tr>'
         )
-
-    if n_enabled == 0:
-        return ""
 
     script_html = """<script>
 (function () {
@@ -5524,7 +5477,7 @@ def render_price_intelligence(history: list[dict], product_name: str, unit_singu
       <div>
         <p class="price-intel-section-kicker">Historiske nøkkeltall</p>
         <h3 id="price-intel-history-title">Prishistorikk i tall</h3>
-        <p>Samme prisdata som i grafen, publisert som lesbare nøkkeltall for periodene vi har nok historikk til å beregne.</p>
+        <p>Faste perioder vises når hver dag har en måling. Prisendringer og vinnerbytter telles mellom to påfølgende dager med data.</p>
       </div>
     </div>
     <details class="price-intel-history-details" open>
