@@ -16,15 +16,17 @@ def render(p, by_id):
     return render_pack_comparison(p, by_id, NOW, rt.reconcile_product, rt.find_pack_siblings, rt._pack_size_from_id)
 
 class CleanupTests(unittest.TestCase):
-    def test_eye_care_with_unverified_feed_images_uses_existing_fallback(self):
+    def test_eye_care_uses_reviewed_local_feed_photos(self):
         for pid in ("cleye-10ml", "euphrasia-pollendraper-10ml"):
             with self.subTest(product=pid):
                 product = P[pid]
                 self.assertTrue(product["offers"])
-                self.assertIsNone(rt._product_image(product))
-                page = rt.render_solution_product_page(product, NOW)
-                for url in product["excluded_image_urls"]:
-                    self.assertNotIn(url, page)
+                image = f"/static/products/{pid}.jpg"
+                self.assertTrue(Path(image.lstrip("/")).is_file())
+                self.assertEqual(rt._product_image(product), image)
+                self.assertEqual(product["image_source"], "affiliate_feed")
+                self.assertTrue(any(o["image_url"] == product["image_source_url"] for o in product["offers"]))
+                self.assertNotIn(product["image_source_url"], rt.render_solution_product_page(product, NOW))
 
     def test_care_documentation_matches_catalogue_and_product_schema(self):
         from bs4 import BeautifulSoup
