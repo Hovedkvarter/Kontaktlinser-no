@@ -66,6 +66,9 @@ class CleanupTests(unittest.TestCase):
             "eyz-protect-10ml": "10 ml (1 flaske)",
             "eyz-night-5g": "5 g (1 tube)",
             "eyz-clean-20pk": "20 sterile engangsservietter",
+            "artelac-10ml": "10 ml (1 flaske)",
+            "viscotears-10ml": "10 g (1 tube)",
+            "hyprosan-10ml": "10 ml (1 flaske)",
             "everclear-refresh-250ml": "250 ml (1 flaske)",
             "everclear-refresh-x3-750ml": "3 flasker à 250 ml (750 ml totalt)",
             "clearlii-multipurpose-100ml": "100 ml (1 flaske)",
@@ -90,6 +93,14 @@ class CleanupTests(unittest.TestCase):
                 ]
                 schema = next(item for item in graphs if item["@type"] == "Product")
                 self.assertEqual(visible, {p["name"]: p["value"] for p in schema["additionalProperty"]})
+                if pid in {"artelac-10ml", "viscotears-10ml", "hyprosan-10ml"}:
+                    expected = {
+                        "artelac-10ml": ("Hypromellose 3,2 mg/ml", "Ta ut linsene før drypping. Vent minst 15 minutter før de settes inn igjen.", "Inneholder cetrimid"),
+                        "viscotears-10ml": ("Karbomer 2 mg/g", "Ta ut linsene før bruk. Vent 30 minutter før de settes inn igjen.", "Inneholder cetrimid"),
+                        "hyprosan-10ml": ("Hypromellose 3,2 mg/ml", "Kan brukes med kontaktlinser", "Uten konserveringsmiddel"),
+                    }
+                    self.assertEqual((visible["Virkestoff og styrke"], visible["Bruk med kontaktlinser"], visible["Konserveringsmiddel"]), expected[pid])
+                    self.assertIn("Les pakningsvedlegget", product["long_description"])
                 if pid.startswith("eyz-"):
                     expected = {
                         "eyz-plus-10ml": ("Øyedråper", "Kan brukes med kontaktlinser"),
