@@ -1517,22 +1517,43 @@ a { color: inherit; }
     return { item: entry.item, score: score, approximate: edits > 0, exactName: exactName, order: entry.order };
   }
 
+  // Parse an interval phrase before tokenizing, so its number cannot be
+  // interpreted as the model number or pack size. Bare numbers stay strict.
+  var REPLACEMENT_TERMS = [
+    ['daily', /\b(?:dagslinser?|daglig)\b/i],
+    ['weekly', /\b(?:ukelinser?|ukentlig|7(?:\s*[-–‑]\s*|\s+)dager?(?:slinser?)?)\b/i],
+    ['fortnightly', /\b14(?:\s*[-–‑]\s*|\s+)dager?(?:slinser?)?\b/i],
+    ['monthly', /\b(?:m[åa]nedslinser?|m[åa]nedlig)\b/i],
+    ['quarterly', /\b3(?:\s*[-–‑]\s*|\s+)m[åa]ned(?:er|slinser?)\b/i],
+    ['half_yearly', /\b6(?:\s*[-–‑]\s*|\s+)m[åa]ned(?:er|slinser?)\b/i]
+  ];
+
   function search(index, value) {
-    var query = tokens(value);
-    if (String(value || '').length > 160 || query.length > 20) {
+    var text = String(value || '');
+    if (text.length > 160 || tokens(text).length > 20) {
       return { results: [], approximate: false, tooLong: true };
     }
-    if (!query.length) return { results: [], approximate: false, tooLong: false };
-    var results = index.map(function (e) { return scoreEntry(e, query, false); }).filter(Boolean);
+    var intervals = REPLACEMENT_TERMS.filter(function (entry) { return entry[1].test(text); });
+    if (intervals.length > 1) return { results: [], approximate: false, tooLong: false };
+    var interval = intervals[0];
+    var query = tokens(interval ? text.replace(interval[1], ' ') : text);
+    var candidates = interval ? index.filter(function (e) { return e.item.replacement === interval[0]; }) : index;
+    if (!query.length) {
+      var matches = interval ? candidates.map(function (e) {
+        return { item: e.item, score: 0, approximate: false, exactName: false, order: e.order };
+      }) : [];
+      return { results: matches, approximate: false, tooLong: false, intervalOnly: Boolean(interval) };
+    }
+    var results = candidates.map(function (e) { return scoreEntry(e, query, false); }).filter(Boolean);
     if (!results.length && query.some(function (t) { return t.length >= 4 && !numeric(t); })) {
-      results = index.map(function (e) { return scoreEntry(e, query, true); }).filter(Boolean);
+      results = candidates.map(function (e) { return scoreEntry(e, query, true); }).filter(Boolean);
     }
     results.sort(function (a, b) { return b.score - a.score || a.order - b.order; });
     return { results: results, approximate: results.some(function (r) { return r.approximate; }), tooLong: false };
   }
 
   function directMatch(result) {
-    if (result.approximate) return null; // Spelling suggestions always require a choice.
+    if (result.approximate || result.intervalOnly) return null;
     var exact = result.results.filter(function (r) { return r.exactName; });
     if (exact.length === 1) return exact[0];
     return result.results.length === 1 ? result.results[0] : null;
@@ -2339,7 +2360,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="50 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="50 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 50 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/biomedics/biomedics-1day-extra-30-pack/"><div class="product-tile-image has-photo"><picture><source srcset="/static/immutable/63d9c197226fff5d105275b1.webp" type="image/webp"><img src="/static/immutable/0c21f62886e9b6604fbd8b3f.jpg" alt="Biomedics 1 day Extra 30-pack" width="900" height="525" loading="lazy"></picture></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Dagslinser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/biomedics/biomedics-1day-extra-30-pack/"><div class="product-name">Biomedics 1 day Extra 30-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/coopervision/">CooperVision</a>
     
@@ -2352,7 +2373,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="46 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="46 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 46 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/biomedics/biomedics-55-evolution-6-pack/"><div class="product-tile-image has-photo"><picture><source srcset="/static/immutable/41dbd1834c4042c9886524a0.webp" type="image/webp"><img src="/static/immutable/96dd1ce9cf8c804cc1c52ac0.jpg" alt="Biomedics 55 Evolution 6-pack" width="900" height="525" loading="lazy"></picture></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Månedslinser</div>
+    <div class="product-tile-category">Bytte: månedlig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/biomedics/biomedics-55-evolution-6-pack/"><div class="product-name">Biomedics 55 Evolution 6-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/coopervision/">CooperVision</a>
     
@@ -2365,7 +2386,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="33 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="33 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 33 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/biomedics/biomedics-1day-extra-toric-30-pack/"><div class="product-tile-image has-photo"><picture><source srcset="/static/immutable/951a66b5d0e194b1de2be747.webp" type="image/webp"><img src="/static/immutable/fd13ac040fe191807c0ab06c.jpg" alt="Biomedics 1 day Extra Toric 30-pack" width="900" height="525" loading="lazy"></picture></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Toriske linser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/biomedics/biomedics-1day-extra-toric-30-pack/"><div class="product-name">Biomedics 1 day Extra Toric 30-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/coopervision/">CooperVision</a>
     
@@ -2378,7 +2399,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="38 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="38 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 38 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/biomedics/biomedics-toric-6-pack/"><div class="product-tile-image has-photo"><picture><source srcset="/static/immutable/93c19d8cd7e97a83ff577344.webp" type="image/webp"><img src="/static/immutable/1dab4a65baa7a6953868b879.jpg" alt="Biomedics Toric 6-pack" width="900" height="525" loading="lazy"></picture></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Toriske linser</div>
+    <div class="product-tile-category">Bytte: månedlig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/biomedics/biomedics-toric-6-pack/"><div class="product-name">Biomedics Toric 6-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/coopervision/">CooperVision</a>
     
@@ -2391,7 +2412,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="18 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="18 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 18 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/biomedics/biomedics-1day-extra-90-pack/"><div class="product-tile-image has-photo"><picture><source srcset="/static/immutable/9216b8c1602c9e1525f59e09.webp" type="image/webp"><img src="/static/immutable/d9ceae3ccf7c3e7012e0c2c6.jpg" alt="Biomedics 1 day Extra 90-pack" width="900" height="525" loading="lazy"></picture></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Dagslinser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/biomedics/biomedics-1day-extra-90-pack/"><div class="product-name">Biomedics 1 day Extra 90-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/coopervision/">CooperVision</a>
     

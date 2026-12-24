@@ -1413,22 +1413,43 @@ a { color: inherit; }
     return { item: entry.item, score: score, approximate: edits > 0, exactName: exactName, order: entry.order };
   }
 
+  // Parse an interval phrase before tokenizing, so its number cannot be
+  // interpreted as the model number or pack size. Bare numbers stay strict.
+  var REPLACEMENT_TERMS = [
+    ['daily', /\b(?:dagslinser?|daglig)\b/i],
+    ['weekly', /\b(?:ukelinser?|ukentlig|7(?:\s*[-–‑]\s*|\s+)dager?(?:slinser?)?)\b/i],
+    ['fortnightly', /\b14(?:\s*[-–‑]\s*|\s+)dager?(?:slinser?)?\b/i],
+    ['monthly', /\b(?:m[åa]nedslinser?|m[åa]nedlig)\b/i],
+    ['quarterly', /\b3(?:\s*[-–‑]\s*|\s+)m[åa]ned(?:er|slinser?)\b/i],
+    ['half_yearly', /\b6(?:\s*[-–‑]\s*|\s+)m[åa]ned(?:er|slinser?)\b/i]
+  ];
+
   function search(index, value) {
-    var query = tokens(value);
-    if (String(value || '').length > 160 || query.length > 20) {
+    var text = String(value || '');
+    if (text.length > 160 || tokens(text).length > 20) {
       return { results: [], approximate: false, tooLong: true };
     }
-    if (!query.length) return { results: [], approximate: false, tooLong: false };
-    var results = index.map(function (e) { return scoreEntry(e, query, false); }).filter(Boolean);
+    var intervals = REPLACEMENT_TERMS.filter(function (entry) { return entry[1].test(text); });
+    if (intervals.length > 1) return { results: [], approximate: false, tooLong: false };
+    var interval = intervals[0];
+    var query = tokens(interval ? text.replace(interval[1], ' ') : text);
+    var candidates = interval ? index.filter(function (e) { return e.item.replacement === interval[0]; }) : index;
+    if (!query.length) {
+      var matches = interval ? candidates.map(function (e) {
+        return { item: e.item, score: 0, approximate: false, exactName: false, order: e.order };
+      }) : [];
+      return { results: matches, approximate: false, tooLong: false, intervalOnly: Boolean(interval) };
+    }
+    var results = candidates.map(function (e) { return scoreEntry(e, query, false); }).filter(Boolean);
     if (!results.length && query.some(function (t) { return t.length >= 4 && !numeric(t); })) {
-      results = index.map(function (e) { return scoreEntry(e, query, true); }).filter(Boolean);
+      results = candidates.map(function (e) { return scoreEntry(e, query, true); }).filter(Boolean);
     }
     results.sort(function (a, b) { return b.score - a.score || a.order - b.order; });
     return { results: results, approximate: results.some(function (r) { return r.approximate; }), tooLong: false };
   }
 
   function directMatch(result) {
-    if (result.approximate) return null; // Spelling suggestions always require a choice.
+    if (result.approximate || result.intervalOnly) return null;
     var exact = result.results.filter(function (r) { return r.exactName; });
     if (exact.length === 1) return exact[0];
     return result.results.length === 1 ? result.results[0] : null;
@@ -2022,7 +2043,7 @@ a { color: inherit; }
 </script>
 </div><div class="serie-facts">
     <h2>Kort om Precision1</h2>
-    <ul class="serie-facts-list"><li><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5l2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Dagslinse</strong><span>Ny linse hver dag</span></div></li><li><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5l2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Verofilcon A med SMARTSURFACE-teknologi</strong><span>Materiale</span></div></li><li><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5l2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>51 % / 80 %</strong><span>Vanninnhold</span></div></li><li><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5l2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Klasse 1</strong><span>UV-filter</span></div></li><li><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5l2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Dagslinser, Toriske linser</strong><span>Tilgjengelig for</span></div></li></ul>
+    <ul class="serie-facts-list"><li><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5l2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Daglig</strong><span>Bytteintervall</span></div></li><li><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5l2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Verofilcon A med SMARTSURFACE-teknologi</strong><span>Materiale</span></div></li><li><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5l2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>51 % / 80 %</strong><span>Vanninnhold</span></div></li><li><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5l2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Klasse 1</strong><span>UV-filter</span></div></li><li><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5l2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Dagslinser, Toriske linser</strong><span>Tilgjengelig for</span></div></li></ul>
   </div></div>
   <section class="product-ai-summary" aria-label="Prisoppsummering">
   <p>Vi sammenligner priser på alle 4 variantene i Precision1-serien. Billigst akkurat nå er
@@ -2037,7 +2058,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="15 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="15 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 15 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/precision1/precision1-30-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/a77adaa561d34b86ffabc5cf.jpg" alt="Precision1 30-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Dagslinser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/precision1/precision1-30-pack/"><div class="product-name">Precision1 30-pack</div></a>
     
     
@@ -2049,7 +2070,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="26 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="26 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 26 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/precision1/precision1-90-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/82552a55a77fe49be78517d2.jpg" alt="Precision1 90-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Dagslinser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/precision1/precision1-90-pack/"><div class="product-name">Precision1 90-pack</div></a>
     
     
@@ -2061,7 +2082,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="13 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="13 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 13 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/precision1/precision1-for-astigmatism-30-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/e0fb811425d077c0b8283ee2.jpg" alt="Precision1 for Astigmatism 30-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Toriske linser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/precision1/precision1-for-astigmatism-30-pack/"><div class="product-name">Precision1 for Astigmatism 30-pack</div></a>
     
     
@@ -2073,7 +2094,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="21 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="21 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 21 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/precision1/precision1-for-astigmatism-90-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/9b1b6a8db62a5e48af4fb087.jpg" alt="Precision1 for Astigmatism 90-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Toriske linser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/precision1/precision1-for-astigmatism-90-pack/"><div class="product-name">Precision1 for Astigmatism 90-pack</div></a>
     
     
@@ -2092,12 +2113,12 @@ a { color: inherit; }
   <div style="overflow-x:auto;">
   <table class="spec-table">
     <thead>
-      <tr><th>Variant</th><th>For</th><th>Materiale</th><th>Vanninnhold</th><th>BC (mm)</th><th>Diameter (mm)</th><th>Pakninger</th><th>Fra pris (uten frakt)</th></tr>
+      <tr><th>Variant</th><th>Bytteintervall</th><th>For</th><th>Materiale</th><th>Vanninnhold</th><th>BC (mm)</th><th>Diameter (mm)</th><th>Pakninger</th><th>Fra pris (uten frakt)</th></tr>
     </thead>
     <tbody>
       <tr>
     <th scope="row" class="spec-label"><a href="/kontaktlinser/precision1/precision1-30-pack/"><img class="spec-row-thumb" src="/static/immutable/a77adaa561d34b86ffabc5cf.jpg" alt="" width="900" height="525" loading="lazy">Precision1</a></th>
-    <td class="spec-value">Vanlig synskorreksjon</td>
+    <td class="spec-value">Daglig</td><td class="spec-value">Vanlig synskorreksjon</td>
     <td class="spec-value">Verofilcon A med SMARTSURFACE-teknologi</td>
     <td class="spec-value">51 % / 80 %</td>
     <td class="spec-value">8,3 mm</td>
@@ -2106,7 +2127,7 @@ a { color: inherit; }
     <td class="spec-value">277 kr</td>
   </tr><tr>
     <th scope="row" class="spec-label"><a href="/kontaktlinser/precision1/precision1-for-astigmatism-30-pack/"><img class="spec-row-thumb" src="/static/immutable/e0fb811425d077c0b8283ee2.jpg" alt="" width="900" height="525" loading="lazy">Precision1 for Astigmatism</a></th>
-    <td class="spec-value">Astigmatisme</td>
+    <td class="spec-value">Daglig</td><td class="spec-value">Astigmatisme</td>
     <td class="spec-value">Verofilcon A med SMARTSURFACE-teknologi</td>
     <td class="spec-value">51 % / 80 %</td>
     <td class="spec-value">8,5 mm</td>
@@ -2125,8 +2146,8 @@ a { color: inherit; }
     <h2>Felles for hele serien</h2>
     <div class="serie-facts-tiles-grid"><div class="serie-fact-tile">
       <div class="serie-fact-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9.5h18" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4M17 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-      <div class="serie-fact-tile-value">Dagslinse</div>
-      <div class="serie-fact-tile-label">Ny linse hver dag</div>
+      <div class="serie-fact-tile-value">Daglig</div>
+      <div class="serie-fact-tile-label">Bytteintervall</div>
     </div><div class="serie-fact-tile">
       <div class="serie-fact-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4-9-4z" fill="currentColor" opacity="0.5"/><path d="M3 8v8l9 4v-8L3 8z" fill="currentColor" opacity="0.8"/><path d="M21 8v8l-9 4v-8l9-4z" fill="currentColor"/></svg></div>
       <div class="serie-fact-tile-value">Verofilcon A med SMARTSURFACE-teknologi</div>

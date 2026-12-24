@@ -75,7 +75,8 @@ function __loadGTM() {
     {"@type": "PropertyValue", "name": "UV-filter", "value": "Klasse 1"},
     {"@type": "PropertyValue", "name": "Brukstid", "value": "Dagslinse"},
     {"@type": "PropertyValue", "name": "Linsetype", "value": "Sfærisk"},
-    {"@type": "PropertyValue", "name": "Styrkeområde (modell)", "value": "−12,00 til +8,00 D"}]
+    {"@type": "PropertyValue", "name": "Styrkeområde (modell)", "value": "−12,00 til +8,00 D"},
+    {"@type": "PropertyValue", "name": "Bytteintervall", "value": "Daglig"}]
 }]
 }</script>
 <script type="application/ld+json">{
@@ -1698,22 +1699,43 @@ a { color: inherit; }
     return { item: entry.item, score: score, approximate: edits > 0, exactName: exactName, order: entry.order };
   }
 
+  // Parse an interval phrase before tokenizing, so its number cannot be
+  // interpreted as the model number or pack size. Bare numbers stay strict.
+  var REPLACEMENT_TERMS = [
+    ['daily', /\b(?:dagslinser?|daglig)\b/i],
+    ['weekly', /\b(?:ukelinser?|ukentlig|7(?:\s*[-–‑]\s*|\s+)dager?(?:slinser?)?)\b/i],
+    ['fortnightly', /\b14(?:\s*[-–‑]\s*|\s+)dager?(?:slinser?)?\b/i],
+    ['monthly', /\b(?:m[åa]nedslinser?|m[åa]nedlig)\b/i],
+    ['quarterly', /\b3(?:\s*[-–‑]\s*|\s+)m[åa]ned(?:er|slinser?)\b/i],
+    ['half_yearly', /\b6(?:\s*[-–‑]\s*|\s+)m[åa]ned(?:er|slinser?)\b/i]
+  ];
+
   function search(index, value) {
-    var query = tokens(value);
-    if (String(value || '').length > 160 || query.length > 20) {
+    var text = String(value || '');
+    if (text.length > 160 || tokens(text).length > 20) {
       return { results: [], approximate: false, tooLong: true };
     }
-    if (!query.length) return { results: [], approximate: false, tooLong: false };
-    var results = index.map(function (e) { return scoreEntry(e, query, false); }).filter(Boolean);
+    var intervals = REPLACEMENT_TERMS.filter(function (entry) { return entry[1].test(text); });
+    if (intervals.length > 1) return { results: [], approximate: false, tooLong: false };
+    var interval = intervals[0];
+    var query = tokens(interval ? text.replace(interval[1], ' ') : text);
+    var candidates = interval ? index.filter(function (e) { return e.item.replacement === interval[0]; }) : index;
+    if (!query.length) {
+      var matches = interval ? candidates.map(function (e) {
+        return { item: e.item, score: 0, approximate: false, exactName: false, order: e.order };
+      }) : [];
+      return { results: matches, approximate: false, tooLong: false, intervalOnly: Boolean(interval) };
+    }
+    var results = candidates.map(function (e) { return scoreEntry(e, query, false); }).filter(Boolean);
     if (!results.length && query.some(function (t) { return t.length >= 4 && !numeric(t); })) {
-      results = index.map(function (e) { return scoreEntry(e, query, true); }).filter(Boolean);
+      results = candidates.map(function (e) { return scoreEntry(e, query, true); }).filter(Boolean);
     }
     results.sort(function (a, b) { return b.score - a.score || a.order - b.order; });
     return { results: results, approximate: results.some(function (r) { return r.approximate; }), tooLong: false };
   }
 
   function directMatch(result) {
-    if (result.approximate) return null; // Spelling suggestions always require a choice.
+    if (result.approximate || result.intervalOnly) return null;
     var exact = result.results.filter(function (r) { return r.exactName; });
     if (exact.length === 1) return exact[0];
     return result.results.length === 1 ? result.results[0] : null;
@@ -1912,7 +1934,8 @@ a { color: inherit; }
           <p class="hero-kicker">Acuvue</p>
           <h1>Acuvue Oasys 1-Day with HydraLuxe 180-pack</h1>
           <p class="hero-subtitle">Sammenlign priser</p>
-          <div class="hero-facts"><span>Dagslinse</span><span class="hero-fact-sep">·</span><span>180 linser</span><span class="hero-fact-sep">·</span><span>Senofilcon A med HydraLuxe</span><span class="hero-fact-sep">·</span><span>BC 8,5 / 9,0 mm</span></div>
+          <div class="hero-badges"><span class="hero-badge"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9.5h18" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4M17 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Bytteintervall: daglig</span></span></div>
+          <div class="hero-facts"><span>180 linser</span><span class="hero-fact-sep">·</span><span>Senofilcon A med HydraLuxe</span><span class="hero-fact-sep">·</span><span>BC 8,5 / 9,0 mm</span></div>
         </div>
         <div class="hero-media-row">
           <div class="hero-product-image has-photo"><img src="/static/immutable/8d78560027db72a94558e6e2.jpg" alt="Acuvue Oasys 1-Day with HydraLuxe 180-pack" width="900" height="525" loading="eager"></div>
@@ -3082,7 +3105,7 @@ a { color: inherit; }
 </section>
     <h2>Om Acuvue Oasys 1-Day with HydraLuxe 180-pack</h2>
     <p>Acuvue Oasys 1-Day with HydraLuxe er en dagslinse i senofilcon A med HydraLuxe-teknologi, som skal etterligne mønsteret i øyets eget tårefilm. Godt alternativ for aktive dager med mye blunking og bevegelse.</p>
-    <div class="hero-badges"><span class="hero-badge"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9.5h18" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4M17 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Dagslinser</span></span></div>
+    
     
     <details class="kz-accordion">
     <summary>Produktspesifikasjoner<svg class="kz-accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -3097,8 +3120,9 @@ a { color: inherit; }
 <tr><th scope="row" class="spec-label">UV-filter</th><td class="spec-value">Klasse 1</td></tr>
 <tr><th scope="row" class="spec-label">Brukstid</th><td class="spec-value">Dagslinse</td></tr>
 <tr><th scope="row" class="spec-label">Linsetype</th><td class="spec-value">Sfærisk</td></tr>
-<tr><th scope="row" class="spec-label">Styrkeområde (modell)</th><td class="spec-value">−12,00 til +8,00 D</td></tr></tbody></table>
-    <p class="specs-note">Veiledende tall, satt sammen fra forhandlernes egne spesifikasjoner og produsentens produktinformasjon. Bekreft alltid mot din synsresept og pakningsvedlegget før kjøp.</p>
+<tr><th scope="row" class="spec-label">Styrkeområde (modell)</th><td class="spec-value">−12,00 til +8,00 D</td></tr>
+<tr><th scope="row" class="spec-label">Bytteintervall</th><td class="spec-value">Daglig</td></tr></tbody></table>
+    <p class="specs-note">Bytteintervallet gjelder dagbruk. Veiledende tall, satt sammen fra forhandlernes egne spesifikasjoner og produsentens produktinformasjon. Bekreft alltid mot din synsresept og pakningsvedlegget før kjøp.</p>
   </div><p style="margin-top:8px;"><a href="/produsent/jnj-vision/" style="font-size:0.9rem;color:var(--muted);">Produsert av Johnson &amp; Johnson Vision →</a></p></div>
   </details>
     <details class="kz-accordion">

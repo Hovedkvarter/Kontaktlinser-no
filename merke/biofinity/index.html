@@ -1523,22 +1523,43 @@ a { color: inherit; }
     return { item: entry.item, score: score, approximate: edits > 0, exactName: exactName, order: entry.order };
   }
 
+  // Parse an interval phrase before tokenizing, so its number cannot be
+  // interpreted as the model number or pack size. Bare numbers stay strict.
+  var REPLACEMENT_TERMS = [
+    ['daily', /\b(?:dagslinser?|daglig)\b/i],
+    ['weekly', /\b(?:ukelinser?|ukentlig|7(?:\s*[-–‑]\s*|\s+)dager?(?:slinser?)?)\b/i],
+    ['fortnightly', /\b14(?:\s*[-–‑]\s*|\s+)dager?(?:slinser?)?\b/i],
+    ['monthly', /\b(?:m[åa]nedslinser?|m[åa]nedlig)\b/i],
+    ['quarterly', /\b3(?:\s*[-–‑]\s*|\s+)m[åa]ned(?:er|slinser?)\b/i],
+    ['half_yearly', /\b6(?:\s*[-–‑]\s*|\s+)m[åa]ned(?:er|slinser?)\b/i]
+  ];
+
   function search(index, value) {
-    var query = tokens(value);
-    if (String(value || '').length > 160 || query.length > 20) {
+    var text = String(value || '');
+    if (text.length > 160 || tokens(text).length > 20) {
       return { results: [], approximate: false, tooLong: true };
     }
-    if (!query.length) return { results: [], approximate: false, tooLong: false };
-    var results = index.map(function (e) { return scoreEntry(e, query, false); }).filter(Boolean);
+    var intervals = REPLACEMENT_TERMS.filter(function (entry) { return entry[1].test(text); });
+    if (intervals.length > 1) return { results: [], approximate: false, tooLong: false };
+    var interval = intervals[0];
+    var query = tokens(interval ? text.replace(interval[1], ' ') : text);
+    var candidates = interval ? index.filter(function (e) { return e.item.replacement === interval[0]; }) : index;
+    if (!query.length) {
+      var matches = interval ? candidates.map(function (e) {
+        return { item: e.item, score: 0, approximate: false, exactName: false, order: e.order };
+      }) : [];
+      return { results: matches, approximate: false, tooLong: false, intervalOnly: Boolean(interval) };
+    }
+    var results = candidates.map(function (e) { return scoreEntry(e, query, false); }).filter(Boolean);
     if (!results.length && query.some(function (t) { return t.length >= 4 && !numeric(t); })) {
-      results = index.map(function (e) { return scoreEntry(e, query, true); }).filter(Boolean);
+      results = candidates.map(function (e) { return scoreEntry(e, query, true); }).filter(Boolean);
     }
     results.sort(function (a, b) { return b.score - a.score || a.order - b.order; });
     return { results: results, approximate: results.some(function (r) { return r.approximate; }), tooLong: false };
   }
 
   function directMatch(result) {
-    if (result.approximate) return null; // Spelling suggestions always require a choice.
+    if (result.approximate || result.intervalOnly) return null;
     var exact = result.results.filter(function (r) { return r.exactName; });
     if (exact.length === 1) return exact[0];
     return result.results.length === 1 ? result.results[0] : null;
@@ -2179,7 +2200,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="37 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="37 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 37 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/biofinity/biofinity-xr-3-pack/"><div class="product-tile-image has-photo"><picture><source srcset="/static/immutable/f578199df66e7784f7ee024e.webp" type="image/webp"><img src="/static/immutable/2bf092444bd7fd9cccc6b3a5.jpg" alt="Biofinity XR 3-pack" width="900" height="525" loading="lazy"></picture></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Månedslinser</div>
+    <div class="product-tile-category">Bytte: månedlig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/biofinity/biofinity-xr-3-pack/"><div class="product-name">Biofinity XR 3-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/coopervision/">CooperVision</a>
     
@@ -2192,7 +2213,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="33 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="33 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 33 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/biofinity/biofinity-6-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/ac7045095b453397acbfde69.jpg" alt="Biofinity 6-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Månedslinser</div>
+    <div class="product-tile-category">Bytte: månedlig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/biofinity/biofinity-6-pack/"><div class="product-name">Biofinity 6-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/coopervision/">CooperVision</a>
     
@@ -2205,7 +2226,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="46 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="46 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 46 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/biofinity/biofinity-energys-6-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/d87f141de90cbc2f639d0a6a.jpg" alt="Biofinity Energys 6-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Månedslinser</div>
+    <div class="product-tile-category">Bytte: månedlig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/biofinity/biofinity-energys-6-pack/"><div class="product-name">Biofinity Energys 6-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/coopervision/">CooperVision</a>
     
@@ -2218,7 +2239,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="25 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="25 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 25 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/biofinity/biofinity-toric-6-pack/"><div class="product-tile-image has-photo"><picture><source srcset="/static/immutable/f00067e14df4c658bc9fe3f0.webp" type="image/webp"><img src="/static/immutable/5aa9f3d806ffefdb83d0715d.jpg" alt="Biofinity Toric 6-pack" width="900" height="525" loading="lazy"></picture></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Toriske linser</div>
+    <div class="product-tile-category">Bytte: månedlig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/biofinity/biofinity-toric-6-pack/"><div class="product-name">Biofinity Toric 6-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/coopervision/">CooperVision</a>
     
@@ -2231,7 +2252,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="36 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="36 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 36 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/biofinity/biofinity-xr-toric-3-pack/"><div class="product-tile-image has-photo"><picture><source srcset="/static/immutable/ad80f7c48ffe538fb504abeb.webp" type="image/webp"><img src="/static/immutable/4b9482afbb40881efaf82302.jpg" alt="Biofinity XR Toric 3-pack" width="900" height="525" loading="lazy"></picture></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Toriske linser</div>
+    <div class="product-tile-category">Bytte: månedlig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/biofinity/biofinity-xr-toric-3-pack/"><div class="product-name">Biofinity XR Toric 3-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/coopervision/">CooperVision</a>
     
@@ -2244,7 +2265,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="3 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="3 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 3 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/biofinity/biofinity-xr-6-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/595ae2541b6e7bf013c775fb.jpg" alt="Biofinity XR 6-pack" width="2014" height="1343" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Månedslinser</div>
+    <div class="product-tile-category">Bytte: månedlig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/biofinity/biofinity-xr-6-pack/"><div class="product-name">Biofinity XR 6-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/coopervision/">CooperVision</a>
     
@@ -2257,7 +2278,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="20 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="20 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 20 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/biofinity/biofinity-multifocal-6-pack/"><div class="product-tile-image has-photo"><picture><source srcset="/static/immutable/b80d39855a2180a3ca33751b.webp" type="image/webp"><img src="/static/immutable/2ab973da32d03e3aaa2d0bf1.jpg" alt="Biofinity Multifocal 6-pack" width="900" height="525" loading="lazy"></picture></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Multifokale linser</div>
+    <div class="product-tile-category">Bytte: månedlig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/biofinity/biofinity-multifocal-6-pack/"><div class="product-name">Biofinity Multifocal 6-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/coopervision/">CooperVision</a>
     
@@ -2270,7 +2291,7 @@ a { color: inherit; }
   
   <a class="product-tile-image-link" href="/kontaktlinser/biofinity/biofinity-multifocal-toric-3-pack/"><div class="product-tile-image"><span class="product-tile-fallback">BI</span></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Multifokale linser</div>
+    <div class="product-tile-category">Bytte: månedlig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/biofinity/biofinity-multifocal-toric-3-pack/"><div class="product-name">Biofinity Toric Multifocal 3-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/coopervision/">CooperVision</a>
     
@@ -2283,7 +2304,7 @@ a { color: inherit; }
   
   <a class="product-tile-image-link" href="/kontaktlinser/biofinity/biofinity-toric-3-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/cd191409bbecda2c7ce3d368.svg" alt="Egen illustrasjon av Biofinity Toric 3-pack" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Toriske linser</div>
+    <div class="product-tile-category">Bytte: månedlig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/biofinity/biofinity-toric-3-pack/"><div class="product-name">Biofinity Toric 3-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/coopervision/">CooperVision</a>
     
@@ -2296,7 +2317,7 @@ a { color: inherit; }
   
   <a class="product-tile-image-link" href="/kontaktlinser/biofinity/biofinity-multifocal-3-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/b4e4d42b462e160d9884a7bc.svg" alt="Egen illustrasjon av Biofinity Multifocal 3-pack" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Multifokale linser</div>
+    <div class="product-tile-category">Bytte: månedlig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/biofinity/biofinity-multifocal-3-pack/"><div class="product-name">Biofinity Multifocal 3-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/coopervision/">CooperVision</a>
     
@@ -2309,7 +2330,7 @@ a { color: inherit; }
   
   <a class="product-tile-image-link" href="/kontaktlinser/biofinity/biofinity-xr-toric-6-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/355b2f719af9a13956bad7b0.svg" alt="Egen illustrasjon av Biofinity XR Toric 6-pack" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Toriske linser</div>
+    <div class="product-tile-category">Bytte: månedlig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/biofinity/biofinity-xr-toric-6-pack/"><div class="product-name">Biofinity XR Toric 6-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/coopervision/">CooperVision</a>
     

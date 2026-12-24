@@ -1530,22 +1530,43 @@ a { color: inherit; }
     return { item: entry.item, score: score, approximate: edits > 0, exactName: exactName, order: entry.order };
   }
 
+  // Parse an interval phrase before tokenizing, so its number cannot be
+  // interpreted as the model number or pack size. Bare numbers stay strict.
+  var REPLACEMENT_TERMS = [
+    ['daily', /\b(?:dagslinser?|daglig)\b/i],
+    ['weekly', /\b(?:ukelinser?|ukentlig|7(?:\s*[-–‑]\s*|\s+)dager?(?:slinser?)?)\b/i],
+    ['fortnightly', /\b14(?:\s*[-–‑]\s*|\s+)dager?(?:slinser?)?\b/i],
+    ['monthly', /\b(?:m[åa]nedslinser?|m[åa]nedlig)\b/i],
+    ['quarterly', /\b3(?:\s*[-–‑]\s*|\s+)m[åa]ned(?:er|slinser?)\b/i],
+    ['half_yearly', /\b6(?:\s*[-–‑]\s*|\s+)m[åa]ned(?:er|slinser?)\b/i]
+  ];
+
   function search(index, value) {
-    var query = tokens(value);
-    if (String(value || '').length > 160 || query.length > 20) {
+    var text = String(value || '');
+    if (text.length > 160 || tokens(text).length > 20) {
       return { results: [], approximate: false, tooLong: true };
     }
-    if (!query.length) return { results: [], approximate: false, tooLong: false };
-    var results = index.map(function (e) { return scoreEntry(e, query, false); }).filter(Boolean);
+    var intervals = REPLACEMENT_TERMS.filter(function (entry) { return entry[1].test(text); });
+    if (intervals.length > 1) return { results: [], approximate: false, tooLong: false };
+    var interval = intervals[0];
+    var query = tokens(interval ? text.replace(interval[1], ' ') : text);
+    var candidates = interval ? index.filter(function (e) { return e.item.replacement === interval[0]; }) : index;
+    if (!query.length) {
+      var matches = interval ? candidates.map(function (e) {
+        return { item: e.item, score: 0, approximate: false, exactName: false, order: e.order };
+      }) : [];
+      return { results: matches, approximate: false, tooLong: false, intervalOnly: Boolean(interval) };
+    }
+    var results = candidates.map(function (e) { return scoreEntry(e, query, false); }).filter(Boolean);
     if (!results.length && query.some(function (t) { return t.length >= 4 && !numeric(t); })) {
-      results = index.map(function (e) { return scoreEntry(e, query, true); }).filter(Boolean);
+      results = candidates.map(function (e) { return scoreEntry(e, query, true); }).filter(Boolean);
     }
     results.sort(function (a, b) { return b.score - a.score || a.order - b.order; });
     return { results: results, approximate: results.some(function (r) { return r.approximate; }), tooLong: false };
   }
 
   function directMatch(result) {
-    if (result.approximate) return null; // Spelling suggestions always require a choice.
+    if (result.approximate || result.intervalOnly) return null;
     var exact = result.results.filter(function (r) { return r.exactName; });
     if (exact.length === 1) return exact[0];
     return result.results.length === 1 ? result.results[0] : null;
@@ -2352,7 +2373,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="18 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="18 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 18 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/dailies/dailies-aquacomfort-plus-30-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/e9984fd4a5e55da82c7d9b2a.jpg" alt="Dailies AquaComfort Plus 30-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Dagslinser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/dailies/dailies-aquacomfort-plus-30-pack/"><div class="product-name">Dailies AquaComfort Plus 30-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/alcon/">Alcon</a>
     
@@ -2365,7 +2386,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="24 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="24 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 24 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/dailies/focus-dailies-30-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/3adcd8bfa6822e40fc175be2.jpg" alt="Focus Dailies 30-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Dagslinser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/dailies/focus-dailies-30-pack/"><div class="product-name">Focus Dailies 30-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/alcon/">Alcon</a>
     
@@ -2378,7 +2399,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="24 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="24 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 24 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/dailies/dailies-all-day-comfort-30-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/3adcd8bfa6822e40fc175be2.jpg" alt="Dailies All Day Comfort 30-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Dagslinser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/dailies/dailies-all-day-comfort-30-pack/"><div class="product-name">Dailies All Day Comfort 30-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/alcon/">Alcon</a>
     
@@ -2391,7 +2412,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="12 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="12 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 12 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/dailies/dailies-aquacomfort-plus-toric-30-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/9933abe28530c1aa7623ceb2.jpg" alt="Dailies AquaComfort Plus Toric 30-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Toriske linser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/dailies/dailies-aquacomfort-plus-toric-30-pack/"><div class="product-name">Dailies AquaComfort Plus Toric 30-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/alcon/">Alcon</a>
     
@@ -2404,7 +2425,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="14 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="14 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 14 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/dailies/dailies-total1-30-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/88574b36ae93f3e12dba0bcf.jpg" alt="Dailies Total1 30-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Dagslinser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/dailies/dailies-total1-30-pack/"><div class="product-name">Dailies Total1 30-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/alcon/">Alcon</a>
     
@@ -2417,7 +2438,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="16 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="16 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 16 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/dailies/dailies-aquacomfort-plus-multifocal-30-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/d6e19e670d7f9821307e1033.jpg" alt="Dailies AquaComfort Plus Multifocal 30-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Multifokale linser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/dailies/dailies-aquacomfort-plus-multifocal-30-pack/"><div class="product-name">Dailies AquaComfort Plus Multifocal 30-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/alcon/">Alcon</a>
     
@@ -2430,7 +2451,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="27 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="27 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 27 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/dailies/dailies-total1-multifocal-30-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/bdca3b1769e9f7045adcdcaa.jpg" alt="Dailies Total1 Multifocal 30-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Multifokale linser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/dailies/dailies-total1-multifocal-30-pack/"><div class="product-name">Dailies Total1 Multifocal 30-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/alcon/">Alcon</a>
     
@@ -2443,7 +2464,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="11 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="11 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 11 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/dailies/dailies-total1-for-astigmatism-30-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/5937bb6d8bb1b6c6222c895d.jpg" alt="Dailies Total1 for Astigmatism 30-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Toriske linser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/dailies/dailies-total1-for-astigmatism-30-pack/"><div class="product-name">Dailies Total1 for Astigmatism 30-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/alcon/">Alcon</a>
     
@@ -2456,7 +2477,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="12 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="12 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 12 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/dailies/dailies-aquacomfort-plus-90-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/c45ebf1ac6ba073544e30bc8.jpg" alt="Dailies AquaComfort Plus 90-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Dagslinser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/dailies/dailies-aquacomfort-plus-90-pack/"><div class="product-name">Dailies AquaComfort Plus 90-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/alcon/">Alcon</a>
     
@@ -2469,7 +2490,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="14 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="14 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 14 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/dailies/focus-dailies-90-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/95c3c504e79af6b6dd5ae438.jpg" alt="Focus Dailies All Day Comfort 90-pack" width="2337" height="1559" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Dagslinser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/dailies/focus-dailies-90-pack/"><div class="product-name">Focus Dailies All Day Comfort 90-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/alcon/">Alcon</a>
     
@@ -2482,7 +2503,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="21 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="21 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 21 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/dailies/dailies-aquacomfort-plus-toric-90-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/942475119fca3caf569e4af3.jpg" alt="Dailies AquaComfort Plus Toric 90-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Toriske linser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/dailies/dailies-aquacomfort-plus-toric-90-pack/"><div class="product-name">Dailies AquaComfort Plus Toric 90-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/alcon/">Alcon</a>
     
@@ -2495,7 +2516,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="19 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="19 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 19 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/dailies/dailies-total1-90-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/a8efd28ff80cd129d6826bfc.jpg" alt="Dailies Total1 90-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Dagslinser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/dailies/dailies-total1-90-pack/"><div class="product-name">Dailies Total1 90-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/alcon/">Alcon</a>
     
@@ -2508,7 +2529,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="9 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="9 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 9 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/dailies/dailies-aquacomfort-plus-multifocal-90-pack/"><div class="product-tile-image has-photo"><picture><source srcset="/static/immutable/73e9950afa429c07698a21ca.webp" type="image/webp"><img src="/static/immutable/ee98193efe8465059457aa04.jpg" alt="Dailies AquaComfort Plus Multifocal 90-pack" width="900" height="525" loading="lazy"></picture></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Multifokale linser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/dailies/dailies-aquacomfort-plus-multifocal-90-pack/"><div class="product-name">Dailies AquaComfort Plus Multifocal 90-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/alcon/">Alcon</a>
     
@@ -2521,7 +2542,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="7 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="7 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 7 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/dailies/dailies-aquacomfort-plus-180-pack/"><div class="product-tile-image has-photo"><img src="https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/0/7/8/7/2/dailies-aqua-comfort-plus-180p-lensway-original-image-1.jpg" alt="Dailies AquaComfort Plus 180-pack" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Dagslinser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/dailies/dailies-aquacomfort-plus-180-pack/"><div class="product-name">Dailies AquaComfort Plus 180-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/alcon/">Alcon</a>
     
@@ -2534,7 +2555,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="21 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="21 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 21 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/dailies/dailies-total1-for-astigmatism-90-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/305267726f45540c4e82216d.jpg" alt="Dailies Total1 for Astigmatism 90-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Toriske linser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/dailies/dailies-total1-for-astigmatism-90-pack/"><div class="product-name">Dailies Total1 for Astigmatism 90-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/alcon/">Alcon</a>
     
@@ -2547,7 +2568,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="20 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="20 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 20 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/dailies/dailies-total1-multifocal-90-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/eca2b0ec9a73fb64a98667be.jpg" alt="Dailies Total1 Multifocal 90-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Multifokale linser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/dailies/dailies-total1-multifocal-90-pack/"><div class="product-name">Dailies Total1 Multifocal 90-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/alcon/">Alcon</a>
     
@@ -2560,7 +2581,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="6 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="6 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 6 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/dailies/dailies-total1-180-pack/"><div class="product-tile-image has-photo"><img src="https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/0/9/0/8/7/dailies-total1-180p-lensway-original-image-1.jpg" alt="Dailies Total1 180-pack" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Dagslinser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/dailies/dailies-total1-180-pack/"><div class="product-name">Dailies Total1 180-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/alcon/">Alcon</a>
     
@@ -2573,7 +2594,7 @@ a { color: inherit; }
   
   <a class="product-tile-image-link" href="/kontaktlinser/dailies/focus-dailies-180-pack/"><div class="product-tile-image"><span class="product-tile-fallback">DA</span></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Dagslinser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/dailies/focus-dailies-180-pack/"><div class="product-name">Focus Dailies 180-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/alcon/">Alcon</a>
     

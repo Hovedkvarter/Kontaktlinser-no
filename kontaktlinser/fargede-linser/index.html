@@ -1275,22 +1275,43 @@ a { color: inherit; }
     return { item: entry.item, score: score, approximate: edits > 0, exactName: exactName, order: entry.order };
   }
 
+  // Parse an interval phrase before tokenizing, so its number cannot be
+  // interpreted as the model number or pack size. Bare numbers stay strict.
+  var REPLACEMENT_TERMS = [
+    ['daily', /\b(?:dagslinser?|daglig)\b/i],
+    ['weekly', /\b(?:ukelinser?|ukentlig|7(?:\s*[-–‑]\s*|\s+)dager?(?:slinser?)?)\b/i],
+    ['fortnightly', /\b14(?:\s*[-–‑]\s*|\s+)dager?(?:slinser?)?\b/i],
+    ['monthly', /\b(?:m[åa]nedslinser?|m[åa]nedlig)\b/i],
+    ['quarterly', /\b3(?:\s*[-–‑]\s*|\s+)m[åa]ned(?:er|slinser?)\b/i],
+    ['half_yearly', /\b6(?:\s*[-–‑]\s*|\s+)m[åa]ned(?:er|slinser?)\b/i]
+  ];
+
   function search(index, value) {
-    var query = tokens(value);
-    if (String(value || '').length > 160 || query.length > 20) {
+    var text = String(value || '');
+    if (text.length > 160 || tokens(text).length > 20) {
       return { results: [], approximate: false, tooLong: true };
     }
-    if (!query.length) return { results: [], approximate: false, tooLong: false };
-    var results = index.map(function (e) { return scoreEntry(e, query, false); }).filter(Boolean);
+    var intervals = REPLACEMENT_TERMS.filter(function (entry) { return entry[1].test(text); });
+    if (intervals.length > 1) return { results: [], approximate: false, tooLong: false };
+    var interval = intervals[0];
+    var query = tokens(interval ? text.replace(interval[1], ' ') : text);
+    var candidates = interval ? index.filter(function (e) { return e.item.replacement === interval[0]; }) : index;
+    if (!query.length) {
+      var matches = interval ? candidates.map(function (e) {
+        return { item: e.item, score: 0, approximate: false, exactName: false, order: e.order };
+      }) : [];
+      return { results: matches, approximate: false, tooLong: false, intervalOnly: Boolean(interval) };
+    }
+    var results = candidates.map(function (e) { return scoreEntry(e, query, false); }).filter(Boolean);
     if (!results.length && query.some(function (t) { return t.length >= 4 && !numeric(t); })) {
-      results = index.map(function (e) { return scoreEntry(e, query, true); }).filter(Boolean);
+      results = candidates.map(function (e) { return scoreEntry(e, query, true); }).filter(Boolean);
     }
     results.sort(function (a, b) { return b.score - a.score || a.order - b.order; });
     return { results: results, approximate: results.some(function (r) { return r.approximate; }), tooLong: false };
   }
 
   function directMatch(result) {
-    if (result.approximate) return null; // Spelling suggestions always require a choice.
+    if (result.approximate || result.intervalOnly) return null;
     var exact = result.results.filter(function (r) { return r.exactName; });
     if (exact.length === 1) return exact[0];
     return result.results.length === 1 ? result.results[0] : null;
@@ -1482,6 +1503,7 @@ a { color: inherit; }
       <div class="kicker">Kategori</div>
       <h1>Fargede linser</h1>
       <p>Sammenlign priser på fargede kontaktlinser fra 7 merker og 11 produkter. Vi viser alltid billigste tilgjengelige tilbud per produkt.</p>
+      
       <div class="category-stats">
         <span class="category-stat"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4-9-4z" fill="currentColor" opacity="0.5"/><path d="M3 8v8l9 4v-8L3 8z" fill="currentColor" opacity="0.8"/><path d="M21 8v8l-9 4v-8l9-4z" fill="currentColor"/></svg><span>11 produkter</span></span>
         <span class="category-stat"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M11.4 3.6l8 8a2 2 0 0 1 0 2.8l-5 5a2 2 0 0 1-2.8 0l-8-8V4.6a1 1 0 0 1 1-1h6.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/></svg><span>7 merker</span></span>
@@ -1525,7 +1547,17 @@ a { color: inherit; }
         <h2>Filtrer produkter</h2>
         <button type="button" class="filter-sheet-close" id="filter-sheet-close" aria-label="Lukk filter"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
       </div>
-      <details class="filter-dd" data-filter-dd="bc">
+      <details class="filter-dd" data-filter-dd="replacement">
+    <summary>
+      <span class="filter-dd-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9.5h18" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4M17 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <span class="filter-dd-text">
+        <span class="filter-dd-label">Bytteintervall</span>
+        <span class="filter-dd-sub" data-summary-for="replacement">Velg én eller flere verdier</span>
+      </span>
+      <span class="filter-dd-chevron" aria-hidden="true">▾</span>
+    </summary>
+    <div class="filter-dd-panel" role="group" aria-label="Filtrer etter bytteintervall"><button type="button" class="chip" data-group="replacement" data-value="daily" aria-pressed="false">Daglig</button><button type="button" class="chip" data-group="replacement" data-value="monthly" aria-pressed="false">Månedlig</button><button type="button" class="chip" data-group="replacement" data-value="quarterly" aria-pressed="false">3 måneder</button><button type="button" class="chip" data-group="replacement" data-value="half_yearly" aria-pressed="false">6 måneder</button></div>
+  </details><details class="filter-dd" data-filter-dd="bc">
     <summary>
       <span class="filter-dd-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 18c0-7 4-13 8-13s8 6 8 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
       <span class="filter-dd-text">
@@ -1582,11 +1614,11 @@ a { color: inherit; }
        JS) -- kun VISNINGEN (åpen/lukket dropdown, sheet på mobil) er en
        CSS/JS-forbedring. -->
   <div id="product-list" class="product-tile-grid">
-    <div class="product-tile" data-brand="clearlab" data-wc="38" data-bc="8.6" data-dia="14.2">
+    <div class="product-tile" data-brand="clearlab" data-replacement="daily" data-wc="38" data-bc="8.6" data-dia="14.2">
   <span class="product-tile-savings" tabindex="0" aria-label="18 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="18 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 18 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/clearlab/clearcolor-1-day-phantom-2-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/7dfcd17a705d1f64b038199a.jpg" alt="clearcolor 1-day Phantom 2-pack" width="800" height="467" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Fargede linser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/clearlab/clearcolor-1-day-phantom-2-pack/"><div class="product-name">clearcolor 1-day Phantom 2-pack</div></a>
     <a class="product-tile-manufacturer" href="/merke/clearlab/">ClearLab</a>
     <div class="product-tile-specs-row"><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2.5c3 4 6 8.2 6 11.8a6 6 0 1 1-12 0c0-3.6 3-7.8 6-11.8z" fill="currentColor"/></svg>38 %</span><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 18c0-7 4-13 8-13s8 6 8 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>8,6 mm</span><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 12h16" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1.6 2.2"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>14,2 mm</span></div>
@@ -1595,11 +1627,11 @@ a { color: inherit; }
   </div>
   <a class="product-tile-cta" href="/kontaktlinser/clearlab/clearcolor-1-day-phantom-2-pack/">Sammenlign priser</a>
 </div>
-<div class="product-tile" data-brand="freshlook" data-wc="69" data-bc="8.6" data-dia="13.8">
+<div class="product-tile" data-brand="freshlook" data-replacement="daily" data-wc="69" data-bc="8.6" data-dia="13.8">
   <span class="product-tile-savings" tabindex="0" aria-label="19 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="19 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 19 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/freshlook/freshlook-oneday-30-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/6220b587880d8752d6a31c8d.svg" alt="Egen illustrasjon av FreshLook ONE-DAY 10-pack" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Fargede linser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/freshlook/freshlook-oneday-30-pack/"><div class="product-name">FreshLook ONE-DAY 10-pack</div></a>
     <a class="product-tile-manufacturer" href="/merke/freshlook/">FreshLook</a>
     <div class="product-tile-specs-row"><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2.5c3 4 6 8.2 6 11.8a6 6 0 1 1-12 0c0-3.6 3-7.8 6-11.8z" fill="currentColor"/></svg>69 %</span><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 18c0-7 4-13 8-13s8 6 8 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>8,6 mm</span><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 12h16" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1.6 2.2"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>13,8 mm</span></div>
@@ -1608,11 +1640,11 @@ a { color: inherit; }
   </div>
   <a class="product-tile-cta" href="/kontaktlinser/freshlook/freshlook-oneday-30-pack/">Sammenlign priser</a>
 </div>
-<div class="product-tile" data-brand="queens-trilogy" data-wc="43" data-bc="8.6" data-dia="14.2">
+<div class="product-tile" data-brand="queens-trilogy" data-replacement="monthly" data-wc="43" data-bc="8.6" data-dia="14.2">
   <span class="product-tile-savings" tabindex="0" aria-label="10 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="10 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 10 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/queens-trilogy/queen-s-trilogy-2-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/688c3a24df9c88443170c82b.jpg" alt="Queen&#x27;s Trilogy 2-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Fargede linser</div>
+    <div class="product-tile-category">Bytte: månedlig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/queens-trilogy/queen-s-trilogy-2-pack/"><div class="product-name">Queen&#x27;s Trilogy 2-pack</div></a>
     <a class="product-tile-manufacturer" href="/merke/queens-trilogy/">Queen&#x27;s Trilogy</a>
     <div class="product-tile-specs-row"><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2.5c3 4 6 8.2 6 11.8a6 6 0 1 1-12 0c0-3.6 3-7.8 6-11.8z" fill="currentColor"/></svg>43 %</span><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 18c0-7 4-13 8-13s8 6 8 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>8,6 mm</span><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 12h16" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1.6 2.2"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>14,2 mm</span></div>
@@ -1621,11 +1653,11 @@ a { color: inherit; }
   </div>
   <a class="product-tile-cta" href="/kontaktlinser/queens-trilogy/queen-s-trilogy-2-pack/">Sammenlign priser</a>
 </div>
-<div class="product-tile" data-brand="air-optix" data-wc="33" data-bc="8.6" data-dia="14.2">
+<div class="product-tile" data-brand="air-optix" data-replacement="monthly" data-wc="33" data-bc="8.6" data-dia="14.2">
   <span class="product-tile-savings" tabindex="0" aria-label="22 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="22 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 22 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/air-optix/air-optix-colors-2-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/89d3998c0545bbdbf51f7d47.jpg" alt="Air Optix Colors 2-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Fargede linser</div>
+    <div class="product-tile-category">Bytte: månedlig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/air-optix/air-optix-colors-2-pack/"><div class="product-name">Air Optix Colors 2-pack</div></a>
     <a class="product-tile-manufacturer" href="/merke/air-optix/">Air Optix</a>
     <div class="product-tile-specs-row"><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2.5c3 4 6 8.2 6 11.8a6 6 0 1 1-12 0c0-3.6 3-7.8 6-11.8z" fill="currentColor"/></svg>33 %</span><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 18c0-7 4-13 8-13s8 6 8 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>8,6 mm</span><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 12h16" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1.6 2.2"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>14,2 mm</span></div>
@@ -1634,11 +1666,11 @@ a { color: inherit; }
   </div>
   <a class="product-tile-cta" href="/kontaktlinser/air-optix/air-optix-colors-2-pack/">Sammenlign priser</a>
 </div>
-<div class="product-tile" data-brand="starlens" data-wc="55" data-bc="8.6 8.8 8.9" data-dia="14.2">
+<div class="product-tile" data-brand="starlens" data-replacement="monthly" data-wc="55" data-bc="8.6 8.8 8.9" data-dia="14.2">
   
   <a class="product-tile-image-link" href="/kontaktlinser/starlens/supra-55-uv-tint-1-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/160b99d8b23a7df74d404126.jpg" alt="Supra 55 UV Tint 1-pack" width="270" height="270" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Fargede linser</div>
+    <div class="product-tile-category">Bytte: månedlig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/starlens/supra-55-uv-tint-1-pack/"><div class="product-name">Supra 55 UV Tint 1-pack</div></a>
     <a class="product-tile-manufacturer" href="/merke/starlens/">Starlens</a>
     <div class="product-tile-specs-row"><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2.5c3 4 6 8.2 6 11.8a6 6 0 1 1-12 0c0-3.6 3-7.8 6-11.8z" fill="currentColor"/></svg>55 %</span><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 18c0-7 4-13 8-13s8 6 8 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>8,6 mm</span><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 12h16" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1.6 2.2"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>14,2 mm</span></div>
@@ -1647,11 +1679,11 @@ a { color: inherit; }
   </div>
   <a class="product-tile-cta" href="/kontaktlinser/starlens/supra-55-uv-tint-1-pack/">Sammenlign priser</a>
 </div>
-<div class="product-tile" data-brand="swati" data-wc="54" data-bc="8.7" data-dia="14.2">
+<div class="product-tile" data-brand="swati" data-replacement="daily" data-wc="54" data-bc="8.7" data-dia="14.2">
   <span class="product-tile-savings" tabindex="0" aria-label="10 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="10 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 10 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/swati/swati-coloured-lenses-1-day-10-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/9e210c9e531673e243b1487f.jpg" alt="SWATI Coloured Lenses 1-day 10-pack" width="170" height="170" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Fargede linser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/swati/swati-coloured-lenses-1-day-10-pack/"><div class="product-name">SWATI Coloured Lenses 1-day 10-pack</div></a>
     <a class="product-tile-manufacturer" href="/merke/swati/">SWATI</a>
     <div class="product-tile-specs-row"><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2.5c3 4 6 8.2 6 11.8a6 6 0 1 1-12 0c0-3.6 3-7.8 6-11.8z" fill="currentColor"/></svg>54 %</span><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 18c0-7 4-13 8-13s8 6 8 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>8,7 mm</span><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 12h16" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1.6 2.2"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>14,2 mm</span></div>
@@ -1660,11 +1692,11 @@ a { color: inherit; }
   </div>
   <a class="product-tile-cta" href="/kontaktlinser/swati/swati-coloured-lenses-1-day-10-pack/">Sammenlign priser</a>
 </div>
-<div class="product-tile" data-brand="freshlook" data-wc="55" data-bc="8.6" data-dia="14.5">
+<div class="product-tile" data-brand="freshlook" data-replacement="monthly" data-wc="55" data-bc="8.6" data-dia="14.5">
   
   <a class="product-tile-image-link" href="/kontaktlinser/freshlook/freshlook-colorblends-2-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/5072d0c3398a7b89f9568f34.jpg" alt="FreshLook ColorBlends 2-pack" width="270" height="270" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Fargede linser</div>
+    <div class="product-tile-category">Bytte: månedlig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/freshlook/freshlook-colorblends-2-pack/"><div class="product-name">FreshLook ColorBlends 2-pack</div></a>
     <a class="product-tile-manufacturer" href="/merke/freshlook/">FreshLook</a>
     <div class="product-tile-specs-row"><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2.5c3 4 6 8.2 6 11.8a6 6 0 1 1-12 0c0-3.6 3-7.8 6-11.8z" fill="currentColor"/></svg>55 %</span><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 18c0-7 4-13 8-13s8 6 8 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>8,6 mm</span><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 12h16" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1.6 2.2"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>14,5 mm</span></div>
@@ -1673,11 +1705,11 @@ a { color: inherit; }
   </div>
   <a class="product-tile-cta" href="/kontaktlinser/freshlook/freshlook-colorblends-2-pack/">Sammenlign priser</a>
 </div>
-<div class="product-tile" data-brand="adore" data-wc="38" data-bc="8.6" data-dia="14.0">
+<div class="product-tile" data-brand="adore" data-replacement="quarterly" data-wc="38" data-bc="8.6" data-dia="14.0">
   <span class="product-tile-savings" tabindex="0" aria-label="9 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="9 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 9 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/adore/adore-bi-tone-2-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/bf30511f11f4f68238a243b9.jpg" alt="ADORE Bi-tone 2-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Fargede linser</div>
+    <div class="product-tile-category">Bytte: 3 måneder</div>
     <a class="product-tile-name-link" href="/kontaktlinser/adore/adore-bi-tone-2-pack/"><div class="product-name">ADORE Bi-tone 2-pack</div></a>
     <a class="product-tile-manufacturer" href="/merke/adore/">ADORE</a>
     <div class="product-tile-specs-row"><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2.5c3 4 6 8.2 6 11.8a6 6 0 1 1-12 0c0-3.6 3-7.8 6-11.8z" fill="currentColor"/></svg>38 %</span><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 18c0-7 4-13 8-13s8 6 8 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>8,6 mm</span><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 12h16" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1.6 2.2"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>14,0 mm</span></div>
@@ -1686,11 +1718,11 @@ a { color: inherit; }
   </div>
   <a class="product-tile-cta" href="/kontaktlinser/adore/adore-bi-tone-2-pack/">Sammenlign priser</a>
 </div>
-<div class="product-tile" data-brand="adore" data-wc="38" data-bc="8.6" data-dia="14.0">
+<div class="product-tile" data-brand="adore" data-replacement="quarterly" data-wc="38" data-bc="8.6" data-dia="14.0">
   <span class="product-tile-savings" tabindex="0" aria-label="9 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="9 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 9 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/adore/adore-dare-2-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/bf30511f11f4f68238a243b9.jpg" alt="ADORE Dare 2-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Fargede linser</div>
+    <div class="product-tile-category">Bytte: 3 måneder</div>
     <a class="product-tile-name-link" href="/kontaktlinser/adore/adore-dare-2-pack/"><div class="product-name">ADORE Dare 2-pack</div></a>
     <a class="product-tile-manufacturer" href="/merke/adore/">ADORE</a>
     <div class="product-tile-specs-row"><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2.5c3 4 6 8.2 6 11.8a6 6 0 1 1-12 0c0-3.6 3-7.8 6-11.8z" fill="currentColor"/></svg>38 %</span><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 18c0-7 4-13 8-13s8 6 8 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>8,6 mm</span><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 12h16" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1.6 2.2"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>14,0 mm</span></div>
@@ -1699,11 +1731,11 @@ a { color: inherit; }
   </div>
   <a class="product-tile-cta" href="/kontaktlinser/adore/adore-dare-2-pack/">Sammenlign priser</a>
 </div>
-<div class="product-tile" data-brand="swati" data-wc="42" data-bc="8.7" data-dia="14.2">
+<div class="product-tile" data-brand="swati" data-replacement="monthly" data-wc="42" data-bc="8.7" data-dia="14.2">
   <span class="product-tile-savings" tabindex="0" aria-label="9 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="9 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 9 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/swati/swati-coloured-lenses-1-month-2-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/6d9b913e135f1038a2e43756.jpg" alt="SWATI Coloured Lenses 1 month 2-pack" width="900" height="801" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Fargede linser</div>
+    <div class="product-tile-category">Bytte: månedlig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/swati/swati-coloured-lenses-1-month-2-pack/"><div class="product-name">SWATI Coloured Lenses 1 month 2-pack</div></a>
     <a class="product-tile-manufacturer" href="/merke/swati/">SWATI</a>
     <div class="product-tile-specs-row"><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2.5c3 4 6 8.2 6 11.8a6 6 0 1 1-12 0c0-3.6 3-7.8 6-11.8z" fill="currentColor"/></svg>42 %</span><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 18c0-7 4-13 8-13s8 6 8 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>8,7 mm</span><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 12h16" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1.6 2.2"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>14,2 mm</span></div>
@@ -1712,11 +1744,11 @@ a { color: inherit; }
   </div>
   <a class="product-tile-cta" href="/kontaktlinser/swati/swati-coloured-lenses-1-month-2-pack/">Sammenlign priser</a>
 </div>
-<div class="product-tile" data-brand="swati" data-wc="38" data-bc="8.7" data-dia="14.2">
+<div class="product-tile" data-brand="swati" data-replacement="half_yearly" data-wc="38" data-bc="8.7" data-dia="14.2">
   <span class="product-tile-savings" tabindex="0" aria-label="10 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="10 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 10 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/swati/swati-coloured-lenses-6-months-2-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/eefafae5be5ee0bad8bc9cd5.jpg" alt="SWATI Coloured Lenses 6 months 2-pack" width="900" height="817" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Fargede linser</div>
+    <div class="product-tile-category">Bytte: 6 måneder</div>
     <a class="product-tile-name-link" href="/kontaktlinser/swati/swati-coloured-lenses-6-months-2-pack/"><div class="product-name">SWATI Coloured Lenses 6 months 2-pack</div></a>
     <a class="product-tile-manufacturer" href="/merke/swati/">SWATI</a>
     <div class="product-tile-specs-row"><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2.5c3 4 6 8.2 6 11.8a6 6 0 1 1-12 0c0-3.6 3-7.8 6-11.8z" fill="currentColor"/></svg>38 %</span><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 18c0-7 4-13 8-13s8 6 8 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>8,7 mm</span><span class="product-tile-spec"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 12h16" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1.6 2.2"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>14,2 mm</span></div>
@@ -1751,8 +1783,8 @@ a { color: inherit; }
 (function () {
   const list = document.getElementById('product-list');
   const resultCount = document.getElementById('result-count');
-  const groupLabels = { brand: 'Merke', bc: 'Basiskurve', dia: 'Diameter', wc: 'Vanninnhold' };
-  const selections = { brand: new Set(), bc: new Set(), dia: new Set(), wc: new Set() };
+  const groupLabels = { brand: 'Merke', replacement: 'Bytteintervall', bc: 'Basiskurve', dia: 'Diameter', wc: 'Vanninnhold' };
+  const selections = Object.fromEntries(Object.keys(groupLabels).map(group => [group, new Set()]));
   const activeFiltersWrap = document.getElementById('active-filters-wrap');
   const activeChipsEl = document.getElementById('active-filters');
 
@@ -1760,7 +1792,8 @@ a { color: inherit; }
     if (key === 'wc') return v.replace('.', ',') + ' %';
     if (key === 'bc' || key === 'dia') return v.replace('.', ',') + ' mm';
     const chip = document.querySelector('.chip[data-group="' + key + '"][data-value="' + CSS.escape(v) + '"]');
-    return chip ? chip.textContent.replace(/\s*\d+\s*$/, '').trim() : v;
+    if (!chip) return v;
+    return key === 'brand' ? chip.textContent.replace(/\s*\d+\s*$/, '').trim() : chip.textContent.trim();
   }
 
   function syncChipsFor(group, value) {
@@ -1791,7 +1824,7 @@ a { color: inherit; }
   }
 
   function updateFilterBadge() {
-    const count = selections.bc.size + selections.dia.size + selections.wc.size;
+    const count = Object.keys(filterDdSubtitles).reduce((total, key) => total + selections[key].size, 0);
     const badge = document.getElementById('filter-trigger-badge');
     if (badge) { badge.textContent = count; badge.hidden = count === 0; }
   }
@@ -1863,7 +1896,7 @@ a { color: inherit; }
     });
   });
 
-  // Kun BC/DIA/Vanninnhold ligger i "Filtrer produkter"-arket på mobil --
+  // Dropdown-filtrene ligger i "Filtrer produkter"-arket på mobil --
   // merke-chipsene er allerede direkte synlige/trykkbare på selve siden.
   const sheetTrigger = document.getElementById('filter-trigger');
   const filterPanel = document.getElementById('category-filters');

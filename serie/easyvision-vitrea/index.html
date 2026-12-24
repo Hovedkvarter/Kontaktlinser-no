@@ -1411,22 +1411,43 @@ a { color: inherit; }
     return { item: entry.item, score: score, approximate: edits > 0, exactName: exactName, order: entry.order };
   }
 
+  // Parse an interval phrase before tokenizing, so its number cannot be
+  // interpreted as the model number or pack size. Bare numbers stay strict.
+  var REPLACEMENT_TERMS = [
+    ['daily', /\b(?:dagslinser?|daglig)\b/i],
+    ['weekly', /\b(?:ukelinser?|ukentlig|7(?:\s*[-–‑]\s*|\s+)dager?(?:slinser?)?)\b/i],
+    ['fortnightly', /\b14(?:\s*[-–‑]\s*|\s+)dager?(?:slinser?)?\b/i],
+    ['monthly', /\b(?:m[åa]nedslinser?|m[åa]nedlig)\b/i],
+    ['quarterly', /\b3(?:\s*[-–‑]\s*|\s+)m[åa]ned(?:er|slinser?)\b/i],
+    ['half_yearly', /\b6(?:\s*[-–‑]\s*|\s+)m[åa]ned(?:er|slinser?)\b/i]
+  ];
+
   function search(index, value) {
-    var query = tokens(value);
-    if (String(value || '').length > 160 || query.length > 20) {
+    var text = String(value || '');
+    if (text.length > 160 || tokens(text).length > 20) {
       return { results: [], approximate: false, tooLong: true };
     }
-    if (!query.length) return { results: [], approximate: false, tooLong: false };
-    var results = index.map(function (e) { return scoreEntry(e, query, false); }).filter(Boolean);
+    var intervals = REPLACEMENT_TERMS.filter(function (entry) { return entry[1].test(text); });
+    if (intervals.length > 1) return { results: [], approximate: false, tooLong: false };
+    var interval = intervals[0];
+    var query = tokens(interval ? text.replace(interval[1], ' ') : text);
+    var candidates = interval ? index.filter(function (e) { return e.item.replacement === interval[0]; }) : index;
+    if (!query.length) {
+      var matches = interval ? candidates.map(function (e) {
+        return { item: e.item, score: 0, approximate: false, exactName: false, order: e.order };
+      }) : [];
+      return { results: matches, approximate: false, tooLong: false, intervalOnly: Boolean(interval) };
+    }
+    var results = candidates.map(function (e) { return scoreEntry(e, query, false); }).filter(Boolean);
     if (!results.length && query.some(function (t) { return t.length >= 4 && !numeric(t); })) {
-      results = index.map(function (e) { return scoreEntry(e, query, true); }).filter(Boolean);
+      results = candidates.map(function (e) { return scoreEntry(e, query, true); }).filter(Boolean);
     }
     results.sort(function (a, b) { return b.score - a.score || a.order - b.order; });
     return { results: results, approximate: results.some(function (r) { return r.approximate; }), tooLong: false };
   }
 
   function directMatch(result) {
-    if (result.approximate) return null; // Spelling suggestions always require a choice.
+    if (result.approximate || result.intervalOnly) return null;
     var exact = result.results.filter(function (r) { return r.exactName; });
     if (exact.length === 1) return exact[0];
     return result.results.length === 1 ? result.results[0] : null;
@@ -1853,7 +1874,7 @@ a { color: inherit; }
   
 </div><div class="serie-facts">
     <h2>Kort om Easyvision Vitrea</h2>
-    <ul class="serie-facts-list"><li><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5l2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Dagslinse</strong><span>Ny linse hver dag</span></div></li><li><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5l2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Nelfilcon A (hydrogel)</strong><span>Materiale</span></div></li><li><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5l2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>69 %</strong><span>Vanninnhold</span></div></li><li><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5l2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Dagslinser, Multifokale linser, Toriske linser</strong><span>Tilgjengelig for</span></div></li></ul>
+    <ul class="serie-facts-list"><li><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5l2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Daglig</strong><span>Bytteintervall</span></div></li><li><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5l2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Nelfilcon A (hydrogel)</strong><span>Materiale</span></div></li><li><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5l2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>69 %</strong><span>Vanninnhold</span></div></li><li><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.5l2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Dagslinser, Multifokale linser, Toriske linser</strong><span>Tilgjengelig for</span></div></li></ul>
   </div></div>
   <section class="product-ai-summary" aria-label="Prisoppsummering">
   <p>Vi sammenligner priser på alle 3 variantene i Easyvision Vitrea-serien. Billigst akkurat nå er
@@ -1868,7 +1889,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="18 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="18 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 18 %</span>
   <a class="product-tile-image-link" href="/private-label/easyvision-vitrea/"><div class="product-tile-image has-photo"><img src="/static/immutable/e9984fd4a5e55da82c7d9b2a.jpg" alt="Easyvision Vitrea" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Dagslinser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/private-label/easyvision-vitrea/"><div class="product-name">Easyvision Vitrea</div></a>
     
     
@@ -1880,7 +1901,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="12 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="12 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 12 %</span>
   <a class="product-tile-image-link" href="/private-label/easyvision-vitrea-toric/"><div class="product-tile-image has-photo"><img src="/static/immutable/9933abe28530c1aa7623ceb2.jpg" alt="Easyvision Vitrea Toric" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Toriske linser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/private-label/easyvision-vitrea-toric/"><div class="product-name">Easyvision Vitrea Toric</div></a>
     
     
@@ -1892,7 +1913,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="16 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="16 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 16 %</span>
   <a class="product-tile-image-link" href="/private-label/easyvision-vitrea-multifocal/"><div class="product-tile-image has-photo"><img src="/static/immutable/d6e19e670d7f9821307e1033.jpg" alt="Easyvision Vitrea Multifocal" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Multifokale linser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/private-label/easyvision-vitrea-multifocal/"><div class="product-name">Easyvision Vitrea Multifocal</div></a>
     
     
@@ -1911,12 +1932,12 @@ a { color: inherit; }
   <div style="overflow-x:auto;">
   <table class="spec-table">
     <thead>
-      <tr><th>Variant</th><th>For</th><th>Materiale</th><th>Vanninnhold</th><th>BC (mm)</th><th>Diameter (mm)</th><th>ADD/CYL/AXIS</th><th>Pakninger</th><th>Fra pris (uten frakt)</th></tr>
+      <tr><th>Variant</th><th>Bytteintervall</th><th>For</th><th>Materiale</th><th>Vanninnhold</th><th>BC (mm)</th><th>Diameter (mm)</th><th>ADD/CYL/AXIS</th><th>Pakninger</th><th>Fra pris (uten frakt)</th></tr>
     </thead>
     <tbody>
       <tr>
     <th scope="row" class="spec-label"><a href="/private-label/easyvision-vitrea/"><img class="spec-row-thumb" src="/static/immutable/e9984fd4a5e55da82c7d9b2a.jpg" alt="" width="900" height="525" loading="lazy">Easyvision Vitrea</a></th>
-    <td class="spec-value">Vanlig synskorreksjon</td>
+    <td class="spec-value">Daglig</td><td class="spec-value">Vanlig synskorreksjon</td>
     <td class="spec-value">Nelfilcon A (hydrogel)</td>
     <td class="spec-value">69 %</td>
     <td class="spec-value">8,7 mm</td>
@@ -1926,7 +1947,7 @@ a { color: inherit; }
     <td class="spec-value">219 kr</td>
   </tr><tr>
     <th scope="row" class="spec-label"><a href="/private-label/easyvision-vitrea-toric/"><img class="spec-row-thumb" src="/static/immutable/9933abe28530c1aa7623ceb2.jpg" alt="" width="900" height="525" loading="lazy">Easyvision Vitrea Toric</a></th>
-    <td class="spec-value">Astigmatisme</td>
+    <td class="spec-value">Daglig</td><td class="spec-value">Astigmatisme</td>
     <td class="spec-value">Nelfilcon A (hydrogel)</td>
     <td class="spec-value">69 %</td>
     <td class="spec-value">8,8 mm</td>
@@ -1936,7 +1957,7 @@ a { color: inherit; }
     <td class="spec-value">311 kr</td>
   </tr><tr>
     <th scope="row" class="spec-label"><a href="/private-label/easyvision-vitrea-multifocal/"><img class="spec-row-thumb" src="/static/immutable/d6e19e670d7f9821307e1033.jpg" alt="" width="900" height="525" loading="lazy">Easyvision Vitrea Multifocal</a></th>
-    <td class="spec-value">Alderssyn / multifokal</td>
+    <td class="spec-value">Daglig</td><td class="spec-value">Alderssyn / multifokal</td>
     <td class="spec-value">Nelfilcon A (hydrogel)</td>
     <td class="spec-value">69 %</td>
     <td class="spec-value">8,7 mm</td>
@@ -1956,8 +1977,8 @@ a { color: inherit; }
     <h2>Felles for hele serien</h2>
     <div class="serie-facts-tiles-grid"><div class="serie-fact-tile">
       <div class="serie-fact-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9.5h18" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4M17 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-      <div class="serie-fact-tile-value">Dagslinse</div>
-      <div class="serie-fact-tile-label">Ny linse hver dag</div>
+      <div class="serie-fact-tile-value">Daglig</div>
+      <div class="serie-fact-tile-label">Bytteintervall</div>
     </div><div class="serie-fact-tile">
       <div class="serie-fact-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4-9-4z" fill="currentColor" opacity="0.5"/><path d="M3 8v8l9 4v-8L3 8z" fill="currentColor" opacity="0.8"/><path d="M21 8v8l-9 4v-8l9-4z" fill="currentColor"/></svg></div>
       <div class="serie-fact-tile-value">Nelfilcon A (hydrogel)</div>

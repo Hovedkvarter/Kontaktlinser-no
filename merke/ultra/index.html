@@ -1523,22 +1523,43 @@ a { color: inherit; }
     return { item: entry.item, score: score, approximate: edits > 0, exactName: exactName, order: entry.order };
   }
 
+  // Parse an interval phrase before tokenizing, so its number cannot be
+  // interpreted as the model number or pack size. Bare numbers stay strict.
+  var REPLACEMENT_TERMS = [
+    ['daily', /\b(?:dagslinser?|daglig)\b/i],
+    ['weekly', /\b(?:ukelinser?|ukentlig|7(?:\s*[-–‑]\s*|\s+)dager?(?:slinser?)?)\b/i],
+    ['fortnightly', /\b14(?:\s*[-–‑]\s*|\s+)dager?(?:slinser?)?\b/i],
+    ['monthly', /\b(?:m[åa]nedslinser?|m[åa]nedlig)\b/i],
+    ['quarterly', /\b3(?:\s*[-–‑]\s*|\s+)m[åa]ned(?:er|slinser?)\b/i],
+    ['half_yearly', /\b6(?:\s*[-–‑]\s*|\s+)m[åa]ned(?:er|slinser?)\b/i]
+  ];
+
   function search(index, value) {
-    var query = tokens(value);
-    if (String(value || '').length > 160 || query.length > 20) {
+    var text = String(value || '');
+    if (text.length > 160 || tokens(text).length > 20) {
       return { results: [], approximate: false, tooLong: true };
     }
-    if (!query.length) return { results: [], approximate: false, tooLong: false };
-    var results = index.map(function (e) { return scoreEntry(e, query, false); }).filter(Boolean);
+    var intervals = REPLACEMENT_TERMS.filter(function (entry) { return entry[1].test(text); });
+    if (intervals.length > 1) return { results: [], approximate: false, tooLong: false };
+    var interval = intervals[0];
+    var query = tokens(interval ? text.replace(interval[1], ' ') : text);
+    var candidates = interval ? index.filter(function (e) { return e.item.replacement === interval[0]; }) : index;
+    if (!query.length) {
+      var matches = interval ? candidates.map(function (e) {
+        return { item: e.item, score: 0, approximate: false, exactName: false, order: e.order };
+      }) : [];
+      return { results: matches, approximate: false, tooLong: false, intervalOnly: Boolean(interval) };
+    }
+    var results = candidates.map(function (e) { return scoreEntry(e, query, false); }).filter(Boolean);
     if (!results.length && query.some(function (t) { return t.length >= 4 && !numeric(t); })) {
-      results = index.map(function (e) { return scoreEntry(e, query, true); }).filter(Boolean);
+      results = candidates.map(function (e) { return scoreEntry(e, query, true); }).filter(Boolean);
     }
     results.sort(function (a, b) { return b.score - a.score || a.order - b.order; });
     return { results: results, approximate: results.some(function (r) { return r.approximate; }), tooLong: false };
   }
 
   function directMatch(result) {
-    if (result.approximate) return null; // Spelling suggestions always require a choice.
+    if (result.approximate || result.intervalOnly) return null;
     var exact = result.results.filter(function (r) { return r.exactName; });
     if (exact.length === 1) return exact[0];
     return result.results.length === 1 ? result.results[0] : null;
@@ -2345,7 +2366,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="33 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="33 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 33 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/ultra/ultra-6-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/bae2619485ad0d769843df28.jpg" alt="ULTRA 6-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Månedslinser</div>
+    <div class="product-tile-category">Bytte: månedlig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/ultra/ultra-6-pack/"><div class="product-name">ULTRA 6-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/bausch-lomb/">Bausch + Lomb</a>
     
@@ -2358,7 +2379,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="9 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="9 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 9 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/ultra/ultra-one-day-30-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/ebf7efe37027797196d957ab.jpg" alt="ULTRA ONE DAY 30-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Dagslinser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/ultra/ultra-one-day-30-pack/"><div class="product-name">ULTRA ONE DAY 30-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/bausch-lomb/">Bausch + Lomb</a>
     
@@ -2371,7 +2392,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="30 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="30 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 30 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/ultra/ultra-for-astigmatism-6-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/a16b75f54ab3ce1551721fd5.jpg" alt="ULTRA for Astigmatism 6-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Toriske linser</div>
+    <div class="product-tile-category">Bytte: månedlig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/ultra/ultra-for-astigmatism-6-pack/"><div class="product-name">ULTRA for Astigmatism 6-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/bausch-lomb/">Bausch + Lomb</a>
     
@@ -2384,7 +2405,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="34 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="34 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 34 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/ultra/ultra-for-presbyopia-6-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/28999ea64809accbe179c292.jpg" alt="ULTRA for Presbyopia 6-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Multifokale linser</div>
+    <div class="product-tile-category">Bytte: månedlig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/ultra/ultra-for-presbyopia-6-pack/"><div class="product-name">ULTRA for Presbyopia 6-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/bausch-lomb/">Bausch + Lomb</a>
     
@@ -2397,7 +2418,7 @@ a { color: inherit; }
   
   <a class="product-tile-image-link" href="/kontaktlinser/ultra/ultra-one-day-multifocal-30-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/a9c3c7a3ff7f6ca04d24158a.jpg" alt="ULTRA ONE DAY Multifocal 30-pack" width="7000" height="3204" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Multifokale linser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/ultra/ultra-one-day-multifocal-30-pack/"><div class="product-name">ULTRA ONE DAY Multifocal 30-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/bausch-lomb/">Bausch + Lomb</a>
     
@@ -2410,7 +2431,7 @@ a { color: inherit; }
   <span class="product-tile-savings" tabindex="0" aria-label="10 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt." data-explanation="10 % lavere enn høyeste tilgjengelige butikkpris for samme pakning, uten frakt.">Spar 10 %</span>
   <a class="product-tile-image-link" href="/kontaktlinser/ultra/ultra-one-day-90-pack/"><div class="product-tile-image has-photo"><img src="/static/immutable/34d8de002b54f95422d2d99e.jpg" alt="ULTRA ONE DAY 90-pack" width="900" height="525" loading="lazy"></div></a>
   <div class="product-tile-body">
-    <div class="product-tile-category">Dagslinser</div>
+    <div class="product-tile-category">Bytte: daglig</div>
     <a class="product-tile-name-link" href="/kontaktlinser/ultra/ultra-one-day-90-pack/"><div class="product-name">ULTRA ONE DAY 90-pack</div></a>
     <a class="product-tile-manufacturer" href="/produsent/bausch-lomb/">Bausch + Lomb</a>
     

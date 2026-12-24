@@ -93,7 +93,8 @@ function __loadGTM() {
     {"@type": "PropertyValue", "name": "Linsetype", "value": "Multifokal"},
     {"@type": "PropertyValue", "name": "Styrkeområde (modell)", "value": "−10,00 til +6,00 D (se produsentens tabell)"},
     {"@type": "PropertyValue", "name": "Addisjon", "value": "+1,00 / +1,50 / +2,00 / +2,50 D"},
-    {"@type": "PropertyValue", "name": "Optisk design", "value": "D eller N"}]
+    {"@type": "PropertyValue", "name": "Optisk design", "value": "D eller N"},
+    {"@type": "PropertyValue", "name": "Bytteintervall", "value": "Månedlig"}]
 }]
 }</script>
 <script type="application/ld+json">{
@@ -1711,22 +1712,43 @@ a { color: inherit; }
     return { item: entry.item, score: score, approximate: edits > 0, exactName: exactName, order: entry.order };
   }
 
+  // Parse an interval phrase before tokenizing, so its number cannot be
+  // interpreted as the model number or pack size. Bare numbers stay strict.
+  var REPLACEMENT_TERMS = [
+    ['daily', /\b(?:dagslinser?|daglig)\b/i],
+    ['weekly', /\b(?:ukelinser?|ukentlig|7(?:\s*[-–‑]\s*|\s+)dager?(?:slinser?)?)\b/i],
+    ['fortnightly', /\b14(?:\s*[-–‑]\s*|\s+)dager?(?:slinser?)?\b/i],
+    ['monthly', /\b(?:m[åa]nedslinser?|m[åa]nedlig)\b/i],
+    ['quarterly', /\b3(?:\s*[-–‑]\s*|\s+)m[åa]ned(?:er|slinser?)\b/i],
+    ['half_yearly', /\b6(?:\s*[-–‑]\s*|\s+)m[åa]ned(?:er|slinser?)\b/i]
+  ];
+
   function search(index, value) {
-    var query = tokens(value);
-    if (String(value || '').length > 160 || query.length > 20) {
+    var text = String(value || '');
+    if (text.length > 160 || tokens(text).length > 20) {
       return { results: [], approximate: false, tooLong: true };
     }
-    if (!query.length) return { results: [], approximate: false, tooLong: false };
-    var results = index.map(function (e) { return scoreEntry(e, query, false); }).filter(Boolean);
+    var intervals = REPLACEMENT_TERMS.filter(function (entry) { return entry[1].test(text); });
+    if (intervals.length > 1) return { results: [], approximate: false, tooLong: false };
+    var interval = intervals[0];
+    var query = tokens(interval ? text.replace(interval[1], ' ') : text);
+    var candidates = interval ? index.filter(function (e) { return e.item.replacement === interval[0]; }) : index;
+    if (!query.length) {
+      var matches = interval ? candidates.map(function (e) {
+        return { item: e.item, score: 0, approximate: false, exactName: false, order: e.order };
+      }) : [];
+      return { results: matches, approximate: false, tooLong: false, intervalOnly: Boolean(interval) };
+    }
+    var results = candidates.map(function (e) { return scoreEntry(e, query, false); }).filter(Boolean);
     if (!results.length && query.some(function (t) { return t.length >= 4 && !numeric(t); })) {
-      results = index.map(function (e) { return scoreEntry(e, query, true); }).filter(Boolean);
+      results = candidates.map(function (e) { return scoreEntry(e, query, true); }).filter(Boolean);
     }
     results.sort(function (a, b) { return b.score - a.score || a.order - b.order; });
     return { results: results, approximate: results.some(function (r) { return r.approximate; }), tooLong: false };
   }
 
   function directMatch(result) {
-    if (result.approximate) return null; // Spelling suggestions always require a choice.
+    if (result.approximate || result.intervalOnly) return null;
     var exact = result.results.filter(function (r) { return r.exactName; });
     if (exact.length === 1) return exact[0];
     return result.results.length === 1 ? result.results[0] : null;
@@ -1925,7 +1947,8 @@ a { color: inherit; }
           <p class="hero-kicker">Biofinity</p>
           <h1>Biofinity Multifocal 6-pack</h1>
           <p class="hero-subtitle">Sammenlign priser</p>
-          <div class="hero-facts"><span>Månedslinse</span><span class="hero-fact-sep">·</span><span>6 linser</span><span class="hero-fact-sep">·</span><span>Comfilcon A (silikonhydrogel)</span><span class="hero-fact-sep">·</span><span>BC 8,6 mm</span></div>
+          <div class="hero-badges"><span class="hero-badge"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9.5h18" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4M17 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Bytteintervall: månedlig</span></span></div>
+          <div class="hero-facts"><span>6 linser</span><span class="hero-fact-sep">·</span><span>Comfilcon A (silikonhydrogel)</span><span class="hero-fact-sep">·</span><span>BC 8,6 mm</span></div>
         </div>
         <div class="hero-media-row">
           <div class="hero-product-image has-photo"><picture><source srcset="/static/immutable/b80d39855a2180a3ca33751b.webp" type="image/webp"><img src="/static/immutable/2ab973da32d03e3aaa2d0bf1.jpg" alt="Biofinity Multifocal 6-pack" width="900" height="525" loading="eager"></picture></div>
@@ -3178,7 +3201,7 @@ a { color: inherit; }
 </section>
     <h2>Om Biofinity Multifocal 6-pack</h2>
     <p>Biofinity Multifocal er CooperVisions progressive månedslinse for alderssyn, bygget på samme comfilcon A-materiale som standard Biofinity. Addisjonsstyrke fra +1,00 til +2,50, med samme høye oksygengjennomstrømning som resten av serien.</p>
-    <div class="hero-badges"><span class="hero-badge"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2.5c3 4 6 8.2 6 11.8a6 6 0 1 1-12 0c0-3.6 3-7.8 6-11.8z" fill="currentColor"/></svg><span>Multifokale linser</span></span><span class="hero-badge"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9.5h18" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4M17 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Månedslinser</span></span></div>
+    <div class="hero-badges"><span class="hero-badge"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2.5c3 4 6 8.2 6 11.8a6 6 0 1 1-12 0c0-3.6 3-7.8 6-11.8z" fill="currentColor"/></svg><span>Multifokale linser</span></span></div>
     <div class="aliases-note">
     <strong>Selges også under andre navn:</strong> Biofinity Multifocal 6-pack pakkes om og selges under eget varenavn hos 5 optikerkjeder:
     <ul>
@@ -3205,8 +3228,9 @@ a { color: inherit; }
 <tr><th scope="row" class="spec-label">Linsetype</th><td class="spec-value">Multifokal</td></tr>
 <tr><th scope="row" class="spec-label">Styrkeområde (modell)</th><td class="spec-value">−10,00 til +6,00 D (se produsentens tabell)</td></tr>
 <tr><th scope="row" class="spec-label">Addisjon</th><td class="spec-value">+1,00 / +1,50 / +2,00 / +2,50 D</td></tr>
-<tr><th scope="row" class="spec-label">Optisk design</th><td class="spec-value">D eller N</td></tr></tbody></table>
-    <p class="specs-note">Veiledende tall, satt sammen fra forhandlernes egne spesifikasjoner og produsentens produktinformasjon. Bekreft alltid mot din synsresept og pakningsvedlegget før kjøp.</p>
+<tr><th scope="row" class="spec-label">Optisk design</th><td class="spec-value">D eller N</td></tr>
+<tr><th scope="row" class="spec-label">Bytteintervall</th><td class="spec-value">Månedlig</td></tr></tbody></table>
+    <p class="specs-note">Bytteintervallet gjelder dagbruk. Veiledende tall, satt sammen fra forhandlernes egne spesifikasjoner og produsentens produktinformasjon. Bekreft alltid mot din synsresept og pakningsvedlegget før kjøp.</p>
   </div><p style="margin-top:8px;"><a href="/produsent/coopervision/" style="font-size:0.9rem;color:var(--muted);">Produsert av CooperVision →</a></p></div>
   </details>
     <details class="kz-accordion">
