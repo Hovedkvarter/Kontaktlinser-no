@@ -28213,7 +28213,39 @@
       "size_ml": 10,
       "solution_category": "oyedraper",
       "description": "Øyedråper for tørre øyne.",
-      "long_description": "OXYAL Trehalos Duo Action er øyedråper mot tørre øyne, i praktisk 10 ml flaske.",
+      "long_description": "OXYAL Trehalos Duo Action er smørende øyedråper i en 10 ml flaske. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Merkevare",
+          "OXYAL"
+        ],
+        [
+          "Produkttype",
+          "Øyedråper"
+        ],
+        [
+          "Pakningsinnhold",
+          "10 ml (1 flaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Lindring av symptomer på tørre øyne"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Kan brukes med kontaktlinser"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Bausch + Lomb – OXYAL Trehalos Duo Action",
+          "url": "https://ecp.bausch.no/produkter/torre-oyne/oxyal/oxyal-trehalos-duo/"
+        },
+        {
+          "label": "Bausch + Lomb – bruksanvisning (PDF)",
+          "url": "https://www.bausch.se/siteassets/pdf/oxyal_trehalosduoaction_leaflet_210x148_se_no_dk.pdf#page=1"
+        }
+      ],
       "manual_image": "/static/products/oxyal-trehalos-duo-action-10ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/7/2/8/3/4/trehalos-duo-action-lo-image-original-1.jpg",
@@ -28308,7 +28340,39 @@
       "size_ml": 10,
       "solution_category": "oyedraper",
       "description": "Øyedråper for tørre øyne.",
-      "long_description": "OXYAL Trehalos Triple Action er øyedråper mot tørre øyne, i praktisk 10 ml flaske.",
+      "long_description": "OXYAL Trehalos Triple Action er smørende øyedråper i en 10 ml flaske. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Merkevare",
+          "OXYAL"
+        ],
+        [
+          "Produkttype",
+          "Øyedråper"
+        ],
+        [
+          "Pakningsinnhold",
+          "10 ml (1 flaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Smøring ved symptomer på tørre øyne"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Kan brukes med kontaktlinser"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Bausch + Lomb – OXYAL Trehalos Triple Action",
+          "url": "https://ecp.bausch.no/produkter/torre-oyne/oxyal/oxyal-trehalos-triple-action/"
+        },
+        {
+          "label": "Bausch + Lomb – bruksanvisning (PDF)",
+          "url": "https://www.bausch.se/siteassets/pdf/Oxyal_TrehalosTripleAction_Leaflet_210x148_SE_NO_DK_LOW.pdf"
+        }
+      ],
       "manual_image": "/static/products/oxyal-trehalos-triple-action-10ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/1/5/7/2/5/trehalos-triple-action-lo-image-original-1.jpg",
@@ -28383,7 +28447,39 @@
       "size_ml": 10,
       "solution_category": "oyedraper",
       "description": "Øyedråper for tørre øyne.",
-      "long_description": "OXYAL Triple Action er øyedråper mot tørre øyne, i praktisk 10 ml flaske.",
+      "long_description": "OXYAL Triple Action er smørende øyedråper i en 10 ml flaske. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Merkevare",
+          "OXYAL"
+        ],
+        [
+          "Produkttype",
+          "Øyedråper"
+        ],
+        [
+          "Pakningsinnhold",
+          "10 ml (1 flaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Smøring ved symptomer på tørre øyne"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Ta ut linsene før bruk. Vent ca. 15 minutter før de settes inn igjen."
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Bausch + Lomb – OXYAL Triple Action",
+          "url": "https://www.bausch.no/produkter/torre-oyne/oxyal/oxyal-triple-action/"
+        },
+        {
+          "label": "Bausch + Lomb – bruksanvisning (PDF)",
+          "url": "https://www.bausch.se/siteassets/pdf/bipackssedel_oxyal_triple_action.pdf"
+        }
+      ],
       "manual_image": "/static/products/oxyal-triple-action-10ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/5/4/9/3/9/triple-action-lo-image-original-1.jpg",
@@ -29856,7 +29952,39 @@
       "unit_singular": "tube",
       "unit_plural": "tuber",
       "description": "Fuktgivende øyegel for tørre øyne.",
-      "long_description": "OXYAL Care er en fuktgivende øyegel med karbomer for tørre øyne, i praktisk 10 g tube.",
+      "long_description": "OXYAL Care er en øyegel i en 10 g tube. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Merkevare",
+          "OXYAL"
+        ],
+        [
+          "Produkttype",
+          "Øyegel"
+        ],
+        [
+          "Pakningsinnhold",
+          "10 g (1 tube)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Smøring av øyets overflate"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Ta ut linsene før bruk. Vent minst 15 minutter før de settes inn igjen."
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Bausch + Lomb – OXYAL Care",
+          "url": "https://ecp.bausch.no/produkter/torre-oyne/oxyal/oxyal-care/"
+        },
+        {
+          "label": "Bausch + Lomb – bruksanvisning (PDF)",
+          "url": "https://www.bausch.se/siteassets/pdf/oxyal_care_bipacksedel_se.pdf"
+        }
+      ],
       "manual_image": "/static/products/oxyal-care-gel-10g-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/7/6/2/2/8/care-lo-image-original-1.jpg",
@@ -30191,7 +30319,43 @@
       "size_ml": 17,
       "solution_category": "oyedraper",
       "description": "Øyespray fra Bausch + Lomb.",
-      "long_description": "OXYAL Total Care Spray er en øyespray fra Bausch + Lomb, i praktisk 17 ml flaske.",
+      "long_description": "OXYAL Total Care Spray er en øyespray i en 17 ml flaske. Sprayen brukes på lukkede øyelokk. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Merkevare",
+          "OXYAL"
+        ],
+        [
+          "Produkttype",
+          "Øyespray"
+        ],
+        [
+          "Pakningsinnhold",
+          "17 ml (1 sprayflaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Fuktighetspleie for tørre øyne og huden rundt øynene"
+        ],
+        [
+          "Påføring",
+          "På lukkede øyelokk"
+        ],
+        [
+          "Bruk med kontaktlinser",
+          "Kan brukes med kontaktlinser"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Bausch + Lomb – OXYAL Total Care Spray",
+          "url": "https://ecp.bausch.no/produkter/torre-oyne/oxyal/oxyal-total-care/"
+        },
+        {
+          "label": "Bausch + Lomb – bruksanvisning (PDF)",
+          "url": "https://www.bausch.no/siteassets/pdf/oxyal_totalcare_leaflet.pdf#page=1"
+        }
+      ],
       "manual_image": "/static/products/oxyal-total-care-spray-17ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://www.apotekhjem.no/images/thumbs/0041602_oxyal-total-care-oyespray-17ml_400.jpg",

@@ -50,6 +50,11 @@ class CleanupTests(unittest.TestCase):
             "hylo-dual-10ml": "10 ml (1 flerdoseflaske)",
             "hylo-dual-intense-10ml": "10 ml (1 flerdoseflaske)",
             "hylo-night-5g": "5 g (1 tube)",
+            "oxyal-trehalos-duo-action-10ml": "10 ml (1 flaske)",
+            "oxyal-trehalos-triple-action-10ml": "10 ml (1 flaske)",
+            "oxyal-triple-action-10ml": "10 ml (1 flaske)",
+            "oxyal-care-gel-10g": "10 g (1 tube)",
+            "oxyal-total-care-spray-17ml": "17 ml (1 sprayflaske)",
             "everclear-refresh-250ml": "250 ml (1 flaske)",
             "everclear-refresh-x3-750ml": "3 flasker à 250 ml (750 ml totalt)",
             "clearlii-multipurpose-100ml": "100 ml (1 flaske)",
@@ -74,6 +79,14 @@ class CleanupTests(unittest.TestCase):
                 ]
                 schema = next(item for item in graphs if item["@type"] == "Product")
                 self.assertEqual(visible, {p["name"]: p["value"] for p in schema["additionalProperty"]})
+                if pid.startswith("oxyal-"):
+                    expected_use = {
+                        "oxyal-triple-action-10ml": "Ta ut linsene før bruk. Vent ca. 15 minutter før de settes inn igjen.",
+                        "oxyal-care-gel-10g": "Ta ut linsene før bruk. Vent minst 15 minutter før de settes inn igjen.",
+                    }.get(pid, "Kan brukes med kontaktlinser")
+                    self.assertEqual(visible["Bruk med kontaktlinser"], expected_use)
+                    if pid == "oxyal-total-care-spray-17ml":
+                        self.assertEqual(visible["Påføring"], "På lukkede øyelokk")
                 if pid.startswith("hylo-"):
                     expected_use = (
                         "Skal ikke brukes mens kontaktlinsene sitter på"
