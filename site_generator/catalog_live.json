@@ -26557,7 +26557,35 @@
       "solution_type": "multipurpose",
       "solution_category": "linsevaeske",
       "description": "Multipurpose linsevæske, Lensons eget merke.",
-      "long_description": "everclear REFRESH er en flerbruksløsning under Lensons eget merke everclear, for rengjøring, desinfeksjon og oppbevaring av myke kontaktlinser.",
+      "long_description": "everclear REFRESH er en flerbruksløsning for rengjøring, skylling, desinfisering og oppbevaring av myke kontaktlinser. Denne oppføringen gjelder én flaske på 250 ml. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Merkevare",
+          "everclear"
+        ],
+        [
+          "Produkttype",
+          "Flerbruksløsning"
+        ],
+        [
+          "Pakningsinnhold",
+          "250 ml (1 flaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Rengjøring, skylling, desinfisering og oppbevaring av myke kontaktlinser"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Lensway – everclear merkevare og REFRESH linsevæske",
+          "url": "https://www.lensway.no/everclear"
+        },
+        {
+          "label": "Vision Direct – pakningsinformasjon, 250 ml",
+          "url": "https://www.visiondirect.co.uk/everclear-refresh"
+        }
+      ],
       "manual_image": "/static/products/everclear-refresh-250ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/7/2/5/2/8/everclear-refresh-lw-case.jpg",
@@ -28666,7 +28694,35 @@
       "solution_type": "multipurpose",
       "solution_category": "linsevaeske",
       "description": "Multipurpose linsevæske fra Clearlii.",
-      "long_description": "Clearlii Multi-Purpose er en flerbruksløsning for rengjøring, desinfeksjon, skylling og oppbevaring av myke kontaktlinser i ett trinn.",
+      "long_description": "Clearlii Multi-Purpose er en flerbruksløsning for rengjøring, skylling, desinfisering og oppbevaring av kontaktlinser. Denne oppføringen gjelder én flaske på 100 ml, merket apoLinsen på pakningsbildet. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Merkevare",
+          "Clearlii / apoLinsen"
+        ],
+        [
+          "Produkttype",
+          "Flerbruksløsning"
+        ],
+        [
+          "Pakningsinnhold",
+          "100 ml (1 flaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Rengjøring, skylling, desinfisering og oppbevaring av kontaktlinser"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Nordapotek – apoLinsen-pakning, 100 ml (varenr. 909455)",
+          "url": "https://nordapotek.no/produkter/clearlii-multi-purpose-909455p/"
+        },
+        {
+          "label": "Vitusapotek – samsvarende produktoppføring, 100 ml",
+          "url": "https://www.vitusapotek.no/oyne-og-ore/kontaktlinser/clearlii-multi-purpose-linsevaeske-100ml-909455"
+        }
+      ],
       "manual_image": "/static/products/clearlii-multipurpose-100ml-hq.jpeg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://www.apotekhjem.no/images/thumbs/0014240_clearlii-multi-purpose-100-ml.jpeg",
@@ -29057,7 +29113,35 @@
       "solution_type": "multipurpose",
       "solution_category": "linsevaeske",
       "description": "Multipurpose linsevæske fra Consol.",
-      "long_description": "Extend er en flerbruksløsning fra Consol for rengjøring, skylling, desinfeksjon og oppbevaring av myke kontaktlinser.",
+      "long_description": "EXTEND fra Consol er en flerbruksløsning for rengjøring, skylling, desinfisering og oppbevaring av kontaktlinser. Pakningen inneholder én flaske på 355 ml og ett linseetui. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Produsent",
+          "Consol AB"
+        ],
+        [
+          "Produkttype",
+          "Flerbruksløsning"
+        ],
+        [
+          "Pakningsinnhold",
+          "355 ml (1 flaske) og linseetui"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Rengjøring, skylling, desinfisering og oppbevaring av kontaktlinser"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Consol – EXTEND linsevæske",
+          "url": "https://www.consol.se/en/contact-lens-solutions/"
+        },
+        {
+          "label": "Consol – nordisk bruksanvisning (PDF)",
+          "url": "https://assets.consol.se/products/extend/ifu/000044-15-EXTEND_bipacksedel.pdf#page=2"
+        }
+      ],
       "manual_image": "/static/products/extend-355ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/0/4/2/9/4/extend-1362x795.jpg",
@@ -29116,7 +29200,35 @@
       "solution_type": "multipurpose",
       "solution_category": "linsevaeske",
       "description": "Multipurpose linsevæske fra Consol.",
-      "long_description": "Extend er en flerbruksløsning fra Consol for rengjøring, skylling, desinfeksjon og oppbevaring av myke kontaktlinser, her i reisestørrelse.",
+      "long_description": "EXTEND fra Consol er en flerbruksløsning for rengjøring, skylling, desinfisering og oppbevaring av kontaktlinser. Pakningen inneholder én flaske på 100 ml. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Produsent",
+          "Consol AB"
+        ],
+        [
+          "Produkttype",
+          "Flerbruksløsning"
+        ],
+        [
+          "Pakningsinnhold",
+          "100 ml (1 flaske)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Rengjøring, skylling, desinfisering og oppbevaring av kontaktlinser"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Consol – EXTEND linsevæske",
+          "url": "https://www.consol.se/en/contact-lens-solutions/"
+        },
+        {
+          "label": "Consol – nordisk bruksanvisning (PDF)",
+          "url": "https://assets.consol.se/products/extend/ifu/000044-15-EXTEND_bipacksedel.pdf#page=2"
+        }
+      ],
       "manual_image": "/static/products/extend-100ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/0/1/5/6/5/extend-1362x795.jpg",
@@ -29387,7 +29499,39 @@
       "unit_singular": "pakke",
       "unit_plural": "pakker",
       "description": "Tre flasker everclear REFRESH, Lensons eget merke.",
-      "long_description": "everclear REFRESH x3 er en pakke med tre flasker everclear REFRESH flerbruksløsning (3 × 250 ml, til sammen 750 ml) under Lensons eget merke everclear, for rengjøring, desinfeksjon og oppbevaring av myke kontaktlinser.",
+      "long_description": "Denne pakningen med everclear REFRESH inneholder tre flasker à 250 ml, til sammen 750 ml. REFRESH er en flerbruksløsning for rengjøring, skylling, desinfisering og oppbevaring av myke kontaktlinser. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Merkevare",
+          "everclear"
+        ],
+        [
+          "Produkttype",
+          "Flerbruksløsning"
+        ],
+        [
+          "Pakningsinnhold",
+          "3 flasker à 250 ml (750 ml totalt)"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Rengjøring, skylling, desinfisering og oppbevaring av myke kontaktlinser"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Lensway – everclear merkevare og REFRESH linsevæske",
+          "url": "https://www.lensway.no/everclear"
+        },
+        {
+          "label": "Lenson Norge – everclear REFRESH, 3-pakning",
+          "url": "https://www.lenson.com/no/everclear-refresh-x3-extra-9613"
+        },
+        {
+          "label": "Lensway Sverige – pakningsinformasjon, 750 ml",
+          "url": "https://www.lensway.se/everclear-refresh-extra-9613"
+        }
+      ],
       "manual_image": "/static/products/everclear-refresh-x3-750ml-hq.jpg",
       "image_source": "affiliate_feed",
       "image_source_url": "https://lwg-res.cloudinary.com/t_img-trans,f_auto,w_170,c_scale/v1/product/83/img2/prod/6/1/4/9/2/everclear-refresh-3-pack-lensway-original-image-1.jpg",

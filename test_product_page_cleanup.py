@@ -40,6 +40,11 @@ class CleanupTests(unittest.TestCase):
             "acuvue-revitalens-100ml": "100 ml (1 flaske)",
             "acuvue-revitalens-300ml": "300 ml (1 flaske)",
             "swati-lens-solution-100ml": "100 ml (1 flaske)",
+            "everclear-refresh-250ml": "250 ml (1 flaske)",
+            "everclear-refresh-x3-750ml": "3 flasker à 250 ml (750 ml totalt)",
+            "clearlii-multipurpose-100ml": "100 ml (1 flaske)",
+            "extend-100ml": "100 ml (1 flaske)",
+            "extend-355ml": "355 ml (1 flaske) og linseetui",
         }
         for pid, pack in packs.items():
             with self.subTest(product=pid):
