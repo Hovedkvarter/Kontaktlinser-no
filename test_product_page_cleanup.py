@@ -543,23 +543,66 @@ class CleanupTests(unittest.TestCase):
             self.assertEqual([o['price'] for o in offers], [115])
             self.assertNotIn('shippingDetails', offers[0])
 
-    def test_article_date_is_per_path_and_required(self):
+    def test_editorial_dates_agree_across_article_and_overview(self):
+        from bs4 import BeautifulSoup
         from datetime import date
+        from dataclasses import replace
         from unittest.mock import patch
         import lens_news
-        paths = set(lens_news.PAGES) - {'/nyheter/'}
-        self.assertEqual(paths, set(lens_news.PUBLICATION_DATES))
-        for path in paths:
-            stamp = lens_news.PUBLICATION_DATES[path].isoformat()
-            html = lens_news.render(path)
-            self.assertIn(f'<time datetime="{stamp}">', html)
-            self.assertIn(f'"datePublished": "{stamp}"', html)
+
+        overview = BeautifulSoup(lens_news.render(lens_news.INDEX_PATH), 'html.parser')
+        self.assertNotIn('datePublished', str(overview))
+        self.assertEqual(set(lens_news.page_paths()), {lens_news.INDEX_PATH, *lens_news.ARTICLES})
+        for path, article in lens_news.ARTICLES.items():
+            with self.subTest(path=path):
+                stamp = article.published.isoformat()
+                page = BeautifulSoup(lens_news.render(path), 'html.parser')
+                structured = next(node for tag in page.select('script[type="application/ld+json"]')
+                                  if (node := json.loads(tag.string)).get('@type') == 'Article')
+                byline = [tag['datetime'] for tag in page.select('.news-story > small time')]
+                self.assertEqual(structured['datePublished'], stamp)
+                self.assertEqual(byline[0], stamp)
+                card_date = overview.select_one(f'a[href="{path}"].card time')
+                if card_date:
+                    self.assertEqual(card_date['datetime'], stamp)
+                if article.modified:
+                    self.assertEqual(structured['dateModified'], article.lastmod)
+                    self.assertEqual(byline[1], article.lastmod)
+                else:
+                    self.assertEqual(article.lastmod, stamp)
+                    self.assertNotIn('dateModified', structured)
+                    self.assertEqual(len(byline), 1)
+
         path = '/nyheter/myday-toric-multifocal/'
-        with patch.dict(lens_news.PUBLICATION_DATES, {path: date(2027, 1, 5)}):
-            html = lens_news.render(path)
-            self.assertIn('5. januar 2027', html)
-            self.assertIn('"datePublished": "2027-01-05"', html)
-            self.assertNotIn('datePublished', lens_news.render('/nyheter/'))
+        updated = replace(lens_news.ARTICLES[path], published=date(2027, 1, 5), modified=date(2027, 2, 10))
+        with patch.dict(lens_news.ARTICLES, {path: updated}):
+            lens_news.validate_publication_dates(date(2027, 2, 10))
+            self.assertIn('5. januar 2027', lens_news.render(path))
+            self.assertIn('Oppdatert <time datetime="2027-02-10">10. februar 2027', lens_news.render(path))
+            self.assertIn('5. JANUAR', lens_news.render(lens_news.INDEX_PATH))
+            index_path = '/nyheter/kontaktlinseindeksen-desember-2026/'
+            self.assertIn('"datePublished": "2026-12-20"', lens_news.render(index_path))
+
+    def test_editorial_build_rejects_invalid_and_future_dates(self):
+        from datetime import date, timezone
+        from dataclasses import replace
+        from unittest.mock import patch
+        import generate_pages
+        import lens_news
+
+        article_path = '/nyheter/myday-toric-multifocal/'
+        article = lens_news.ARTICLES[article_path]
+        for change in ({'published': None}, {'published': date(2026, 12, 25)},
+                       {'modified': date(2026, 12, 19)}, {'modified': date(2026, 12, 25)}):
+            with self.subTest(change=change), patch.dict(lens_news.ARTICLES, {article_path: replace(article, **change)}):
+                with self.assertRaisesRegex(ValueError, article_path):
+                    generate_pages.build(now=datetime(2026, 12, 24, 22, tzinfo=timezone.utc))
+
+        # The same 25 December publication is valid just after local midnight.
+        with patch.dict(lens_news.ARTICLES, {article_path: replace(article, published=date(2026, 12, 25))}):
+            with patch.object(generate_pages.json, 'loads', side_effect=RuntimeError('catalog step')):
+                with self.assertRaisesRegex(RuntimeError, 'catalog step'):
+                    generate_pages.build(Path('site_generator/catalog_live.json'), datetime(2026, 12, 24, 23, tzinfo=timezone.utc))
 
     def test_dailies_total1_model_specific_facts(self):
         meta = {p['id']: p for p in json.loads(Path('products_meta.json').read_text())['products']}

@@ -1,24 +1,69 @@
-"""Dated editorial snapshots. Never rewrite old prices during daily builds."""
-from datetime import date
-from pathlib import Path
+"""Versioned editorial content and dates for the news section.
+
+Register each new article with its actual local publication date. Set the
+separate modified date only for a documented editorial change. For a dated
+card in index.html, use {{published:/canonical/path/}} to reuse the date.
+"""
 import json
+import re
+from dataclasses import dataclass
+from datetime import date
 from html import escape
+from pathlib import Path
 
 DIR = Path(__file__).with_name('editorial')
-PAGES = {
-    '/nyheter/': ('Nyheter om kontaktlinser', 'Les om nye linser, se prisutviklingen i Kontaktlinseindeksen og sammenlign linsemodeller.'),
-    '/nyheter/kontaktlinseindeksen-desember-2026/': ('Kontaktlinseindeksen for desember 2026', 'Vi sammenligner prisene på 117 linsepakninger fra august til desember. Se hele prisutviklingen og hvilke linser som falt mest i pris.'),
-    '/nyheter/myday-toric-multifocal/': ('MyDay Toric Multifocal er presentert i USA', 'CooperVision presenterer en ny dagslinse for astigmatisme og alderssyn. Hva vet vi om tilgjengeligheten i Norge?'),
-    '/guide/dailies-total1-vs-precision1/': ('Dailies Total1 eller Precision1 – hva er forskjellen?', 'Sammenlign mål, materialer og pris per linse for 30 og 90 dagslinser fra Alcon.'),
-}
+INDEX_PATH = '/nyheter/'
+INDEX_TITLE = 'Nyheter om kontaktlinser'
+INDEX_DESCRIPTION = 'Les om nye linser, se prisutviklingen i Kontaktlinseindeksen og sammenlign linsemodeller.'
 
 
-PUBLICATION_DATES = {
-    '/nyheter/kontaktlinseindeksen-desember-2026/': date(2026, 12, 20),
-    '/nyheter/myday-toric-multifocal/': date(2026, 12, 20),
-    '/guide/dailies-total1-vs-precision1/': date(2026, 12, 20),
+@dataclass(frozen=True)
+class Article:
+    title: str
+    description: str
+    published: date
+    modified: date | None = None
+
+    @property
+    def lastmod(self) -> str:
+        return (self.modified or self.published).isoformat()
+
+
+ARTICLES = {
+    '/nyheter/kontaktlinseindeksen-desember-2026/': Article(
+        'Kontaktlinseindeksen for desember 2026',
+        'Vi sammenligner prisene på 117 linsepakninger fra august til desember. Se hele prisutviklingen og hvilke linser som falt mest i pris.',
+        published=date(2026, 12, 20),
+        modified=date(2026, 12, 23),
+    ),
+    '/nyheter/myday-toric-multifocal/': Article(
+        'MyDay Toric Multifocal er presentert i USA',
+        'CooperVision presenterer en ny dagslinse for astigmatisme og alderssyn. Hva vet vi om tilgjengeligheten i Norge?',
+        published=date(2026, 12, 20),
+    ),
+    '/guide/dailies-total1-vs-precision1/': Article(
+        'Dailies Total1 eller Precision1 – hva er forskjellen?',
+        'Sammenlign mål, materialer og pris per linse for 30 og 90 dagslinser fra Alcon.',
+        published=date(2026, 12, 20),
+    ),
 }
-MONTHS = "januar februar mars april mai juni juli august september oktober november desember".split()
+_CARD_DATE = re.compile(r"\{\{published:(/[^}]+/)\}\}")
+
+
+def page_paths() -> tuple[str, ...]:
+    return INDEX_PATH, *ARTICLES
+
+
+def validate_publication_dates(as_of: date) -> None:
+    """Validate dates before building any pages, using the Oslo calendar."""
+    for path, article in ARTICLES.items():
+        if type(article.published) is not date or article.published > as_of:
+            raise ValueError(f"{path}: published må være en gyldig dato senest {as_of}")
+        if article.modified is not None and (
+            type(article.modified) is not date
+            or not article.published < article.modified <= as_of
+        ):
+            raise ValueError(f"{path}: modified må ligge etter published og senest {as_of}")
 
 
 def fragment(name):
@@ -31,22 +76,31 @@ def home_news():
 
 def render(path):
     import render_templates as site
-    title, description = PAGES[path]
+    index = path == INDEX_PATH
+    article = None if index else ARTICLES[path]
+    title, description = (INDEX_TITLE, INDEX_DESCRIPTION) if index else (article.title, article.description)
     url = site.BASE_URL + path
-    index = path == '/nyheter/'
     name = 'index' if index else path.strip('/').split('/')[-1]
     crumbs = 'Nyheter' if index else '<a href="/nyheter/">Nyheter</a> › ' + escape(title)
     schema = {'@context': 'https://schema.org', '@type': 'CollectionPage' if index else 'Article',
               'name': title, 'url': url, 'inLanguage': 'nb-NO', 'description': description}
+
+    def time_tag(stamp: date, *, card: bool = False) -> str:
+        iso = stamp.isoformat()
+        label = site._format_no_date(iso, with_year=not card)
+        return f'<time datetime="{iso}">{label.upper() if card else label}</time>'
+
     body = fragment(name)
-    if not index:
-        # The visible date and Article metadata share the same source.
-        published = PUBLICATION_DATES[path]
-        stamp = published.isoformat()
-        label = f"{published.day}. {MONTHS[published.month - 1]} {published.year}"
-        body = f'<small><time datetime="{stamp}">{label}</time> · </small>' + body
-        schema.update(headline=title, datePublished=stamp,
+    if index:
+        body = _CARD_DATE.sub(lambda match: time_tag(ARTICLES[match[1]].published, card=True), body)
+    else:
+        byline = time_tag(article.published)
+        schema.update(headline=title, datePublished=article.published.isoformat(),
                       author={'@type': 'Organization', 'name': 'Kontaktlinser.no', 'url': site.BASE_URL + '/'})
+        if article.modified:
+            byline += ' · Oppdatert ' + time_tag(article.modified)
+            schema['dateModified'] = article.modified.isoformat()
+        body = f'<small>{byline} · </small>' + body
     full_title = title + ' | Kontaktlinser.no'
     return f'''<!doctype html>
 <html lang="nb"><head>{site.GTM_HEAD}

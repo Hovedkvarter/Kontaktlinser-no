@@ -2,6 +2,7 @@
 import json
 import os
 from datetime import date
+from xml.etree import ElementTree
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -174,6 +175,8 @@ pages = {
  'interval-oasys-multifocal': 'kontaktlinser/acuvue/acuvue-oasys-multifocal-6-pack/',
  'news': 'nyheter/myday-toric-multifocal/',
  'index-news': 'nyheter/kontaktlinseindeksen-desember-2026/',
+ 'news-overview': 'nyheter/',
+ 'news-guide': 'guide/dailies-total1-vs-precision1/',
 }
 server = ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, directory=str(root)))
 Thread(target=server.serve_forever, daemon=True).start()
@@ -321,10 +324,34 @@ with sync_playwright() as pw:
                     if period != 'all':
                         assert len(rows) == span == int(period[:-1])
                     chart.screenshot(path=str(out / f'{name}-{width}-history-{period}.png'), animations='disabled')
-            if name in ('news','index-news'):
-                published_date = page.locator('time').first
-                assert published_date.is_visible(), name
-                assert published_date.get_attribute('datetime') in page.locator('script[type="application/ld+json"]').all_text_contents().__str__()
+            if name in ('news', 'index-news', 'news-guide', 'news-overview'):
+                namespace = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+                sitemap = ElementTree.parse('sitemap-statiske.xml')
+                lastmods = {row.findtext('s:loc', namespaces=namespace): row.findtext('s:lastmod', namespaces=namespace)
+                            for row in sitemap.findall('s:url', namespace)}
+                expected_publication = '2026-12-20'
+                if name == 'news-overview':
+                    cards = page.locator('.news-list a.card time')
+                    assert cards.first.is_visible()
+                    for tag in cards.all():
+                        date.fromisoformat(tag.get_attribute('datetime'))
+                    cards.first.locator('..').screenshot(path=str(out / f'{name}-{width}-dates.png'), animations='disabled')
+                else:
+                    article_schema = next(
+                        data for raw in page.locator('script[type="application/ld+json"]').all_text_contents()
+                        if (data := json.loads(raw)).get('@type') == 'Article'
+                    )
+                    times = page.locator('.news-story > small > time')
+                    published_date = times.first
+                    assert published_date.is_visible() and published_date.get_attribute('datetime') == expected_publication
+                    assert article_schema['datePublished'] == expected_publication
+                    if modified_date := article_schema.get('dateModified'):
+                        assert times.count() == 2
+                        assert times.nth(1).get_attribute('datetime') == modified_date
+                    else:
+                        assert times.count() == 1
+                    assert lastmods[article_schema['url']] == article_schema.get('dateModified', expected_publication)
+                    published_date.locator('..').screenshot(path=str(out / f'{name}-{width}-dates.png'), animations='disabled')
             # Confirm no missing images rendered in the initial viewport, and no horizontal page scroll.
             stats=page.evaluate("""() => ({width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth,
              brokenVisibleImages: Array.from(document.images).filter(i => {let r=i.getBoundingClientRect();return r.width>0&&r.height>0&&r.top<innerHeight&&r.bottom>0&&i.complete&&i.naturalWidth===0}).map(i=>i.src)})""")
