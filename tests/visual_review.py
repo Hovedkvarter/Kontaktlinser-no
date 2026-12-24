@@ -228,6 +228,8 @@ with sync_playwright() as pw:
                 page.screenshot(path=str(out / f'{name}-{width}-filter.png'), animations='disabled')
                 if width == 390:
                     page.locator('#sheet-show-count').click()
+                else:
+                    dropdown.locator('summary').click()
                 visible = page.locator('#product-list .product-tile:visible')
                 assert visible.count() == fortnightly_count
                 assert visible.locator('text=Bytte: 14 dager').count() == fortnightly_count
