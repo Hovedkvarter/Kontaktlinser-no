@@ -188,7 +188,35 @@
       "solution_type": "multipurpose",
       "solution_category": "linsevaeske",
       "description": "Multipurpose linsevæske fra Alcon.",
-      "long_description": "Opti-Free PureMoist er Alcons flerbruksløsning for rengjøring, desinfeksjon og oppbevaring av myke kontaktlinser, med fuktighetsbevarende tilsetning.",
+      "long_description": "Opti-Free PureMoist er en flerbruksløsning fra Alcon for rengjøring, skylling, desinfisering og oppbevaring av myke kontaktlinser. Denne oppføringen gjelder én flaske på 90 ml.",
+      "care_specs": [
+        [
+          "Produsent",
+          "Alcon"
+        ],
+        [
+          "Produkttype",
+          "Flerbruksløsning"
+        ],
+        [
+          "Pakningsinnhold",
+          "90 ml"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Rengjøring, skylling, desinfisering og oppbevaring av myke kontaktlinser"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Alcon Norge – OPTI-FREE PureMoist",
+          "url": "https://www.myalcon.com/no/contact-lenses/contact-lens-solutions/opti-free-puremoist/"
+        },
+        {
+          "label": "Boots Norge – pakningsinformasjon, 90 ml",
+          "url": "https://www.boots.no/opti-free-puremoist-90ml-906530"
+        }
+      ],
       "scrape_targets": [
         {
           "retailer": "lenson",
@@ -215,7 +243,35 @@
       "solution_type": "multipurpose",
       "solution_category": "linsevaeske",
       "description": "Multipurpose linsevæske fra Alcon.",
-      "long_description": "Opti-Free PureMoist er Alcons flerbruksløsning for rengjøring, desinfeksjon og oppbevaring av myke kontaktlinser, med fuktighetsbevarende tilsetning.",
+      "long_description": "Opti-Free PureMoist er en flerbruksløsning fra Alcon for rengjøring, skylling, desinfisering og oppbevaring av myke kontaktlinser. Denne oppføringen gjelder én flaske på 300 ml.",
+      "care_specs": [
+        [
+          "Produsent",
+          "Alcon"
+        ],
+        [
+          "Produkttype",
+          "Flerbruksløsning"
+        ],
+        [
+          "Pakningsinnhold",
+          "300 ml"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Rengjøring, skylling, desinfisering og oppbevaring av myke kontaktlinser"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Alcon Norge – OPTI-FREE PureMoist",
+          "url": "https://www.myalcon.com/no/contact-lenses/contact-lens-solutions/opti-free-puremoist/"
+        },
+        {
+          "label": "Apotera – norsk pakningsinformasjon, 300 ml",
+          "url": "https://www.apotera.no/opti-free-puremoist-linsevaeske-m-etui-300-ml"
+        }
+      ],
       "scrape_targets": [
         {
           "retailer": "lenson",
@@ -242,7 +298,35 @@
       "solution_type": "multipurpose",
       "solution_category": "linsevaeske",
       "description": "Multipurpose linsevæske fra Alcon.",
-      "long_description": "Opti-Free Express er Alcons rimeligere flerbruksløsning for rengjøring, desinfeksjon og oppbevaring av myke kontaktlinser.",
+      "long_description": "Opti-Free Express er en flerbruksløsning fra Alcon for rengjøring, skylling, desinfisering og oppbevaring av myke kontaktlinser. Denne oppføringen gjelder én flaske på 355 ml.",
+      "care_specs": [
+        [
+          "Produsent",
+          "Alcon"
+        ],
+        [
+          "Produkttype",
+          "Flerbruksløsning"
+        ],
+        [
+          "Pakningsinnhold",
+          "355 ml"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Rengjøring, skylling, desinfisering og oppbevaring av myke kontaktlinser"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Alcon Norge – OPTI-FREE Express",
+          "url": "https://www.myalcon.com/no/contact-lenses/contact-lens-solutions/opti-free-express/"
+        },
+        {
+          "label": "Vitusapotek – norsk pakningsinformasjon, 355 ml",
+          "url": "https://www.vitusapotek.no/oyne-og-ore/kontaktlinser/kontaktlinsevaeske/opti-free-express-linsevaeske-355-ml-922215"
+        }
+      ],
       "scrape_targets": [
         {
           "retailer": "lenson",
@@ -269,7 +353,39 @@
       "solution_type": "multipurpose",
       "solution_category": "linsevaeske",
       "description": "Multipurpose linsevæske fra Alcon.",
-      "long_description": "Opti-Free Express er Alcons rimeligere flerbruksløsning for rengjøring, desinfeksjon og oppbevaring av myke kontaktlinser. Denne reisestørrelsen er praktisk for kortere turer.",
+      "long_description": "Opti-Free Express er en flerbruksløsning fra Alcon for rengjøring, skylling, desinfisering og oppbevaring av myke kontaktlinser. Denne oppføringen gjelder én flaske på 120 ml.",
+      "care_specs": [
+        [
+          "Produsent",
+          "Alcon"
+        ],
+        [
+          "Produkttype",
+          "Flerbruksløsning"
+        ],
+        [
+          "Pakningsinnhold",
+          "120 ml"
+        ],
+        [
+          "Tiltenkt bruk",
+          "Rengjøring, skylling, desinfisering og oppbevaring av myke kontaktlinser"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Alcon Norge – OPTI-FREE Express",
+          "url": "https://www.myalcon.com/no/contact-lenses/contact-lens-solutions/opti-free-express/"
+        },
+        {
+          "label": "Alcon – europeisk pakningsvedlegg for Express (PDF)",
+          "url": "https://www.123lens.nl/staticsrv/manuals/W9020132-Opti-Free_Exress_NL.pdf"
+        },
+        {
+          "label": "Alensa Nederland – pakningsinformasjon, 120 ml",
+          "url": "https://www.alensa.nl/opti-free-express-120-ml"
+        }
+      ],
       "scrape_targets": [],
       "illustration_image": "/static/product-illustrations/optifree-express-120ml.svg",
       "illustration_source": "own_illustration"
