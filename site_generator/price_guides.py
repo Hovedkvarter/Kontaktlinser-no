@@ -8,6 +8,7 @@ PRICE_GUIDES = {
         "description": "Hvilken nettbutikk var billigst på din linse? Se pris med frakt for én og to esker av 20 faste linsepakninger hos seks nettbutikker.",
         "body_html": """
 <p>Lenson hadde lavest pris inkludert frakt på 12 av 20 linsepakninger da vi sammenlignet én eske hos seks nettbutikker 5. november 2026. For to esker var Lenson billigst på 14 av 20. Tallene inkluderer delte førsteplasser.</p>
+<p>Skal du bestille nå? <a href="/billige-linser-pa-nett/">Sammenlign dagens priser på kontaktlinser</a> og søk etter linsen du bruker.</p>
 <div class="price-study">
 <h2>Hvilken butikk var billigst for din linse?</h2>
 <p>Bruk raden med ditt linsenavn og antall linser per eske. For MyDay med 30 linser var Interoptik billigst hvis du trengte én eske, mens Lenson var billigst hvis du bestilte to. Prisene i begge kolonnene gjelder hele bestillingen, med standardfrakt.</p>
