@@ -41,3 +41,25 @@ Tiltaket legger inn én kontekstuell lenke fra den daterte prisundersøkelsen ti
 Publisert og verifisert 25.12.2026 fra [PR #105](https://github.com/Hovedkvarter/Kontaktlinser-no/pull/105), merge `c1c30cb` og Pages `6b88b3b`. [Kandidatbygg](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51791708726), [340 nettleserkontroller](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51791708725), [produksjonsbygg](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51792632473) og [Pages-utrulling](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51793083048) besto. Skjermbildene av guiden og lenken er gjennomgått ved 390 og 1440 px.
 
 Før- og etterkontrollen på det offentlige domenet viste én ny lenke, HTTP 200 på målet og identisk tittel, metabeskrivelse, canonical, pristabeller, JSON-LD, affiliate-lenker og katalogdata. Bare genereringstiden endret seg i katalogeksporten. Bygget hentet ikke nye priser. Første fulle måleperiode for lenketiltaket er 26.12.2026–22.01.2027. Den avgrensede runden er ferdig med #103, #102 og dette tiltaket verifisert i produksjon.
+
+## Produktpilot, runde 2 (#106)
+
+Publisert og verifisert 25.12.2026. [PR #107](https://github.com/Hovedkvarter/Kontaktlinser-no/pull/107), merge `28e85f5`, Pages `c30eb1f`. Alle de fem opprinnelige kandidatene ble valgt. Direkte Search Console for nettsøk 26.11–23.12.2026, alle land og enheter, viste 582 visninger og 0 klikk.
+
+| Produkt | Visninger | Klikk | Posisjon | Laveste varepris ved kontroll | Ferske tilbud |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [1-Day Acuvue Moist 90-pack](https://kontaktlinser.no/kontaktlinser/acuvue/1-day-acuvue-moist-90-pack/) | 134 | 0 | 22,4 | 639 kr | 6 |
+| [Dailies Total1 30-pack](https://kontaktlinser.no/kontaktlinser/dailies/dailies-total1-30-pack/) | 116 | 0 | 16,4 | 349 kr | 4 |
+| [1-Day Acuvue Moist for Astigmatism 30-pack](https://kontaktlinser.no/kontaktlinser/acuvue/1-day-acuvue-moist-for-astigmatism-30-pack/) | 115 | 0 | 17,3 | 289 kr | 6 |
+| [Acuvue Oasys 6-pack](https://kontaktlinser.no/kontaktlinser/acuvue/acuvue-oasys-6-pack/) | 113 | 0 | 17,1 | 279 kr | 6 |
+| [everclear ELITE 90-pack](https://kontaktlinser.no/kontaktlinser/everclear/everclear-elite-90-pack/) | 104 | 0 | 8,8 | 559 kr | 2 |
+
+Den eksisterende metadatafunksjonen ga fem oppdaterte beskrivelser med varepris uten frakt og fire kortere titler. Astigmatism 30-pack hadde allerede den korte tittelen. Lokal før/etter-render med samme katalog og klokke sammenlignet 176 linseprodukter. Bare title, description og tilsvarende Open Graph-felt endret seg på de fem sidene. Første kohort ga identisk HTML.
+
+[Kandidatbygget](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51828532897) og [348 nettleserkontroller](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51828532892) besto. Ti faktiske kandidatbilder ble gjennomgått ved 390 og 1440 px med riktig produkt, pakning og synlig pris. Acuvue Oasys 6-pack viser 14-dagers bytteintervall under den eksisterende kategorien Månedslinser. Kategoriavviket er registrert i [#78](https://github.com/Hovedkvarter/Kontaktlinser-no/issues/78).
+
+[Produksjonsbygget](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51829520538) og [Pages-utrullingen](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51830026915) besto. GitHub Actions brukte lagret dagskatalog og hoppet over prishenting, prisarkivering og tilbakeskriving av dagsfeeden. Automatisk commit `d0f27d6` endret bare `lastmod_state.json`. Offentlig HTML på de fem ordinære URL-ene bekreftet metadata, identiske canonical-adresser, synlige priser, 24 strukturerte tilbud og affiliate-lenker. Katalogeksporten var identisk bortsett fra genereringstiden.
+
+Sammenlign de fem eksakte GSC-adressene 26.11–23.12.2026 med de første 28 hele dagene etter utrulling, 26.12.2026–22.01.2027, når Search Console har full dekning. Rapporter visninger, klikk, CTR og gjennomsnittlig posisjon per side og samlet. Registrer eventuell sesong- og posisjonsendring. Google velger selv treffutdrag.
+
+Neste avgrensede steg i [#106](https://github.com/Hovedkvarter/Kontaktlinser-no/issues/106) er felles mal- og testkontrakt for norsk, US og UK SEO. Kartlegg de faktiske BestPriceLenses-kildene og verifiser kontrakten med markedsdata og lokale formater før eventuell markedspublisering. Internasjonal paritet gjenstår.
