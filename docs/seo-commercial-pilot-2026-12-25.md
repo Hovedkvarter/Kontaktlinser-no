@@ -63,3 +63,22 @@ Den eksisterende metadatafunksjonen ga fem oppdaterte beskrivelser med varepris 
 Sammenlign de fem eksakte GSC-adressene 26.11–23.12.2026 med de første 28 hele dagene etter utrulling, 26.12.2026–22.01.2027, når Search Console har full dekning. Rapporter visninger, klikk, CTR og gjennomsnittlig posisjon per side og samlet. Registrer eventuell sesong- og posisjonsendring. Google velger selv treffutdrag.
 
 Neste avgrensede steg i [#106](https://github.com/Hovedkvarter/Kontaktlinser-no/issues/106) er felles mal- og testkontrakt for norsk, US og UK SEO. Kartlegg de faktiske BestPriceLenses-kildene og verifiser kontrakten med markedsdata og lokale formater før eventuell markedspublisering. Internasjonal paritet gjenstår.
+
+## Internasjonal malparitet, kandidat 25.12.2026
+
+BestPriceLenses US er familiekilden for `comparison_core`; UK har egen Sites-kilde, egne ressurser og egen publisering. Kilde-HEAD samsvarte med de vellykkede Sites-publiseringene US v120 (`fd36bfdbc9c430f67f17bed802649b87c5339624`) og UK v110 (`c41fbb4872d1bdeb543c684db94319ebd6795b26`). Det eksisterende `scripts/sync_family_source.py` beskriver speiling av familiekilden med beholdt hostingmanifest og `dist/`. `comparison_core/pricing.py` har samme innhold i begge kilder. Produktmalen og runtime har divergerte revisjoner, blant annet rundt affiliate-rendering. Avstemm disse før en eventuell synkronisering. Kontaktlinser.no har egen GitHub Pages-generator.
+
+Testkandidaten i [PR #108](https://github.com/Hovedkvarter/Kontaktlinser-no/pull/108) bruker de eksisterende produktbyggerne med én eksplisitt produktadresse per marked. Felles kontrakt krever eksakt modell og pakning, eksplisitt markedsoversettelse, markedsvaluta og vanlig pris for én eske uten frakt. Markedets tilbudsfunksjon avgjør ferskhet. Bare eksplisitt bekreftet lagerstatus kvalifiserer prisen til metadata. Ukjent lagerstatus, utløpt tilbud, kampanje, abonnement eller feil valuta gir trygg tekst uten beløp. Fremtidige språk trenger egne gjennomgåtte tekstmaler og prisformatering. HTML, Open Graph, Twitter og eventuelle speilede WebPage-felt skal samsvare. Product/Offer, priser i siden, canonical, eventuelle hreflang-adresser, affiliate-lenker, samtykke og sporing sammenlignes mot uendret renderer. Testkandidaten har ingen feed- eller publiseringskall.
+
+Direkte Search Console, nettsøk 26.11–23.12.2026, alle land og enheter:
+
+| Marked | Kontrollert produkt | Visninger | Klikk | Posisjon | Prisgrunnlag |
+| --- | --- | ---: | ---: | ---: | --- |
+| UK | [Acuvue Oasys 1-Day for Astigmatism 30-pack](https://bestpricelenses.co.uk/contact-lenses/acuvue-oasys-1-day-for-astigmatism-30-pack/) | 586 | 0 | 33,3 | Én nylig GBP-observasjon, men avklaring av lager hos forhandler kreves. |
+| US | [Dailies Total1 90-pack](https://bestpricelenses.com/contact-lenses/dailies-total1-90-pack/) | 23 | 0 | 35,0 | Ingen ferske tilbud i kilden. Offentlig HTML og schema viste fortsatt to priser fra 15.12. |
+
+Den amerikanske kilden ga 0 av 135 produkter med ferske tilbud da den norske pilotoppfølgingen ble gjennomført 25.12. Den lokale byggeren anvender åttedagersgrensen og utelater tilbud for Dailies Total1. Den offentlige siden var fortsatt bygget med eldre data. Skill driftsavviket fra metadataeksperimentet. Bekreft ordinær lokal prisoppdatering og faktisk publisert HTML før en pilot med pris. En kjøring av den brede prisinnhentingen er ikke del av dette arbeidet. Det er ikke satt opp noe nytt eksperiment i markedene.
+
+**Verifisert.** Fire felles testgrupper med NOK, GBP og USD besto. Fem norske før/etter-filer fra de faktiske Pages-commitene besto den samme kontrollen. De to lokale kandidatene mot US- og UK-kildene besto sammenligningen. I tillegg besto 16 eksisterende SEO-tester per marked. Kandidatene er upubliserte, og prisbeløpene i bekreftet-lager-testen er syntetiske. Lokale prøvebygg dokumenterer ikke visuell QA eller produksjonsparitet i US/UK. [PR #108](https://github.com/Hovedkvarter/Kontaktlinser-no/pull/108) er et utkast med testkode. En eventuell aktivering krever et eget publiseringsmandat per marked og kontroll av reelle 390/1440 px-kandidatbilder, ferske godkjente tilbud og lokal førmåling.
+
+Norske produksjonsendringer for #106 er ferdige. Felles kontrakt og testkandidat er verifisert lokalt. En internasjonal prisledet pilot avventer nytt tilbudsgrunnlag, visuell markedskontroll og publiseringsmandat.
