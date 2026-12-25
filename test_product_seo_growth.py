@@ -217,6 +217,40 @@ def test_alt_name_is_opt_in_per_family():
     assert [f["slug"] for f in FAMILIES if f.get("alt_name")] == ["dailies-total1"]
 
 
+# ----------------------------------------------------------------- GSC-pilot
+
+def test_gsc_pilot_exact_five_products_and_metadata():
+    selected = [p for p in LENSES if (p["brand_slug"], p["slug"]) in rt._GSC_PRODUCT_SEO_PILOT]
+    assert len(selected) == len(rt._GSC_PRODUCT_SEO_PILOT) == 5
+    for p in selected:
+        current = rt._current_product_offers(rt.reconcile_product(p["offers"], NOW))
+        title, description = rt._gsc_product_seo_metadata(p["name"], current)
+        html = render(p)
+        assert f"<title>{rt.escape(title)}</title>" in html
+        assert f'<meta name="description" content="{rt.escape(description)}">' in html
+        assert f'<meta property="og:title" content="{rt.escape(title)}">' in html
+        assert f'<meta property="og:description" content="{rt.escape(description)}">' in html
+        assert f'<link rel="canonical" href="{rt.BASE_URL}/kontaktlinser/{p["brand_slug"]}/{p["slug"]}/">' in html
+        assert p["name"] in title and len(title) <= 70
+        if current:
+            assert rt._fmt_kr(current[0]["price_nok"]) + " uten frakt" in description
+        else:
+            assert "Ingen ferske priser" in description and " kr" not in description
+
+
+def test_gsc_pilot_metadata_no_history_or_unqualified_price():
+    p = next(p for p in LENSES if (p["brand_slug"], p["slug"]) in rt._GSC_PRODUCT_SEO_PILOT)
+    empty = copy.deepcopy(p)
+    empty["offers"] = []
+    html = render(empty)
+    title, description = rt._gsc_product_seo_metadata(p["name"], [])
+    assert f'<meta name="description" content="{rt.escape(description)}">' in html
+    assert "Ingen ferske priser" in description and " kr" not in description
+    # Langt butikknavn må ikke føre til avkortet pris eller fraktforbehold.
+    _, long_description = rt._gsc_product_seo_metadata(p["name"], [{"price_nok": 299, "retailer": "X" * 200}])
+    assert rt._fmt_kr(299) + " uten frakt" in long_description and "X" * 200 not in long_description
+
+
 def main() -> int:
     failed = 0
     for fn in [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]:
