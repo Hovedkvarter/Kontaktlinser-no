@@ -1,6 +1,6 @@
 # Kommersiell SEO – GSC-pilot 25.12.2026
 
-Status: kandidat, ikke publisert. Base main d4b9e45; kode 71b0ff1; tester 7aa9e9a.
+Publisert og verifisert 25.12.2026. [PR #103](https://github.com/Hovedkvarter/Kontaktlinser-no/pull/103), merge `4cd51e3`, Pages `6f0a629af`.
 
 GSC, nettsøk 24.09–23.12.2026 (alle enheter/land): 
 
@@ -14,6 +14,10 @@ GSC, nettsøk 24.09–23.12.2026 (alle enheter/land):
 
 Sum: 4089 visninger / 8 klikk. Fem eksakte URL-er i kohorten (se render_templates.py). Kortere tittel og prisledet beskrivelse, med eksplisitt uten frakt og bare ferske, gyldige lagerførte tilbud. Ingen forhandlerantall i snippet, jf. tidligere beslutning. HTML/OG bruker samme metadata, ingen ny schema- eller helsepåstand. Resten av produktene beholder eksisterende metadata. Ingen endring av produktnavn, URL, synlig pris, affiliate, feed, sporing eller layout.
 
-Produksjonskrav: kandidatbygg og eksisterende nettlesertester grønne, kontroller reelle mobil/desktop-bilder, dagsfeed uendret, verifiser offentlig HTML etter merge. Ikke ny prishenting for deploy. Mål GSC CTR, klikk, visninger og plassering per URL etter 28 dager (ta hensyn til posisjon og sesong; Google velger selv snippet). Følg også søkene kontaktlinser, billige kontaktlinser og billige linser på nett. Ikke tilskriv endring SEO-piloten uten sammenligning.
+[Kandidatbygget](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51786236096) og [336 nettleserkontroller](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51786236051) besto. Ti faktiske skjermbilder fra Actions ble gjennomgått, ett per produkt ved 390 og 1440 px. [Produksjonsbygget](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51787185263) og [Pages-utrullingen](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51787674556) besto. Produksjonsbygget brukte lagret katalog. Automatisk commit etter merge berørte bare `site_generator/lastmod_state.json` for fem sider.
 
-Neste: teknisk SEO #102, og vurder internlenking til kommersielle produkter/kategorier basert på GSC. Direkte GSC er tilgjengelig; GSC Wizard-abonnementet er fortsatt utløpt og GA4/CrUX ikke verifisert.
+Offentlig HTML ble kontrollert før og etter utrulling på alle fem ordinære URL-er. De nye metabeskrivelsene viste 799, 775, 599, 287 og 1 535 kr uten frakt i tabellrekkefølge. Tittel og beskrivelse samsvarer med Open Graph. H1, canonical, 25 strukturerte tilbud og affiliate-lenker var identiske i før- og etterkontrollen.
+
+Mål de første 28 hele dagene i GSC, 26.12.2026–22.01.2027, når hele perioden er tilgjengelig. Utgangspunktet over er 0,20 % CTR over tre måneder. Bruk en like lang førperiode til sammenligning og se CTR sammen med visninger, rangering og sesong. Følg også «kontaktlinser», «billige kontaktlinser» og «billige linser på nett». Google velger selv tekst i treffet.
+
+Neste runde gjelder [#102](https://github.com/Hovedkvarter/Kontaktlinser-no/issues/102). Offentlig kontroll 25.12 bekreftet Product uten offers, review eller aggregateRating for Opti-Free Express 120 ml og den toriske iWear Oxygen XR-varianten i serievisningen. Begge historiske Precision7-adresser returnerte 404. Sjekk [åpen forside-PR #50](https://github.com/Hovedkvarter/Kontaktlinser-no/pull/50) før et eventuelt nytt tiltak for brede kommersielle søkeord.
