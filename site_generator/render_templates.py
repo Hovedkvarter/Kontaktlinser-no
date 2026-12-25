@@ -5637,6 +5637,33 @@ def _kz_accordion(summary: str, inner_html: str, kz_id: str | None = None) -> st
   </details>'''
 
 
+# Kontrollert kohort fra Search Console (24.09–23.12.2026). Kan fjernes samlet
+# uten å endre produkt-, paknings- eller URL-identitet.
+_GSC_PRODUCT_SEO_PILOT = frozenset({
+    ("acuvue", "acuvue-oasys-1-day-with-hydraluxe-90-pack"),
+    ("acuvue", "1-day-acuvue-moist-for-astigmatism-90-pack"),
+    ("dailies", "dailies-aquacomfort-plus-90-pack"),
+    ("acuvue", "acuvue-oasys-1-day-with-hydraluxe-30-pack"),
+    ("acuvue", "acuvue-oasys-1-day-with-hydraluxe-180-pack"),
+})
+
+
+def _gsc_product_seo_metadata(name: str, current: list[dict]) -> tuple[str, str]:
+    """Metadata for GSC-piloten; current kommer fra _current_product_offers."""
+    title = _seo_title(name + " – Sammenlign priser", name)
+    if not current:
+        return title, f"{name}. Ingen ferske priser på lager akkurat nå."
+    best = current[0]
+    description = (
+        f"{name}: Laveste pris {_fmt_kr(best['price_nok'])} uten frakt "
+        f"hos {best['retailer']}. Sammenlign priser."
+    )
+    # Ikke kutt produktnavn, beløp eller fraktforbehold.
+    if len(description) > 155:
+        description = f"{name}: Laveste pris {_fmt_kr(best['price_nok'])} uten frakt. Sammenlign priser."
+    return title, description
+
+
 def render_product_page(product: dict, categories: dict, products_by_id: dict | None = None, price_history: list[dict] | None = None, now: datetime | None = None, aliases: list[dict] | None = None, family: dict | None = None, clickouts: dict | None = None, show_annual_cost: bool = True) -> str:
     now = now or datetime.now(timezone.utc)
     offers = reconcile_product(product["offers"], now)
@@ -5774,6 +5801,13 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
         f'Vi sammenligner priser på {product["name"]} hos norske nettbutikker. '
         f'Laveste pris akkurat nå er {_fmt_kr(ex_best["price_nok"])} hos {ex_best["retailer"]}.'
     ) if ex_best else long_description[:155]
+
+    # GSC-pilot 25.12.2026: fem eksakte URL-er med mange visninger og få klikk.
+    # Bruk bare ferske, gyldige tilbud på lager, aldri historiske priser i snippet.
+    seo_title = _seo_title(product["name"] + " » Sammenlign og få billigste pris",
+                           product["name"] + " – Sammenlign priser", product["name"])
+    if (product["brand_slug"], product["slug"]) in _GSC_PRODUCT_SEO_PILOT:
+        seo_title, meta_description = _gsc_product_seo_metadata(product["name"], current)
 
     manufacturer_slug = BRAND_TO_MANUFACTURER.get(product["brand_slug"])
     manufacturer_link_html = (
@@ -5921,10 +5955,10 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
 {GTM_HEAD}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{escape(_seo_title(product["name"] + " » Sammenlign og få billigste pris", product["name"] + " – Sammenlign priser", product["name"]))}</title>
+<title>{escape(seo_title)}</title>
 <meta name="description" content="{escape(meta_description)}">
 <link rel="canonical" href="{BASE_URL}/kontaktlinser/{product["brand_slug"]}/{product["slug"]}/">
-{_og_meta(_seo_title(product["name"] + " » Sammenlign og få billigste pris", product["name"] + " – Sammenlign priser", product["name"]), meta_description, f'{BASE_URL}/kontaktlinser/{product["brand_slug"]}/{product["slug"]}/', image_url)}
+{_og_meta(seo_title, meta_description, f'{BASE_URL}/kontaktlinser/{product["brand_slug"]}/{product["slug"]}/', image_url)}
 {FONT_LINKS}
 {schema_json_html}
 {product_faq_schema}
