@@ -174,6 +174,7 @@ pages = {
  'gold-care-renu-360': 'linsevaeske/renu/renu-multi-purpose-360-ml/',
  'interval-category': 'kontaktlinser/manedslinser/',
  'interval-comparison': 'billige-linser-pa-nett/',
+ 'commercial-price-study': 'guide/hvilken-nettbutikk-har-billigst-kontaktlinser/',
  'interval-family': 'serie/precision7/',
  'price-answers-private-label': 'private-label/iwear-oxygen/',
  'interval-oasys': 'kontaktlinser/acuvue/acuvue-oasys-6-pack/',
@@ -226,6 +227,13 @@ with sync_playwright() as pw:
             assert page.locator('h1').count() == 1, name
             assert page.locator('h1').is_visible(), name
             page.screenshot(path=str(out / f'{name}-{width}-top.png'), animations='disabled')
+            if name == 'commercial-price-study':
+                comparison = page.get_by_role('link', name='Sammenlign dagens priser på kontaktlinser', exact=True)
+                assert comparison.count() == 1 and comparison.is_visible()
+                href = comparison.get_attribute('href')
+                assert href == '/billige-linser-pa-nett/'
+                assert page.request.get(origin + href).status == 200
+                comparison.locator('..').screenshot(path=str(out / f'{name}-{width}-link.png'), animations='disabled')
             if name == 'interval-category':
                 cards = page.locator('#product-list .product-tile')
                 initial_count = cards.count()
