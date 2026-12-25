@@ -5648,6 +5648,16 @@ _GSC_PRODUCT_SEO_PILOT = frozenset({
 })
 
 
+# Neste avgrensede GSC-kohort (26.11–23.12.2026), dokumentert i #106.
+_GSC_PRODUCT_SEO_PILOT_ROUND_2 = frozenset({
+    ("acuvue", "1-day-acuvue-moist-90-pack"),
+    ("dailies", "dailies-total1-30-pack"),
+    ("acuvue", "1-day-acuvue-moist-for-astigmatism-30-pack"),
+    ("acuvue", "acuvue-oasys-6-pack"),
+    ("everclear", "everclear-elite-90-pack"),
+})
+
+
 def _gsc_product_seo_metadata(name: str, current: list[dict]) -> tuple[str, str]:
     """Metadata for GSC-piloten; current kommer fra _current_product_offers."""
     title = _seo_title(name + " – Sammenlign priser", name)
@@ -5802,11 +5812,12 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
         f'Laveste pris akkurat nå er {_fmt_kr(ex_best["price_nok"])} hos {ex_best["retailer"]}.'
     ) if ex_best else long_description[:155]
 
-    # GSC-pilot 25.12.2026: fem eksakte URL-er med mange visninger og få klikk.
+    # GSC-pilotene gjelder bare eksplisitt valgte produktsider.
     # Bruk bare ferske, gyldige tilbud på lager, aldri historiske priser i snippet.
     seo_title = _seo_title(product["name"] + " » Sammenlign og få billigste pris",
                            product["name"] + " – Sammenlign priser", product["name"])
-    if (product["brand_slug"], product["slug"]) in _GSC_PRODUCT_SEO_PILOT:
+    product_key = (product["brand_slug"], product["slug"])
+    if product_key in _GSC_PRODUCT_SEO_PILOT or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_2:
         seo_title, meta_description = _gsc_product_seo_metadata(product["name"], current)
 
     manufacturer_slug = BRAND_TO_MANUFACTURER.get(product["brand_slug"])
