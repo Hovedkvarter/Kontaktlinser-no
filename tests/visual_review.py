@@ -14,6 +14,11 @@ root = Path('site_generator/build').resolve()
 out = Path('visual-review')
 out.mkdir(exist_ok=True)
 pages = {
+ 'gsc-pilot-oasys-hydraluxe-90': 'kontaktlinser/acuvue/acuvue-oasys-1-day-with-hydraluxe-90-pack/',
+ 'gsc-pilot-moist-astigmatism-90': 'kontaktlinser/acuvue/1-day-acuvue-moist-for-astigmatism-90-pack/',
+ 'gsc-pilot-aquacomfort-90': 'kontaktlinser/dailies/dailies-aquacomfort-plus-90-pack/',
+ 'gsc-pilot-oasys-hydraluxe-30': 'kontaktlinser/acuvue/acuvue-oasys-1-day-with-hydraluxe-30-pack/',
+ 'gsc-pilot-oasys-hydraluxe-180': 'kontaktlinser/acuvue/acuvue-oasys-1-day-with-hydraluxe-180-pack/',
  'gold-final-everclear-adm-30pk': 'kontaktlinser/everclear/everclear-adm-30-pack/',
  'gold-final-everclear-adm-90pk': 'kontaktlinser/everclear/everclear-adm-90-pack/',
  'gold-final-everclear-air-6pk': 'kontaktlinser/everclear/everclear-air-6-pack/',
