@@ -21,3 +21,11 @@ Offentlig HTML ble kontrollert før og etter utrulling på alle fem ordinære UR
 Mål de første 28 hele dagene i GSC, 26.12.2026–22.01.2027, når hele perioden er tilgjengelig. Utgangspunktet over er 0,20 % CTR over tre måneder. Bruk en like lang førperiode til sammenligning og se CTR sammen med visninger, rangering og sesong. Følg også «kontaktlinser», «billige kontaktlinser» og «billige linser på nett». Google velger selv tekst i treffet.
 
 Neste runde gjelder [#102](https://github.com/Hovedkvarter/Kontaktlinser-no/issues/102). Offentlig kontroll 25.12 bekreftet Product uten offers, review eller aggregateRating for Opti-Free Express 120 ml og den toriske iWear Oxygen XR-varianten i serievisningen. Begge historiske Precision7-adresser returnerte 404. Sjekk [åpen forside-PR #50](https://github.com/Hovedkvarter/Kontaktlinser-no/pull/50) før et eventuelt nytt tiltak for brede kommersielle søkeord.
+
+## Teknisk SEO #102
+
+Offentlig kontroll 25.12.2026 bekreftet at Opti-Free Express 120 ml og iWear Oxygen Astigmatism XR i serievisningen ble merket som Product uten tilbud. Kandidaten bruker kun ferske lagerførte tilbud med positiv, endelig varepris i disse to malene. En pleieside uten slike tilbud beholder brødsmuler og synlig produktinformasjon. En variant uten tilbud beholder navn, URL og posisjon i seriens ItemList og merkes som WebPage.
+
+De to historiske Precision7-adressene for sekspakninger returnerer 404. Den norske katalogen og [Alcons sfæriske](https://www.myalcon.com/professional/contact-lenses/weekly/precision7/) og [toriske spesifikasjoner](https://www.myalcon.com/professional/contact-lenses/weekly/precision7-for-astigmatism/) dokumenterer salgspakninger på 12 og 27. Ingen tilsvarende sekspakning ble identifisert. Begge 404-svarene beholdes. Cloudflares e-poststi er utenfor produktkatalogen.
+
+Lokalt kandidatbygg passerte valideringen. Sammenligning med samme katalog og klokke ga 510 identiske HTML-adresser og 20 filer med forskjeller avgrenset til JSON-LD. Den offentlige katalogeksporten var byteidentisk. Produktregresjoner besto med 26 tester for produktsidene og 16 for SEO. Publisering avventer CI og visuell gjennomgang på 390 og 1440 px.

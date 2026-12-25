@@ -15,6 +15,7 @@ out = Path('visual-review')
 out.mkdir(exist_ok=True)
 pages = {
  'gsc-pilot-oasys-hydraluxe-90': 'kontaktlinser/acuvue/acuvue-oasys-1-day-with-hydraluxe-90-pack/',
+ 'schema-iwear-oxygen-xr': 'serie/iwear-oxygen-xr/',
  'gsc-pilot-moist-astigmatism-90': 'kontaktlinser/acuvue/1-day-acuvue-moist-for-astigmatism-90-pack/',
  'gsc-pilot-aquacomfort-90': 'kontaktlinser/dailies/dailies-aquacomfort-plus-90-pack/',
  'gsc-pilot-oasys-hydraluxe-30': 'kontaktlinser/acuvue/acuvue-oasys-1-day-with-hydraluxe-30-pack/',

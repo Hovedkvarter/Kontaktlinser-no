@@ -119,8 +119,15 @@ class CleanupTests(unittest.TestCase):
                     item for tag in page.select('script[type="application/ld+json"]')
                     for item in json.loads(tag.string).get("@graph", [])
                 ]
-                schema = next(item for item in graphs if item["@type"] == "Product")
-                self.assertEqual(visible, {p["name"]: p["value"] for p in schema["additionalProperty"]})
+                self.assertTrue(any(item["@type"] == "BreadcrumbList" for item in graphs))
+                products = [item for item in graphs if item["@type"] == "Product"]
+                offers = rt._current_product_offers(rt.reconcile_product(product["offers"], NOW))
+                self.assertEqual(len(products), int(bool(offers)))
+                if offers:
+                    schema = products[0]
+                    self.assertEqual(visible, {p["name"]: p["value"] for p in schema["additionalProperty"]})
+                    self.assertEqual(schema["offers"]["offerCount"], len(offers))
+                    self.assertEqual(schema["offers"]["lowPrice"], offers[0]["price_nok"])
                 if pid in {"artelac-10ml", "viscotears-10ml", "hyprosan-10ml"}:
                     expected = {
                         "artelac-10ml": ("Hypromellose 3,2 mg/ml", "Ta ut linsene før drypping. Vent minst 15 minutter før de settes inn igjen.", "Inneholder cetrimid"),
@@ -224,8 +231,43 @@ class CleanupTests(unittest.TestCase):
                     else:
                         self.assertTrue(visible["Nøytralisering"].startswith("Minst 6 timer"))
                 if not product["offers"]:
-                    self.assertNotIn("offers", schema)
                     self.assertIsNone(page.select_one(".offer-main"))
+
+    def test_series_keeps_unavailable_variants_as_pages_without_offers(self):
+        from bs4 import BeautifulSoup
+
+        spherical = P["biofinity-xr-6pk"]
+        toric = P["biofinity-xr-toric-6pk"]
+        fresh = dict(spherical["offers"][0], checked_at=NOW.isoformat(), in_stock=True)
+        stale = dict(fresh, checked_at=(NOW - timedelta(days=7)).isoformat())
+        unavailable_cases = ([], [stale], [dict(fresh, in_stock=False)])
+        for unavailable in unavailable_cases:
+            with self.subTest(offers=unavailable):
+                members = [
+                    {"display_name": "iWear Oxygen XR", "href": "/private-label/iwear-oxygen-xr/",
+                     "product": dict(spherical, offers=[fresh])},
+                    {"display_name": "iWear Oxygen Astigmatism XR 6 pack",
+                     "href": "/private-label/iwear-oxygen-astigmatism-xr/",
+                     "product": dict(toric, offers=unavailable)},
+                ]
+                html = rt.render_family_page(
+                    "iWear Oxygen XR", "iwear-oxygen-xr", members, C["categories"], now=NOW,
+                )
+                page = BeautifulSoup(html, "html.parser")
+                collection = next(
+                    item for tag in page.select('script[type="application/ld+json"]')
+                    for item in json.loads(tag.string).get("@graph", [])
+                    if item["@type"] == "CollectionPage"
+                )
+                entries = collection["mainEntity"]["itemListElement"]
+                self.assertEqual([entry["position"] for entry in entries], [1, 2])
+                self.assertEqual(entries[0]["item"]["@type"], "Product")
+                self.assertEqual(entries[0]["item"]["offers"]["lowPrice"], fresh["price_nok"])
+                self.assertEqual(entries[1]["item"], {
+                    "@type": "WebPage", "name": members[1]["display_name"],
+                    "url": rt.BASE_URL + members[1]["href"],
+                })
+                self.assertIsNotNone(page.find("a", href=members[1]["href"]))
 
     def test_undocumented_care_product_keeps_its_existing_layout(self):
         product = dict(P["renu-multipurpose-360ml"])

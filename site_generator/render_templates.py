@@ -11701,7 +11701,7 @@ def render_solution_product_page(product: dict, now: datetime | None = None, cli
   <strong>Peroksidbasert linsevæske</strong> må nøytraliseres i riktig oppbevaringsetui før linsene settes i øyet igjen -- følg alltid bruksanvisningen. Linser satt direkte i ufortynnet peroksidløsning kan gi alvorlig øyeskade.
 </div>"""
 
-    in_stock_offers = [o for o in offers if o["in_stock"]]
+    in_stock_offers = current
     schema_offers = ",\n      ".join(f'''{{
         "@type": "Offer",
         "seller": {{"@type": "Organization", "name": "{escape(o["retailer"])}"}},
@@ -11771,14 +11771,18 @@ def render_solution_product_page(product: dict, now: datetime | None = None, cli
     {{"@type": "ListItem", "position": 2, "name": "{_json_str(cat["label"])}", "item": "{BASE_URL}/{cat_slug}/"}},
     {{"@type": "ListItem", "position": 3, "name": "{_json_str(product["name"])}", "item": "{BASE_URL}{base_url_path}"}}
   ]}}'''
-    schema_json = f"""{{
-  "@context": "https://schema.org",
-  "@graph": [{breadcrumb_schema}, {{
+    product_schema = f'''{{
   "@type": "Product",
   "name": "{escape(product["name"])}",
   "description": "{escape(long_description)}",
   "brand": {{"@type": "Brand", "name": "{escape(product["brand_label"])}"}}{f', "image": "{escape(_abs_url(image_url))}"' if image_url else ""}{f', "dateModified": "{date_modified}"' if date_modified else ""}{schema_props}{offers_schema}
-  }}]
+  }}'''
+    graph = [breadcrumb_schema]
+    if in_stock_offers:
+        graph.append(product_schema)
+    schema_json = f"""{{
+  "@context": "https://schema.org",
+  "@graph": [{", ".join(graph)}]
 }}"""
     schema_json_html = (
         f'<script type="application/ld+json">{schema_json}</script>'
@@ -13397,18 +13401,16 @@ def render_family_page(
     ) if prices else f'Sammenlign priser på hele {family_name}-serien.'
 
     item_list_items = []
-    schema_offers_by_member = []
     for i, r in enumerate(rows, start=1):
-        p = r["product"]
-        p_offers = reconcile_product(p["offers"], now)
-        p_in_stock = [o for o in p_offers if o["in_stock"]]
+        p_in_stock = _current_product_offers(r["eligible"])
         offers_field = ""
         if p_in_stock:
             low = min(o["price_nok"] for o in p_in_stock)
             high = max(o["price_nok"] for o in p_in_stock)
             offers_field = f''', "offers": {{"@type": "AggregateOffer", "priceCurrency": "NOK", "lowPrice": {low}, "highPrice": {high}, "offerCount": {len(p_in_stock)}}}'''
+        item_type = "Product" if p_in_stock else "WebPage"
         item_list_items.append(f'''{{"@type": "ListItem", "position": {i}, "item": {{
-      "@type": "Product", "name": "{_json_str(r["display_name"])}", "url": "{BASE_URL}{r["href"]}"{offers_field}
+      "@type": "{item_type}", "name": "{_json_str(r["display_name"])}", "url": "{BASE_URL}{r["href"]}"{offers_field}
     }}}}''')
     schema_json = f'''{{
   "@context": "https://schema.org",
