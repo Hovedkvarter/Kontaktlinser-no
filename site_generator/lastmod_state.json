@@ -761,7 +761,7 @@
  },
  "/linsevaeske/biotrue-solution/biotrue-flight-pack-100-ml/": {
   "lastmod": "2026-12-25",
-  "sig": "0606a2c8516aebac91bc9a29fbfc6f2a72465633"
+  "sig": "50dd2f3cdb9a16a2d29a29186cdaca9030ad46a5"
  },
  "/linsevaeske/clearlii/clearlii-multi-purpose-100-ml/": {
   "lastmod": "2026-12-25",
@@ -792,16 +792,16 @@
   "sig": "7cb249aa974e5b47bc613cc906d6a4b40d034291"
  },
  "/linsevaeske/opti-free/opti-free-express-120-ml/": {
-  "lastmod": "2026-12-24",
-  "sig": "8adeefc891f4df50002834530cea3fc004408d18"
+  "lastmod": "2026-12-25",
+  "sig": "e9082a6efbb2b96199951d7fa91f11619131f3f3"
  },
  "/linsevaeske/opti-free/opti-free-express-355-ml/": {
   "lastmod": "2026-12-25",
-  "sig": "ecf0d11919b050888694ba7abf7b656e9f7ae8c3"
+  "sig": "7694d81ccbd24aef6d682d0b611bf0a3153d982f"
  },
  "/linsevaeske/opti-free/opti-free-puremoist-300-ml/": {
   "lastmod": "2026-12-25",
-  "sig": "b891c5b4b740983e99361dbb06df71bd3f12c627"
+  "sig": "8fcc8609fbd6d6f34b14c3248e921d8d85c4ea86"
  },
  "/linsevaeske/opti-free/opti-free-puremoist-90-ml/": {
   "lastmod": "2026-12-25",
@@ -824,8 +824,8 @@
   "sig": "09ff73b6314067130aa6a36b05d7e7f89b9a819d"
  },
  "/linsevaeske/renu/renu-multi-purpose-60-ml/": {
-  "lastmod": "2026-12-24",
-  "sig": "1c1f94759a3b524fe85e0df9db21124b61839e44"
+  "lastmod": "2026-12-25",
+  "sig": "d3f11ff09466974b27e7f70be46a478813ce4e3d"
  },
  "/linsevaeske/solocare/solocare-aqua-360-ml/": {
   "lastmod": "2026-12-25",
@@ -1029,7 +1029,7 @@
  },
  "/oyedraper/eyz/eyz-clean-20-stk/": {
   "lastmod": "2026-12-25",
-  "sig": "4435a804e3e90a146dd4f35387945b4533a6cb84"
+  "sig": "de3cf5ebcf66bf21907d9032b162d8fd44ee3235"
  },
  "/oyedraper/eyz/eyz-night-5-g/": {
   "lastmod": "2026-12-25",
@@ -1045,7 +1045,7 @@
  },
  "/oyedraper/hylo/hylo-care-10-ml/": {
   "lastmod": "2026-12-25",
-  "sig": "5a9741bbced0bbd7aa4e3550f9d265d56296a099"
+  "sig": "98ee42d96539ddfdc6195028f3ebff9fd3587adc"
  },
  "/oyedraper/hylo/hylo-comod-10-ml/": {
   "lastmod": "2026-12-25",
@@ -1061,7 +1061,7 @@
  },
  "/oyedraper/hylo/hylo-fresh-10-ml/": {
   "lastmod": "2026-12-25",
-  "sig": "d478a389b57a96ed01b3991a288d0817ce210ee0"
+  "sig": "a0ea65b39739526c0baef7b55b76cfa56df37976"
  },
  "/oyedraper/hylo/hylo-gel-10-ml/": {
   "lastmod": "2026-12-25",
@@ -1085,7 +1085,7 @@
  },
  "/oyedraper/oxyal/oxyal-trehalos-duo-action-10-ml/": {
   "lastmod": "2026-12-25",
-  "sig": "4145773eed92e4bcb5c217903687a6e9c46a43ab"
+  "sig": "e938755d18a82de1d23b95e5692e994092047092"
  },
  "/oyedraper/oxyal/oxyal-trehalos-triple-action-10-ml/": {
   "lastmod": "2026-12-25",
@@ -1101,7 +1101,7 @@
  },
  "/oyedraper/systane/systane-complete-10-ml/": {
   "lastmod": "2026-12-25",
-  "sig": "38e59c15d1701e80a6d06c031ac15d5feb08ef0e"
+  "sig": "d396eab8b8a8fd85eca6b2bbd356367e8545cf6b"
  },
  "/oyedraper/systane/systane-hydration-10-ml/": {
   "lastmod": "2026-12-25",
@@ -1113,23 +1113,23 @@
  },
  "/oyedraper/tearsagain/tearsagain-10-ml/": {
   "lastmod": "2026-12-25",
-  "sig": "01d3cf186313f8282411967a5683eef58eeae819"
+  "sig": "833a09a2402c66eb35f9c1e918428e5e74358c7a"
  },
  "/oyedraper/tearsagain/tearsagain-sensitive-spray-10-ml/": {
   "lastmod": "2026-12-25",
-  "sig": "dd24cb1f3e0916a91dc3e78c0f0ef6d127014f1e"
+  "sig": "799c17c1653b216bda59ed22aa63c4fa48a932ee"
  },
  "/oyedraper/tearsagain/tearsagain-spray-10-ml/": {
   "lastmod": "2026-12-25",
-  "sig": "262337d4a3cdd44620d11d9ed513dbb06eb1ab9f"
+  "sig": "1dbf2d630b9653b3a4500724db6dc32b5913fd48"
  },
  "/oyedraper/thealoz/thealoz-duo-10-ml/": {
   "lastmod": "2026-12-25",
-  "sig": "56d50e6ec3b86d7805543a856037e1d40be31086"
+  "sig": "9a1a00f23516b5926e45e6a7faf2222ea82fffed"
  },
  "/oyedraper/thealoz/thealoz-duo-gel-30x0-4-g/": {
   "lastmod": "2026-12-25",
-  "sig": "0b6a9a9549c24186eb3d4f74b861b80eb45a1bde"
+  "sig": "b9ed2879096291a446fcdb52be6b3f9f3053090a"
  },
  "/oyedraper/viscotears/viscotears-oyegel-10-g/": {
   "lastmod": "2026-12-25",
@@ -1581,11 +1581,11 @@
  },
  "/serie/biofinity-xr/": {
   "lastmod": "2026-12-25",
-  "sig": "379c336657e681574b86dd1597cddc9d3d014173"
+  "sig": "7189025166d970d72646945bc9cbff7f810ae03a"
  },
  "/serie/biofinity/": {
   "lastmod": "2026-12-25",
-  "sig": "4ff574db7ce2b0f09b3253ed6daec172cbeae1b2"
+  "sig": "4989333e011cb4604a29218871023537e8ca89be"
  },
  "/serie/biomedics-1day-xtra/": {
   "lastmod": "2026-12-25",
@@ -1709,7 +1709,7 @@
  },
  "/serie/iwear-oxygen-xr/": {
   "lastmod": "2026-12-25",
-  "sig": "4ef8bf733d03260dde2c1eeb0368e907c7a6f28b"
+  "sig": "fc033b7bff8bf105f505c62afaaa7915d46d03c7"
  },
  "/serie/iwear-oxygen/": {
   "lastmod": "2026-12-25",
@@ -1749,7 +1749,7 @@
  },
  "/serie/proclear-xr/": {
   "lastmod": "2026-12-25",
-  "sig": "6e2eb31520fed00f48008c861de66d4b674602fd"
+  "sig": "5fb8b3ec72879a292f9ba22fa061f736e320a50d"
  },
  "/serie/proclear/": {
   "lastmod": "2026-12-25",
@@ -1829,7 +1829,7 @@
  },
  "/tilbehor/medipearl/medipearl-oyemaske-1-stk/": {
   "lastmod": "2026-12-25",
-  "sig": "aad4023e5f87fa6660a2114ad76cbf00cf3d972a"
+  "sig": "e29689ee45874e6fc57e9b4ce462931442e445bb"
  },
  "/tilbehor/posiforlid/posiforlid-eye-wipes-20-stk/": {
   "lastmod": "2026-12-25",
