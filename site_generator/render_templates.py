@@ -5879,7 +5879,7 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
   ]}}'''
     product_schema = f'''{{
   "@type": "Product",
-  "name": "{escape(product["name"])}",
+  "name": "{_json_str(product["name"])}",
   "description": "{escape(long_description)}",
   "brand": {{"@type": "Brand", "name": "{escape(product["brand_label"])}"}}{f', "image": "{escape(_abs_url(image_url))}"' if image_url else ""}{f', "dateModified": "{date_modified}"' if date_modified else ""}{offers_schema}{schema_props}
 }}'''
@@ -11833,7 +11833,7 @@ def render_solution_product_page(product: dict, now: datetime | None = None, cli
   ]}}'''
     product_schema = f'''{{
   "@type": "Product",
-  "name": "{escape(product["name"])}",
+  "name": "{_json_str(product["name"])}",
   "description": "{escape(long_description)}",
   "brand": {{"@type": "Brand", "name": "{escape(product["brand_label"])}"}}{f', "image": "{escape(_abs_url(image_url))}"' if image_url else ""}{f', "dateModified": "{date_modified}"' if date_modified else ""}{schema_props}{offers_schema}
   }}'''
