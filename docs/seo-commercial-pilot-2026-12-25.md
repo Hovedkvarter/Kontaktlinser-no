@@ -132,3 +132,16 @@ Avgrenset kandidat: samme eksisterende metadatafunksjon, samme produkt- og pakni
 Lokal regresjon: 18 produkt-SEO-tester bestått. Før/etter-render for alle 176 linseproduktsider med identisk katalog og klokke ga nøyaktig fem HTML-endringer, avgrenset til title/description og speilfeltene. 171 øvrige sider var byteidentiske.
 
 Første 28 hele dager for denne gruppen er 27.12.2026–23.01.2027. Sammenlign de fem eksakte adressene med 27.11–24.12.2026 når perioden er komplett i Search Console. Måleperioden 26.12.2026–22.01.2027 for tidligere piloter beholdes. Neste prioritet er [eiergodkjent metadata for forsiden](https://github.com/Hovedkvarter/Kontaktlinser-no/issues/106#issuecomment-8095003984), som en separat endring fra utkast #50.
+
+## Forsidemetadata – publisert 26.12.2026
+
+Eiergodkjent i [#106, kommentar 8095003984](https://github.com/Hovedkvarter/Kontaktlinser-no/issues/106#issuecomment-8095003984). [PR #112](https://github.com/Hovedkvarter/Kontaktlinser-no/pull/112), kandidat `621bbbf`, merge `f01361d` og Pages `a29463b`. Den aktive forsiden bruker følgende metadata:
+
+- Tittel: «Kontaktlinser – Sammenlign priser og finn billige linser»
+- Beskrivelse: «Finn billige kontaktlinser fra norske nettbutikker. Uavhengig prissammenligning med daglig oppdaterte priser. Først lansert i 2009.»
+
+Lokal før/etter-generering med identisk klokke og katalog isolerte endringen til tittel, metabeskrivelse og de tilsvarende Open Graph-feltene. Lokal byggvalidering, [CI-bygget](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51967434747) og [360 nettleserkontroller](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51967434674) besto. Gjennomgått faktiske forsideskjermbilder ved 390 og 1440 px. #50 beholdt sin separate gren.
+
+[Produksjonsbygget](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51968384601) og [Pages-utrullingen](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51968790040) besto. Prishenting, prisarkivering og tilbakeskriving av dagsfeeden ble hoppet over. Automatisk commit `c781acf` endret bare `lastmod_state.json`. Offentlig forside ga HTTP 200 med godkjent metadata, samsvarende Open Graph, uendret WebSite-navn, canonical og robots. Øvrig HTML, inkludert sporing og lenker, samsvarte med førmålingen etter normalisering av Cloudflares e-postbeskyttelse. Offentlig katalog på 244 produkter endret bare genereringstid. Ingen produksjonsavvik i kontrollen.
+
+Direkte Search Console, eksakt forside-URL, nettsøk for alle enheter og land 27.11–24.12.2026: 3 027 visninger, 35 klikk, 1,2 % CTR og posisjon 13,5. «kontaktlinser» ga 312 visninger og 1 klikk. «billige linser på nett» ga 56 visninger og 3 klikk. Første 28 hele dager etter publisering er 27.12.2026–23.01.2027. Mål når perioden er komplett, med samme filtre. Googles faktiske tittellenke er ikke verifisert etter publiseringen. Følg opp visningen etter ny crawl og fortsett med neste dokumenterte norske tiltak for kommersielle produktsider. De eksisterende produktpilotenes måleperioder beholdes.
