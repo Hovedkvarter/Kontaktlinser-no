@@ -315,6 +315,24 @@ def test_product_without_qualified_offers_keeps_visible_breadcrumb_in_schema():
     assert '"@type": "Product"' in priced_html
 
 
+def test_solution_unit_price_uses_verified_total_pack_amount():
+    for pid, price, unit_text in (
+        ("drop-it-20x5ml", 52, "52 kr per 100 ml"),
+        ("blephagel-30g", 159, "530 kr per 100 g"),
+    ):
+        product = next(p for p in CATALOG["products"] if p["id"] == pid)
+        offer = {**product["offers"][0], "price_nok": price, "shipping_nok": 59,
+                 "checked_at": NOW.isoformat(), "in_stock": True}
+        html = rt.render_solution_product_page({**product, "offers": [offer]}, NOW)
+        assert f'{unit_text}, ved laveste pris (uten frakt)' in html
+        assert f'Det tilsvarer {unit_text} uten frakt.' in html
+        no_stock = rt.render_solution_product_page({**product, "offers": []}, NOW)
+        assert 'class="price-per-unit"' not in no_stock
+
+    mixed_pack = next(p for p in CATALOG["products"] if p["id"] == "blephasol-duo-100ml-100pads")
+    assert 'class="price-per-unit"' not in rt.render_solution_product_page(mixed_pack, NOW)
+
+
 def main() -> int:
     failed = 0
     for fn in [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]:
