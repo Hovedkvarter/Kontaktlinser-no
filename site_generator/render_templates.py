@@ -5883,11 +5883,13 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
   "description": "{escape(long_description)}",
   "brand": {{"@type": "Brand", "name": "{escape(product["brand_label"])}"}}{f', "image": "{escape(_abs_url(image_url))}"' if image_url else ""}{f', "dateModified": "{date_modified}"' if date_modified else ""}{offers_schema}{schema_props}
 }}'''
+    # Sidens brødsmuler gjelder også når produktet mangler kvalifiserte tilbud.
+    graph = f"{breadcrumb_schema}, {product_schema}" if in_stock_offers else breadcrumb_schema
     schema_json = f'''{{
   "@context": "https://schema.org",
-  "@graph": [{breadcrumb_schema}, {product_schema}]
+  "@graph": [{graph}]
 }}'''
-    schema_json_html = f'<script type="application/ld+json">{schema_json}</script>' if in_stock_offers else ""
+    schema_json_html = f'<script type="application/ld+json">{schema_json}</script>'
 
     specs_html = ""
     if specs:

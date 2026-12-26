@@ -14,6 +14,12 @@ root = Path('site_generator/build').resolve()
 out = Path('visual-review')
 out.mkdir(exist_ok=True)
 pages = {
+ 'lens-breadcrumb-biofinity-multifocal-toric-3-pack': 'kontaktlinser/biofinity/biofinity-multifocal-toric-3-pack/',
+ 'lens-breadcrumb-proclear-multifocal-toric-3-pack': 'kontaktlinser/proclear/proclear-multifocal-toric-3-pack/',
+ 'lens-breadcrumb-proclear-toric-xr-3-pack': 'kontaktlinser/proclear/proclear-toric-xr-3-pack/',
+ 'lens-breadcrumb-biofinity-toric-3-pack': 'kontaktlinser/biofinity/biofinity-toric-3-pack/',
+ 'lens-breadcrumb-biofinity-multifocal-3-pack': 'kontaktlinser/biofinity/biofinity-multifocal-3-pack/',
+ 'lens-breadcrumb-biofinity-xr-toric-6-pack': 'kontaktlinser/biofinity/biofinity-xr-toric-6-pack/',
  'gsc-pilot-round-4-dailies-total1-90-pack': 'kontaktlinser/dailies/dailies-total1-90-pack/',
  'gsc-pilot-round-4-dailies-total1-180-pack': 'kontaktlinser/dailies/dailies-total1-180-pack/',
  'gsc-pilot-round-4-dailies-total1-multifocal-90-pack': 'kontaktlinser/dailies/dailies-total1-multifocal-90-pack/',
@@ -241,6 +247,16 @@ with sync_playwright() as pw:
             assert not initial, (name, width, initial)
             assert page.locator('h1').count() == 1, name
             assert page.locator('h1').is_visible(), name
+            if name.startswith('lens-breadcrumb-') or name == 'gold-focus-dailies-180pk':
+                nodes = [
+                    node for block in page.locator('script[type="application/ld+json"]').all_text_contents()
+                    for data in [json.loads(block)] for node in data.get('@graph', [data])
+                ]
+                crumbs, = [node for node in nodes if node.get('@type') == 'BreadcrumbList']
+                items = crumbs['itemListElement']
+                visible = page.locator('p.breadcrumb').inner_text()
+                assert [item['name'] for item in items] == [part.strip() for part in visible.split('›')]
+                assert items[-1]['item'] == page.locator('link[rel="canonical"]').get_attribute('href')
             if name == 'home-metadata':
                 title = 'Kontaktlinser – Sammenlign priser og finn billige linser'
                 description = (
