@@ -192,8 +192,12 @@ Gjenbruker eksisterende beregning uten frakt for de to verifiserte produkt-ID-en
 
 To av to utvalgte sider har nå enhetspris mot null av to før. Andre produkter som mangler sikkert dokumentert målegrunnlag, får fortsatt ingen ny enhetspris. Neste norske tiltak velges fra et dokumentert avvik. #108 avventer separat mandat og et verifisert lokalt prisgrunnlag. Måleperiodene for metadatapilotene beholdes.
 
-## Produktnavn i strukturerte data – kandidat 26.12.2026
+## Produktnavn i strukturerte data – publisert 26.12.2026
 
-Publisert Pages-versjon `2a97309` viser korrekt ampersand i synlig H1 og BreadcrumbList, men Product.name har bokstavelig HTML-entitet for Air Optix Night & Day Aqua 6-pack og SWATI Lens Case & Tweezers. Begge ordinære URL-er har selvrefererende canonical. Førkontroll viste henholdsvis seks tilbud med 639 kr og to med 71 kr som laveste varepris uten frakt. Ingen nye produkt- eller helsefakta.
+Offentlig førmåling på Pages `2a97309`: Air Optix Night & Day Aqua 6-pack, Queen's Trilogy 2-pack og SWATI Lens Case & Tweezers hadde synlige navn som ikke samsvarte med Product.name. JSON-LD inneholdt bokstavelige HTML-entiteter for ampersand eller apostrof. Laveste varepris uten frakt var henholdsvis 639, 223 og 71 kr, fordelt på 6, 2 og 2 kvalifiserte tilbud. Ingen nye produkt- eller helsefakta er lagt til.
 
-I linse- og pleiemalen skal Product.name bruke eksisterende JSON-escaping, mens synlig H1 fortsatt bruker HTML-escaping. 22 lokale produkt-SEO-tester besto. Kandidaten avventer grønn CI og gjennomgang av faktiske mobil- og desktopbilder. Teknisk førmåling: to av to Product-navn avviker fra synlig H1. Måleperiodene for trafikkpiloter beholdes.
+[PR #116](https://github.com/Hovedkvarter/Kontaktlinser-no/pull/116), kandidat `656c7c6`, merge `601b463` og Pages `05f38f3`. De to malene bruker JSON-serialisering i Product.name. Før/etter på 244 produktsider ga bare tre endringer, alle i navnefeltet. 22 lokale produkt-SEO-tester, [kandidatbygget](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51996577248) og [384 nettleserkontroller](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51996577203) besto. Seks faktiske skjermbilder ved 390 og 1440 px ble gjennomgått. De tidligere nettverksfeilene hindret ikke sluttkontrollen.
+
+[Produksjonsbygget](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/52010427721) og [Pages](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/52010830082) besto. Offentlig HTML bekreftet at Product.name samsvarer med synlig H1 på alle tre URL-er. Resten av HTML samsvarte etter normalisering av Cloudflares e-postbeskyttelse. Det omfatter canonical, pris uten frakt, ti strukturerte tilbud, affiliate og sporing. Dagsjobben for priser ble hoppet over. Den offentlige katalogen på 244 produkter endret bare genereringstid. Produksjonskontrollen fant ingen nye avvik.
+
+Teknisk målegrunnlag: tre av tre navn avvek før rettelsen og samsvarer etter. De eksisterende Search Console-måleperiodene beholdes. Neste norske tiltak velges ved et nytt dokumentert avvik. #108 avventer eget publiseringsmandat og verifisert prisgrunnlag i de aktuelle markedene.
