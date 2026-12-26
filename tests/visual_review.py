@@ -243,6 +243,13 @@ with sync_playwright() as pw:
                 initial_count = cards.count()
                 fortnightly_count = page.locator('#product-list .product-tile[data-replacement=fortnightly]').count()
                 assert fortnightly_count >= 3
+                intro = page.locator('.hero-copy > p').first.inner_text()
+                assert 'månedslinser og linser med kortere bytteintervall' in intro
+                assert page.locator('meta[name="description"]').get_attribute('content') == intro
+                assert page.locator('meta[property="og:description"]').get_attribute('content') == intro
+                summary = page.locator('[aria-label="Om utvalget"]')
+                assert f'{initial_count} produkter fra' in summary.inner_text()
+                summary.screenshot(path=str(out / f'{name}-{width}-summary.png'), animations='disabled')
                 if width == 390:
                     page.locator('#filter-trigger').click()
                 dropdown = page.locator('[data-filter-dd="replacement"]')
