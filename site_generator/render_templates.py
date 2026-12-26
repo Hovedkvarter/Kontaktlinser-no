@@ -7988,6 +7988,12 @@ def render_home_page(catalog: dict, now: datetime | None = None, private_labels:
     n_products = len(catalog["products"])
     home_faq_html, home_faq_schema = _render_faq_block(HOME_FAQ)
 
+    seo_title = "Kontaktlinser – Sammenlign priser og finn billige linser"
+    seo_description = (
+        "Finn billige kontaktlinser fra norske nettbutikker. "
+        "Uavhengig prissammenligning med daglig oppdaterte priser. Først lansert i 2009."
+    )
+
     return f"""<!DOCTYPE html>
 <html lang="nb">
 <head>
@@ -7995,10 +8001,10 @@ def render_home_page(catalog: dict, now: datetime | None = None, private_labels:
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="impact-site-verification" value="a39b9340-b97c-45f6-a136-c64674bc780d">
-<title>Kontaktlinser – Sammenlign priser og finn din linse | Kontaktlinser.no</title>
-<meta name="description" content="Sammenlign priser på kontaktlinser fra norske nettbutikker. Vi viser alltid billigste tilgjengelige tilbud.">
+<title>{escape(seo_title)}</title>
+<meta name="description" content="{escape(seo_description)}">
 <link rel="canonical" href="{BASE_URL}/">
-{_og_meta('Kontaktlinser – Sammenlign priser og finn din linse | Kontaktlinser.no', 'Sammenlign priser på kontaktlinser fra norske nettbutikker. Vi viser alltid billigste tilgjengelige tilbud.', BASE_URL + '/')}
+{_og_meta(seo_title, seo_description, BASE_URL + '/')}
 {home_faq_schema}
 {FONT_LINKS}
 <link rel="preload" as="image" type="image/webp" media="(min-width: 1024px)" fetchpriority="high" imagesrcset="/static/hero/eye-560.webp 560w, /static/hero/eye-840.webp 840w, /static/hero/eye-1120.webp 1120w" imagesizes="(min-width: 1200px) 540px, 42vw">

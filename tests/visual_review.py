@@ -14,6 +14,7 @@ root = Path('site_generator/build').resolve()
 out = Path('visual-review')
 out.mkdir(exist_ok=True)
 pages = {
+ 'home-metadata': '',
  'gsc-pilot-round-3-everclear-ultimate1-30-pack': 'kontaktlinser/everclear/everclear-ultimate1-30-pack/',
  'gsc-pilot-round-3-acuvue-oasys-max-1-day-for-astigmatism-30-pack': 'kontaktlinser/acuvue/acuvue-oasys-max-1-day-for-astigmatism-30-pack/',
  'gsc-pilot-round-3-dailies-aquacomfort-plus-toric-90-pack': 'kontaktlinser/dailies/dailies-aquacomfort-plus-toric-90-pack/',
@@ -235,6 +236,19 @@ with sync_playwright() as pw:
             assert not initial, (name, width, initial)
             assert page.locator('h1').count() == 1, name
             assert page.locator('h1').is_visible(), name
+            if name == 'home-metadata':
+                title = 'Kontaktlinser – Sammenlign priser og finn billige linser'
+                description = (
+                    'Finn billige kontaktlinser fra norske nettbutikker. '
+                    'Uavhengig prissammenligning med daglig oppdaterte priser. Først lansert i 2009.'
+                )
+                assert page.title() == title
+                assert page.locator('meta[name="description"]').get_attribute('content') == description
+                assert page.locator('meta[property="og:title"]').get_attribute('content') == title
+                assert page.locator('meta[property="og:description"]').get_attribute('content') == description
+                assert page.locator('meta[property="og:site_name"]').get_attribute('content') == 'Kontaktlinser.no'
+                assert page.locator('link[rel="canonical"]').get_attribute('href') == 'https://kontaktlinser.no/'
+                assert page.locator('meta[name="robots"][content*="noindex" i]').count() == 0
             page.screenshot(path=str(out / f'{name}-{width}-top.png'), animations='disabled')
             if name == 'gold-freshlook-oneday-30pk':
                 assert page.locator('h1').inner_text() == 'FreshLook ONE-DAY 10-pack'
