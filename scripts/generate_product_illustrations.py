@@ -8,7 +8,7 @@ from pathlib import Path
 
 ITEMS = {
     'air-optix-aqua-6pk': ('Air Optix', ['AQUA'], '6', 'linser', '#00778b', '#d6f2f6'),
-    'freshlook-oneday-30pk': ('FreshLook', ['ONE-DAY COLOR'], '30', 'linser', '#a95a87', '#f1deeb'),
+    'freshlook-oneday-30pk': ('FreshLook', ['ONE-DAY COLOR'], '10', 'linser', '#a95a87', '#f1deeb'),
     'myday-misight-1day-90pk': ('MyDay', ['MiSight 1 day'], '90', 'linser', '#52859a', '#d7edf2'),
     'clearlii-daily-90pk': ('Clearlii', ['Daily'], '90', 'linser', '#7964a2', '#eae3f3'),
     'clearlii-monthly-6pk': ('Clearlii', ['Hydrogel', 'Månedslinser'], '6', 'linser', '#7964a2', '#eae3f3'),
