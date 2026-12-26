@@ -247,6 +247,14 @@ with sync_playwright() as pw:
             assert not initial, (name, width, initial)
             assert page.locator('h1').count() == 1, name
             assert page.locator('h1').is_visible(), name
+            if name in {'gold-care-drop-it-20x5ml', 'gold-care-blephagel-30g'}:
+                price = page.locator('p.price-per-unit')
+                if price.count():
+                    unit = 'ml' if name == 'gold-care-drop-it-20x5ml' else 'g'
+                    assert f'kr per 100 {unit}, ved laveste pris (uten frakt)' in price.inner_text()
+                    price.scroll_into_view_if_needed()
+                    price.screenshot(path=str(out / f'{name}-{width}-unit-price.png'))
+                    page.evaluate('window.scrollTo(0, 0)')
             if name.startswith('lens-breadcrumb-') or name == 'gold-focus-dailies-180pk':
                 nodes = [
                     node for block in page.locator('script[type="application/ld+json"]').all_text_contents()

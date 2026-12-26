@@ -11697,6 +11697,13 @@ HERO_IMAGE_STYLE = """.hero-card { background: white; border: 1px solid var(--bo
 
 
 
+# Verifisert totalmengde for disse pakningene. Kildene ligger i care_sources.
+_UNIT_PRICE_PACK_AMOUNTS = {
+    "drop-it-20x5ml": (100, "ml"),  # 20 pipetter à 5 ml
+    "blephagel-30g": (30, "g"),
+}
+
+
 def render_solution_product_page(product: dict, now: datetime | None = None, clickouts: dict | None = None, price_history: list[dict] | None = None) -> str:
     """Linsevæske/øyedråper o.l. -- egen produkttype med annen datamodell enn
     kontaktlinser (size_ml/solution_type/solution_category i stedet for
@@ -11737,7 +11744,10 @@ def render_solution_product_page(product: dict, now: datetime | None = None, cli
     # samme funksjon, samme CSS (nå i SHARED_STYLE, se der).
     price_history_html = render_price_intelligence(price_history or [], product["name"], unit_singular, unit_plural, offers=offers, product_id=product["id"])
     size_ml = product.get("size_ml")
-    unit_price = _unit_price_text(current, size_ml, size_unit, scale=100)
+    price_size, price_unit = size_ml, size_unit
+    if size_ml is None and product["id"] in _UNIT_PRICE_PACK_AMOUNTS:
+        price_size, price_unit = _UNIT_PRICE_PACK_AMOUNTS[product["id"]]
+    unit_price = _unit_price_text(current, price_size, price_unit, scale=100)
     price_per_unit_html = (
         f'<p class="price-per-unit">{escape(unit_price)}, ved laveste pris (uten frakt)</p>'
         if unit_price else ""
