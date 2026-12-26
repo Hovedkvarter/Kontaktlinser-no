@@ -295,6 +295,26 @@ def test_gsc_pilot_metadata_no_history_or_unqualified_price():
     assert rt._fmt_kr(299) + " uten frakt" in long_description and "X" * 200 not in long_description
 
 
+def test_product_without_qualified_offers_keeps_visible_breadcrumb_in_schema():
+    product = next(p for p in LENSES if p["slug"] == "dailies-total1-90-pack")
+    canonical = rt.BASE_URL + "/kontaktlinser/dailies/dailies-total1-90-pack/"
+    priced_html = render(product)
+    for offers in ([], [{**o, "in_stock": False} for o in product["offers"]]):
+        html = render({**product, "offers": offers})
+        nodes = [
+            node for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.DOTALL)
+            for data in [json.loads(block)] for node in data.get("@graph", [data])
+        ]
+        crumbs, = [n for n in nodes if n.get("@type") == "BreadcrumbList"]
+        items = crumbs["itemListElement"]
+        assert [i["name"] for i in items] == ["Hjem", "Dagslinser", "Dailies", product["name"]]
+        assert [i["position"] for i in items] == [1, 2, 3, 4]
+        assert items[-1]["item"] == canonical
+        assert f'<link rel="canonical" href="{canonical}">' in html
+        assert not any(n.get("@type") == "Product" or "offers" in n for n in nodes)
+    assert '"@type": "Product"' in priced_html
+
+
 def main() -> int:
     failed = 0
     for fn in [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]:
