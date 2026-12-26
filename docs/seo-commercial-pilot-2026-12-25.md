@@ -145,3 +145,17 @@ Lokal før/etter-generering med identisk klokke og katalog isolerte endringen ti
 [Produksjonsbygget](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51968384601) og [Pages-utrullingen](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51968790040) besto. Prishenting, prisarkivering og tilbakeskriving av dagsfeeden ble hoppet over. Automatisk commit `c781acf` endret bare `lastmod_state.json`. Offentlig forside ga HTTP 200 med godkjent metadata, samsvarende Open Graph, uendret WebSite-navn, canonical og robots. Øvrig HTML, inkludert sporing og lenker, samsvarte med førmålingen etter normalisering av Cloudflares e-postbeskyttelse. Offentlig katalog på 244 produkter endret bare genereringstid. Ingen produksjonsavvik i kontrollen.
 
 Direkte Search Console, eksakt forside-URL, nettsøk for alle enheter og land 27.11–24.12.2026: 3 027 visninger, 35 klikk, 1,2 % CTR og posisjon 13,5. «kontaktlinser» ga 312 visninger og 1 klikk. «billige linser på nett» ga 56 visninger og 3 klikk. Første 28 hele dager etter publisering er 27.12.2026–23.01.2027. Mål når perioden er komplett, med samme filtre. Googles faktiske tittellenke er ikke verifisert etter publiseringen. Følg opp visningen etter ny crawl og fortsett med neste dokumenterte norske tiltak for kommersielle produktsider. De eksisterende produktpilotenes måleperioder beholdes.
+
+## Produktpilot, runde 4 – kandidat 26.12.2026
+
+Direkte Search Console, 27.11–24.12.2026, nettsøk, alle land og enheter. Etter å ha utelatt de 15 sidene i tidligere produktpiloter ble de fem neste produktsidene med null klikk valgt etter visninger. De fem ordinære adressene ga 200 med forventet H1, pakning og selvrefererende canonical. Lagret dagskatalog og offentlig Product/Offer viste følgende:
+
+| Produkt | Visninger | Klikk | Posisjon | Laveste pris uten frakt | Ferske tilbud |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Dailies Total1 90-pack | 82 | 0 | 16,5 | 871 kr | 5 |
+| Dailies Total1 180-pack | 82 | 0 | 17,9 | 1 679 kr | 2 |
+| Dailies Total1 Multifocal 90-pack | 80 | 0 | 13,3 | 1 266 kr | 5 |
+| 1-Day Acuvue Moist Multifocal 30-pack | 75 | 0 | 17,5 | 295 kr | 5 |
+| Acuvue Oasys Multifocal 6-pack | 73 | 0 | 16,9 | 423 kr | 4 |
+
+Samlet 392 visninger, 0 klikk og 21 ferske lagerførte tilbud. Eksisterende metadatafunksjon beholdes, også teksten uten pris når ferske tilbud mangler. Ingen nye produkt- eller helsefakta. Lokal før/etter-generering med identisk katalog og klokke ga bare metadataendringer på fem av 176 linseproduktsider. 19 produkt-SEO-regresjoner besto, inkludert bevart skille mellom alternativ stavemåte og produktidentitet for Dailies Total1 Multifocal. Publisering avventer grønn CI og visuell QA av 390/1440 px. Etter eventuell publisering måles 28 hele dager med samme GSC-filtre.

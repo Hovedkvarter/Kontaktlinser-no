@@ -14,6 +14,11 @@ root = Path('site_generator/build').resolve()
 out = Path('visual-review')
 out.mkdir(exist_ok=True)
 pages = {
+ 'gsc-pilot-round-4-dailies-total1-90-pack': 'kontaktlinser/dailies/dailies-total1-90-pack/',
+ 'gsc-pilot-round-4-dailies-total1-180-pack': 'kontaktlinser/dailies/dailies-total1-180-pack/',
+ 'gsc-pilot-round-4-dailies-total1-multifocal-90-pack': 'kontaktlinser/dailies/dailies-total1-multifocal-90-pack/',
+ 'gsc-pilot-round-4-1-day-acuvue-moist-multifocal-30-pack': 'kontaktlinser/acuvue/1-day-acuvue-moist-multifocal-30-pack/',
+ 'gsc-pilot-round-4-acuvue-oasys-multifocal-6-pack': 'kontaktlinser/acuvue/acuvue-oasys-multifocal-6-pack/',
  'home-metadata': '',
  'gsc-pilot-round-3-everclear-ultimate1-30-pack': 'kontaktlinser/everclear/everclear-ultimate1-30-pack/',
  'gsc-pilot-round-3-acuvue-oasys-max-1-day-for-astigmatism-30-pack': 'kontaktlinser/acuvue/acuvue-oasys-max-1-day-for-astigmatism-30-pack/',
