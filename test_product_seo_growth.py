@@ -236,6 +236,19 @@ def test_gsc_pilot_round_2_preserves_cohort_and_pack_identity():
     _assert_gsc_pilot_metadata(expected)
 
 
+def test_gsc_pilot_round_3_preserves_prior_cohorts_and_pack_identity():
+    expected = {
+        ("everclear", "everclear-ultimate1-30-pack"),
+        ("acuvue", "acuvue-oasys-max-1-day-for-astigmatism-30-pack"),
+        ("dailies", "dailies-aquacomfort-plus-toric-90-pack"),
+        ("acuvue", "1-day-acuvue-moist-multifocal-90-pack"),
+        ("dailies", "dailies-aquacomfort-plus-multifocal-90-pack"),
+    }
+    assert rt._GSC_PRODUCT_SEO_PILOT_ROUND_3 == expected
+    assert expected.isdisjoint(rt._GSC_PRODUCT_SEO_PILOT | rt._GSC_PRODUCT_SEO_PILOT_ROUND_2)
+    _assert_gsc_pilot_metadata(expected)
+
+
 def _assert_gsc_pilot_metadata(cohort):
     selected = [p for p in LENSES if (p["brand_slug"], p["slug"]) in cohort]
     assert len(selected) == len(cohort) == 5

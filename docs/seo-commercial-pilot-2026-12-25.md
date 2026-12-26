@@ -110,3 +110,20 @@ Gjennomført mot main `5be6bec` og offentlig Pages `9091d91` ([produksjonsjobb](
 Alle 68 oppføringer (23 linsevæsker, 36 øyedråpe-/øyepleieoppføringer og 9 tilbehør) samsvarer mellom produktregister, dagskatalog og offentlig produktidentitet. Alle 68 URL-er returnerte 200 uten omdirigering med korrekt H1, canonical, synlig spesifikasjonstabell og samtlige dokumenterte kildelenker. Alle 66 sider med tilbud har Product-schema som samsvarer med synlige egenskaper og 171 kvalifiserte tilbud i offentlig katalog; alle disse tilbudene hadde prisobservasjon 26.12, korrekt NOK, butikk, pris uten frakt og identisk schema-URL. To sider uten kvalifiserte tilbud (ReNu Multi-Purpose 60 ml og Opti-Free Express 120 ml) viser produktfakta og BreadcrumbList uten Product-schema. Alle 171 tilbud har samsvarende sponsede lenker (136 direkte, 35 via eksisterende interne clickout-adresser). Ingen clickout er utløst.
 
 Euphrasia beholder dokumenterte pakningsopplysninger og den synlige avgrensningen om ubekreftet bruk med kontaktlinser. Norsk pakningsbruksanvisning, regulatorisk kategori og juridisk produsent er fortsatt ubekreftet, jf. #96. Dette er et dokumentert kildeavvik, og kan avklares når entydig offisiell dokumentasjon foreligger. #77 kan avsluttes med 68 av 68 publiserte oppføringer. Dette er en produksjonsavstemming av tidligere gjennomført arbeid. Ingen ny kode, feed, pris eller nettsidepublisering er nødvendig. Neste runde prioriterer et nytt avgrenset norsk kommersielt tiltak fra egne GSC-data; eksisterende måleperioder beholdes.
+
+## Produktpilot, runde 3 – kandidat 26.12.2026
+
+Direkte Search Console, nettsøk 27.11–24.12.2026, alle enheter og land: 30 086 visninger og 354 klikk totalt. De ti tidligere pilotsidene er utelatt. De fem neste produktsidene uten klikk, sortert etter visninger, har 492 visninger og 0 klikk. Ferske tilbud fra uendret katalog 26.12; de ordinære offentlige adressene svarte 200 med korrekt H1, canonical og eksisterende pris i metabeskrivelsen.
+
+| Produkt | Visninger | Klikk | Posisjon | Laveste varepris | Ferske tilbud |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| everclear ULTIMATE1 30-pack | 105 | 0 | 7,9 | 229 kr | 2 |
+| Acuvue Oasys MAX 1-Day for Astigmatism 30-pack | 102 | 0 | 11,6 | 399 kr | 3 |
+| Dailies AquaComfort Plus Toric 90-pack | 101 | 0 | 13,3 | 839 kr | 4 |
+| 1-Day Acuvue Moist Multifocal 90-pack | 101 | 0 | 20,3 | 799 kr | 5 |
+| Dailies AquaComfort Plus Multifocal 90-pack | 83 | 0 | 11,9 | 959 kr | 2 |
+
+Avgrenset kandidat: samme eksisterende metadatafunksjon, samme produkt- og pakningsidentitet; pris uten frakt og sikker fallback uten ferske tilbud. Ingen nye produkt-/helsepåstander, affiliateendringer, designendringer eller feedendringer. Forrige piloters målevindu beholdes. Etter faktisk publisering måles de første 28 hele dagene mot perioden over (CTR, klikk, visninger, posisjon); ikke trekk effektkonklusjon før hele perioden er tilgjengelig. Google velger selv treffutdrag. Prosjektinstruksjoner og ADR gjennomgått i Drive 26.12; ingen endret myndighet eller overføring av data mellom markeder. #50 og #108 er separate utkast og urørt.
+
+Status: kandidat, ikke publisert. Merge først etter grønn CI og visuell gjennomgang av 10 faktiske kandidatbilder ved 390/1440 px. Deretter kontrolleres offentlig HTML og Pages-jobb.
+Lokal regresjon: 18 produkt-SEO-tester bestått. Før/etter-render for alle 176 linseproduktsider med identisk katalog og klokke ga nøyaktig fem HTML-endringer, avgrenset til title/description og speilfeltene. 171 øvrige sider var byteidentiske.

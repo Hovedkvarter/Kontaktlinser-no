@@ -5658,6 +5658,16 @@ _GSC_PRODUCT_SEO_PILOT_ROUND_2 = frozenset({
 })
 
 
+# GSC-kohort 27.11–24.12.2026: fem nye produktadresser.
+_GSC_PRODUCT_SEO_PILOT_ROUND_3 = frozenset({
+    ("everclear", "everclear-ultimate1-30-pack"),
+    ("acuvue", "acuvue-oasys-max-1-day-for-astigmatism-30-pack"),
+    ("dailies", "dailies-aquacomfort-plus-toric-90-pack"),
+    ("acuvue", "1-day-acuvue-moist-multifocal-90-pack"),
+    ("dailies", "dailies-aquacomfort-plus-multifocal-90-pack"),
+})
+
+
 def _gsc_product_seo_metadata(name: str, current: list[dict]) -> tuple[str, str]:
     """Metadata for GSC-piloten; current kommer fra _current_product_offers."""
     title = _seo_title(name + " – Sammenlign priser", name)
@@ -5817,7 +5827,8 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
     seo_title = _seo_title(product["name"] + " » Sammenlign og få billigste pris",
                            product["name"] + " – Sammenlign priser", product["name"])
     product_key = (product["brand_slug"], product["slug"])
-    if product_key in _GSC_PRODUCT_SEO_PILOT or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_2:
+    if (product_key in _GSC_PRODUCT_SEO_PILOT or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_2
+            or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_3):
         seo_title, meta_description = _gsc_product_seo_metadata(product["name"], current)
 
     manufacturer_slug = BRAND_TO_MANUFACTURER.get(product["brand_slug"])
