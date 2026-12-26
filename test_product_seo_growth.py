@@ -333,6 +333,24 @@ def test_solution_unit_price_uses_verified_total_pack_amount():
     assert 'class="price-per-unit"' not in rt.render_solution_product_page(mixed_pack, NOW)
 
 
+def test_product_schema_keeps_literal_ampersand_in_visible_product_name():
+    slugs = {"air-optix-night-day-aqua-6-pack", "swati-lens-case-tweezers"}
+    for product in (p for p in CATALOG["products"] if p["slug"] in slugs):
+        if "category_slug" in product:
+            html = render(product)
+        else:
+            html = rt.render_solution_product_page(product, NOW)
+        nodes = [
+            node for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.DOTALL)
+            for data in [json.loads(block)] for node in data.get("@graph", [data])
+        ]
+        schema, = [node for node in nodes if node.get("@type") == "Product"]
+        assert schema["name"] == product["name"] and "&" in schema["name"]
+        assert f'<h1>{rt.escape(product["name"])}</h1>' in html
+        slugs.remove(product["slug"])
+    assert not slugs
+
+
 def main() -> int:
     failed = 0
     for fn in [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]:
