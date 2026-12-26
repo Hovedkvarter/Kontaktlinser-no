@@ -14,6 +14,7 @@ root = Path('site_generator/build').resolve()
 out = Path('visual-review')
 out.mkdir(exist_ok=True)
 pages = {
+ 'schema-air-optix-night-day': 'kontaktlinser/air-optix/air-optix-night-day-aqua-6-pack/',
  'lens-breadcrumb-biofinity-multifocal-toric-3-pack': 'kontaktlinser/biofinity/biofinity-multifocal-toric-3-pack/',
  'lens-breadcrumb-proclear-multifocal-toric-3-pack': 'kontaktlinser/proclear/proclear-multifocal-toric-3-pack/',
  'lens-breadcrumb-proclear-toric-xr-3-pack': 'kontaktlinser/proclear/proclear-toric-xr-3-pack/',
@@ -247,6 +248,14 @@ with sync_playwright() as pw:
             assert not initial, (name, width, initial)
             assert page.locator('h1').count() == 1, name
             assert page.locator('h1').is_visible(), name
+            if name in {'schema-air-optix-night-day', 'gold-care-swati-case'}:
+                nodes = [
+                    node for block in page.locator('script[type="application/ld+json"]').all_text_contents()
+                    for data in [json.loads(block)] for node in data.get('@graph', [data])
+                ]
+                for node in nodes:
+                    if node.get('@type') == 'Product':
+                        assert node['name'] == page.locator('h1').inner_text()
             if name in {'gold-care-drop-it-20x5ml', 'gold-care-blephagel-30g'}:
                 price = page.locator('p.price-per-unit')
                 if price.count():
