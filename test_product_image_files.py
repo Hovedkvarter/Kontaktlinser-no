@@ -110,6 +110,14 @@ class ProductImageFilesTests(unittest.TestCase):
         self.assertEqual(render._product_image(product), product['illustration_image'])
         self.assertEqual(len(product['excluded_image_urls']), 3)
 
+    def test_freshlook_illustration_regeneration_preserves_ten_pack(self):
+        from scripts.generate_product_illustrations import ITEMS, illustration
+        pid = 'freshlook-oneday-30pk'  # historical ID, not the pack size
+        generated = illustration(*ITEMS[pid])
+        self.assertIn('>10<tspan', generated)
+        self.assertNotIn('>30<tspan', generated)
+        self.assertEqual(generated, (Path(__file__).parent / 'static/product-illustrations' / f'{pid}.svg').read_text())
+
     def test_validator_checks_srcset_even_when_original_exists(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(validate, 'BUILD_DIR', Path(tmp)):
             root = Path(tmp)

@@ -231,6 +231,18 @@ with sync_playwright() as pw:
             assert page.locator('h1').count() == 1, name
             assert page.locator('h1').is_visible(), name
             page.screenshot(path=str(out / f'{name}-{width}-top.png'), animations='disabled')
+            if name == 'gold-freshlook-oneday-30pk':
+                assert page.locator('h1').inner_text() == 'FreshLook ONE-DAY 10-pack'
+                image = page.locator('.own-illustration-visual img')
+                assert image.count() == 1 and image.is_visible()
+                image.scroll_into_view_if_needed()
+                image.evaluate('(img) => img.decode()')
+                image.screenshot(path=str(out / f'{name}-{width}-illustration.png'), animations='disabled')
+                annual = page.locator('[data-annual-cost]')
+                annual.locator('details > summary').click()
+                assert '74 esker à 10 linser' in annual.inner_text()
+                annual.screenshot(path=str(out / f'{name}-{width}-annual.png'), animations='disabled')
+                annual.locator('details > summary').click()
             if name == 'commercial-price-study':
                 comparison = page.get_by_role('link', name='Sammenlign dagens priser på kontaktlinser', exact=True)
                 assert comparison.count() == 1 and comparison.is_visible()
