@@ -11131,9 +11131,18 @@ def render_category_page(category_slug: str, category: dict, products: list[dict
         f"fra {n_brands} merker og {n_products} produkter",
     )
 
+    mixed_monthly_category = category_slug == "manedslinser" and (
+        "weekly" in intervals_present or "fortnightly" in intervals_present
+    )
     interval_note_html = ""
-    if category_slug == "manedslinser" and intervals_present.intersection({"weekly", "fortnightly"}):
-        interval_note_html = "<p>Kategorien omfatter også linser med kortere bytteintervall. Bruk filteret «Bytteintervall» for å velge intervall.</p>"
+    assortment_label = category["label"].lower()
+    if mixed_monthly_category:
+        intro_text = (
+            "Sammenlign priser på månedslinser og linser med kortere bytteintervall "
+            f"fra {n_brands} merker. Se laveste tilgjengelige varepris per produkt."
+        )
+        interval_note_html = "<p>Bruk filteret «Bytteintervall» for å avgrense utvalget.</p>"
+        assortment_label = "produkter"
 
     # "Hva er X?"-boks: kort, faktabasert forklaring + lenke til første guide
     # i kategoriens egen guide-liste (ingen hardkodet guide-slug her). Egen
@@ -11176,7 +11185,7 @@ def render_category_page(category_slug: str, category: dict, products: list[dict
     if range_bits:
         bits_text = range_bits[0] if len(range_bits) == 1 else ", ".join(range_bits[:-1]) + " og " + range_bits[-1]
         category_summary_html = f'''<section class="product-ai-summary" aria-label="Om utvalget">
-  <p><strong>Om utvalget:</strong> Kontaktlinser.no sammenligner for tiden {n_products} {escape(category["label"].lower())} fra {n_brands} merker. Produktene i oversikten har {bits_text}.</p>
+  <p><strong>Om utvalget:</strong> Kontaktlinser.no sammenligner for tiden {n_products} {escape(assortment_label)} fra {n_brands} merker. Produktene i oversikten har {bits_text}.</p>
 </section>'''
 
     schema_items = ",\n      ".join(
