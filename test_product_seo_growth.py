@@ -202,7 +202,7 @@ def test_total1_alias_sentence_is_neutral_and_name_specific():
 def test_total1_alias_does_not_touch_title_h1_canonical_or_schema():
     pid = "dailies-total1-multifocal-90pk"
     html = render(LENS_BY_ID[pid])
-    assert "<title>Dailies Total1 Multifocal 90-pack » Sammenlign og få billigste pris</title>" in html
+    assert "<title>Dailies Total1 Multifocal 90-pack – Sammenlign priser</title>" in html
     assert re.search(r"<h1[^>]*>Dailies Total1 Multifocal 90-pack</h1>", html)
     assert '<link rel="canonical" href="https://kontaktlinser.no/kontaktlinser/dailies/dailies-total1-multifocal-90-pack/">' in html
     for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.DOTALL):
@@ -246,6 +246,20 @@ def test_gsc_pilot_round_3_preserves_prior_cohorts_and_pack_identity():
     }
     assert rt._GSC_PRODUCT_SEO_PILOT_ROUND_3 == expected
     assert expected.isdisjoint(rt._GSC_PRODUCT_SEO_PILOT | rt._GSC_PRODUCT_SEO_PILOT_ROUND_2)
+    _assert_gsc_pilot_metadata(expected)
+
+
+def test_gsc_pilot_round_4_preserves_prior_cohorts_and_pack_identity():
+    expected = {
+        ("dailies", "dailies-total1-90-pack"),
+        ("dailies", "dailies-total1-180-pack"),
+        ("dailies", "dailies-total1-multifocal-90-pack"),
+        ("acuvue", "1-day-acuvue-moist-multifocal-30-pack"),
+        ("acuvue", "acuvue-oasys-multifocal-6-pack"),
+    }
+    previous = rt._GSC_PRODUCT_SEO_PILOT | rt._GSC_PRODUCT_SEO_PILOT_ROUND_2 | rt._GSC_PRODUCT_SEO_PILOT_ROUND_3
+    assert rt._GSC_PRODUCT_SEO_PILOT_ROUND_4 == expected
+    assert expected.isdisjoint(previous)
     _assert_gsc_pilot_metadata(expected)
 
 
