@@ -146,7 +146,7 @@ Lokal før/etter-generering med identisk klokke og katalog isolerte endringen ti
 
 Direkte Search Console, eksakt forside-URL, nettsøk for alle enheter og land 27.11–24.12.2026: 3 027 visninger, 35 klikk, 1,2 % CTR og posisjon 13,5. «kontaktlinser» ga 312 visninger og 1 klikk. «billige linser på nett» ga 56 visninger og 3 klikk. Første 28 hele dager etter publisering er 27.12.2026–23.01.2027. Mål når perioden er komplett, med samme filtre. Googles faktiske tittellenke er ikke verifisert etter publiseringen. Følg opp visningen etter ny crawl og fortsett med neste dokumenterte norske tiltak for kommersielle produktsider. De eksisterende produktpilotenes måleperioder beholdes.
 
-## Produktpilot, runde 4 – kandidat 26.12.2026
+## Produktpilot, runde 4 – publisert 26.12.2026
 
 Direkte Search Console, 27.11–24.12.2026, nettsøk, alle land og enheter. Etter å ha utelatt de 15 sidene i tidligere produktpiloter ble de fem neste produktsidene med null klikk valgt etter visninger. De fem ordinære adressene ga 200 med forventet H1, pakning og selvrefererende canonical. Lagret dagskatalog og offentlig Product/Offer viste følgende:
 
@@ -158,4 +158,10 @@ Direkte Search Console, 27.11–24.12.2026, nettsøk, alle land og enheter. Ette
 | 1-Day Acuvue Moist Multifocal 30-pack | 75 | 0 | 17,5 | 295 kr | 5 |
 | Acuvue Oasys Multifocal 6-pack | 73 | 0 | 16,9 | 423 kr | 4 |
 
-Samlet 392 visninger, 0 klikk og 21 ferske lagerførte tilbud. Eksisterende metadatafunksjon beholdes, også teksten uten pris når ferske tilbud mangler. Ingen nye produkt- eller helsefakta. Lokal før/etter-generering med identisk katalog og klokke ga bare metadataendringer på fem av 176 linseproduktsider. 19 produkt-SEO-regresjoner besto, inkludert bevart skille mellom alternativ stavemåte og produktidentitet for Dailies Total1 Multifocal. Publisering avventer grønn CI og visuell QA av 390/1440 px. Etter eventuell publisering måles 28 hele dager med samme GSC-filtre.
+Samlet 392 visninger, 0 klikk og 21 ferske lagerførte tilbud. Eksisterende metadatafunksjon beholdes, også teksten uten pris når ferske tilbud mangler. Ingen nye produkt- eller helsefakta. Lokal før/etter-generering med identisk katalog og klokke ga bare metadataendringer på fem av 176 linseproduktsider. 19 produkt-SEO-regresjoner besto, inkludert bevart skille mellom alternativ stavemåte og produktidentitet for Dailies Total1 Multifocal. Ettermålingen bruker samme GSC-filtre.
+
+**Publisert og offentlig verifisert 26.12.2026.** [PR #113](https://github.com/Hovedkvarter/Kontaktlinser-no/pull/113), kandidat `e424d5b`, merge `b8d8259` og Pages `ea08861`. [GitHub-bygget](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51974621581) og [370 nettleserkontroller](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51974621671) besto. Ti faktiske skjermbilder ble kontrollert ved 390 og 1440 px med riktig identitet, pakning og varepris.
+
+[Produksjonsbygget](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51975544396) og [Pages](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/51976010872) besto. Prishenting, prisarkivering og tilbakeskriving av dagsfeeden ble hoppet over. Offentlig HTML på alle fem adresser bekreftet tittel og beskrivelse med pris uten frakt, samme Open Graph, canonical, 21 strukturerte tilbud, priser, sporing og affiliate-lenker. Øvrig HTML samsvarte etter normalisering av Cloudflares e-postbeskyttelse. Offentlig katalog på 244 produkter endret bare genereringstid. Ingen produksjonsavvik i kontrollen.
+
+Ettermålingen for de fem sidene er 27.12.2026–23.01.2027. Sammenlign med førmålingen over når hele perioden er tilgjengelig. Tidligere perioder beholdes. Neste prioritering vurderer et separat, dokumentert teknisk eller prisrelatert avvik mens metadatapilotene samler data. Den faktiske Google-tittelen for forsiden er fortsatt uavklart.
