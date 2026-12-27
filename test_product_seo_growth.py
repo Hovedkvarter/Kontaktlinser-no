@@ -343,6 +343,12 @@ def test_dailies_aquacomfort_multifocal_metadata_uses_only_the_30_pack():
     _assert_gsc_pilot_metadata({product_key})
 
 
+def test_acuvue_oasys_1_day_astigmatism_metadata_uses_only_the_30_pack():
+    product_key = ("acuvue", "acuvue-oasys-1-day-for-astigmatism-30-pack")
+    assert rt._GSC_ACUVUE_OASYS_1_DAY_ASTIGMATISM_30_PACK == product_key
+    _assert_gsc_pilot_metadata({product_key})
+
+
 def test_eyexpert_metadata_names_price_without_implying_multiple_offers():
     product = next(p for p in LENSES if p["slug"] == "eyexpert-natural-30-pack")
     assert (product["brand_slug"], product["slug"]) == rt._GSC_EYEXPERT_NATURAL
