@@ -289,6 +289,22 @@ def test_gsc_pilot_round_6_is_limited_to_canonical_focus_dailies_90_pack():
     _assert_gsc_pilot_metadata(expected)
 
 
+def test_gsc_pilot_round_7_is_limited_to_selected_everclear_ultimate_packs():
+    expected = {
+        ("everclear", "everclear-ultimate1-90-pack"),
+        ("everclear", "everclear-ultimate1-astigmatism-30-pack"),
+        ("everclear", "everclear-ultimate30-astigmatism-3-pack"),
+    }
+    previous = (
+        rt._GSC_PRODUCT_SEO_PILOT | rt._GSC_PRODUCT_SEO_PILOT_ROUND_2
+        | rt._GSC_PRODUCT_SEO_PILOT_ROUND_3 | rt._GSC_PRODUCT_SEO_PILOT_ROUND_4
+        | rt._GSC_PRODUCT_SEO_PILOT_ROUND_5 | rt._GSC_PRODUCT_SEO_PILOT_ROUND_6
+    )
+    assert rt._GSC_PRODUCT_SEO_PILOT_ROUND_7 == expected
+    assert expected.isdisjoint(previous)
+    _assert_gsc_pilot_metadata(expected)
+
+
 def _assert_gsc_pilot_metadata(cohort):
     selected = [p for p in LENSES if (p["brand_slug"], p["slug"]) in cohort]
     assert len(selected) == len(cohort)
