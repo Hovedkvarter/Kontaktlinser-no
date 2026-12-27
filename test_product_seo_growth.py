@@ -373,6 +373,12 @@ def test_acuvue_oasys_astigmatism_metadata_uses_only_the_six_pack():
     _assert_gsc_pilot_metadata({product_key})
 
 
+def test_proclear_sphere_metadata_uses_only_the_six_pack():
+    product_key = ("proclear", "proclear-sphere-6-pack")
+    assert rt._GSC_PROCLEAR_SPHERE_6_PACK == product_key
+    _assert_gsc_pilot_metadata({product_key})
+
+
 def test_eyexpert_metadata_names_price_without_implying_multiple_offers():
     product = next(p for p in LENSES if p["slug"] == "eyexpert-natural-30-pack")
     assert (product["brand_slug"], product["slug"]) == rt._GSC_EYEXPERT_NATURAL
