@@ -79,6 +79,7 @@ pages = {
  'avaira': 'kontaktlinser/avaira/avaira-vitality-6-pack/',
  'myday-toric': 'kontaktlinser/myday/myday-toric-30-pack/',
  'proclear-xr': 'kontaktlinser/proclear/proclear-multifocal-xr-3-pack/',
+ 'single-offer-proclear-toric': 'kontaktlinser/proclear/proclear-toric-3-pack/',
  'aquacomfort-sphere': 'kontaktlinser/dailies/dailies-aquacomfort-plus-30-pack/',
  'aquacomfort-toric': 'kontaktlinser/dailies/dailies-aquacomfort-plus-toric-30-pack/',
  'aquacomfort-mf': 'kontaktlinser/dailies/dailies-aquacomfort-plus-multifocal-30-pack/',
@@ -401,6 +402,30 @@ with sync_playwright() as pw:
                         disclosure.screenshot(path=str(out / f'{name}-{width}-price-faq.png'), animations='disabled')
                     assert 'uten frakt' in faq.inner_text(), (name, width)
                 prices.screenshot(path=str(out / f'{name}-{width}-price-summary.png'), animations='disabled')
+            if name in ('single-offer-proclear-toric', 'gold-care-bevita-eye-pro-forte-10ml'):
+                data = page.locator('#qty-offers-data')
+                cards = page.locator('.offer-card')
+                if cards.count() == 1 and page.locator('#winner-band-link').count():
+                    offer, = json.loads(data.text_content())
+                    toggle = page.locator('#ship-chip')
+                    winner = page.locator('#winner-band-link')
+                    price = page.locator('#winner-price-line')
+                    original_price = price.inner_text()
+                    original_link = winner.get_attribute('href')
+                    assert page.locator('#qty-pills').count() == 0
+                    assert toggle.get_attribute('aria-pressed') == 'false'
+                    toggle.click()
+                    assert toggle.get_attribute('aria-pressed') == 'true'
+                    if offer['shipping_policy'] is not None and not offer['is_stale']:
+                        assert price.inner_text().endswith('inkl. frakt')
+                        assert cards.get_attribute('aria-label').endswith('inkl. frakt')
+                    else:
+                        assert page.locator('#winner-label').text_content().strip() == 'Totalpris utilgjengelig'
+                        assert cards.get_attribute('aria-label').endswith('uten frakt')
+                    assert winner.get_attribute('href') == original_link
+                    page.locator('.winner-band').screenshot(path=str(out / f'{name}-{width}-single-frakt.png'))
+                    toggle.click()
+                    assert price.inner_text() == original_price
             if name == 'gold-care-hylo-night-5g' and page.locator('#qty-offers-data').count():
                 offers = json.loads(page.locator('#qty-offers-data').text_content())
                 current = [offer for offer in offers if offer['in_stock'] and not offer['is_stale']]
