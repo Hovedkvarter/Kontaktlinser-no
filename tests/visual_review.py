@@ -288,6 +288,7 @@ with sync_playwright() as pw:
                 assert image.locator('img').count() or image.inner_text() == 'BI'
             if name.startswith(('gsc-pilot-round-5-', 'gsc-pilot-round-8-')) or name in (
                 'gold-focus-dailies-90pk',
+                'schema-air-optix-night-day',
                 'gold-final-eyexpert-natural-30pk',
                 'gold-final-everclear-adm-90pk',
                 'gold-final-everclear-ultimate1-90pk',
