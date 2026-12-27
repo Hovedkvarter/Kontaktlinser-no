@@ -5751,8 +5751,20 @@ _GSC_PRODUCT_SEO_PILOT_ROUND_9 = frozenset({
 })
 
 
-def _gsc_product_seo_metadata(name: str, current: list[dict]) -> tuple[str, str]:
+# GSC 28.11–25.12.2026: Eyexpert Natural har én forhandler i katalogen.
+_GSC_EYEXPERT_NATURAL = ("eyexpert", "eyexpert-natural-30-pack")
+
+
+def _gsc_product_seo_metadata(
+    name: str, current: list[dict], *, describe_single_offer: bool = False,
+) -> tuple[str, str]:
     """Metadata for GSC-piloten; current kommer fra _current_product_offers."""
+    if describe_single_offer and len(current) <= 1:
+        title = _seo_title(name + " – Pris og tilgjengelighet", name)
+        if not current:
+            return title, f"{name}. Ingen ferske priser på lager akkurat nå."
+        offer = current[0]
+        return title, f"{name}: Pris {_fmt_kr(offer['price_nok'])} uten frakt hos {offer['retailer']}."
     title = _seo_title(name + " – Sammenlign priser", name)
     if not current:
         return title, f"{name}. Ingen ferske priser på lager akkurat nå."
@@ -5917,8 +5929,11 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
             or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_6
             or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_7
             or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_8
-            or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_9):
-        seo_title, meta_description = _gsc_product_seo_metadata(product["name"], current)
+            or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_9
+            or product_key == _GSC_EYEXPERT_NATURAL):
+        seo_title, meta_description = _gsc_product_seo_metadata(
+            product["name"], current, describe_single_offer=product_key == _GSC_EYEXPERT_NATURAL,
+        )
 
     manufacturer_slug = BRAND_TO_MANUFACTURER.get(product["brand_slug"])
     manufacturer_link_html = (

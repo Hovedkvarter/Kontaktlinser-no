@@ -288,6 +288,7 @@ with sync_playwright() as pw:
                 assert image.locator('img').count() or image.inner_text() == 'BI'
             if name.startswith(('gsc-pilot-round-5-', 'gsc-pilot-round-8-')) or name in (
                 'gold-focus-dailies-90pk',
+                'gold-final-eyexpert-natural-30pk',
                 'gold-final-everclear-adm-90pk',
                 'gold-final-everclear-ultimate1-90pk',
                 'gold-final-everclear-ultimate1-astigmatism-30pk',
@@ -300,7 +301,9 @@ with sync_playwright() as pw:
                 assert h1 in page.title() and description.startswith(h1)
                 assert page.locator('meta[property="og:description"]').get_attribute('content') == description
                 if 'Ingen ferske priser' not in description:
-                    assert 'uten frakt' in description and 'Laveste pris' in description
+                    assert 'uten frakt' in description
+                    if name != 'gold-final-eyexpert-natural-30pk' or 'Pris og tilgjengelighet' not in page.title():
+                        assert 'Laveste pris' in description
             if name == 'home-metadata':
                 title = 'Kontaktlinser – Sammenlign priser og finn billige linser'
                 description = (
