@@ -277,6 +277,18 @@ def test_gsc_pilot_round_5_preserves_prior_cohorts_and_pack_identity():
     _assert_gsc_pilot_metadata(expected)
 
 
+def test_gsc_pilot_round_6_is_limited_to_canonical_focus_dailies_90_pack():
+    expected = {("dailies", "focus-dailies-90-pack")}
+    previous = (
+        rt._GSC_PRODUCT_SEO_PILOT | rt._GSC_PRODUCT_SEO_PILOT_ROUND_2
+        | rt._GSC_PRODUCT_SEO_PILOT_ROUND_3 | rt._GSC_PRODUCT_SEO_PILOT_ROUND_4
+        | rt._GSC_PRODUCT_SEO_PILOT_ROUND_5
+    )
+    assert rt._GSC_PRODUCT_SEO_PILOT_ROUND_6 == expected
+    assert expected.isdisjoint(previous)
+    _assert_gsc_pilot_metadata(expected)
+
+
 def _assert_gsc_pilot_metadata(cohort):
     selected = [p for p in LENSES if (p["brand_slug"], p["slug"]) in cohort]
     assert len(selected) == len(cohort)
