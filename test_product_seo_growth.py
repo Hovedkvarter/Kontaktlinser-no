@@ -220,6 +220,7 @@ def test_alt_name_is_opt_in_per_family():
 # ----------------------------------------------------------------- GSC-pilot
 
 def test_gsc_pilot_exact_five_products_and_metadata():
+    assert len(rt._GSC_PRODUCT_SEO_PILOT) == 5
     _assert_gsc_pilot_metadata(rt._GSC_PRODUCT_SEO_PILOT)
 
 
@@ -263,9 +264,22 @@ def test_gsc_pilot_round_4_preserves_prior_cohorts_and_pack_identity():
     _assert_gsc_pilot_metadata(expected)
 
 
+def test_gsc_pilot_round_5_preserves_prior_cohorts_and_pack_identity():
+    expected = {
+        ("acuvue", "acuvue-oasys-max-1-day-multifocal-for-astigmatism-30-pack"),
+    }
+    previous = (
+        rt._GSC_PRODUCT_SEO_PILOT | rt._GSC_PRODUCT_SEO_PILOT_ROUND_2
+        | rt._GSC_PRODUCT_SEO_PILOT_ROUND_3 | rt._GSC_PRODUCT_SEO_PILOT_ROUND_4
+    )
+    assert rt._GSC_PRODUCT_SEO_PILOT_ROUND_5 == expected
+    assert expected.isdisjoint(previous)
+    _assert_gsc_pilot_metadata(expected)
+
+
 def _assert_gsc_pilot_metadata(cohort):
     selected = [p for p in LENSES if (p["brand_slug"], p["slug"]) in cohort]
-    assert len(selected) == len(cohort) == 5
+    assert len(selected) == len(cohort)
     for p in selected:
         current = rt._current_product_offers(rt.reconcile_product(p["offers"], NOW))
         title, description = rt._gsc_product_seo_metadata(p["name"], current)
