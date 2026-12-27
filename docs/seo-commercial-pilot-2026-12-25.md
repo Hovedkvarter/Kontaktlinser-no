@@ -208,11 +208,13 @@ Teknisk målegrunnlag: tre av tre navn avvek før rettelsen og samsvarer etter. 
 
 Tidligere direkte Search Console-måling for landingssiden 26.11–23.12.2026 ga 770 visninger, 5 klikk og snittposisjon 27,8. Denne runden fant ingen produksjonsavvik på de kontrollerte punktene. Dokumentasjonsendringen krever ingen publisering, og de avtalte måleperiodene for pilotene beholdes. Neste tiltak velges ut fra et nytt verifisert avvik eller et dokumentert søkepotensial.
 
-## Googles validering av produktutdrag – startet 27.12.2026
+## Googles validering av produktutdrag – bestått 27.12.2026
 
 [Search Console](https://search.google.com/search-console/r/product/drilldown?resource_id=https%3A%2F%2Fkontaktlinser.no%2F&item_key=CiMIKRoGb2ZmZXJzGgZyZXZpZXcaD2FnZ3JlZ2F0ZVJhdGluZxADGBA) viste 64 gyldige produktutdrag og to ugyldige i rapporten oppdatert 25.12. Begge eksemplene var gjennomsøkt 24.12, før [PR #104](https://github.com/Hovedkvarter/Kontaktlinser-no/pull/104) ble publisert. På Pages `05f38f3` svarte begge adresser med HTTP 200 og selvrefererende canonical. [Opti-Free Express 120 ml](https://kontaktlinser.no/linsevaeske/opti-free/opti-free-express-120-ml/) har ingen Product-merking uten et kvalifisert tilbud. [iWear Oxygen XR-serien](https://kontaktlinser.no/serie/iwear-oxygen-xr/) merker den toriske varianten uten kvalifisert tilbud som WebPage. Varianten med to tilbud beholder Product med AggregateOffer.
 
-Googles første kontroll ble fullført, og Search Console bekreftet «Validering startet» 27.12.2026. Endelig resultat avventes. Neste kontroll leser valideringsstatus uten å starte samme forespørsel på nytt. Ingen nettstedspublisering var nødvendig, og måleperiodene for SEO-pilotene beholdes.
+Search Console viste **«Validering Bestått» 27.12.2026** og **0 berørte elementer** for feilen «offers», «review» eller «aggregateRating» må angis. Detaljvisningen fører begge opprinnelige eksemplene under «Annet» med siste gjennomsøking 24.12. Ingen gjenstående, ventende eller mislykkede eksempler vises. Dette bekrefter at valideringen av feilen er bestått. Detaljene dokumenterer ingen ny gjennomsøkingsdato for de to adressene.
+
+Offentlig kontroll 27.12 på siste verifiserte Pages `2a8d8e9` ga HTTP 200 og selvrefererende canonical på begge adresser. Opti-Free 120 ml har ingen Product-merking. iWear-serien beholder den toriske varianten som WebPage og den andre varianten som Product med to tilbud fra 676 kr. Kontrollene på den tilsvarende [private label-siden](https://kontaktlinser.no/private-label/iwear-oxygen-xr/) og [Opti-Free Express 355 ml](https://kontaktlinser.no/linsevaeske/opti-free/opti-free-express-355-ml/) bekreftet henholdsvis to og fire tilbud, og ingen ratings eller anmeldelser i Product-schema. Dette var en kontroll av den publiserte rettelsen i #104. Ingen ny kodeendring, publisering eller valideringsforespørsel var nødvendig. Neste kommersielle tiltak velges fra nye dokumenterte Search Console-data eller et verifisert avvik. Måleperiodene beholdes.
 
 ## Forsidemetadata – ny gjennomsøking bekreftet 27.12.2026
 
@@ -310,4 +312,4 @@ Mål den eksakte adressen i første fulle periode 28.12.2026–24.01.2027 mot f�
 
 [Produksjonsbygget](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/52088450533) og [Pages](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/52088757050) besto. Prishenting, butikkarkiv og tilbakeskriving av dagsfeed ble hoppet over. Byggjobben skrev kun `lastmod_state.json` i `dcdabd9`. Offentlig HTML og nettleserkontroll ved begge bredder bekreftet nye metadata og identiske canonical, synlige priser, begge strukturerte tilbud, affiliate-lenker og sporing. Offentlig katalog på 244 produkter endret bare genereringstid.
 
-Mål den eksakte adressen i første fulle periode 28.12.2026–24.01.2027 med samme filtre. Tidligere pilotvinduer beholdes. Neste prioritering avstemmes mot dokumentert søkepotensial og fersk katalog. Følg også den allerede igangsatte Search Console-valideringen av produktutdrag fra #104 når Google rapporterer ny status.
+Mål den eksakte adressen i første fulle periode 28.12.2026–24.01.2027 med samme filtre. Tidligere pilotvinduer beholdes. Neste prioritering avstemmes mot dokumentert søkepotensial og fersk katalog. Search Console-valideringen av produktutdrag fra #104 er bestått og dokumentert ovenfor.
