@@ -1,6 +1,6 @@
 # Feedkontroll – kontaktlinser.no
 
-Kontrollert: 2026-12-26T10:18:44.404404+00:00
+Kontrollert: 2026-12-27T10:30:55.433366+00:00
 
 Kun affiliate-feeds. Kandidater er feed-rader, ikke antall nye unike produkter. Ingen automatisk publisering eller kobling.
 
@@ -10,9 +10,9 @@ Navnelikhet er et vurderingsforslag. Pakning, variant og produktidentitet må be
 |---|---|---:|---:|---:|---:|
 | Interoptik | ok | 1174 | 109 | 107 | 2 |
 | Extra Optical | paused | — | — | — | — |
-| Lensway | ok | 1037 | 193 | 186 | 7 |
-| Lenson | ok | 194 | 194 | 186 | 8 |
-| Shopping4net | ok | 19112 | 121 | 97 | 24 |
+| Lensway | ok | 1033 | 192 | 186 | 6 |
+| Lenson | ok | 193 | 193 | 186 | 7 |
+| Shopping4net | ok | 19140 | 121 | 97 | 24 |
 | Brilleland | ok | 907 | 77 | 75 | 2 |
 | Apotekhjem | ok | 9515 | 80 | 43 | 37 |
 
@@ -20,7 +20,7 @@ Navnelikhet er et vurderingsforslag. Pakning, variant og produktidentitet må be
 
 - Extra Optical (paused): Programmet er fortsatt inaktivt. Pauset av eier 2026-12-06; gjenopptas etter bekreftet aktivering.
 
-Nye rader: 0. Endrede rader: 0. Ikke lenger på kandidatlisten: 0.
+Nye rader: 0. Endrede rader: 0. Ikke lenger på kandidatlisten: 2.
 
 ## Kandidater
 
@@ -57,8 +57,6 @@ Nye rader: 0. Endrede rader: 0. Ikke lenger på kandidatlisten: 0.
 | Lensway | Lens Case Blue | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
 | Lenson | Lens Case Pig | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
 | Lensway | Lens Case Pig | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
-| Lenson | Lens Case Pink | Tilbehør | Åpen – Ny produktkandidat |  | Uendret |
-| Lensway | Lens Case Pink | Tilbehør | Åpen – Ny produktkandidat |  | Uendret |
 | Lenson | Lenson Lens Case | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
 | Lenson | Lenson Lens Case | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
 | Lenson | Lenson Lens Case | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
