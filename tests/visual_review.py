@@ -421,7 +421,7 @@ with sync_playwright() as pw:
                         assert winner.get_attribute('data-retailer') in {offer['retailer'] for offer in known}
                         assert page.locator('#winner-price-line').inner_text().endswith('inkl. frakt')
                     else:
-                        assert page.locator('#winner-label').inner_text() == 'Totalpris utilgjengelig'
+                        assert page.locator('#winner-label').text_content().strip() == 'Totalpris utilgjengelig'
                         assert page.locator('.offer-card.is-lowest').count() == 0
                     page.locator('.winner-band').screenshot(path=str(out / f'{name}-{width}-shipping-winner.png'))
                     page.locator('.offers-list').screenshot(path=str(out / f'{name}-{width}-shipping-offers.png'))
