@@ -26,7 +26,6 @@ pages = {
  'gsc-pilot-round-4-dailies-total1-multifocal-90-pack': 'kontaktlinser/dailies/dailies-total1-multifocal-90-pack/',
  'gsc-pilot-round-4-1-day-acuvue-moist-multifocal-30-pack': 'kontaktlinser/acuvue/1-day-acuvue-moist-multifocal-30-pack/',
  'gsc-pilot-round-4-acuvue-oasys-multifocal-6-pack': 'kontaktlinser/acuvue/acuvue-oasys-multifocal-6-pack/',
- 'gsc-pilot-round-5-biotrue': 'kontaktlinser/biotrue/biotrue-oneday-for-presbyopia-90-pack/',
  'gsc-pilot-round-5-acuvue-max': 'kontaktlinser/acuvue/acuvue-oasys-max-1-day-multifocal-for-astigmatism-30-pack/',
  'home-metadata': '',
  'gsc-pilot-round-3-everclear-ultimate1-30-pack': 'kontaktlinser/everclear/everclear-ultimate1-30-pack/',

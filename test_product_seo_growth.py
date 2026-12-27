@@ -266,7 +266,6 @@ def test_gsc_pilot_round_4_preserves_prior_cohorts_and_pack_identity():
 
 def test_gsc_pilot_round_5_preserves_prior_cohorts_and_pack_identity():
     expected = {
-        ("biotrue", "biotrue-oneday-for-presbyopia-90-pack"),
         ("acuvue", "acuvue-oasys-max-1-day-multifocal-for-astigmatism-30-pack"),
     }
     previous = (

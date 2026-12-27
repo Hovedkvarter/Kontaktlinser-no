@@ -5714,9 +5714,8 @@ _GSC_PRODUCT_SEO_PILOT_ROUND_4 = frozenset({
 })
 
 
-# Direkte GSC 28.11–25.12.2026: to nye produktadresser uten klikk.
+# Direkte GSC 28.11–25.12.2026: én ny produktadresse uten klikk.
 _GSC_PRODUCT_SEO_PILOT_ROUND_5 = frozenset({
-    ("biotrue", "biotrue-oneday-for-presbyopia-90-pack"),
     ("acuvue", "acuvue-oasys-max-1-day-multifocal-for-astigmatism-30-pack"),
 })
 
