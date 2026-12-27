@@ -26,6 +26,8 @@ pages = {
  'gsc-pilot-round-4-dailies-total1-multifocal-90-pack': 'kontaktlinser/dailies/dailies-total1-multifocal-90-pack/',
  'gsc-pilot-round-4-1-day-acuvue-moist-multifocal-30-pack': 'kontaktlinser/acuvue/1-day-acuvue-moist-multifocal-30-pack/',
  'gsc-pilot-round-4-acuvue-oasys-multifocal-6-pack': 'kontaktlinser/acuvue/acuvue-oasys-multifocal-6-pack/',
+ 'gsc-pilot-round-5-biotrue': 'kontaktlinser/biotrue/biotrue-oneday-for-presbyopia-90-pack/',
+ 'gsc-pilot-round-5-acuvue-max': 'kontaktlinser/acuvue/acuvue-oasys-max-1-day-multifocal-for-astigmatism-30-pack/',
  'home-metadata': '',
  'gsc-pilot-round-3-everclear-ultimate1-30-pack': 'kontaktlinser/everclear/everclear-ultimate1-30-pack/',
  'gsc-pilot-round-3-acuvue-oasys-max-1-day-for-astigmatism-30-pack': 'kontaktlinser/acuvue/acuvue-oasys-max-1-day-for-astigmatism-30-pack/',
@@ -275,6 +277,15 @@ with sync_playwright() as pw:
                 visible = page.locator('p.breadcrumb').inner_text()
                 assert [item['name'] for item in items] == [part.strip() for part in visible.split('›')]
                 assert items[-1]['item'] == page.locator('link[rel="canonical"]').get_attribute('href')
+            if name.startswith('gsc-pilot-round-5-'):
+                canonical = page.locator('link[rel="canonical"]').get_attribute('href')
+                assert canonical == 'https://kontaktlinser.no/' + path
+                h1 = page.locator('h1').inner_text()
+                description = page.locator('meta[name="description"]').get_attribute('content')
+                assert h1 in page.title() and description.startswith(h1)
+                assert page.locator('meta[property="og:description"]').get_attribute('content') == description
+                if 'Ingen ferske priser' not in description:
+                    assert 'uten frakt' in description and 'Laveste pris' in description
             if name == 'home-metadata':
                 title = 'Kontaktlinser – Sammenlign priser og finn billige linser'
                 description = (
