@@ -14,6 +14,7 @@ root = Path('site_generator/build').resolve()
 out = Path('visual-review')
 out.mkdir(exist_ok=True)
 pages = {
+ 'gsc-biofinity-6': 'kontaktlinser/biofinity/biofinity-6-pack/',
  'schema-air-optix-night-day': 'kontaktlinser/air-optix/air-optix-night-day-aqua-6-pack/',
  'lens-breadcrumb-biofinity-multifocal-toric-3-pack': 'kontaktlinser/biofinity/biofinity-multifocal-toric-3-pack/',
  'lens-breadcrumb-proclear-multifocal-toric-3-pack': 'kontaktlinser/proclear/proclear-multifocal-toric-3-pack/',
@@ -291,6 +292,7 @@ with sync_playwright() as pw:
             if name.startswith(('gsc-pilot-round-5-', 'gsc-pilot-round-8-')) or name in (
                 'gold-focus-dailies-90pk',
                 'schema-air-optix-night-day',
+                'gsc-biofinity-6',
                 'aquacomfort-mf',
                 'gsc-acuvue-oasys-1day-toric-30',
                 'gold-final-eyexpert-natural-30pk',
