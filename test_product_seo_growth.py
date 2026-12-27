@@ -331,6 +331,22 @@ def test_gsc_pilot_round_9_is_limited_to_canonical_everclear_adm_90_pack():
     _assert_gsc_pilot_metadata(expected)
 
 
+def test_eyexpert_metadata_names_price_without_implying_multiple_offers():
+    product = next(p for p in LENSES if p["slug"] == "eyexpert-natural-30-pack")
+    assert (product["brand_slug"], product["slug"]) == rt._GSC_EYEXPERT_NATURAL
+    name = product["name"]
+    eligible = {**product["offers"][0], "checked_at": NOW.isoformat(), "in_stock": True}
+    title = f"{name} – Pris og tilgjengelighet"
+    price = rt._fmt_kr(eligible["price_nok"])
+    description = f"{name}: Pris {price} uten frakt hos {eligible['retailer']}."
+    html = render({**product, "offers": [eligible]})
+    assert f"<title>{title}</title>" in html
+    assert f'<meta name="description" content="{description}">' in html
+    assert f'<meta property="og:description" content="{description}">' in html
+    unavailable = render({**product, "offers": []})
+    assert f'<meta name="description" content="{name}. Ingen ferske priser på lager akkurat nå.">' in unavailable
+
+
 def _assert_gsc_pilot_metadata(cohort):
     selected = [p for p in LENSES if (p["brand_slug"], p["slug"]) in cohort]
     assert len(selected) == len(cohort)
