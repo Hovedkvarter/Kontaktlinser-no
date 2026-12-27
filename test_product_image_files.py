@@ -78,6 +78,18 @@ class ProductImageFilesTests(unittest.TestCase):
         self.assertNotIn('pli-iwear-pack', card)
         self.assertNotIn('/static/products/', card)
 
+    def test_unavailable_pack_image_does_not_hide_valid_feed_alternative(self):
+        unavailable = {
+            "image_url": "https://www.interoptik.no/globalassets/from-pim/biotrue-oneday-presbyopia/40000573_20.jpg",
+            "image_source": "affiliate_feed",
+        }
+        alternative = {
+            "image_url": "https://example.com/confirmed-pack.jpg",
+            "image_source": "affiliate_feed",
+        }
+        self.assertIsNone(render.pick_product_image([unavailable]))
+        self.assertEqual(render.pick_product_image([unavailable, alternative]), alternative["image_url"])
+
     def test_illustration_fallback_and_original_priority(self):
         product = {'name': 'Example', 'brand_label': 'Example', 'offers': [],
                    'illustration_image': '/static/product-illustrations/example.svg'}

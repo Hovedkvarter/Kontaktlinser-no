@@ -26,6 +26,7 @@ pages = {
  'gsc-pilot-round-4-dailies-total1-multifocal-90-pack': 'kontaktlinser/dailies/dailies-total1-multifocal-90-pack/',
  'gsc-pilot-round-4-1-day-acuvue-moist-multifocal-30-pack': 'kontaktlinser/acuvue/1-day-acuvue-moist-multifocal-30-pack/',
  'gsc-pilot-round-4-acuvue-oasys-multifocal-6-pack': 'kontaktlinser/acuvue/acuvue-oasys-multifocal-6-pack/',
+ 'image-biotrue-presbyopia-90': 'kontaktlinser/biotrue/biotrue-oneday-for-presbyopia-90-pack/',
  'gsc-pilot-round-5-acuvue-max': 'kontaktlinser/acuvue/acuvue-oasys-max-1-day-multifocal-for-astigmatism-30-pack/',
  'home-metadata': '',
  'gsc-pilot-round-3-everclear-ultimate1-30-pack': 'kontaktlinser/everclear/everclear-ultimate1-30-pack/',
@@ -276,6 +277,14 @@ with sync_playwright() as pw:
                 visible = page.locator('p.breadcrumb').inner_text()
                 assert [item['name'] for item in items] == [part.strip() for part in visible.split('›')]
                 assert items[-1]['item'] == page.locator('link[rel="canonical"]').get_attribute('href')
+            if name == 'image-biotrue-presbyopia-90':
+                canonical = page.locator('link[rel="canonical"]').get_attribute('href')
+                assert canonical == 'https://kontaktlinser.no/' + path
+                assert page.locator('h1').inner_text() == 'Biotrue ONEday for Presbyopia 90-pack'
+                assert '40000573_20.jpg' not in page.content()
+                image = page.locator('.hero-product-image')
+                assert image.is_visible()
+                assert image.locator('img').count() or image.inner_text() == 'BI'
             if name.startswith('gsc-pilot-round-5-'):
                 canonical = page.locator('link[rel="canonical"]').get_attribute('href')
                 assert canonical == 'https://kontaktlinser.no/' + path
