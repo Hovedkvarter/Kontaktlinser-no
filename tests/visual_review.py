@@ -297,6 +297,7 @@ with sync_playwright() as pw:
                 'gsc-biofinity-6',
                 'gsc-acuvue-moist-30',
                 'gsc-biotrue-oneday-90',
+                'interval-oasys-toric',
                 'aquacomfort-mf',
                 'gsc-acuvue-oasys-1day-toric-30',
                 'gold-final-eyexpert-natural-30pk',

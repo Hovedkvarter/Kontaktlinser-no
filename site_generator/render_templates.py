@@ -5775,6 +5775,10 @@ _GSC_ACUVUE_MOIST_30_PACK = ("acuvue", "1-day-acuvue-moist-30-pack")
 _GSC_BIOTRUE_ONEDAY_90_PACK = ("biotrue", "biotrue-oneday-90-pack")
 
 
+# GSC 28.11–25.12.2026: kanonisk Acuvue Oasys for Astigmatism 6-pakning.
+_GSC_ACUVUE_OASYS_ASTIGMATISM_6_PACK = ("acuvue", "acuvue-oasys-for-astigmatism-6-pack")
+
+
 # GSC 28.11–25.12.2026: Eyexpert Natural har én forhandler i katalogen.
 _GSC_EYEXPERT_NATURAL = ("eyexpert", "eyexpert-natural-30-pack")
 
@@ -5954,6 +5958,7 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
             or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_7
             or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_8
             or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_9
+            or product_key == _GSC_ACUVUE_OASYS_ASTIGMATISM_6_PACK
             or product_key == _GSC_BIOTRUE_ONEDAY_90_PACK
             or product_key == _GSC_ACUVUE_MOIST_30_PACK
             or product_key == _GSC_BIOFINITY_6_PACK
