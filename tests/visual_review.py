@@ -285,7 +285,7 @@ with sync_playwright() as pw:
                 image = page.locator('.hero-product-image')
                 assert image.is_visible()
                 assert image.locator('img').count() or image.inner_text() == 'BI'
-            if name.startswith('gsc-pilot-round-5-'):
+            if name.startswith('gsc-pilot-round-5-') or name == 'gold-focus-dailies-90pk':
                 canonical = page.locator('link[rel="canonical"]').get_attribute('href')
                 assert canonical == 'https://kontaktlinser.no/' + path
                 h1 = page.locator('h1').inner_text()
