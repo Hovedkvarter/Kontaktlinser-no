@@ -3862,8 +3862,33 @@ def render_winner_widget(best: dict, offers: list[dict], product_name: str | Non
 </div>"""
 
     eligible = [o for o in offers if o["in_stock"]]
-    if len(eligible) < 2:
-        return winner_band, "", ""  # ingen reell antalls-sammenligning å tilby med 0-1 tilbud
+    has_quantity_controls = len(eligible) >= 2
+    clickout_surface = "quantity_calculator" if has_quantity_controls else "winner_band"
+    # ALLE tilbud (ikke bare "eligible") sendes med her -- selv et utsolgt/
+    # utdatert tilbuds pris/frakt-rad under skal fortsatt oppdateres riktig
+    # ved antallsbytte, det er bare "Lavest pris"-merket og vinner-boksen som
+    # aldri kan lande på et slikt tilbud (samme regel som reconcile()).
+    calc_offers = []
+    for o in offers:
+        logo_entry = RETAILER_LOGOS.get(o["retailer"])
+        calc_offers.append({
+            "retailer": o["retailer"],
+            "price_nok": o["price_nok"],
+            "shipping_policy": o["shipping_policy"] if _confirmed_shipping_rate(o) is not None else None,
+            "url": outbound_url(o, o["retailer"], product_id, clickouts, clickout_surface),
+            "rel": ("sponsored" if o["source"] == "affiliate_feed" else "nofollow") + " noopener",
+            "logo_file": logo_entry[0] if logo_entry else None,
+            "logo_dark": logo_entry[1] if logo_entry else False,
+            "in_stock": o["in_stock"],
+            "is_stale": o["is_stale"],
+        })
+    calc_offers_json = json.dumps(calc_offers, ensure_ascii=False).replace("</", "<\\/")
+
+    calc_html = f"""  <script type="application/json" id="qty-offers-data" data-product-name="{escape(product_name or '')}" data-unit-singular="{escape(unit_singular)}" data-unit-plural="{escape(unit_plural)}">{calc_offers_json}</script>
+  {_QTY_CALC_SCRIPT}"""
+    if not has_quantity_controls:
+        # Fraktbryteren fungerer også for én pakning fra én butikk.
+        return winner_band, calc_html, ""
 
     current = _current_product_offers(offers)
     known_shipping = [o for o in current if _confirmed_shipping_rate(o) is not None]
@@ -3919,26 +3944,6 @@ def render_winner_widget(best: dict, offers: list[dict], product_name: str | Non
     <div class="qty-multi-body">{"".join(multi_detail_parts)}</div>
   </details>''' if multi_preview_parts else ""
 
-    # ALLE tilbud (ikke bare "eligible") sendes med her -- selv et utsolgt/
-    # utdatert tilbuds pris/frakt-rad under skal fortsatt oppdateres riktig
-    # ved antallsbytte, det er bare "Lavest pris"-merket og vinner-boksen som
-    # aldri kan lande på et slikt tilbud (samme regel som reconcile()).
-    calc_offers = []
-    for o in offers:
-        logo_entry = RETAILER_LOGOS.get(o["retailer"])
-        calc_offers.append({
-            "retailer": o["retailer"],
-            "price_nok": o["price_nok"],
-            "shipping_policy": o["shipping_policy"] if _confirmed_shipping_rate(o) is not None else None,
-            "url": outbound_url(o, o["retailer"], product_id, clickouts, "quantity_calculator"),
-            "rel": ("sponsored" if o["source"] == "affiliate_feed" else "nofollow") + " noopener",
-            "logo_file": logo_entry[0] if logo_entry else None,
-            "logo_dark": logo_entry[1] if logo_entry else False,
-            "in_stock": o["in_stock"],
-            "is_stale": o["is_stale"],
-        })
-    calc_offers_json = json.dumps(calc_offers, ensure_ascii=False).replace("</", "<\\/")
-
     # Frakt-bryteren bodde tidligere her, ved siden av antallspillene
     # (Product Mobile Gold Standard v1, 2026-09-27). Flyttet UT av
     # quantity-området og inn i prislisteheaderen i stedet (Kai, samme
@@ -3963,8 +3968,7 @@ def render_winner_widget(best: dict, offers: list[dict], product_name: str | Non
     {custom_row_html}
     {qty_multi_html if qty_multi_inline else ""}
   </div>
-  <script type="application/json" id="qty-offers-data" data-product-name="{escape(product_name or '')}" data-unit-singular="{escape(unit_singular)}" data-unit-plural="{escape(unit_plural)}">{calc_offers_json}</script>
-  {_QTY_CALC_SCRIPT}"""
+{calc_html}"""
 
     # qty_multi_html ("Pris ved flere esker") returneres nå SEPARAT (egen
     # tredje verdi) i stedet for å alltid ligge inni qty_box -- produktsiden
