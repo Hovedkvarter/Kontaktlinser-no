@@ -349,6 +349,12 @@ def test_acuvue_oasys_1_day_astigmatism_metadata_uses_only_the_30_pack():
     _assert_gsc_pilot_metadata({product_key})
 
 
+def test_biofinity_metadata_uses_only_the_six_pack():
+    product_key = ("biofinity", "biofinity-6-pack")
+    assert rt._GSC_BIOFINITY_6_PACK == product_key
+    _assert_gsc_pilot_metadata({product_key})
+
+
 def test_eyexpert_metadata_names_price_without_implying_multiple_offers():
     product = next(p for p in LENSES if p["slug"] == "eyexpert-natural-30-pack")
     assert (product["brand_slug"], product["slug"]) == rt._GSC_EYEXPERT_NATURAL
