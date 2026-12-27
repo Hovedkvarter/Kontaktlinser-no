@@ -269,3 +269,25 @@ Search Console-utgangspunkt for Biotrue er 68 visninger, 0 klikk og posisjon 15,
 [Produksjonsbygget](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/52069522627) og [Pages](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/52069889920) besto. Prishenting, butikkarkiv og tilbakeskriving av dagsfeed ble hoppet over. Byggets eneste tilbakeskriving var `lastmod_state.json` i `22ebe33`. Offentlig HTML bekreftet de to beskrivelsene, samme tittel, canonical, synlige priser, alle fem tilbud i schema, affiliate-lenker og sporing. Gjeldende HTML ble kontrollert i nettleser ved begge bredder. Offentlig katalog på 244 produkter endret bare genereringstid.
 
 Mål de første hele 28 dagene, 28.12.2026–24.01.2027, mot samme førperiode og filtre når Search Console har hele perioden. Tidligere pilotvinduer beholdes. Biofinity Toric Multifocal 3-pack har 113 visninger og 2 klikk i samme førperiode, men mangler kvalifiserte tilbud i offentlig HTML. Den står utenfor prisledet metadata inntil tilbudsgrunnlaget er avklart.
+
+## Forsidetittelen observert i Google 27.12.2026
+
+I et direkte [Google-søk etter «kontaktlinser.no»](https://www.google.com/search?q=kontaktlinser.no&hl=nb&gl=no&pws=0) viste treffet for `https://kontaktlinser.no/` tittelen «Kontaktlinser – Sammenlign priser og finn billige linser» fra [PR #112](https://github.com/Hovedkvarter/Kontaktlinser-no/pull/112). Google viste et utdrag fra forsiden om at nettstedet er en uavhengig prissammenligningstjeneste. Observasjonen gjelder denne forespørselen og verifiserer ikke visningen for generiske søk. Måleperioden 27.12.2026–23.01.2027 for forsiden og tidligere pilotperioder beholdes. Kontroll av søkeresultatet krevde ingen ny publisering.
+
+## Produktpilot, runde 7 – publisert 27.12.2026
+
+[Direkte Search Console](https://search.google.com/search-console/performance/search-analytics?resource_id=https%3A%2F%2Fkontaktlinser.no%2F&num_of_days=28&breakdown=page&metrics=CLICKS%2CIMPRESSIONS%2CPOSITION), nettsøk 28.11–25.12.2026, alle land og enheter. Tre kanoniske produktsider med totalt 220 visninger og 7 klikk.
+
+| Pakning | Visninger | Klikk | Posisjon | Laveste varepris ved publisering |
+| --- | ---: | ---: | ---: | ---: |
+| [everclear ULTIMATE1 90-pack](https://kontaktlinser.no/kontaktlinser/everclear/everclear-ultimate1-90-pack/) | 74 | 3 | 6,5 | 559 kr |
+| [everclear ULTIMATE1 for Astigmatism 30-pack](https://kontaktlinser.no/kontaktlinser/everclear/everclear-ultimate1-astigmatism-30-pack/) | 74 | 2 | 6,7 | 299 kr |
+| [everclear ULTIMATE30 for Astigmatism 3-pack](https://kontaktlinser.no/kontaktlinser/everclear/everclear-ultimate30-astigmatism-3-pack/) | 72 | 2 | 6,0 | 175 kr |
+
+Eksakte modeller og pakninger er avstemt mot katalogen, [norsk pakningsoversikt](https://www.lensway.no/oppgrader-til-everclear) og den eksisterende [merkevarekilden for trepakningen](https://everclear.se/products/everclear-ultimate30-toric). Alle tre hadde to ferske, lagerførte tilbud. Den eksisterende metadatafunksjonen presiserer pris uten frakt og har fallback uten beløp. Før/etter av 510 HTML-sider og identisk katalog ga kun endrede metabeskrivelser og samsvarende Open Graph-beskrivelser på de tre sidene, samt kortere tittel og samsvarende Open Graph-tittel på 90-pakningen.
+
+[PR #122](https://github.com/Hovedkvarter/Kontaktlinser-no/pull/122), kandidat `6996c81`, merge `7b1e95a`, Pages `79b1f50`. 25 lokale produkt-SEO-tester, 10 bildetester, [kandidatbygg](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/52074664134) og [390 nettleserkontroller](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/52074664191) besto. Seks faktiske kandidatbilder ved 390 og 1440 px ble gjennomgått.
+
+[Produksjonsbygget](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/52075586261) og [Pages](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/52075964195) besto. Prishenting, butikkarkiv og tilbakeskriving av dagsfeed ble hoppet over. Byggjobben skrev kun `lastmod_state.json` i `0bf2a6d`. Offentlig HTML og kontroll i nettleser ved begge bredder bekreftet nye metadata og identiske canonical-adresser, synlige varepriser, seks strukturerte tilbud, affiliate-lenker og sporing. Katalogens 244 produkter endret bare genereringstid.
+
+Mål de første hele 28 dagene 28.12.2026–24.01.2027 mot førperioden med samme filtre når hele perioden er tilgjengelig. Neste kandidat for avstemming er ACUVUE OASYS MAX 1-Day Multifocal 90-pack med 84 visninger og ett klikk i førperioden. Avstem lokal pakningsidentitet før eventuell utrulling. Tidligere målevinduer beholdes.
