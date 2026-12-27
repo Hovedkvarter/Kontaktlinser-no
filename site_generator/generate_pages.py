@@ -35,6 +35,8 @@ CATALOG_PATH = Path(__file__).parent / "catalog.json"
 SITE_CONTENT_PATH = Path(__file__).parent.parent / "site_content.json"
 PRIVATE_LABELS_PATH = Path(__file__).parent.parent / "private_labels.json"
 PRODUCT_FAMILIES_PATH = Path(__file__).parent.parent / "product_families.json"
+PRODUCTS_META_PATH = Path(__file__).parent.parent / "products_meta.json"
+EDITORIAL_DESCRIPTION_IDS = {"acuvue-oasys-1day-astigmatism-30pk", "acuvue-oasys-1day-astigmatism-90pk"}
 
 
 def write_file(path: Path, content: str) -> None:
@@ -263,6 +265,16 @@ def build(catalog_path: Path = CATALOG_PATH, now: datetime | None = None,
     price_history = load_history()
     today = now.date().isoformat()
 
+    # Publiser de verifiserte beskrivelsene også når bygget bruker en eldre priskatalog.
+    # Dette gjelder bare produktsidene, og kilden er den ordinære produktkatalogen.
+    descriptions = {}
+    if EDITORIAL_DESCRIPTION_IDS & products_by_id.keys():
+        metadata = json.loads(PRODUCTS_META_PATH.read_text(encoding="utf-8"))
+        descriptions = {
+            p["id"]: p["long_description"]
+            for p in metadata["products"] if p["id"] in EDITORIAL_DESCRIPTION_IDS
+        }
+
     products_written = []
     for product in lens_products:
         offers = reconcile_product(product["offers"], now)
@@ -276,7 +288,10 @@ def build(catalog_path: Path = CATALOG_PATH, now: datetime | None = None,
             cheapest = min(eligible, key=lambda o: o["price_nok"])
             record_price(price_history, product["id"], today, cheapest["price_nok"], cheapest["retailer"])
 
-        html = render_product_page(product, catalog["categories"], products_by_id, price_history.get(product["id"], []), now, aliases_by_product_id.get(product["id"], []), family_by_product_id.get(product["id"]), clickouts)
+        display_product = product
+        if product["id"] in descriptions:
+            display_product = {**product, "long_description": descriptions[product["id"]]}
+        html = render_product_page(display_product, catalog["categories"], products_by_id, price_history.get(product["id"], []), now, aliases_by_product_id.get(product["id"], []), family_by_product_id.get(product["id"]), clickouts)
         out_path = BUILD_DIR / "kontaktlinser" / product["brand_slug"] / product["slug"] / "index.html"
         write_file(out_path, html)
         products_written.append(product)
