@@ -416,12 +416,13 @@ with sync_playwright() as pw:
                     assert toggle.get_attribute('aria-pressed') == 'false'
                     toggle.click()
                     assert toggle.get_attribute('aria-pressed') == 'true'
-                    if offer['shipping_policy'] is not None and not offer['is_stale']:
+                    shipping = offer['shipping_policy']
+                    if shipping is not None and not offer['is_stale']:
                         assert price.inner_text().endswith('inkl. frakt')
-                        assert cards.get_attribute('aria-label').endswith('inkl. frakt')
                     else:
                         assert page.locator('#winner-label').text_content().strip() == 'Totalpris utilgjengelig'
-                        assert cards.get_attribute('aria-label').endswith('uten frakt')
+                    price_basis = 'inkl. frakt' if shipping is not None else 'uten frakt'
+                    assert cards.get_attribute('aria-label').endswith(price_basis)
                     assert winner.get_attribute('href') == original_link
                     page.locator('.winner-band').screenshot(path=str(out / f'{name}-{width}-single-frakt.png'))
                     toggle.click()
