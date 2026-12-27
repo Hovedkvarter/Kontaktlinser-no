@@ -14,6 +14,7 @@ root = Path('site_generator/build').resolve()
 out = Path('visual-review')
 out.mkdir(exist_ok=True)
 pages = {
+ 'gsc-biofinity-toric-6': 'kontaktlinser/biofinity/biofinity-toric-6-pack/',
  'gsc-proclear-sphere-6': 'kontaktlinser/proclear/proclear-sphere-6-pack/',
  'gsc-biotrue-oneday-90': 'kontaktlinser/biotrue/biotrue-oneday-90-pack/',
  'gsc-acuvue-moist-30': 'kontaktlinser/acuvue/1-day-acuvue-moist-30-pack/',
@@ -300,6 +301,7 @@ with sync_playwright() as pw:
                 'gsc-biotrue-oneday-90',
                 'interval-oasys-toric',
                 'gsc-proclear-sphere-6',
+                'gsc-biofinity-toric-6',
                 'aquacomfort-mf',
                 'gsc-acuvue-oasys-1day-toric-30',
                 'gold-final-eyexpert-natural-30pk',
