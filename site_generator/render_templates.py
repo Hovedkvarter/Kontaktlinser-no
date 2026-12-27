@@ -1968,6 +1968,10 @@ def render_footer(*, homepage: bool = False) -> str:
 
 
 LICENSED_IMAGE_SOURCES = {"affiliate_feed", "manufacturer_kit"}
+# Biotrue ONEday for Presbyopia 90-pack: dette feedbildet svarte 404 27.12.2026.
+UNAVAILABLE_FEED_IMAGE_URLS = {
+    "https://www.interoptik.no/globalassets/from-pim/biotrue-oneday-presbyopia/40000573_20.jpg",
+}
 
 # Nøytral bruk for å identifisere hvor tilbudet faktisk kommer fra (samme
 # praksis som enhver prissammenligningstjeneste) - ikke ment å antyde
@@ -3180,9 +3184,10 @@ def reconcile_product(offers: list[dict], now: datetime, stale_hours: int | None
 # prioritering nødvendig -- se git-historikk for det forkastede forsøket på
 # å foretrekke S4N).
 def pick_product_image(offers: list[dict]) -> str | None:
-    for o in offers:
-        if o.get("image_source") in LICENSED_IMAGE_SOURCES and o.get("image_url"):
-            return o["image_url"]
+    for offer in offers:
+        url = offer.get("image_url")
+        if url and url not in UNAVAILABLE_FEED_IMAGE_URLS and offer.get("image_source") in LICENSED_IMAGE_SOURCES:
+            return url
     return None
 
 
