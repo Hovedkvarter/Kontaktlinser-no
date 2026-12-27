@@ -204,6 +204,7 @@ pages = {
  'interval-family': 'serie/precision7/',
  'price-answers-private-label': 'private-label/iwear-oxygen/',
  'interval-oasys': 'kontaktlinser/acuvue/acuvue-oasys-6-pack/',
+ 'editorial-acuvue-oasys-toric-90': 'kontaktlinser/acuvue/acuvue-oasys-1-day-for-astigmatism-90-pack/',
  'gsc-acuvue-oasys-1day-toric-30': 'kontaktlinser/acuvue/acuvue-oasys-1-day-for-astigmatism-30-pack/',
  'interval-oasys-toric': 'kontaktlinser/acuvue/acuvue-oasys-for-astigmatism-6-pack/',
  'interval-oasys-multifocal': 'kontaktlinser/acuvue/acuvue-oasys-multifocal-6-pack/',
@@ -308,6 +309,16 @@ with sync_playwright() as pw:
                     assert 'uten frakt' in description
                     if name != 'gold-final-eyexpert-natural-30pk' or 'Pris og tilgjengelighet' not in page.title():
                         assert 'Laveste pris' in description
+            if name in {'gsc-acuvue-oasys-1day-toric-30', 'editorial-acuvue-oasys-toric-90'}:
+                description = page.locator('.kz > h2 + p').first
+                assert description.inner_text() == (
+                    'Acuvue Oasys 1-Day for Astigmatism er en torisk dagslinse. '
+                    'Acuvue Oasys 2-Week for Astigmatism er en egen gjenbrukslinse '
+                    'med 14 dagers bytteintervall ved dagbruk.'
+                )
+                assert 'vanlige (månedlige)' not in page.content()
+                description.screenshot(path=str(out / f'{name}-{width}-description.png'))
+                page.evaluate('window.scrollTo(0, 0)')
             if name == 'home-metadata':
                 title = 'Kontaktlinser – Sammenlign priser og finn billige linser'
                 description = (
