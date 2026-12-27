@@ -313,3 +313,19 @@ Mål den eksakte adressen i første fulle periode 28.12.2026–24.01.2027 mot f�
 [Produksjonsbygget](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/52088450533) og [Pages](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/52088757050) besto. Prishenting, butikkarkiv og tilbakeskriving av dagsfeed ble hoppet over. Byggjobben skrev kun `lastmod_state.json` i `dcdabd9`. Offentlig HTML og nettleserkontroll ved begge bredder bekreftet nye metadata og identiske canonical, synlige priser, begge strukturerte tilbud, affiliate-lenker og sporing. Offentlig katalog på 244 produkter endret bare genereringstid.
 
 Mål den eksakte adressen i første fulle periode 28.12.2026–24.01.2027 med samme filtre. Tidligere pilotvinduer beholdes. Neste prioritering avstemmes mot dokumentert søkepotensial og fersk katalog. Search Console-valideringen av produktutdrag fra #104 er bestått og dokumentert ovenfor.
+
+## Kommersielle søk fordelt på landingssider – 27.12.2026
+
+[Direkte Search Console](https://search.google.com/search-console/performance/search-analytics?resource_id=https%3A%2F%2Fkontaktlinser.no%2F&num_of_days=28&metrics=CLICKS%2CIMPRESSIONS%2CPOSITION), nettsøk 28.11–25.12.2026, alle land og enheter. Tallene beskriver hvilke sider som vises for de eksakte søkene. Uttrekket er datert referanse for prioritering og brukes ikke som effektevaluering.
+
+| Eksakt søk | Visninger | Klikk | Posisjon | Utvalgte landingssider |
+| --- | ---: | ---: | ---: | --- |
+| kontaktlinser | 354 | 1 | 19,5 | Forsiden 313 visninger / 1 klikk, posisjon 17,2. «Billige linser på nett» 20 / 0, posisjon 58,6. |
+| billige kontaktlinser | 132 | 0 | 18,6 | «Billige linser på nett» 47 / 0, posisjon 21,9. Prisguiden 45 / 0, posisjon 14,4. Månedslinser 35 / 0, posisjon 19,5. Forsiden 32 / 0, posisjon 24,6. |
+| billige linser på nett | 103 | 3 | 21,3 | «Billige linser på nett» 52 / 0, posisjon 24,8. Forsiden 56 / 3, posisjon 24,3. Prisguiden 32 / 0, posisjon 21,1. Månedslinser 19 / 1, posisjon 17,3. |
+
+Sidevisninger og klikk er rapportert med sidegruppering. Flere adresser kan vises i samme søk, og sideradene skal ikke summeres som nettstedets søketotal. Den kommersielle landingssiden hadde 739 visninger og 5 klikk på tvers av alle søk, posisjon 27,6. At flere adresser vises, dokumenterer ingen årsak til plassering eller CTR.
+
+Produksjonskontroll mot Pages `2a8d8e9`: forside, landingsside, månedslinsekategori og prisguide svarte HTTP 200 med selvrefererende canonical og uten `noindex` i HTML. Forsiden, kategorien og guiden har allerede hver sin lenke til [den løpende prissammenligningen](https://kontaktlinser.no/billige-linser-pa-nett/). Den daterte [prisguiden](https://kontaktlinser.no/guide/hvilken-nettbutikk-har-billigst-kontaktlinser/) har en egen hensikt. [Feedkontrollen](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/52095099187) var grønn ved oppstart. Denne runden endrer bare statusdokumentet.
+
+Behold måleperioden 26.12.2026–22.01.2027 for internlenken #105 og 27.12.2026–23.01.2027 for forside #112 og månedslinser #109. Gjenta eksakte søkeord × sider med de samme filtrene når hele perioden er tilgjengelig. Hvis landingssiden fortsatt har synlighet uten klikk på de generiske prissøkene, vurder en avgrenset test av metabeskrivelsen som tydeligere skiller løpende varepriser uten frakt fra prisguidens daterte undersøkelse. Før det kan norske enkeltproduktsider utenfor disse målevinduene fortsatt prioriteres ut fra verifiserte tilbud og direkte søkedata.
