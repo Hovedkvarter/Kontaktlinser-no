@@ -331,6 +331,12 @@ def test_gsc_pilot_round_9_is_limited_to_canonical_everclear_adm_90_pack():
     _assert_gsc_pilot_metadata(expected)
 
 
+def test_air_optix_night_day_metadata_uses_only_the_six_pack():
+    product_key = ("air-optix", "air-optix-night-day-aqua-6-pack")
+    assert rt._GSC_AIR_OPTIX_NIGHT_DAY_6_PACK == product_key
+    _assert_gsc_pilot_metadata({product_key})
+
+
 def test_eyexpert_metadata_names_price_without_implying_multiple_offers():
     product = next(p for p in LENSES if p["slug"] == "eyexpert-natural-30-pack")
     assert (product["brand_slug"], product["slug"]) == rt._GSC_EYEXPERT_NATURAL

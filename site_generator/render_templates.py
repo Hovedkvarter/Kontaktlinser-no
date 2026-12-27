@@ -5751,6 +5751,10 @@ _GSC_PRODUCT_SEO_PILOT_ROUND_9 = frozenset({
 })
 
 
+# GSC 28.11–25.12.2026: kanonisk Air Optix Night & Day Aqua 6-pakning.
+_GSC_AIR_OPTIX_NIGHT_DAY_6_PACK = ("air-optix", "air-optix-night-day-aqua-6-pack")
+
+
 # GSC 28.11–25.12.2026: Eyexpert Natural har én forhandler i katalogen.
 _GSC_EYEXPERT_NATURAL = ("eyexpert", "eyexpert-natural-30-pack")
 
@@ -5930,7 +5934,7 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
             or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_7
             or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_8
             or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_9
-            or product_key == _GSC_EYEXPERT_NATURAL):
+            or product_key in (_GSC_AIR_OPTIX_NIGHT_DAY_6_PACK, _GSC_EYEXPERT_NATURAL)):
         seo_title, meta_description = _gsc_product_seo_metadata(
             product["name"], current, describe_single_offer=product_key == _GSC_EYEXPERT_NATURAL,
         )
