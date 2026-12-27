@@ -28,6 +28,7 @@ pages = {
  'gsc-pilot-round-4-acuvue-oasys-multifocal-6-pack': 'kontaktlinser/acuvue/acuvue-oasys-multifocal-6-pack/',
  'image-biotrue-presbyopia-90': 'kontaktlinser/biotrue/biotrue-oneday-for-presbyopia-90-pack/',
  'gsc-pilot-round-5-acuvue-max': 'kontaktlinser/acuvue/acuvue-oasys-max-1-day-multifocal-for-astigmatism-30-pack/',
+ 'gsc-pilot-round-8-acuvue-max-multifocal-90pk': 'kontaktlinser/acuvue/acuvue-oasys-max-1-day-multifocal-90-pack/',
  'home-metadata': '',
  'gsc-pilot-round-3-everclear-ultimate1-30-pack': 'kontaktlinser/everclear/everclear-ultimate1-30-pack/',
  'gsc-pilot-round-3-acuvue-oasys-max-1-day-for-astigmatism-30-pack': 'kontaktlinser/acuvue/acuvue-oasys-max-1-day-for-astigmatism-30-pack/',
@@ -285,7 +286,7 @@ with sync_playwright() as pw:
                 image = page.locator('.hero-product-image')
                 assert image.is_visible()
                 assert image.locator('img').count() or image.inner_text() == 'BI'
-            if name.startswith('gsc-pilot-round-5-') or name in (
+            if name.startswith(('gsc-pilot-round-5-', 'gsc-pilot-round-8-')) or name in (
                 'gold-focus-dailies-90pk',
                 'gold-final-everclear-ultimate1-90pk',
                 'gold-final-everclear-ultimate1-astigmatism-30pk',

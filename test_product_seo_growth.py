@@ -305,6 +305,19 @@ def test_gsc_pilot_round_7_is_limited_to_selected_everclear_ultimate_packs():
     _assert_gsc_pilot_metadata(expected)
 
 
+def test_gsc_pilot_round_8_is_limited_to_acuvue_max_multifocal_90_pack():
+    expected = {("acuvue", "acuvue-oasys-max-1-day-multifocal-90-pack")}
+    previous = (
+        rt._GSC_PRODUCT_SEO_PILOT | rt._GSC_PRODUCT_SEO_PILOT_ROUND_2
+        | rt._GSC_PRODUCT_SEO_PILOT_ROUND_3 | rt._GSC_PRODUCT_SEO_PILOT_ROUND_4
+        | rt._GSC_PRODUCT_SEO_PILOT_ROUND_5 | rt._GSC_PRODUCT_SEO_PILOT_ROUND_6
+        | rt._GSC_PRODUCT_SEO_PILOT_ROUND_7
+    )
+    assert rt._GSC_PRODUCT_SEO_PILOT_ROUND_8 == expected
+    assert expected.isdisjoint(previous)
+    _assert_gsc_pilot_metadata(expected)
+
+
 def _assert_gsc_pilot_metadata(cohort):
     selected = [p for p in LENSES if (p["brand_slug"], p["slug"]) in cohort]
     assert len(selected) == len(cohort)

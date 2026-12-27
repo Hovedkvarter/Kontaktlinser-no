@@ -5739,6 +5739,12 @@ _GSC_PRODUCT_SEO_PILOT_ROUND_7 = frozenset({
 })
 
 
+# GSC 28.11–25.12.2026: kanonisk ACUVUE OASYS MAX 1-Day Multifocal 90-pakning.
+_GSC_PRODUCT_SEO_PILOT_ROUND_8 = frozenset({
+    ("acuvue", "acuvue-oasys-max-1-day-multifocal-90-pack"),
+})
+
+
 def _gsc_product_seo_metadata(name: str, current: list[dict]) -> tuple[str, str]:
     """Metadata for GSC-piloten; current kommer fra _current_product_offers."""
     title = _seo_title(name + " – Sammenlign priser", name)
@@ -5903,7 +5909,8 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
             or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_4
             or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_5
             or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_6
-            or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_7):
+            or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_7
+            or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_8):
         seo_title, meta_description = _gsc_product_seo_metadata(product["name"], current)
 
     manufacturer_slug = BRAND_TO_MANUFACTURER.get(product["brand_slug"])
