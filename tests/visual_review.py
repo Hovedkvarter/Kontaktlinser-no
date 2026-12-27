@@ -289,6 +289,7 @@ with sync_playwright() as pw:
             if name.startswith(('gsc-pilot-round-5-', 'gsc-pilot-round-8-')) or name in (
                 'gold-focus-dailies-90pk',
                 'schema-air-optix-night-day',
+                'aquacomfort-mf',
                 'gold-final-eyexpert-natural-30pk',
                 'gold-final-everclear-adm-90pk',
                 'gold-final-everclear-ultimate1-90pk',
