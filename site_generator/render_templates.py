@@ -3865,9 +3865,12 @@ def render_winner_widget(best: dict, offers: list[dict], product_name: str | Non
     if len(eligible) < 2:
         return winner_band, "", ""  # ingen reell antalls-sammenligning å tilby med 0-1 tilbud
 
+    current = _current_product_offers(offers)
+    known_shipping = [o for o in current if _confirmed_shipping_rate(o) is not None]
+
     def total_for_qty(o: dict, qty: int) -> float:
         product_total = o["price_nok"] * qty
-        return product_total + compute_shipping_nok(product_total, o.get("shipping_policy"))
+        return product_total + compute_shipping_nok(product_total, o["shipping_policy"])
 
     # "Eget antall"-pillen fjernet helt (Kai, 2026-09-27: "Ta bort Eget
     # som valg av esker"), erstattet med en ny fast "8"-pille (samme dag,
@@ -3888,13 +3891,24 @@ def render_winner_widget(best: dict, offers: list[dict], product_name: str | Non
     # tilstand, se docstringen over.
     multi_preview_parts, multi_detail_parts = [], []
     for qty in (2, 4, 10):
-        best_o = min(eligible, key=lambda o: total_for_qty(o, qty))
-        total = total_for_qty(best_o, qty)
-        qty_shipping = compute_shipping_nok(best_o["price_nok"] * qty, best_o.get("shipping_policy"))
-        note = _shipping_note(qty_shipping, best_o.get("shipping_policy"))
-        multi_preview_parts.append(f'<span>{qty} {escape(unit_plural)} · <strong>{_fmt_kr(total)}</strong></span>')
+        if known_shipping:
+            best_o = min(known_shipping, key=lambda o: total_for_qty(o, qty))
+            total = total_for_qty(best_o, qty)
+            qty_shipping = compute_shipping_nok(best_o["price_nok"] * qty, best_o["shipping_policy"])
+            note = _shipping_note(qty_shipping, best_o["shipping_policy"])
+            amount = _fmt_kr(total)
+            detail = f"{amount} totalt · {note}"
+            basis = ""
+        elif current:
+            best_o = current[0]
+            amount = _fmt_kr(best_o["price_nok"] * qty)
+            basis = " uten frakt"
+            detail = f"{amount}{basis}"
+        else:
+            break
+        multi_preview_parts.append(f'<span>{qty} {escape(unit_plural)} · <strong>{amount}</strong>{basis}</span>')
         multi_detail_parts.append(
-            f'<p>{qty} {escape(unit_plural)} · <strong>{escape(best_o["retailer"])}</strong> · {_fmt_kr(total)} totalt · {note}</p>'
+            f'<p>{qty} {escape(unit_plural)} · <strong>{escape(best_o["retailer"])}</strong> · {detail}</p>'
         )
     qty_multi_html = f'''<details class="qty-multi">
     <summary>
@@ -3903,7 +3917,7 @@ def render_winner_widget(best: dict, offers: list[dict], product_name: str | Non
       <svg class="qty-multi-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
     </summary>
     <div class="qty-multi-body">{"".join(multi_detail_parts)}</div>
-  </details>'''
+  </details>''' if multi_preview_parts else ""
 
     # ALLE tilbud (ikke bare "eligible") sendes med her -- selv et utsolgt/
     # utdatert tilbuds pris/frakt-rad under skal fortsatt oppdateres riktig
@@ -3915,7 +3929,7 @@ def render_winner_widget(best: dict, offers: list[dict], product_name: str | Non
         calc_offers.append({
             "retailer": o["retailer"],
             "price_nok": o["price_nok"],
-            "shipping_policy": o.get("shipping_policy"),
+            "shipping_policy": o["shipping_policy"] if _confirmed_shipping_rate(o) is not None else None,
             "url": outbound_url(o, o["retailer"], product_id, clickouts, "quantity_calculator"),
             "rel": ("sponsored" if o["source"] == "affiliate_feed" else "nofollow") + " noopener",
             "logo_file": logo_entry[0] if logo_entry else None,
@@ -4135,23 +4149,35 @@ _QTY_CALC_SCRIPT = r"""<script>
       var shipping = computeShipping(productTotal, o.shipping_policy);
       results.push({ o: o, idx: i, productTotal: productTotal, shipping: shipping, total: productTotal + shipping });
     }
-    // Standard: laveste produktpris. Med "Pris inkludert frakt": laveste totalpris.
+    // Standard: laveste produktpris. Sorter beregnbare totalpriser foran
+    // tilbud uten kjent frakt når kunden slår på frakt.
     // Lik pris -> den andre prisen -> opprinnelig rekkefølge (server har allerede
     // lagt avtale-forhandlere foran ved eksakt likt).
     results.sort(function (a, b) {
+      if (incl && Boolean(a.o.shipping_policy) !== Boolean(b.o.shipping_policy)) {
+        return a.o.shipping_policy ? -1 : 1;
+      }
       var ka = incl ? a.total : a.productTotal, kb = incl ? b.total : b.productTotal;
       var sa = incl ? a.productTotal : a.total, sb = incl ? b.productTotal : b.total;
       return (ka - kb) || (sa - sb) || (a.idx - b.idx);
     });
-    var best = null;
-    for (var i = 0; i < results.length; i++) { if (results[i].o.in_stock) { best = results[i]; break; } }
+    var best = results.find(function (result) {
+      var offer = result.o;
+      return offer.in_stock && (!incl || (!offer.is_stale && offer.shipping_policy));
+    });
+    var displayOffer = best || results.reduce(function (cheapest, result) {
+      if (!result.o.in_stock) return cheapest;
+      if (!cheapest || result.productTotal < cheapest.productTotal) return result;
+      return cheapest;
+    }, null);
 
-    if (best) {
-      labelEl.textContent = incl ? 'Lavest totalpris' : 'Laveste pris';
+    if (displayOffer) {
+      var displayed = displayOffer.o;
+      labelEl.textContent = incl ? (best ? 'Lavest totalpris' : 'Totalpris utilgjengelig') : 'Laveste pris';
       var subEl = document.getElementById('winner-sub');
       if (subEl) subEl.textContent = 'for ' + qty + ' ' + (qty === 1 ? unitSingular : unitPlural);
-      retailerEl.innerHTML = retailerBadge(best.o);
-      if (priceLineEl) priceLineEl.textContent = winnerPriceLine(best.o, qty, incl);
+      retailerEl.innerHTML = retailerBadge(displayed);
+      if (priceLineEl) priceLineEl.textContent = winnerPriceLine(displayed, qty, incl && Boolean(best));
       if (savingsEl) {
         var pct = computeSavingsPct(qty, incl);
         if (pct === null) {
@@ -4162,11 +4188,11 @@ _QTY_CALC_SCRIPT = r"""<script>
           if (pctEl) pctEl.textContent = pct + ' %';
         }
       }
-      winnerLink.setAttribute('href', best.o.url);
-      winnerLink.setAttribute('rel', best.o.rel);
-      winnerLink.setAttribute('aria-label', 'Gå til ' + best.o.retailer + (productName ? ' for ' + productName : ''));
-      winnerLink.setAttribute('data-retailer', best.o.retailer);
-      winnerLink.setAttribute('data-affiliate', best.o.rel.indexOf('sponsored') !== -1 ? '1' : '0');
+      winnerLink.setAttribute('href', displayed.url);
+      winnerLink.setAttribute('rel', displayed.rel);
+      winnerLink.setAttribute('aria-label', 'Gå til ' + displayed.retailer + (productName ? ' for ' + productName : ''));
+      winnerLink.setAttribute('data-retailer', displayed.retailer);
+      winnerLink.setAttribute('data-affiliate', displayed.rel.indexOf('sponsored') !== -1 ? '1' : '0');
     }
 
     var qtyLabelEl = document.getElementById('offers-qty-label');
@@ -4181,10 +4207,11 @@ _QTY_CALC_SCRIPT = r"""<script>
       var r = results[i];
       var card = findCard(cards, r.o.retailer);
       if (!card) continue;
-      var shown = incl ? r.total : r.productTotal;
+      var showTotal = incl && Boolean(r.o.shipping_policy);
+      var shown = showTotal ? r.total : r.productTotal;
       var pricePillEl = card.querySelector('.price-pill');
       if (pricePillEl) pricePillEl.textContent = fmtKr(shown);
-      card.setAttribute('aria-label', 'Gå til ' + r.o.retailer + (productName ? ' for ' + productName : '') + ', ' + fmtKr(shown) + (incl ? ' inkl. frakt' : ' uten frakt'));
+      card.setAttribute('aria-label', 'Gå til ' + r.o.retailer + (productName ? ' for ' + productName : '') + ', ' + fmtKr(shown) + (showTotal ? ' inkl. frakt' : ' uten frakt'));
       var shipTextEl = card.querySelector('.offer-shipping-text');
       if (shipTextEl) shipTextEl.textContent = (incl && r.shipping > 0 && r.o.shipping_policy) ? 'inkl. ' + fmtKr(r.shipping) + ' frakt' : shippingNote(r.shipping, r.o.shipping_policy);
       var isBest = !!(best && r.o.retailer === best.o.retailer);

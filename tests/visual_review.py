@@ -401,6 +401,32 @@ with sync_playwright() as pw:
                         disclosure.screenshot(path=str(out / f'{name}-{width}-price-faq.png'), animations='disabled')
                     assert 'uten frakt' in faq.inner_text(), (name, width)
                 prices.screenshot(path=str(out / f'{name}-{width}-price-summary.png'), animations='disabled')
+            if name == 'gold-care-hylo-night-5g' and page.locator('#qty-offers-data').count():
+                offers = json.loads(page.locator('#qty-offers-data').text_content())
+                current = [offer for offer in offers if offer['in_stock'] and not offer['is_stale']]
+                known = [offer for offer in current if offer['shipping_policy'] is not None]
+                unknown = [offer for offer in current if offer['shipping_policy'] is None]
+                if unknown:
+                    toggle = page.locator('#ship-chip')
+                    winner = page.locator('#winner-band-link')
+                    assert toggle.get_attribute('aria-pressed') == 'false'
+                    original_seller = winner.get_attribute('data-retailer')
+                    toggle.click()
+                    for offer in unknown:
+                        card = page.locator('.offer-card').filter(has=page.get_by_text(offer['retailer'], exact=True)).first
+                        assert card.get_attribute('aria-label').endswith('uten frakt')
+                        assert 'Frakt beregnes i kassen' in card.inner_text()
+                        assert 'is-lowest' not in (card.get_attribute('class') or '').split()
+                    if known:
+                        assert winner.get_attribute('data-retailer') in {offer['retailer'] for offer in known}
+                        assert page.locator('#winner-price-line').inner_text().endswith('inkl. frakt')
+                    else:
+                        assert page.locator('#winner-label').inner_text() == 'Totalpris utilgjengelig'
+                        assert page.locator('.offer-card.is-lowest').count() == 0
+                    page.locator('.winner-band').screenshot(path=str(out / f'{name}-{width}-shipping-winner.png'))
+                    page.locator('.offers-list').screenshot(path=str(out / f'{name}-{width}-shipping-offers.png'))
+                    toggle.click()
+                    assert winner.get_attribute('data-retailer') == original_seller
             if name in ('precision1-toric', 'gold-final-everclear-plus-6pk'):
                 annual = page.locator('[data-annual-cost]')
                 if annual.count():
