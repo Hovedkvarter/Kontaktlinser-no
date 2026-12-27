@@ -339,3 +339,18 @@ Behold måleperioden 26.12.2026–22.01.2027 for internlenken #105 og 27.12.2026
 [Produksjonsbygget](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/52108830915) og [Pages-publiseringen](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/52109224550) besto. Prishenting, butikkarkiv og tilbakeskriving av dagsfeed ble hoppet over. Bygget skrev kun `lastmod_state.json` i `931ee98`. Offentlig HTML og nettleserkontroll ved begge bredder bekreftet nye metadata og samme canonical, pakningsbilde, priser, strukturerte tilbud, affiliate-lenker og sporing. Den offentlige katalogen på 244 produkter endret bare genereringstid.
 
 Mål eksakt URL i den første hele perioden 28.12.2026–24.01.2027 mot førperioden med samme filtre. Tidligere målevinduer beholdes. Focus Dailies 30-pack ble utelatt fra denne runden fordi den andre indekserbare 30-pakningsadressen for samme produkt har identiske tilbud. Avstem identitet og eksisterende adresser før et eventuelt SEO-tiltak for paret.
+
+## Focus Dailies 30 – avstemming av produkt og adresser, 27.12.2026
+
+[Alcons historiske produktkatalog](https://www.alcon-mail.fr/CATALOGUE_PRIX_2020_Opticiens_exe_PaP.pdf#page=7) viser Focus Dailies All Day Comfort og 30-pakningen. `product_matching.json` registrerer de to norske oppføringene som bekreftede aliaser for samme fysiske pakning. Begge har de samme produktkildene og samme eksisterende pakningsbilde. Feedmatching og interne ID-er er separate etter tidligere beslutning. Samlingen av 90-pakningen i [#58](https://github.com/Hovedkvarter/Kontaktlinser-no/pull/58) holdt 30-pakningen eksplisitt utenfor omfanget.
+
+| Offentlig adresse | Visninger | Klikk | Posisjon | Google-valgt canonical |
+| --- | ---: | ---: | ---: | --- |
+| [Focus Dailies 30-pack](https://kontaktlinser.no/kontaktlinser/dailies/focus-dailies-30-pack/) | 34 | 1 | 14,5 | Egen adresse, gjennomsøkt 21.12.2026. |
+| [Dailies All Day Comfort 30-pack](https://kontaktlinser.no/kontaktlinser/dailies/dailies-all-day-comfort-30-pack/) | 37 | 0 | 21,5 | Egen adresse, gjennomsøkt 18.12.2026. |
+
+Tall fra [direkte Search Console](https://search.google.com/search-console/performance/search-analytics?resource_id=https%3A%2F%2Fkontaktlinser.no%2F&num_of_days=28&breakdown=page&metrics=CLICKS%2CIMPRESSIONS%2CPOSITION), nettsøk 28.11–25.12.2026, alle land og enheter. URL-inspeksjon 27.12 viser at begge er indeksert. Om de konkurrerer på de samme søkene er ikke etablert av sideaggregatene.
+
+Produksjonskontroll på [Pages `12bb6b2`](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/52109224550) ga HTTP 200, selvrefererende canonical og sitemap-oppføring for begge. Den offentlige katalogen og Product-schema samsvarer på fem ferske lagerførte tilbud hver, fra 239 kr uten frakt, med samme frakt og tilbudslenker. Kontrollen fant ingen oppdiktede ratings eller anmeldelser. Dette var en lesende kontroll. Ingen ny PR, kodepublisering, prisinnhenting eller forespørsel om indeksering var nødvendig.
+
+Før en eventuell konsolidering må omfanget for 30-pakningen fastsettes særskilt, inkludert betydningen for den andre indekserte adressen. Focus-adressen er en kandidat til hovedside fordi den hadde bedre snittposisjon og følger løsningen for 90-pakningen. Volumet er for lavt til å konkludere fra klikk alene. Bevar begge fungerende adresser, eksisterende ID-er og feed inntil videre. Neste avgrensede produktpilot kan bruke en annen dokumentert, entydig URL. Tidligere målevinduer beholdes.
