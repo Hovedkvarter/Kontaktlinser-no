@@ -228,6 +228,7 @@ pages = {
  'commercial-price-study': 'guide/hvilken-nettbutikk-har-billigst-kontaktlinser/',
  'interval-family': 'serie/precision7/',
  'biofinity-historical-family-price': 'serie/biofinity/',
+ 'acuvue-series-price-source': 'serie/acuvue-oasys-max-1day/',
  'price-answers-private-label': 'private-label/iwear-oxygen/',
  'interval-oasys': 'kontaktlinser/acuvue/acuvue-oasys-6-pack/',
  'editorial-acuvue-oasys-toric-90': 'kontaktlinser/acuvue/acuvue-oasys-1-day-for-astigmatism-90-pack/',
@@ -448,6 +449,14 @@ with sync_playwright() as pw:
                 assert suggestions.locator('text=Bytte: 14 dager').count() == 2
                 page.screenshot(path=str(out / f'{name}-{width}-search.png'), animations='disabled')
                 search.press('Escape')
+            if name in ('biofinity-historical-family-price', 'acuvue-series-price-source'):
+                table = page.locator('table.spec-table').filter(has_text='Fra pris (uten frakt)')
+                assert table.is_visible()
+                for price in table.locator('a.series-price-source').all():
+                    assert price.get_attribute('href').startswith('/kontaktlinser/')
+                    assert price.locator('small').inner_text()
+                table.locator('tbody tr').last.locator('td').last.scroll_into_view_if_needed()
+                page.screenshot(path=str(out / f'{name}-{width}-price-table.png'), animations='disabled')
             if name == 'interval-family':
                 table = page.locator('table.spec-table').filter(has_text='Bytteintervall')
                 assert table.locator('td', has_text='7 dager').count() == 2

@@ -294,6 +294,28 @@ class CleanupTests(unittest.TestCase):
                 })
                 self.assertIsNotNone(page.find("a", href=members[1]["href"]))
 
+    def test_series_price_links_to_the_exact_priced_pack(self):
+        from bs4 import BeautifulSoup
+
+        small = P["biofinity-toric-3pk"]
+        large = P["biofinity-toric-6pk"]
+        fresh = dict(large["offers"][0], checked_at=NOW.isoformat(), price_nok=479, in_stock=True)
+        stale = dict(fresh, price_nok=199, checked_at=(NOW - timedelta(days=7)).isoformat())
+        members = [
+            {"display_name": small["name"], "href": "/kontaktlinser/biofinity/biofinity-toric-3-pack/",
+             "product": dict(small, offers=[stale])},
+            {"display_name": large["name"], "href": "/kontaktlinser/biofinity/biofinity-toric-6-pack/",
+             "product": dict(large, offers=[fresh])},
+        ]
+        page = BeautifulSoup(rt.render_family_page(
+            "Biofinity", "biofinity", members, C["categories"], now=NOW,
+        ), "html.parser")
+        row = page.select_one(".spec-table tbody tr")
+        self.assertEqual(row.select_one("th a")["href"], members[0]["href"])
+        link = row.select_one("td:last-child a.series-price-source")
+        self.assertEqual(link["href"], members[1]["href"])
+        self.assertEqual(link.get_text(" ", strip=True), "479 kr Biofinity Toric 6-pack")
+
     def test_undocumented_care_product_keeps_its_existing_layout(self):
         product = dict(P["renu-multipurpose-360ml"])
         del product["care_specs"]
