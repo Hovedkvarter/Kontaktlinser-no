@@ -217,15 +217,15 @@
  },
  "/kontaktlinser/biotrue/biotrue-oneday-for-astigmatism-30-pack/": {
   "lastmod": "2026-12-28",
-  "sig": "c57447105e936c29ced413462fe165475d298d70"
+  "sig": "c00c1f4a3a5301ccdad65b4b6d994591ad983b27"
  },
  "/kontaktlinser/biotrue/biotrue-oneday-for-presbyopia-30-pack/": {
   "lastmod": "2026-12-28",
-  "sig": "c6880a0d92c8e30d09ec1223ffefaae5f46c5642"
+  "sig": "b305851877bb27c8e2d04500a91f7b8e72cb37a3"
  },
  "/kontaktlinser/biotrue/biotrue-oneday-for-presbyopia-90-pack/": {
   "lastmod": "2026-12-28",
-  "sig": "0be05130089723f7fe80b5eb60b48c68114d6b37"
+  "sig": "10b56a1806b387540c192ffd81695b6aff8ad9b1"
  },
  "/kontaktlinser/clariti/clariti-1-day-30-pack/": {
   "lastmod": "2026-12-28",
@@ -537,7 +537,7 @@
  },
  "/kontaktlinser/myday/myday-90-pack/": {
   "lastmod": "2026-12-28",
-  "sig": "6f6e9a1fbcbcac50c13b6b8d3b7339f40a681e96"
+  "sig": "d144ca070e8ec114b65b2ab229cd6a784eedd6b6"
  },
  "/kontaktlinser/myday/myday-misight-1-day-30-pack/": {
   "lastmod": "2026-12-28",
@@ -545,7 +545,7 @@
  },
  "/kontaktlinser/myday/myday-misight-1-day-90-pack/": {
   "lastmod": "2026-12-28",
-  "sig": "cb8b14b9d5ff4f2bf41fe3058bdb9799c730b8f0"
+  "sig": "a77168c5a63e197fa3018aeb4b677e4250f08f1f"
  },
  "/kontaktlinser/myday/myday-multifocal-30-pack/": {
   "lastmod": "2026-12-28",
@@ -641,7 +641,7 @@
  },
  "/kontaktlinser/purevision/purevision2-6-pack/": {
   "lastmod": "2026-12-28",
-  "sig": "ad03bfda81ed0237b1904fa1b088c8d7e933246e"
+  "sig": "0c6a26c09b9eef26c7de5deda99e6e3c3599b75c"
  },
  "/kontaktlinser/purevision/purevision2-for-astigmatism-6-pack/": {
   "lastmod": "2026-12-28",
@@ -649,7 +649,7 @@
  },
  "/kontaktlinser/purevision/purevision2-for-presbyopia-6-pack/": {
   "lastmod": "2026-12-28",
-  "sig": "803f133f7be409cda8e78450b350f8329a75a689"
+  "sig": "e27444a26ea5c6553a31df6ccd982e982b1351c7"
  },
  "/kontaktlinser/queens-trilogy/queen-s-trilogy-2-pack/": {
   "lastmod": "2026-12-28",
@@ -717,15 +717,15 @@
  },
  "/kontaktlinser/ultra/ultra-6-pack/": {
   "lastmod": "2026-12-28",
-  "sig": "40279673ad6698a99836bde8ff335b295e908223"
+  "sig": "3c8ac9e216b6ab9b9a620dd4e987f6349f43ccd8"
  },
  "/kontaktlinser/ultra/ultra-for-astigmatism-6-pack/": {
   "lastmod": "2026-12-28",
-  "sig": "7f3d5a0036b1a517461e11280bf3be5e3c1f928f"
+  "sig": "06dac1d2f02948bc5041dbc623b8b261f609efe5"
  },
  "/kontaktlinser/ultra/ultra-for-presbyopia-6-pack/": {
   "lastmod": "2026-12-28",
-  "sig": "48aec74d3d42dc06becf895360ea092ae790ee0a"
+  "sig": "60e3f9f93f7497e8658226c92f85723be2f259c7"
  },
  "/kontaktlinser/ultra/ultra-one-day-30-pack/": {
   "lastmod": "2026-12-28",
@@ -869,7 +869,7 @@
  },
  "/merke/biotrue/": {
   "lastmod": "2026-12-28",
-  "sig": "383e25bd1422b5e57c104dfdf637f2a1bb9454d1"
+  "sig": "6316dfd59152976c0929cfc1d236588ad6a72d96"
  },
  "/merke/clariti/": {
   "lastmod": "2026-12-28",
@@ -945,7 +945,7 @@
  },
  "/merke/purevision/": {
   "lastmod": "2026-12-28",
-  "sig": "b2860d3646b8e6dc87b0a658c9b967db88246e0c"
+  "sig": "dcf547bbc5bdb4bd542b7a04d2f3efbb97b2dcf3"
  },
  "/merke/queens-trilogy/": {
   "lastmod": "2026-12-28",
@@ -1485,15 +1485,15 @@
  },
  "/private-label/truelens-platinum-monthly-multifocal/": {
   "lastmod": "2026-12-28",
-  "sig": "445cb5bdeda961cc40c654284eff3a1ef2d389ca"
+  "sig": "b5330718b29e78b1c25e04b31c377f111e5033fb"
  },
  "/private-label/truelens-platinum-monthly-toric/": {
   "lastmod": "2026-12-28",
-  "sig": "1d69368b5cc1f1a58a11d620050e39a70be9f6f8"
+  "sig": "21ae7f2816d239139e2a3ae0ea2b0a9ebbb2f838"
  },
  "/private-label/truelens-platinum-monthly/": {
   "lastmod": "2026-12-28",
-  "sig": "6c40a9677d5071eb7fb61c7285b5deebfe2119d5"
+  "sig": "9cdcf70a663015c22cf2467ce76bce5d14b0e14d"
  },
  "/private-label/truelens-premium-daily/": {
   "lastmod": "2026-12-28",
@@ -1501,7 +1501,7 @@
  },
  "/private-label/truelens-premium-monthly-multifocal/": {
   "lastmod": "2026-12-28",
-  "sig": "9f1ecf1e25637ad91a2556b7c904bc34b76eb7b6"
+  "sig": "bcccbecd26633cd56d2ca88e15c7cb282e3fc693"
  },
  "/private-label/truelens-premium-monthly-toric/": {
   "lastmod": "2026-12-28",
@@ -1509,7 +1509,7 @@
  },
  "/private-label/truelens-premium-monthly/": {
   "lastmod": "2026-12-28",
-  "sig": "db8fab453162c48e3781dc397c4fd184debd8d77"
+  "sig": "16c19482ecae6dac0f7fdad493b32cc33015c364"
  },
  "/produsent/alcon/": {
   "lastmod": "2026-12-24",
@@ -1597,7 +1597,7 @@
  },
  "/serie/biotrue-oneday/": {
   "lastmod": "2026-12-28",
-  "sig": "9d247bc7f241246d88b611f540551e1cafba488b"
+  "sig": "30464bae5763c8a091614e1735e7787b0ffd6eb3"
  },
  "/serie/clariti-1day/": {
   "lastmod": "2026-12-28",
@@ -1733,7 +1733,7 @@
  },
  "/serie/myday/": {
   "lastmod": "2026-12-28",
-  "sig": "134b34af49e82d689727bd8ab854dd06b5a3d97c"
+  "sig": "452832799a8f51de6b31f46dabf6e038cd8fc885"
  },
  "/serie/precision1/": {
   "lastmod": "2026-12-28",
@@ -1761,7 +1761,7 @@
  },
  "/serie/purevision2/": {
   "lastmod": "2026-12-28",
-  "sig": "017565b524904344a539198050de75be09c53c1e"
+  "sig": "18a37939db29ce269944ff3734716abb55b804a3"
  },
  "/serie/soflens-59/": {
   "lastmod": "2026-12-28",
@@ -1785,7 +1785,7 @@
  },
  "/serie/truelens-premium-monthly/": {
   "lastmod": "2026-12-28",
-  "sig": "90dbef66d456483a725c1642ffd2914ad078d7e0"
+  "sig": "d0943d1f48c6991993bffe9a5c497a57d965eb21"
  },
  "/serie/ultra-oneday/": {
   "lastmod": "2026-12-28",
