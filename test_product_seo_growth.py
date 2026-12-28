@@ -379,6 +379,12 @@ def test_proclear_sphere_metadata_uses_only_the_six_pack():
     _assert_gsc_pilot_metadata({product_key})
 
 
+def test_dailies_aquacomfort_metadata_uses_only_the_180_pack():
+    product_key = ("dailies", "dailies-aquacomfort-plus-180-pack")
+    assert rt._GSC_DAILIES_AQUACOMFORT_180_PACK == product_key
+    _assert_gsc_pilot_metadata({product_key})
+
+
 def test_everclear_elite_metadata_uses_only_the_180_pack():
     product_key = ("everclear", "everclear-elite-180-pack")
     assert rt._GSC_EVERCLEAR_ELITE_180_PACK == product_key
