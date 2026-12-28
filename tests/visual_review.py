@@ -303,6 +303,7 @@ with sync_playwright() as pw:
                 'gsc-biotrue-oneday-90',
                 'interval-oasys-toric',
                 'gsc-proclear-sphere-6',
+                'gold-final-everclear-elite-180pk',
                 'image-biotrue-presbyopia-90',
                 'gsc-myday-multifocal-30',
                 'gsc-biofinity-toric-6',
