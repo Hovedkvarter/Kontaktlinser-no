@@ -1,7 +1,8 @@
 """Read-only mobile/desktop browser review of candidate pages."""
 import json
 import os
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 from xml.etree import ElementTree
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -526,6 +527,22 @@ with sync_playwright() as pw:
                     assert price.inner_text() == data['one-7-1']['price']
                     assert basis.inner_text() == data['one-7-1']['basis']
                     annual.screenshot(path=str(out / f'{name}-{width}-annual.png'), animations='disabled')
+            if name in ('gsc-myday-multifocal-30', 'price-answers-private-label', 'gold-care-systane-ultra-10ml'):
+                footer = page.locator('.price-intel-footer')
+                assert footer.is_visible(), (name, width)
+                dated_nodes = [
+                    node for raw in page.locator('script[type="application/ld+json"]').all_text_contents()
+                    for data in (json.loads(raw),) for node in data.get('@graph', [data])
+                    if node.get('@type') in ('Product', 'WebPage') and node.get('dateModified')
+                ]
+                stamp = footer.locator('time')
+                if stamp.count():
+                    latest = datetime.fromisoformat(dated_nodes[0]['dateModified']).astimezone(ZoneInfo('Europe/Oslo'))
+                    assert date.fromisoformat(stamp.get_attribute('datetime')) <= latest.date()
+                    assert 'Siste tilbudskontroll:' in footer.inner_text()
+                else:
+                    assert 'Siste dato i prishistorikken:' in footer.inner_text()
+                footer.screenshot(path=str(out / f'{name}-{width}-price-date.png'), animations='disabled')
             if name in ('gold-final-everclear-plus-6pk', 'gold-care-systane-ultra-10ml'):
                 history = page.locator('.price-intel')
                 periods = ['30d', '90d', 'all'] if name == 'gold-final-everclear-plus-6pk' else ['all']
