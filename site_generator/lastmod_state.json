@@ -717,15 +717,15 @@
  },
  "/kontaktlinser/ultra/ultra-6-pack/": {
   "lastmod": "2026-12-28",
-  "sig": "3c8ac9e216b6ab9b9a620dd4e987f6349f43ccd8"
+  "sig": "cb22ce96e65bf6c386873cddaeacc6040042c4ac"
  },
  "/kontaktlinser/ultra/ultra-for-astigmatism-6-pack/": {
   "lastmod": "2026-12-28",
-  "sig": "06dac1d2f02948bc5041dbc623b8b261f609efe5"
+  "sig": "3ec85f1d6633a780ab4742cc143816866556d77b"
  },
  "/kontaktlinser/ultra/ultra-for-presbyopia-6-pack/": {
   "lastmod": "2026-12-28",
-  "sig": "60e3f9f93f7497e8658226c92f85723be2f259c7"
+  "sig": "c06e06ecf098413c300eddb738041fe791566d52"
  },
  "/kontaktlinser/ultra/ultra-one-day-30-pack/": {
   "lastmod": "2026-12-28",
@@ -973,7 +973,7 @@
  },
  "/merke/ultra/": {
   "lastmod": "2026-12-28",
-  "sig": "4b5bdb9ad68ee708b4ad2e6475d269fe9e765c31"
+  "sig": "a3400168e8f94732d50879afed41d9af37378fec"
  },
  "/nyheter/": {
   "lastmod": "2026-12-24",
@@ -1485,15 +1485,15 @@
  },
  "/private-label/truelens-platinum-monthly-multifocal/": {
   "lastmod": "2026-12-28",
-  "sig": "b5330718b29e78b1c25e04b31c377f111e5033fb"
+  "sig": "f8a6174acacae51a3587543a020c6053d310df80"
  },
  "/private-label/truelens-platinum-monthly-toric/": {
   "lastmod": "2026-12-28",
-  "sig": "21ae7f2816d239139e2a3ae0ea2b0a9ebbb2f838"
+  "sig": "0ec5f438de90d1231233f2170e6aa58a882dc7c3"
  },
  "/private-label/truelens-platinum-monthly/": {
   "lastmod": "2026-12-28",
-  "sig": "9cdcf70a663015c22cf2467ce76bce5d14b0e14d"
+  "sig": "c4f47dd998d7f1ea9a286d5232c2d801592e5f00"
  },
  "/private-label/truelens-premium-daily/": {
   "lastmod": "2026-12-28",
@@ -1781,7 +1781,7 @@
  },
  "/serie/truelens-platinum-monthly/": {
   "lastmod": "2026-12-28",
-  "sig": "9d4e02f0627a67a6fa9e89e5ebc9064ffe00e4c6"
+  "sig": "46dd269eae12b30f75f30ee192d26e2b1cca76ef"
  },
  "/serie/truelens-premium-monthly/": {
   "lastmod": "2026-12-28",
@@ -1793,7 +1793,7 @@
  },
  "/serie/ultra/": {
   "lastmod": "2026-12-28",
-  "sig": "b056de9dbac8960fe240a8f573d03f19e9782ce9"
+  "sig": "a193d78d90dd4ef13b2bf1dad518340678a49253"
  },
  "/slik-matcher-vi-produkter/": {
   "lastmod": "2026-12-24",
