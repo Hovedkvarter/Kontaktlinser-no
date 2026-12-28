@@ -4669,8 +4669,8 @@
     },
     {
       "date": "2026-12-01",
-      "price": 345.0,
-      "store": "Extra Optical"
+      "price": 350.0,
+      "store": "Lenson"
     },
     {
       "date": "2026-12-02",
@@ -10852,8 +10852,8 @@
     },
     {
       "date": "2026-12-01",
-      "price": 595.0,
-      "store": "Extra Optical"
+      "price": 676.0,
+      "store": "Interoptik"
     },
     {
       "date": "2026-12-02",
@@ -30775,8 +30775,8 @@
     },
     {
       "date": "2026-12-01",
-      "price": 545.0,
-      "store": "Extra Optical"
+      "price": 650.0,
+      "store": "Lenson"
     },
     {
       "date": "2026-12-02",
@@ -56215,11 +56215,6 @@
       "date": "2026-11-30",
       "price": 995.0,
       "store": "Extra Optical"
-    },
-    {
-      "date": "2026-12-01",
-      "price": 995.0,
-      "store": "Extra Optical"
     }
   ],
   "biofinity-xr-toric-3pk": [
@@ -62263,11 +62258,6 @@
       "date": "2026-11-30",
       "price": 1485.0,
       "store": "Extra Optical"
-    },
-    {
-      "date": "2026-12-01",
-      "price": 1485.0,
-      "store": "Extra Optical"
     }
   ],
   "proclear-1day-30pk": [
@@ -65563,11 +65553,6 @@
       "date": "2026-11-30",
       "price": 995.0,
       "store": "Extra Optical"
-    },
-    {
-      "date": "2026-12-01",
-      "price": 995.0,
-      "store": "Extra Optical"
     }
   ],
   "proclear-multifocal-xr-3pk": [
@@ -66800,11 +66785,6 @@
     },
     {
       "date": "2026-11-30",
-      "price": 795.0,
-      "store": "Extra Optical"
-    },
-    {
-      "date": "2026-12-01",
       "price": 795.0,
       "store": "Extra Optical"
     }
@@ -70567,8 +70547,8 @@
     },
     {
       "date": "2026-11-29",
-      "price": 87.0,
-      "store": "Apotekhjem"
+      "price": 89.0,
+      "store": "Shopping4net"
     },
     {
       "date": "2026-11-30",
@@ -71264,8 +71244,8 @@
     },
     {
       "date": "2026-12-01",
-      "price": 75.0,
-      "store": "Extra Optical"
+      "price": 79.0,
+      "store": "Lenson"
     },
     {
       "date": "2026-12-02",
@@ -73320,11 +73300,6 @@
     },
     {
       "date": "2026-11-30",
-      "price": 65.0,
-      "store": "Extra Optical"
-    },
-    {
-      "date": "2026-12-01",
       "price": 65.0,
       "store": "Extra Optical"
     }
@@ -82773,8 +82748,8 @@
     },
     {
       "date": "2026-11-29",
-      "price": 217.0,
-      "store": "Apotekhjem"
+      "price": 219.0,
+      "store": "Lenson"
     },
     {
       "date": "2026-11-30",
@@ -83455,8 +83430,8 @@
     },
     {
       "date": "2026-11-29",
-      "price": 184.0,
-      "store": "Apotekhjem"
+      "price": 189.0,
+      "store": "Shopping4net"
     },
     {
       "date": "2026-11-30",
@@ -84137,8 +84112,8 @@
     },
     {
       "date": "2026-11-29",
-      "price": 140.0,
-      "store": "Apotekhjem"
+      "price": 149.0,
+      "store": "Lenson"
     },
     {
       "date": "2026-11-30",
@@ -84819,8 +84794,8 @@
     },
     {
       "date": "2026-11-29",
-      "price": 169.0,
-      "store": "Apotekhjem"
+      "price": 189.0,
+      "store": "Shopping4net"
     },
     {
       "date": "2026-11-30",
@@ -85501,8 +85476,8 @@
     },
     {
       "date": "2026-11-29",
-      "price": 188.0,
-      "store": "Apotekhjem"
+      "price": 219.0,
+      "store": "Lenson"
     },
     {
       "date": "2026-11-30",
@@ -86183,8 +86158,8 @@
     },
     {
       "date": "2026-11-29",
-      "price": 190.0,
-      "store": "Apotekhjem"
+      "price": 209.0,
+      "store": "Shopping4net"
     },
     {
       "date": "2026-11-30",
@@ -86865,8 +86840,8 @@
     },
     {
       "date": "2026-11-29",
-      "price": 148.0,
-      "store": "Apotekhjem"
+      "price": 165.0,
+      "store": "Shopping4net"
     },
     {
       "date": "2026-11-30",
@@ -87547,8 +87522,8 @@
     },
     {
       "date": "2026-11-29",
-      "price": 118.0,
-      "store": "Apotekhjem"
+      "price": 119.0,
+      "store": "Lenson"
     },
     {
       "date": "2026-11-30",
@@ -88229,8 +88204,8 @@
     },
     {
       "date": "2026-11-29",
-      "price": 179.0,
-      "store": "Apotekhjem"
+      "price": 209.0,
+      "store": "Lenson"
     },
     {
       "date": "2026-11-30",
@@ -88911,8 +88886,8 @@
     },
     {
       "date": "2026-11-29",
-      "price": 146.0,
-      "store": "Apotekhjem"
+      "price": 199.0,
+      "store": "Lenson"
     },
     {
       "date": "2026-11-30",
@@ -90957,8 +90932,8 @@
     },
     {
       "date": "2026-11-29",
-      "price": 167.0,
-      "store": "Apotekhjem"
+      "price": 179.0,
+      "store": "Shopping4net"
     },
     {
       "date": "2026-11-30",
@@ -91639,8 +91614,8 @@
     },
     {
       "date": "2026-11-29",
-      "price": 135.0,
-      "store": "Apotekhjem"
+      "price": 159.0,
+      "store": "Shopping4net"
     },
     {
       "date": "2026-11-30",
@@ -92321,8 +92296,8 @@
     },
     {
       "date": "2026-11-29",
-      "price": 201.0,
-      "store": "Apotekhjem"
+      "price": 219.0,
+      "store": "Shopping4net"
     },
     {
       "date": "2026-11-30",
@@ -105591,8 +105566,8 @@
     },
     {
       "date": "2026-12-20",
-      "price": 225.0,
-      "store": "Apotek For Deg"
+      "price": 239.0,
+      "store": "Vitusapotek"
     },
     {
       "date": "2026-12-21",
@@ -106248,8 +106223,8 @@
     },
     {
       "date": "2026-12-20",
-      "price": 619.0,
-      "store": "Apotek For Deg"
+      "price": 629.0,
+      "store": "Vitusapotek"
     },
     {
       "date": "2026-12-21",
@@ -106905,8 +106880,8 @@
     },
     {
       "date": "2026-12-20",
-      "price": 239.0,
-      "store": "Apotek For Deg"
+      "price": 289.0,
+      "store": "Vitusapotek"
     },
     {
       "date": "2026-12-21",
@@ -107562,8 +107537,8 @@
     },
     {
       "date": "2026-12-20",
-      "price": 279.0,
-      "store": "Apotek For Deg"
+      "price": 299.0,
+      "store": "Vitusapotek"
     },
     {
       "date": "2026-12-21",
@@ -108069,11 +108044,6 @@
     },
     {
       "date": "2026-11-28",
-      "price": 80.0,
-      "store": "Apotekhjem"
-    },
-    {
-      "date": "2026-11-29",
       "price": 80.0,
       "store": "Apotekhjem"
     },
@@ -108690,11 +108660,6 @@
       "store": "Apotekhjem"
     },
     {
-      "date": "2026-11-29",
-      "price": 50.0,
-      "store": "Apotekhjem"
-    },
-    {
       "date": "2026-11-30",
       "price": 50.0,
       "store": "Apotekhjem"
@@ -109303,11 +109268,6 @@
     },
     {
       "date": "2026-11-28",
-      "price": 83.0,
-      "store": "Apotekhjem"
-    },
-    {
-      "date": "2026-11-29",
       "price": 83.0,
       "store": "Apotekhjem"
     },
@@ -110541,11 +110501,6 @@
       "store": "Apotekhjem"
     },
     {
-      "date": "2026-11-29",
-      "price": 157.0,
-      "store": "Apotekhjem"
-    },
-    {
       "date": "2026-11-30",
       "price": 157.0,
       "store": "Apotekhjem"
@@ -111154,11 +111109,6 @@
     },
     {
       "date": "2026-11-28",
-      "price": 141.0,
-      "store": "Apotekhjem"
-    },
-    {
-      "date": "2026-11-29",
       "price": 141.0,
       "store": "Apotekhjem"
     },
@@ -111775,11 +111725,6 @@
       "store": "Apotekhjem"
     },
     {
-      "date": "2026-11-29",
-      "price": 157.0,
-      "store": "Apotekhjem"
-    },
-    {
       "date": "2026-11-30",
       "price": 157.0,
       "store": "Apotekhjem"
@@ -112388,11 +112333,6 @@
     },
     {
       "date": "2026-11-28",
-      "price": 223.0,
-      "store": "Apotekhjem"
-    },
-    {
-      "date": "2026-11-29",
       "price": 223.0,
       "store": "Apotekhjem"
     },
@@ -113009,11 +112949,6 @@
       "store": "Apotekhjem"
     },
     {
-      "date": "2026-11-29",
-      "price": 164.0,
-      "store": "Apotekhjem"
-    },
-    {
       "date": "2026-11-30",
       "price": 164.0,
       "store": "Apotekhjem"
@@ -113622,11 +113557,6 @@
     },
     {
       "date": "2026-11-28",
-      "price": 167.0,
-      "store": "Apotekhjem"
-    },
-    {
-      "date": "2026-11-29",
       "price": 167.0,
       "store": "Apotekhjem"
     },
@@ -126862,11 +126792,6 @@
       "store": "Apotekhjem"
     },
     {
-      "date": "2026-11-29",
-      "price": 99.0,
-      "store": "Apotekhjem"
-    },
-    {
       "date": "2026-11-30",
       "price": 99.0,
       "store": "Apotekhjem"
@@ -127335,8 +127260,8 @@
     },
     {
       "date": "2026-11-29",
-      "price": 127.0,
-      "store": "Apotekhjem"
+      "price": 139.0,
+      "store": "Lenson"
     },
     {
       "date": "2026-11-30",
@@ -127807,8 +127732,8 @@
     },
     {
       "date": "2026-11-29",
-      "price": 118.0,
-      "store": "Apotekhjem"
+      "price": 139.0,
+      "store": "Lenson"
     },
     {
       "date": "2026-11-30",
@@ -128751,8 +128676,8 @@
     },
     {
       "date": "2026-11-29",
-      "price": 232.0,
-      "store": "Apotekhjem"
+      "price": 249.0,
+      "store": "Shopping4net"
     },
     {
       "date": "2026-11-30",
@@ -130638,11 +130563,6 @@
       "store": "Apotekhjem"
     },
     {
-      "date": "2026-11-29",
-      "price": 100.0,
-      "store": "Apotekhjem"
-    },
-    {
       "date": "2026-11-30",
       "price": 100.0,
       "store": "Apotekhjem"
@@ -131111,8 +131031,8 @@
     },
     {
       "date": "2026-11-29",
-      "price": 52.0,
-      "store": "Apotekhjem"
+      "price": 55.0,
+      "store": "Shopping4net"
     },
     {
       "date": "2026-11-30",
@@ -135393,8 +135313,8 @@
     },
     {
       "date": "2026-11-29",
-      "price": 90.0,
-      "store": "Apotekhjem"
+      "price": 99.0,
+      "store": "Shopping4net"
     },
     {
       "date": "2026-11-30",
@@ -136554,8 +136474,8 @@
     },
     {
       "date": "2026-11-29",
-      "price": 113.0,
-      "store": "Apotekhjem"
+      "price": 129.0,
+      "store": "Shopping4net"
     },
     {
       "date": "2026-11-30",
@@ -136941,8 +136861,8 @@
     },
     {
       "date": "2026-11-29",
-      "price": 113.0,
-      "store": "Apotekhjem"
+      "price": 129.0,
+      "store": "Shopping4net"
     },
     {
       "date": "2026-11-30",
@@ -137328,8 +137248,8 @@
     },
     {
       "date": "2026-11-29",
-      "price": 174.0,
-      "store": "Apotekhjem"
+      "price": 229.0,
+      "store": "Shopping4net"
     },
     {
       "date": "2026-11-30",
@@ -137715,8 +137635,8 @@
     },
     {
       "date": "2026-11-29",
-      "price": 289.0,
-      "store": "Apotekhjem"
+      "price": 319.0,
+      "store": "Shopping4net"
     },
     {
       "date": "2026-11-30",
