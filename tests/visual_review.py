@@ -615,18 +615,23 @@ with sync_playwright() as pw:
                         assert len(rows) == span == int(period[:-1])
                     chart.screenshot(path=str(out / f'{name}-{width}-history-{period}.png'), animations='disabled')
             if name in november_17_prices or name in october_12_prices:
-                correction_date = '2026-11-17' if name in november_17_prices else '2026-10-12'
                 history = page.locator('.price-intel')
                 history.locator('button[data-period="all"]').click()
                 chart = history.locator('.price-intel-chart-panel[data-period="all"]')
                 rows = json.loads(chart.locator('.store-chart-data').text_content())['lowest']
-                corrected = [row for row in rows if row['date'] == correction_date]
-                expected = (november_17_prices if name in november_17_prices else october_12_prices)[name]
-                if expected is None:
-                    assert not corrected and any(row['date'] < '2026-11-17' for row in rows)
-                    assert any(row['date'] > '2026-11-17' for row in rows)
-                else:
-                    assert [(row['price'], row['store']) for row in corrected] == [expected]
+                if name in november_17_prices:
+                    corrected = [row for row in rows if row['date'] == '2026-11-17']
+                    expected = november_17_prices[name]
+                    if expected is None:
+                        assert not corrected and any(row['date'] < '2026-11-17' for row in rows)
+                        assert any(row['date'] > '2026-11-17' for row in rows)
+                    else:
+                        assert [(row['price'], row['store']) for row in corrected] == [expected]
+                if name in october_12_prices:
+                    by_date = {row['date']: (row['price'], row['store']) for row in rows}
+                    # 11.10-katalogen (6d603d8) manglet kvalifiserte tilbud observert samme dag.
+                    assert '2026-10-10' in by_date and '2026-10-11' not in by_date
+                    assert by_date['2026-10-12'] == october_12_prices[name]
                 chart.screenshot(path=str(out / f'{name}-{width}-history-correction.png'), animations='disabled')
             if name in ('news', 'index-news', 'news-guide', 'news-overview'):
                 namespace = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
