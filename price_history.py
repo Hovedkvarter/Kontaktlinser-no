@@ -4,14 +4,13 @@ price_history.py
 Lagrer én "laveste pris"-måling per produkt per dag, til bruk i
 prisutviklingsgrafen på produktsidene. Kalles fra generate_pages.py sin
 build(), rett etter at hver produktsides tilbud er avstemt med SAMME
-reconcile_product()-kall som avgjør hva som faktisk vises som "laveste
-pris" akkurat da -- historikken skal alltid stemme med det som faktisk
-sto på siden den dagen, ikke beregnes separat.
+reconcile_product()-kall som avstemmer tilbudene på siden. Historikken
+bruker varepris uten frakt, kun fra lagerførte tilbud med dokumentert
+kontroll på den aktuelle norske kalenderdatoen.
 
-Bygget kjører daglig (pluss ved hver push til main), men vi vil ha ett
-punkt per dag uansett antall bygg -- record_price() overskriver derfor
-dagens rad i stedet for å legge til en ny hver gang. Beholder maks MAX_DAYS rader, eldre rader forsvinner
-automatisk ved neste kall.
+Bygget kan kjøres flere ganger samme dag. record_price() overskriver
+dagens rad når bygget har en kvalifiserende observasjon. Beholder maks
+MAX_DAYS rader.
 """
 
 import json
