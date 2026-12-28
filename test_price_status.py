@@ -5,6 +5,8 @@ from bs4 import BeautifulSoup
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent / 'site_generator'))
 from render_templates import (
+    _family_price_insight_data,
+    render_family_price_insight,
     _history_period_start,
     _price_intelligence_merchant_winners,
     _price_intelligence_status,
@@ -16,6 +18,24 @@ from render_templates import (
 
 
 class PriceStatusTest(unittest.TestCase):
+    def test_family_insight_dates_an_old_average_and_counts_its_observations(self):
+        rows = [dict(pack_size=3, product=dict(id=key)) for key in ("a", "b", "c")]
+        history = {
+            "a": [dict(date=f"2026-12-{day:02d}", price=220) for day in range(17, 24)],
+            "b": [dict(date="2026-12-23", price=300)],
+            "c": [dict(date="2026-12-22", price=1000)],
+        }
+        insight = _family_price_insight_data(rows, history)
+        older = BeautifulSoup(render_family_price_insight("Serie", insight, build_date=date(2026, 12, 28)), "html.parser")
+        label = older.select_one(".price-insight-label").get_text(strip=True)
+        self.assertEqual(label, "Snitt av laveste varepriser 23. desember 2026 · 2 av 3 varianter")
+        self.assertEqual(older.select_one(".price-insight-current").get_text(strip=True), "260 kr")
+        self.assertIsNone(older.select_one(".price-insight-trend"))
+
+        recent = BeautifulSoup(render_family_price_insight("Serie", insight, build_date=date(2026, 12, 23)), "html.parser")
+        self.assertIn("Snitt laveste pris nå", recent.select_one(".price-insight-label").get_text())
+        self.assertIsNotNone(recent.select_one(".price-insight-trend"))
+
     def test_price_intelligence_uses_offer_check_instead_of_history_date(self):
         history = [dict(date=f'2026-12-{d:02d}', price=150, store='A') for d in range(21, 29)]
         offers = [
