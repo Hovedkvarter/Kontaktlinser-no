@@ -27,6 +27,13 @@ november_17_prices = {
     'gsc-myday-90': (849.0, 'Lenson'),
     'history-myday-misight-1day-90pk': None,
 }
+# Konkret lagerført tilbud observert 12.10.2026 (8c081d5).
+october_12_prices = {
+    'gold-clearlii-daily-30pk': (239.0, 'Vitusapotek'),
+    'gold-clearlii-daily-90pk': (629.0, 'Vitusapotek'),
+    'gold-clearlii-monthly-6pk': (289.0, 'Vitusapotek'),
+    'gold-clearlii-vitamin-30pk': (299.0, 'Vitusapotek'),
+}
 pages = {
  'history-purevision2-6pk': 'kontaktlinser/purevision/purevision2-6-pack/',
  'history-biotrue-oneday-presbyopia-30pk': 'kontaktlinser/biotrue/biotrue-oneday-for-presbyopia-30-pack/',
@@ -607,13 +614,14 @@ with sync_playwright() as pw:
                     if period != 'all':
                         assert len(rows) == span == int(period[:-1])
                     chart.screenshot(path=str(out / f'{name}-{width}-history-{period}.png'), animations='disabled')
-            if name in november_17_prices:
+            if name in november_17_prices or name in october_12_prices:
+                correction_date = '2026-11-17' if name in november_17_prices else '2026-10-12'
                 history = page.locator('.price-intel')
                 history.locator('button[data-period="all"]').click()
                 chart = history.locator('.price-intel-chart-panel[data-period="all"]')
                 rows = json.loads(chart.locator('.store-chart-data').text_content())['lowest']
-                corrected = [row for row in rows if row['date'] == '2026-11-17']
-                expected = november_17_prices[name]
+                corrected = [row for row in rows if row['date'] == correction_date]
+                expected = (november_17_prices if name in november_17_prices else october_12_prices)[name]
                 if expected is None:
                     assert not corrected and any(row['date'] < '2026-11-17' for row in rows)
                     assert any(row['date'] > '2026-11-17' for row in rows)
