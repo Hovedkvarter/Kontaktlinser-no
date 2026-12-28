@@ -227,6 +227,7 @@ pages = {
  'interval-comparison': 'billige-linser-pa-nett/',
  'commercial-price-study': 'guide/hvilken-nettbutikk-har-billigst-kontaktlinser/',
  'interval-family': 'serie/precision7/',
+ 'biofinity-historical-family-price': 'serie/biofinity/',
  'price-answers-private-label': 'private-label/iwear-oxygen/',
  'interval-oasys': 'kontaktlinser/acuvue/acuvue-oasys-6-pack/',
  'editorial-acuvue-oasys-toric-90': 'kontaktlinser/acuvue/acuvue-oasys-1-day-for-astigmatism-90-pack/',
@@ -305,6 +306,21 @@ with sync_playwright() as pw:
                 visible = page.locator('p.breadcrumb').inner_text()
                 assert [item['name'] for item in items] == [part.strip() for part in visible.split('›')]
                 assert items[-1]['item'] == page.locator('link[rel="canonical"]').get_attribute('href')
+            if name == 'biofinity-historical-family-price':
+                panel = page.locator('.price-insight-panel[data-pack="3"]')
+                assert panel.is_visible()
+                archived_label = panel.locator('.price-insight-label').inner_text()
+                if 'Snitt av laveste varepriser' in archived_label:
+                    assert ' av ' in archived_label and panel.locator('.price-insight-trend').count() == 0
+                else:
+                    assert 'Snitt laveste pris nå' in archived_label
+                panel.screenshot(path=str(out / f'{name}-{width}-archived.png'), animations='disabled')
+                page.locator('button.insight-tab[data-pack="6"]').click()
+                fresh = page.locator('.price-insight-panel[data-pack="6"]')
+                assert fresh.is_visible()
+                assert fresh.locator('.price-insight-label').is_visible()
+                fresh.screenshot(path=str(out / f'{name}-{width}-current.png'), animations='disabled')
+                page.evaluate('window.scrollTo(0, 0)')
             if name == 'image-biotrue-presbyopia-90':
                 canonical = page.locator('link[rel="canonical"]').get_attribute('href')
                 assert canonical == 'https://kontaktlinser.no/' + path

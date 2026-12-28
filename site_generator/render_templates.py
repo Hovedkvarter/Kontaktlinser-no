@@ -5572,11 +5572,14 @@ def _family_price_insight_data(rows: list[dict], price_history: dict) -> dict[in
             for entry in price_history.get(pid, []):
                 per_date.setdefault(entry["date"], []).append(entry["price"])
         merged = [{"date": d, "price": sum(vals) / len(vals)} for d, vals in sorted(per_date.items())]
-        result[pack_size] = {"history": merged, "n_products": len(product_ids)}
+        latest_count = len(per_date[merged[-1]["date"]]) if merged else 0
+        result[pack_size] = {
+            "history": merged, "n_products": len(product_ids), "latest_count": latest_count,
+        }
     return result
 
 
-def render_family_price_insight(family_name: str, insight_by_pack: dict[int, dict], scope_label: str = "i serien", heading: str | None = None) -> str:
+def render_family_price_insight(family_name: str, insight_by_pack: dict[int, dict], scope_label: str = "i serien", heading: str | None = None, *, build_date: date) -> str:
     """Prisinnsikt for HELE serien -- se _family_price_insight_data() for
     hvordan tallene regnes ut. Én fane per pakningsstørrelse familien faktisk
     har (kun 30-pack her: én fane, ingen faner å bytte mellom -- unødvendig
@@ -5600,21 +5603,35 @@ def render_family_price_insight(family_name: str, insight_by_pack: dict[int, dic
         history = data["history"]
         prices = [h["price"] for h in history]
         n = len(history)
-        current = prices[-1]
+        latest = prices[-1]
+        latest_date = history[-1]["date"]
+        is_older = latest_date < build_date.isoformat()
         avg = sum(prices) / n
         lo, hi = min(prices), max(prices)
-        pct = round((current - avg) / avg * 100) if avg else 0
-        trend_class = "insight-down" if pct < 0 else ("insight-up" if pct > 0 else "insight-flat")
-        trend_sign = "" if pct == 0 else ("+" if pct > 0 else "")
-        trend_arrow = "↓" if pct < 0 else ("↑" if pct > 0 else "→")
+        trend_html = ""
+        if is_older:
+            price_label = (
+                f'Snitt av laveste varepriser {_format_no_date(latest_date)} '
+                f'&middot; {data["latest_count"]} av {data["n_products"]} varianter'
+            )
+        else:
+            price_label = f'Snitt laveste pris nå &middot; {data["n_products"]} varianter {scope_label}'
+            pct = round((latest - avg) / avg * 100) if avg else 0
+            trend_class = "insight-down" if pct < 0 else ("insight-up" if pct > 0 else "insight-flat")
+            trend_sign = "+" if pct > 0 else ""
+            trend_arrow = "↓" if pct < 0 else ("↑" if pct > 0 else "→")
+            trend_html = (
+                f'<div class="price-insight-trend {trend_class}"><span aria-hidden="true">{trend_arrow}</span>'
+                f' {trend_sign}{pct} % <span class="price-insight-trend-note">vs. {n} dagers snitt</span></div>'
+            )
         chart_html = _render_price_history_chart(history, show_heading=False, gradient_id=f"priceHistoryFade-{pack_size}")
         active = " active" if i == 0 else ""
         tabs.append(f'<button type="button" class="insight-tab{active}" data-pack="{pack_size}">{pack_size} linser</button>')
         panels.append(f'''<div class="price-insight-panel{active}" data-pack="{pack_size}">
     <div class="price-insight-now">
-      <div class="price-insight-current">{_fmt_kr(current)}</div>
-      <div class="price-insight-label">Snitt laveste pris nå &middot; {data["n_products"]} varianter {scope_label}</div>
-      <div class="price-insight-trend {trend_class}"><span aria-hidden="true">{trend_arrow}</span> {trend_sign}{pct} % <span class="price-insight-trend-note">vs. {n} dagers snitt</span></div>
+      <div class="price-insight-current">{_fmt_kr(latest)}</div>
+      <div class="price-insight-label">{price_label}</div>
+      {trend_html}
       <div class="price-insight-tiles">
         <div class="price-insight-tile"><strong>{_fmt_kr(lo)}</strong><span>{n} dagers laveste</span></div>
         <div class="price-insight-tile"><strong>{_fmt_kr(avg)}</strong><span>{n} dagers snitt</span></div>
@@ -7078,7 +7095,7 @@ def render_brand_page(brand_slug: str, brand_label: str, products: list[dict], c
     brand_price_insight_html = ""
     if price_history:
         brand_insight_by_pack = _family_price_insight_data(rows, price_history)
-        brand_price_insight_html = render_family_price_insight(brand_label, brand_insight_by_pack, scope_label=f"i {brand_label}-sortimentet", heading=f"{brand_label}-priser")
+        brand_price_insight_html = render_family_price_insight(brand_label, brand_insight_by_pack, scope_label=f"i {brand_label}-sortimentet", heading=f"{brand_label}-priser", build_date=oslo_date(now.isoformat()))
 
     # -- "Slik skiller seriene seg" -- sammenligningstabell PÅ TVERS av
     # merkets serier (én rad per serie, ikke per behov slik serie-siden sin
@@ -12423,7 +12440,7 @@ def render_private_label_brand_page(chain: str, labels: list[dict], products_by_
     brand_price_insight_html = ""
     if price_history:
         brand_insight_by_pack = _family_price_insight_data(rows, price_history)
-        brand_price_insight_html = render_family_price_insight(subbrand, brand_insight_by_pack, scope_label=f"i {subbrand}-sortimentet", heading=f"{subbrand}-priser")
+        brand_price_insight_html = render_family_price_insight(subbrand, brand_insight_by_pack, scope_label=f"i {subbrand}-sortimentet", heading=f"{subbrand}-priser", build_date=oslo_date(now.isoformat()))
 
     brand_insight_row_html = (
         f'<div class="brand-insight-row">{brand_i_tall_html}{brand_price_insight_html}</div>'
@@ -13333,7 +13350,7 @@ def render_family_page(
     price_insight_html = ""
     if price_history:
         insight_by_pack = _family_price_insight_data(rows, price_history)
-        price_insight_html = render_family_price_insight(family_name, insight_by_pack)
+        price_insight_html = render_family_price_insight(family_name, insight_by_pack, build_date=oslo_date(now.isoformat()))
 
     # "Kort om X" -- ved siden av Prisinnsikt (Kai: "slik at vi får en
     # komprimert prisinnsikt, det holder"), KUN fakta vi faktisk kan bevise er
