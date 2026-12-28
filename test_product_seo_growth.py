@@ -379,6 +379,12 @@ def test_proclear_sphere_metadata_uses_only_the_six_pack():
     _assert_gsc_pilot_metadata({product_key})
 
 
+def test_myday_multifocal_metadata_uses_only_the_thirty_pack():
+    product_key = ("myday", "myday-multifocal-30-pack")
+    assert rt._GSC_MYDAY_MULTIFOCAL_30_PACK == product_key
+    _assert_gsc_pilot_metadata({product_key})
+
+
 def test_biofinity_toric_metadata_uses_only_the_six_pack():
     product_key = ("biofinity", "biofinity-toric-6-pack")
     assert rt._GSC_BIOFINITY_TORIC_6_PACK == product_key
