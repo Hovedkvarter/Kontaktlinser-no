@@ -147,6 +147,19 @@ def family_lookup_entry(family: dict) -> dict:
     return entry
 
 
+def _record_same_day_price(history: dict, product_id: str, offers: list[dict], now: datetime) -> None:
+    """Record the lowest item price among offers checked on this Oslo date."""
+    day = oslo_date(now.isoformat())
+    cheapest = min((
+        offer for offer in offers
+        if offer["in_stock"] and not offer["is_stale"]
+        and oslo_date(offer["checked_at"]) == day
+        and datetime.fromisoformat(offer["checked_at"]) <= now
+    ), key=lambda offer: offer["price_nok"], default=None)
+    if cheapest is not None:
+        record_price(history, product_id, day.isoformat(), cheapest["price_nok"], cheapest["retailer"])
+
+
 def build(catalog_path: Path = CATALOG_PATH, now: datetime | None = None,
           clickouts: dict | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
@@ -263,7 +276,6 @@ def build(catalog_path: Path = CATALOG_PATH, now: datetime | None = None,
                 label_family_by_slug[matched_label["slug"]] = {"slug": primary_label["slug"], "name": primary_label["name"]}
 
     price_history = load_history()
-    today = now.date().isoformat()
 
     # Publiser de verifiserte beskrivelsene også når bygget bruker en eldre priskatalog.
     # Dette gjelder bare produktsidene, og kilden er den ordinære produktkatalogen.
@@ -278,15 +290,7 @@ def build(catalog_path: Path = CATALOG_PATH, now: datetime | None = None,
     products_written = []
     for product in lens_products:
         offers = reconcile_product(product["offers"], now)
-        best = next((o for o in offers if o["is_lowest"]), None)
-        # Prishistorikk-grafen skal vise laveste PRODUKTPRIS (uten frakt),
-        # ikke laveste totalpris -- kan være en ANNEN forhandler enn den som
-        # vinner på total (den med lavest frakt vinner ikke nødvendigvis på
-        # ren produktpris). Regnes derfor ut separat fra best["total"].
-        eligible = [o for o in offers if o["in_stock"]]
-        if eligible:
-            cheapest = min(eligible, key=lambda o: o["price_nok"])
-            record_price(price_history, product["id"], today, cheapest["price_nok"], cheapest["retailer"])
+        _record_same_day_price(price_history, product["id"], offers, now)
 
         display_product = product
         if product["id"] in descriptions:
@@ -300,11 +304,7 @@ def build(catalog_path: Path = CATALOG_PATH, now: datetime | None = None,
     solutions_written = []
     for product in solution_products:
         offers = reconcile_product(product["offers"], now)
-        best = next((o for o in offers if o["is_lowest"]), None)
-        eligible = [o for o in offers if o["in_stock"]]
-        if eligible:
-            cheapest = min(eligible, key=lambda o: o["price_nok"])
-            record_price(price_history, product["id"], today, cheapest["price_nok"], cheapest["retailer"])
+        _record_same_day_price(price_history, product["id"], offers, now)
 
         cat_slug = product["solution_category"]
         html = render_solution_product_page(product, now, clickouts, price_history=price_history.get(product["id"], []))
