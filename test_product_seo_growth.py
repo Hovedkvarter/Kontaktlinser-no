@@ -379,6 +379,12 @@ def test_proclear_sphere_metadata_uses_only_the_six_pack():
     _assert_gsc_pilot_metadata({product_key})
 
 
+def test_everclear_elite_metadata_uses_only_the_180_pack():
+    product_key = ("everclear", "everclear-elite-180-pack")
+    assert rt._GSC_EVERCLEAR_ELITE_180_PACK == product_key
+    _assert_gsc_pilot_metadata({product_key})
+
+
 def test_biotrue_presbyopia_metadata_uses_only_the_ninety_pack():
     product_key = ("biotrue", "biotrue-oneday-for-presbyopia-90-pack")
     assert rt._GSC_BIOTRUE_PRESBYOPIA_90_PACK == product_key
