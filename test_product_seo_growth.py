@@ -379,6 +379,12 @@ def test_proclear_sphere_metadata_uses_only_the_six_pack():
     _assert_gsc_pilot_metadata({product_key})
 
 
+def test_biotrue_presbyopia_metadata_uses_only_the_ninety_pack():
+    product_key = ("biotrue", "biotrue-oneday-for-presbyopia-90-pack")
+    assert rt._GSC_BIOTRUE_PRESBYOPIA_90_PACK == product_key
+    _assert_gsc_pilot_metadata({product_key})
+
+
 def test_myday_multifocal_metadata_uses_only_the_thirty_pack():
     product_key = ("myday", "myday-multifocal-30-pack")
     assert rt._GSC_MYDAY_MULTIFOCAL_30_PACK == product_key
