@@ -13125,7 +13125,11 @@ def render_family_page(
             continue
         rep = min(group, key=lambda r: r["pack_size"] or 0)
         group_packs = sorted({r["pack_size"] for r in group if r["pack_size"]})
-        group_prices = [r["best"]["price_nok"] for r in group if r["best"]]
+        price_source = min(
+            ((offer["price_nok"], r) for r in group for offer in r["eligible"] if not offer["is_stale"]),
+            key=lambda item: (item[0], item[1] is not rep),
+            default=None,
+        )
         has_cyl = any(r["specs"].get("Sylinder") or r["specs"].get("Akse") for r in group)
         has_add = any(r["specs"].get("Addisjon") for r in group)
         keys = {r["replacement"] for r in group}
@@ -13143,7 +13147,8 @@ def render_family_page(
             "diameter": _parse_spec_numbers(rep["specs"].get("Diameter")),
             "power_dim": "CYL/AXIS" if has_cyl else ("ADD" if has_add else "–"),
             "packs_txt": "/".join(str(n) for n in group_packs) if group_packs else "–",
-            "price": min(group_prices) if group_prices else None,
+            "price": price_source[0] if price_source else None,
+            "price_product": price_source[1] if price_source and price_source[1] is not rep else None,
         })
 
     show_diameter = any(g["diameter"] for g in table_groups)
@@ -13155,7 +13160,12 @@ def render_family_page(
         bc_txt = " / ".join(f"{v.replace('.', ',')} mm" for v in g["bc"]) if g["bc"] else "–"
         dia_txt = " / ".join(f"{v.replace('.', ',')} mm" for v in g["diameter"]) if g["diameter"] else "–"
         material_txt = escape(g["material"]) if g["material"] else "–"
-        price_txt = _fmt_kr(g["price"]) if g["price"] else "Ingen pris"
+        price_txt = _fmt_kr(g["price"]) if g["price"] is not None else "Ingen pris"
+        if price_product := g["price_product"]:
+            price_txt = (
+                f'<a class="series-price-source" style="display:block" href="{escape(price_product["href"])}">'
+                f'{price_txt}<br><small>{escape(price_product["display_name"])}</small></a>'
+            )
         cells = f'<td class="spec-value">{escape(g["interval"] or "–")}</td>' if show_interval else ""
         cells += f'<td class="spec-value">{escape(g["need_label"])}</td>'
         if show_material:
