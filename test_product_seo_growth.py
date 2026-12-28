@@ -379,6 +379,12 @@ def test_proclear_sphere_metadata_uses_only_the_six_pack():
     _assert_gsc_pilot_metadata({product_key})
 
 
+def test_myday_metadata_uses_only_the_spherical_90_pack():
+    product_key = ("myday", "myday-90-pack")
+    assert rt._GSC_MYDAY_90_PACK == product_key
+    _assert_gsc_pilot_metadata({product_key})
+
+
 def test_dailies_aquacomfort_metadata_uses_only_the_180_pack():
     product_key = ("dailies", "dailies-aquacomfort-plus-180-pack")
     assert rt._GSC_DAILIES_AQUACOMFORT_180_PACK == product_key
