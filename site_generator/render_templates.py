@@ -5791,6 +5791,10 @@ _GSC_ACUVUE_OASYS_ASTIGMATISM_6_PACK = ("acuvue", "acuvue-oasys-for-astigmatism-
 _GSC_PROCLEAR_SPHERE_6_PACK = ("proclear", "proclear-sphere-6-pack")
 
 
+# GSC 29.11–26.12.2026: kanonisk Biotrue ONEday for Presbyopia 90-pakning.
+_GSC_BIOTRUE_PRESBYOPIA_90_PACK = ("biotrue", "biotrue-oneday-for-presbyopia-90-pack")
+
+
 # GSC 28.11–25.12.2026: kanonisk MyDay Multifocal 30-pakning.
 _GSC_MYDAY_MULTIFOCAL_30_PACK = ("myday", "myday-multifocal-30-pack")
 
@@ -5978,6 +5982,7 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
             or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_7
             or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_8
             or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_9
+            or product_key == _GSC_BIOTRUE_PRESBYOPIA_90_PACK
             or product_key == _GSC_MYDAY_MULTIFOCAL_30_PACK
             or product_key == _GSC_BIOFINITY_TORIC_6_PACK
             or product_key == _GSC_PROCLEAR_SPHERE_6_PACK
