@@ -5234,10 +5234,10 @@ def render_price_intelligence(history: list[dict], product_name: str, unit_singu
          byggetidspunktet") -- `price_history.json` lagrer uansett aldri
          klokkeslett, kun kalenderdato, så et påstått klokkeslett måtte
          vært either oppdiktet eller byggetidspunktet (som blir usant få
-         timer senere på en statisk side). Footeren viser i stedet
-         `historikkens siste dato` via den samme "sist bekreftet
-         {dato}"-konvensjonen resten av siden allerede bruker
-         konsekvent. Samme grunn: mockupens "Oppdatert i dag"-merkelapp
+         timer senere på en statisk side). Footeren viser siste faktiske
+         kontroll av et ferskt, lagerført tilbud når tidspunktet finnes.
+         Uten slik kontroll viser den siste dato i prishistorikken.
+         Samme grunn: mockupens "Oppdatert i dag"-merkelapp
          på Kort fortalt-boksen er IKKE implementert -- en relativ "i
          dag"-påstand på en statisk side blir usann i intervallet mellom
          to daglige bygg, akkurat samme feilklasse."""
@@ -5265,6 +5265,14 @@ def render_price_intelligence(history: list[dict], product_name: str, unit_singu
     coverage_days = len(history)
     coverage_start = history[0]["date"]
     latest_date = history[-1]["date"]
+    checked_at = _newest_checked([
+        offer for offer in _savings_eligible_offers(offers or [], incl=False)
+        if offer.get("checked_at")
+    ])
+    price_date = (
+        f"Siste tilbudskontroll: {_verified_tag(checked_at)}"
+        if checked_at else f"Siste dato i prishistorikken: {_format_no_date(latest_date)}"
+    )
     windows = _price_intelligence_windows(history)
     default_key = "30d" if "30d" in windows else "all"
     spread = _price_intelligence_merchant_spread(offers) if offers else None
@@ -5533,7 +5541,7 @@ def render_price_intelligence(history: list[dict], product_name: str, unit_singu
   </section>
   <div class="price-intel-footer">
     <span class="price-intel-footer-source"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{_SHIELD_ICON}</svg>Alle priser hentes daglig fra norske nettbutikker. <a href="/slik-sammenligner-vi-priser/">Les mer om hvordan vi samler inn priser &rarr;</a></span>
-    <span>Prisdata sist bekreftet: {_format_no_date(latest_date)}</span>
+    <span>{price_date}</span>
   </div>
   {script_html}
   <script src="/static/store-history-chart.js?v={_STORE_CHART_VERSION}" defer></script>
