@@ -530,14 +530,14 @@ with sync_playwright() as pw:
             if name in ('gsc-myday-multifocal-30', 'price-answers-private-label', 'gold-care-systane-ultra-10ml'):
                 footer = page.locator('.price-intel-footer')
                 assert footer.is_visible(), (name, width)
-                products = [
+                dated_nodes = [
                     node for raw in page.locator('script[type="application/ld+json"]').all_text_contents()
                     for data in (json.loads(raw),) for node in data.get('@graph', [data])
-                    if node.get('@type') == 'Product' and node.get('dateModified')
+                    if node.get('@type') in ('Product', 'WebPage') and node.get('dateModified')
                 ]
                 stamp = footer.locator('time')
                 if stamp.count():
-                    latest = datetime.fromisoformat(products[0]['dateModified']).astimezone(ZoneInfo('Europe/Oslo'))
+                    latest = datetime.fromisoformat(dated_nodes[0]['dateModified']).astimezone(ZoneInfo('Europe/Oslo'))
                     assert date.fromisoformat(stamp.get_attribute('datetime')) <= latest.date()
                     assert 'Siste tilbudskontroll:' in footer.inner_text()
                 else:
