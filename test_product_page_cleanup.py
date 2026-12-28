@@ -16,6 +16,31 @@ def render(p, by_id):
     return render_pack_comparison(p, by_id, NOW, rt.reconcile_product, rt.find_pack_siblings, rt._pack_size_from_id)
 
 class CleanupTests(unittest.TestCase):
+    def test_price_history_requires_an_observation_on_the_oslo_date(self):
+        from generate_pages import _record_same_day_price
+
+        history = {'p': [{'date': '2026-12-27', 'price': 150, 'store': 'A'}]}
+        before = copy.deepcopy(history)
+        now = datetime.fromisoformat('2026-12-27T23:30:00+00:00')
+        reused = dict(in_stock=True, is_stale=False, price_nok=120, retailer='B',
+                      checked_at='2026-12-27T22:59:00+00:00')
+        verified = dict(reused, price_nok=150, retailer='A',
+                        checked_at='2026-12-27T23:15:00+00:00')
+        unavailable = dict(verified, in_stock=False, price_nok=100, retailer='C')
+        future = dict(verified, price_nok=50, retailer='D',
+                      checked_at='2026-12-27T23:45:00+00:00')
+        _record_same_day_price(history, 'p', [reused, unavailable, future], now)
+        self.assertEqual(history, before)
+        _record_same_day_price(history, 'p', [reused, verified, unavailable, future], now)
+        self.assertEqual(history['p'], before['p'] + [
+            {'date': '2026-12-28', 'price': 150, 'store': 'A'},
+        ])
+        saved = copy.deepcopy(history)
+        _record_same_day_price(history, 'p', [verified], now)
+        self.assertEqual(history, saved)
+        _record_same_day_price(history, 'p', [verified], now + timedelta(days=1))
+        self.assertEqual(history, saved)
+
     def test_eye_care_uses_reviewed_local_feed_photos(self):
         for pid in ("cleye-10ml", "euphrasia-pollendraper-10ml"):
             with self.subTest(product=pid):
