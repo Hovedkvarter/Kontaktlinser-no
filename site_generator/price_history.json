@@ -26583,8 +26583,8 @@
     },
     {
       "date": "2026-11-17",
-      "price": 343.0,
-      "store": "Synsam"
+      "price": 359.0,
+      "store": "Shopping4net"
     },
     {
       "date": "2026-11-18",
@@ -27958,7 +27958,7 @@
     {
       "date": "2026-11-17",
       "price": 396.0,
-      "store": "Synsam"
+      "store": "Lenson"
     },
     {
       "date": "2026-11-18",
@@ -32079,8 +32079,8 @@
     },
     {
       "date": "2026-11-17",
-      "price": 607.0,
-      "store": "Synsam"
+      "price": 669.0,
+      "store": "Lenson"
     },
     {
       "date": "2026-11-18",
@@ -32766,8 +32766,8 @@
     },
     {
       "date": "2026-11-17",
-      "price": 298.0,
-      "store": "Synsam"
+      "price": 329.0,
+      "store": "Lenson"
     },
     {
       "date": "2026-11-18",
@@ -33453,8 +33453,8 @@
     },
     {
       "date": "2026-11-17",
-      "price": 338.0,
-      "store": "Synsam"
+      "price": 349.0,
+      "store": "Shopping4net"
     },
     {
       "date": "2026-11-18",
@@ -34827,8 +34827,8 @@
     },
     {
       "date": "2026-11-17",
-      "price": 529.0,
-      "store": "Synsam"
+      "price": 569.0,
+      "store": "Lenson"
     },
     {
       "date": "2026-11-18",
@@ -35514,8 +35514,8 @@
     },
     {
       "date": "2026-11-17",
-      "price": 628.0,
-      "store": "Synsam"
+      "price": 697.0,
+      "store": "Lensit"
     },
     {
       "date": "2026-11-18",
@@ -45156,8 +45156,8 @@
     },
     {
       "date": "2026-11-17",
-      "price": 765.0,
-      "store": "Synsam"
+      "price": 1129.0,
+      "store": "Coptikk"
     },
     {
       "date": "2026-11-18",
@@ -49965,8 +49965,8 @@
     },
     {
       "date": "2026-11-17",
-      "price": 785.0,
-      "store": "Synsam"
+      "price": 849.0,
+      "store": "Lenson"
     },
     {
       "date": "2026-11-18",
@@ -103415,11 +103415,6 @@
     },
     {
       "date": "2026-11-16",
-      "price": 1049.0,
-      "store": "Synsam"
-    },
-    {
-      "date": "2026-11-17",
       "price": 1049.0,
       "store": "Synsam"
     },
