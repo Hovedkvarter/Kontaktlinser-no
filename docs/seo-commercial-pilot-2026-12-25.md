@@ -502,3 +502,18 @@ Neste avgrensede tiltak er en kandidat som krever dokumentert, kvalifisert kilde
 [Produksjonsbygget](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/52217514954) og [Pages](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/52217939262) besto. Prisinnhenting og tilbakeskriving av dagsfeed ble hoppet over. Pages endret bare katalogens genereringstid. Offentlig HTML på MyDay, Systane, Biofinity og iWear Oxygen var identisk før og etter. Mobil- og desktopkontroll bekreftet prisgrafen og 28. desember for de tre første. De 244 produktene beholdt tilbud, varepriser, canonical, affiliate og sporing.
 
 Neste avgrensede tiltak er å sjekke tidligere datovekslinger mot butikkarkivet og kvantifisere eventuell gjenstående feil i historiske nøkkeltall. Datoen 28. desember er allerede kontrollert mot ferske tilbud. Search Console-vinduene beholdes, blant annet 26.12–22.01 og MyDay 29.12–25.01. Ingen søkemetadata ble endret.
+
+## Kildekontroll av eldre prisrader, 28.12.2026
+
+En lesekontroll på `7faa8d8` sammenlignet 6 891 prisrader for 243 produkter fra 29.11–28.12.2026 med [butikkarkivet](https://github.com/Hovedkvarter/Kontaktlinser-no/tree/7faa8d8dd1ea2351a55b1c94e6e3811cbe08f897/data/store_price_history), på norsk dato, produkt-ID, butikk, varepris og lagerstatus. Arkivet bekreftet 6 817 rader direkte. De 74 øvrige ble kontrollert mot komplette katalog- og historikkfiler fra siste registrerte historikkbygg på hver av de fire datoene.
+
+- 29.11, [`1ac8437`](https://github.com/Hovedkvarter/Kontaktlinser-no/commit/1ac84371906cdc6928c1a591ef0ccdeaf1eafe35). Alle 34 avvik brukte tilbud fra tidligere dato.
+- 01.12, [`f20a511`](https://github.com/Hovedkvarter/Kontaktlinser-no/commit/f20a5114a3d5298d6272089ea42c3dc1f00080d7). Alle ni avvik brukte tilbud fra tidligere dato.
+- 20.12, [`890e08f`](https://github.com/Hovedkvarter/Kontaktlinser-no/commit/890e08f96399ace32161a9d33953fe8336776179). Fire avvik brukte eldre tilbud. Elleve rader ble bekreftet av den samtidige katalogen.
+- 23.12, [`a9960f4`](https://github.com/Hovedkvarter/Kontaktlinser-no/commit/a9960f4c7522362c9974315b64c5b1d3f19345ab). Den samtidige katalogen bekreftet alle 16 rader.
+
+47 rader for 47 produkter brukte dermed en tidligere kontroll. For 27 rader manglet butikkarkivet treff selv om den samtidige katalogen dokumenterte riktig dato. MyDay Multifocal 30-pack, Systane Ultra 10 ml, Biofinity 6-pack og everclear PLUS 6-pack hadde fullt samsvar i perioden.
+
+En lokal simulering med regelen fra #138 og de samtidige katalogene ga dokumenterte alternativer for 31 av de 47 radene. For 16 rader fant vi ingen kvalifiserende observasjon i den aktuelle katalogen. Simuleringen ga uendret median blant målingene i det faste 30-dagersintervallet, men kortere eller endret rekke med uendret pris for 41 produkter. Elleve produkter ville miste komplett 30-dagersvindu. Hylo Care 10 ml hadde eksempelvis 217 kr datert 29.11, fra en kontroll 28.11, mens den samtidige katalogen viser et kvalifiserende 29.11-tilbud på 219 kr. Simuleringen er avgrenset til de fire katalogene og den oppgitte perioden.
+
+Neste avgrensede tiltak er en kandidat for disse 47 radene. Bevar de 27 katalogbekreftede radene. Kontroller dekning og prisgrafens fallback for de 16 mulige hullene før historikk eventuelt endres. Denne runden endret kun dokumentasjon. Produksjon, feed og Search Console-målevinduer er beholdt.
