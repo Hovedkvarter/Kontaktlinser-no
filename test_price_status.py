@@ -16,6 +16,25 @@ from render_templates import (
 
 
 class PriceStatusTest(unittest.TestCase):
+    def test_price_intelligence_uses_offer_check_instead_of_history_date(self):
+        history = [dict(date=f'2026-12-{d:02d}', price=150, store='A') for d in range(21, 29)]
+        offers = [
+            dict(retailer='A', in_stock=True, checked_at='2026-12-26T23:30:00+00:00'),
+            dict(retailer='B', in_stock=False, checked_at='2026-12-28T00:10:00+00:00'),
+            dict(retailer='C', in_stock=True, is_stale=True, checked_at='2026-12-26T05:00:00+00:00'),
+        ]
+        doc = BeautifulSoup(render_price_intelligence(history, 'Linse', offers=offers), 'html.parser')
+        footer = doc.select_one('.price-intel-footer')
+        self.assertIn('Siste tilbudskontroll: 27.12.2026', footer.get_text())
+        self.assertEqual(footer.time['datetime'], '2026-12-27')
+        self.assertIn('28. desember 2026', doc.select_one('.price-intel-current-dot').get_text())
+
+        for fallback in (None, [dict(retailer='A', in_stock=True)], [offers[-1]]):
+            doc = BeautifulSoup(render_price_intelligence(history, 'Linse', offers=fallback), 'html.parser')
+            footer = doc.select_one('.price-intel-footer')
+            self.assertIn('Siste dato i prishistorikken: 28. desember 2026', footer.get_text())
+            self.assertIsNone(footer.time)
+
     def test_archived_prices_are_not_current_offers(self):
         history = [dict(date=f'2026-11-{d:02d}', price=150, store='A') for d in range(1, 10)]
         for offers in ([], [dict(in_stock=False)]):
