@@ -34,7 +34,14 @@ october_12_prices = {
     'gold-clearlii-monthly-6pk': (289.0, 'Vitusapotek'),
     'gold-clearlii-vitamin-30pk': (299.0, 'Vitusapotek'),
 }
+# Laveste kvalifiserte varepris 11.10.2026 (6d603d8).
+october_11_air_optix_prices = {
+    'history-air-optix-hydraglyde-multifocal': (629.0, 'Lensway'),
+    'history-air-optix-hydraglyde-astigmatism': (575.0, 'Lensway'),
+}
 pages = {
+ 'history-air-optix-hydraglyde-multifocal': 'kontaktlinser/air-optix/air-optix-plus-hydraglyde-multifocal-6-pack/',
+ 'history-air-optix-hydraglyde-astigmatism': 'kontaktlinser/air-optix/air-optix-hydraglyde-for-astigmatism-6-pack/',
  'history-purevision2-6pk': 'kontaktlinser/purevision/purevision2-6-pack/',
  'history-biotrue-oneday-presbyopia-30pk': 'kontaktlinser/biotrue/biotrue-oneday-for-presbyopia-30-pack/',
  'history-myday-misight-1day-90pk': 'kontaktlinser/myday/myday-misight-1-day-90-pack/',
@@ -614,7 +621,7 @@ with sync_playwright() as pw:
                     if period != 'all':
                         assert len(rows) == span == int(period[:-1])
                     chart.screenshot(path=str(out / f'{name}-{width}-history-{period}.png'), animations='disabled')
-            if name in november_17_prices or name in october_12_prices:
+            if name in november_17_prices or name in october_12_prices or name in october_11_air_optix_prices:
                 history = page.locator('.price-intel')
                 history.locator('button[data-period="all"]').click()
                 chart = history.locator('.price-intel-chart-panel[data-period="all"]')
@@ -632,6 +639,9 @@ with sync_playwright() as pw:
                     # 11.10-katalogen (6d603d8) manglet kvalifiserte tilbud observert samme dag.
                     assert '2026-10-10' in by_date and '2026-10-11' not in by_date
                     assert by_date['2026-10-12'] == october_12_prices[name]
+                if name in october_11_air_optix_prices:
+                    corrected = [row for row in rows if row['date'] == '2026-10-11']
+                    assert [(row['price'], row['store']) for row in corrected] == [october_11_air_optix_prices[name]]
                 chart.screenshot(path=str(out / f'{name}-{width}-history-correction.png'), animations='disabled')
             if name in ('news', 'index-news', 'news-guide', 'news-overview'):
                 namespace = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
