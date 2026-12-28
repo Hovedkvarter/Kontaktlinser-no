@@ -14,7 +14,23 @@ from urllib.parse import urlsplit
 root = Path('site_generator/build').resolve()
 out = Path('visual-review')
 out.mkdir(exist_ok=True)
+# Laveste kvalifiserte varepris i katalogen fra 17.11.2026 (6e13fbc).
+november_17_prices = {
+    'history-purevision2-6pk': (359.0, 'Shopping4net'),
+    'bl-ultra-6pk': (396.0, 'Lenson'),
+    'bl-purevision2-presbyopia-6pk': (669.0, 'Lenson'),
+    'bl-biotrue-oneday-astigmatism-30pk': (329.0, 'Lenson'),
+    'history-biotrue-oneday-presbyopia-30pk': (349.0, 'Shopping4net'),
+    'bl-ultra-astigmatism-6pk': (569.0, 'Lenson'),
+    'bl-ultra-presbyopia-6pk': (697.0, 'Lensit'),
+    'image-biotrue-presbyopia-90': (1129.0, 'Coptikk'),
+    'gsc-myday-90': (849.0, 'Lenson'),
+    'history-myday-misight-1day-90pk': None,
+}
 pages = {
+ 'history-purevision2-6pk': 'kontaktlinser/purevision/purevision2-6-pack/',
+ 'history-biotrue-oneday-presbyopia-30pk': 'kontaktlinser/biotrue/biotrue-oneday-for-presbyopia-30-pack/',
+ 'history-myday-misight-1day-90pk': 'kontaktlinser/myday/myday-misight-1-day-90-pack/',
  'gsc-myday-multifocal-30': 'kontaktlinser/myday/myday-multifocal-30-pack/',
  'gsc-biofinity-toric-6': 'kontaktlinser/biofinity/biofinity-toric-6-pack/',
  'gsc-proclear-sphere-6': 'kontaktlinser/proclear/proclear-sphere-6-pack/',
@@ -566,6 +582,19 @@ with sync_playwright() as pw:
                     if period != 'all':
                         assert len(rows) == span == int(period[:-1])
                     chart.screenshot(path=str(out / f'{name}-{width}-history-{period}.png'), animations='disabled')
+            if name in november_17_prices:
+                history = page.locator('.price-intel')
+                history.locator('button[data-period="all"]').click()
+                chart = history.locator('.price-intel-chart-panel[data-period="all"]')
+                rows = json.loads(chart.locator('.store-chart-data').text_content())['lowest']
+                corrected = [row for row in rows if row['date'] == '2026-11-17']
+                expected = november_17_prices[name]
+                if expected is None:
+                    assert not corrected and any(row['date'] < '2026-11-17' for row in rows)
+                    assert any(row['date'] > '2026-11-17' for row in rows)
+                else:
+                    assert [(row['price'], row['store']) for row in corrected] == [expected]
+                chart.screenshot(path=str(out / f'{name}-{width}-history-correction.png'), animations='disabled')
             if name in ('news', 'index-news', 'news-guide', 'news-overview'):
                 namespace = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
                 sitemap = ElementTree.parse('sitemap-statiske.xml')
