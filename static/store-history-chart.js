@@ -72,7 +72,7 @@
         const mobile = svg.classList.contains('price-intel-chart-mobile'), height = mobile ? Math.max(190,width*205/340) : Math.max(width*224/680,selected.size*58+62);
         const railWidth=mobile?0:Math.max(180,Math.min(220,width*.18));
         svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
-        const left=mobile?48:64,right=mobile?12:railWidth+28,top=22,bottom=28, plotH=height-top-bottom;
+        const right=mobile?12:railWidth+28,top=22,bottom=28, plotH=height-top-bottom;
         const start=day(d.lowest[0].date),end=day(d.lowest[d.lowest.length-1].date),span=Math.max(DAY,end-start);
         const lowest={name:'Laveste pris',color:'#f97308',rows:d.lowest};
         const series=[lowest,...[...selected].map(name=>({name,color:color(name),rows:displayRows(name,d.stores[name] || [])}))];
@@ -80,14 +80,24 @@
         const sorted=[...prices].sort((a,b)=>a-b),median=(sorted[Math.floor((sorted.length-1)/2)]+sorted[Math.floor(sorted.length/2)])/2;
         const min=Math.min(...prices),max=Math.max(...prices),range=Math.max(max-min,25,median*.50),extra=(range-(max-min))/2;
         const lo=min-extra-range*.20,hi=max+extra+range*.08;
-        const x=t=>left+(t-start)/span*(width-left-right),y=p=>top+(hi-p)/(hi-lo)*plotH;
         svg.replaceChildren(node('title',{},'Prishistorikk. '+(selected.size?[...selected].join(', '):'Laveste registrerte produktpris per dag')));
         const defs=node('defs'), gradient=node('linearGradient',{id:'storeFade-'+panel.dataset.period+'-'+(mobile?'m':'d'),x1:0,y1:0,x2:0,y2:1});
         gradient.append(node('stop',{offset:'0%','stop-color':'#f97308','stop-opacity':'.17'}),node('stop',{offset:'100%','stop-color':'#f97308','stop-opacity':'.01'}));defs.append(gradient);svg.append(defs);
         let ticks=[];
         for(const step of [1,2,5,10,20,25,50,100,200,250,500,1000,2000,5000]){const vals=[];for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)vals.push(v);if(vals.length>=3&&vals.length<=5){ticks=vals;break;}}
         if(!ticks.length)ticks=[lo,(lo+hi)/2,hi];
-        ticks.forEach(v=>{svg.append(node('line',{x1:left,x2:width-right,y1:y(v),y2:y(v),class:'price-history-gridline'}),node('text',{x:left-8,y:y(v)+4,'text-anchor':'end',fill:'#64748b','font-size':mobile?11:12},money(Math.round(v))));});
+        const labels = ticks.map(v => node('text', {
+          class:'store-chart-y-label', 'text-anchor':'end', fill:'#64748b', 'font-size':mobile?11:12
+        }, money(Math.round(v))));
+        svg.append(...labels);
+        // Measure in the rendered font before placing the plot and hit area.
+        const left = Math.max(mobile?48:64, 14 + Math.ceil(Math.max(...labels.map(label => label.getComputedTextLength()))));
+        const x=t=>left+(t-start)/span*(width-left-right),y=p=>top+(hi-p)/(hi-lo)*plotH;
+        ticks.forEach((v, i) => {
+          labels[i].setAttribute('x', left-8);
+          labels[i].setAttribute('y', y(v)+4);
+          svg.append(node('line',{x1:left,x2:width-right,y1:y(v),y2:y(v),class:'price-history-gridline'}));
+        });
         const tickCount=mobile?3:Math.min(8,Math.floor((width-left-right)/95));
         for(let i=0;i<tickCount;i++){const t=start+(end-start)*i/(tickCount-1);svg.append(node('text',{x:x(t),y:height-7,'text-anchor':i===0?'start':i===tickCount-1?'end':'middle',fill:'#64748b','font-size':mobile?11:12},shortDate(t)));}
         series.forEach((s,index)=>{
@@ -150,5 +160,6 @@
     wrap.querySelectorAll('.price-intel-period-tab[data-period]').forEach(tab=>tab.addEventListener('click',()=>{requestAnimationFrame(update);}));
     let lastWidth=0;new ResizeObserver(entries=>{const width=entries[0].contentRect.width;if(Math.abs(width-lastWidth)>1){lastWidth=width;update();}}).observe(wrap);
     update();
+    if (document.fonts.status === 'loading') document.fonts.ready.then(update);
   });
 })();
