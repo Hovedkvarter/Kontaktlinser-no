@@ -105,9 +105,31 @@ def test_two_pack_group_and_single_pack_products_are_unchanged():
 
 
 def test_price_per_lens_comparison_is_kept():
-    html = render(LENS_BY_ID["everclear-elite-90pk"])
-    assert re.search(r"Finnes også i <strong>30-pakning</strong> — \d+,\d\d kr/linse uten frakt \(\d+ % dyrere per linse\)", html), html[:0]
-    assert re.search(r"Finnes også i <strong>180-pakning</strong> — \d+,\d\d kr/linse uten frakt \(\d+ % billigere per linse\)", html)
+    # Pin prices independently of the daily catalogue. Real pack prices may
+    # cross the one-percent threshold without changing the expected behaviour.
+    products = {}
+    for pack_size, price in [(30, 240.0), (90, 540.0), (180, 900.0)]:
+        product_id = f"everclear-elite-{pack_size}pk"
+        product = dict(LENS_BY_ID[product_id])
+        product["offers"] = [{
+            "retailer": "Testbutikk",
+            "price_nok": price,
+            "shipping_nok": 49.0,
+            "in_stock": True,
+            "checked_at": NOW.isoformat(),
+            "source": "affiliate_feed",
+            "url": "https://example.com/kontaktlinser/",
+        }]
+        products[product_id] = product
+
+    current = products["everclear-elite-90pk"]
+    html = render(current, by_id=products)
+    assert "30-pakning</strong> — 8,00 kr/linse uten frakt (33 % dyrere per linse)" in html
+    assert "180-pakning</strong> — 5,00 kr/linse uten frakt (17 % billigere per linse)" in html
+
+    products["everclear-elite-180pk"]["offers"][0]["price_nok"] = 1071.0
+    html = render(current, by_id=products)
+    assert "180-pakning</strong> — 5,95 kr/linse uten frakt (omtrent samme pris per linse)" in html
 
 
 def test_no_unrelated_products_become_siblings_synthetic():
