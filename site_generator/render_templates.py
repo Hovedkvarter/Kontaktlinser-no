@@ -4838,6 +4838,9 @@ def _render_price_intelligence_chart(window: list[dict], gradient_id: str, mobil
 
     width, height = ((340, 205) if mobile else (680, 224))
     pad_left, pad_right, pad_top, pad_bottom = ((42, 8, 12, 24) if mobile else (46, 8, 12, 20))
+    axis_prices = _nice_axis_ticks(min_price, max_price)
+    # Static fallback: reserve room for the formatted labels in the 9.5px axis font.
+    pad_left = max(pad_left, 12 + 6 * max(len(_fmt_kr(p)) for p in axis_prices))
     plot_w = width - pad_left - pad_right
     plot_h = height - pad_top - pad_bottom
     baseline_y = pad_top + plot_h
@@ -4884,7 +4887,6 @@ def _render_price_intelligence_chart(window: list[dict], gradient_id: str, mobil
     # keep the existing minimum visual-range logic") -- selve domenet
     # (min_price/max_price over) er UENDRET, kun etikettene/rutenettet
     # legges paa runde verdier INNENFOR det eksisterende domenet.
-    axis_prices = _nice_axis_ticks(min_price, max_price)
     axis_html = "\n      ".join(
         f'<line x1="{pad_left}" y1="{y_for(p):.1f}" x2="{width - pad_right}" y2="{y_for(p):.1f}" class="price-history-gridline" />\n'
         f'      <text x="{pad_left - 6}" y="{y_for(p) + 3:.1f}" text-anchor="end" class="price-history-axis-label">{escape(_fmt_kr(p))}</text>'

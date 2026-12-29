@@ -604,6 +604,13 @@ with sync_playwright() as pw:
                 else:
                     assert 'Siste dato i prishistorikken:' in footer.inner_text()
                 footer.screenshot(path=str(out / f'{name}-{width}-price-date.png'), animations='disabled')
+            if name in ('gsc-biotrue-oneday-90', 'gsc-pilot-round-4-dailies-total1-multifocal-90-pack'):
+                page.locator('.price-intel button[data-period="all"]').click()
+                svg = page.locator('.price-intel-chart-panel[data-period="all"] svg.price-history-chart:visible')
+                svg.locator('.store-chart-y-label').first.wait_for()
+                left_edges = svg.locator('.store-chart-y-label').evaluate_all('(labels) => labels.map(label => label.getBBox().x)')
+                assert left_edges and min(left_edges) >= 2, (name, width, left_edges)
+                svg.screenshot(path=str(out / f'{name}-{width}-price-axis.png'), animations='disabled')
             if name in ('gold-final-everclear-plus-6pk', 'gold-care-systane-ultra-10ml'):
                 history = page.locator('.price-intel')
                 periods = ['30d', '90d', 'all'] if name == 'gold-final-everclear-plus-6pk' else ['all']
