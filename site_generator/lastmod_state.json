@@ -189,11 +189,11 @@
  },
  "/kontaktlinser/biomedics/biomedics-1day-extra-30-pack/": {
   "lastmod": "2026-12-29",
-  "sig": "2eedc93e61449c975ab0f3f8cbb06951c0e02e02"
+  "sig": "22de2d1467ade0795ef3538367dc7bdd6bb52847"
  },
  "/kontaktlinser/biomedics/biomedics-1day-extra-90-pack/": {
   "lastmod": "2026-12-29",
-  "sig": "8f1b5275aebf64abe0bc18d4144a5ab7ef0b8f53"
+  "sig": "843c11b26bd4053f54de039530328c660d4ce7ab"
  },
  "/kontaktlinser/biomedics/biomedics-1day-extra-toric-30-pack/": {
   "lastmod": "2026-12-29",
@@ -865,7 +865,7 @@
  },
  "/merke/biomedics/": {
   "lastmod": "2026-12-29",
-  "sig": "8ab8ce609ef0a42553d3ee00698b12fcbf01960a"
+  "sig": "6cd69d0844be94f3208749064ea4b59d7c11ec15"
  },
  "/merke/biotrue/": {
   "lastmod": "2026-12-29",
@@ -1297,7 +1297,7 @@
  },
  "/private-label/eyeq-one-day-classic/": {
   "lastmod": "2026-12-29",
-  "sig": "cdf446b79b0038baccf1bb638c0db40ef1bd43da"
+  "sig": "ebf840f739550ba013ddb70dc8b0cec1a039f114"
  },
  "/private-label/eyeq-one-day-premium-progressive/": {
   "lastmod": "2026-12-29",
@@ -1381,7 +1381,7 @@
  },
  "/private-label/iwear-fit/": {
   "lastmod": "2026-12-29",
-  "sig": "3745868cd3229827030a9a0c2761d26601d5f38b"
+  "sig": "a2a5f0e6aa0f3aacad411d37a711c96f1202fb90"
  },
  "/private-label/iwear-flex-astigmatism/": {
   "lastmod": "2026-12-29",
@@ -1589,7 +1589,7 @@
  },
  "/serie/biomedics-1day-xtra/": {
   "lastmod": "2026-12-29",
-  "sig": "976c7f5ae4e1f97913312c282f999336ebd15c87"
+  "sig": "de685de706c16fdbf93613e719f59c3f3ae1845c"
  },
  "/serie/biomedics/": {
   "lastmod": "2026-12-29",
@@ -1657,7 +1657,7 @@
  },
  "/serie/eyeq-one-day-classic/": {
   "lastmod": "2026-12-29",
-  "sig": "94a22e99a0a973f9611f91e5aa47bf8b31c87926"
+  "sig": "a68784c02626d87368cfb0fe0238f26d9b6b121c"
  },
  "/serie/eyeq-one-day-premium/": {
   "lastmod": "2026-12-29",
@@ -1689,7 +1689,7 @@
  },
  "/serie/iwear-fit/": {
   "lastmod": "2026-12-29",
-  "sig": "4d6456b7f22f501ab9597dd3a7c8608d6d382b43"
+  "sig": "81bd0422be5c0054240e84be5493ee7b0ee2c26a"
  },
  "/serie/iwear-flex/": {
   "lastmod": "2026-12-29",
