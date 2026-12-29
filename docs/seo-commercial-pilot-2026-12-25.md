@@ -744,3 +744,19 @@ Produkt-ID, pakningsstørrelse, canonical og henholdsvis fire, fem og sju ferske
 [Produksjonsbygg](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/52425771728) og [Pages](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/52426280211) besto. Actions hoppet over prishenting, butikkarkiv og tilbakeskriving av dagsfeed. Tilbakeskriving på main i `6dab668` endret kun `lastmod_state.json`. Publisert katalog hadde nytt genereringstidspunkt og identiske produkt- og tilbudsdata for 244 produkter. Offentlig HTML bekreftet historikken på alle ni sider, samt uendrede dagspriser, URL-er, canonical, metadata, schema, affiliate og sporing. Forsidens godkjente metadata og robots.txt ble kontrollert.
 
 Før/etter i denne gruppen er tre feilførte historikkpunkter mot null. Det gjenstår 165 oktoberrader, hvorav 105 har dokumentert erstatning og 60 mangler kvalifisert tilbud samme dag. For 09.10 er fordelingen 16 og 12. Neste avgrensede kandidat er de tre ULTRA 6-pakningene fra samme dagsarkiv. Search Console-vinduet 26.12–22.01 pågår. Piloteffekt vurderes når hele perioden er tilgjengelig.
+
+## 29.12.2026 – ULTRA 6-pakninger, prishistorikk 9. oktober
+
+[PR #159](https://github.com/Hovedkvarter/Kontaktlinser-no/pull/159) (`8c7dbec`, merge `7dc07bf`, Pages `500bb97`) korrigerte tre historiske varepriser uten frakt. Dagsarkivet `131a28c` dokumenterer de kvalifiserte Lensway-tilbudene 09.10. De tidligere punktene brukte Synsam-observasjoner fra 08.10.
+
+- ULTRA 6-pack fra 369 til 396 kr.
+- ULTRA for Astigmatism 6-pack fra 514 til 562 kr.
+- ULTRA for Presbyopia 6-pack fra 598 til 697 kr.
+
+Produkt-ID, pakningsstørrelse og canonical ble avstemt. [Bausch + Lombs produktdokumentasjon](https://www.bausch.com/globalassets/pdf/packageinserts/vision-care/lenses/ultra-all-pib.pdf) bekreftet variantidentitet. Publisert katalog hadde henholdsvis fem, fire og fem kvalifiserte lagerførte tilbud. Ved merge var observasjonene omtrent 24 timer gamle og innenfor generatorens grenser på 36 timer for feedtilbud og 60 timer for skrapede tilbud.
+
+58 lokale regresjonstester, 15 jobbsperretester, byggvalidering, [bygg-CI](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/52432457903) og [nettleser-CI](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/52432457890/artifacts/18108625410) besto. Av 510 sammenlignede HTML-sider fikk ti avgrensede historikkendringer: tre produktsider, tre private label-sider, to merkesider og to seriesider. Liste over produkt- og tilbudsdata samt søkeindeks samsvarte mellom byggene. Kandidatbilder ved 390 og 1440 px ble gjennomgått på alle ti sidene. Hele historikkperioden ble kontrollert på de tre TrueLens Platinum Monthly-sidene.
+
+[Produksjonsbygg](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/52434010178) og [Pages](https://github.com/Hovedkvarter/Kontaktlinser-no/actions/runs/52434477741) besto. Prishenting, butikkarkiv og tilbakeskriving av dagsfeed ble hoppet over. Tilbakeskriving på main i `b4824bd` endret kun `lastmod_state.json`. Katalogen for 244 produkter fikk nytt genereringstidspunkt. Offentlig HTML på alle ti sider bekreftet oppdatert historikk, og de publiserte tilbudsdataene, vareprisene, URL-ene, canonical, metadata, schema, affiliate og sporing samsvarte med førkontrollen. Forsidens godkjente metadata og robots.txt ble verifisert.
+
+Tre feilførte historikkpunkter før og null etter for denne gruppen. Det gjenstår 162 oktoberrader, hvorav 102 har dokumentert erstatning og 60 mangler kvalifisert tilbud samme dag. For 09.10 er fordelingen 13 og 12. Neste avgrensede kandidat er PureVision 2 og PureVision 2 for Presbyopia, begge 6-pakninger fra samme dagsarkiv. SEO-piloten vurderes når hele GSC-perioden 26.12–22.01 er tilgjengelig.
