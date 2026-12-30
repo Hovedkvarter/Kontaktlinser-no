@@ -533,7 +533,7 @@
  },
  "/kontaktlinser/myday/myday-30-pack/": {
   "lastmod": "2026-12-30",
-  "sig": "6ab9d891f898363232ed5abaf56f6fca9b68d237"
+  "sig": "7351cc06ad6903e17d116c9e443226b7eac69d8c"
  },
  "/kontaktlinser/myday/myday-90-pack/": {
   "lastmod": "2026-12-30",
@@ -549,11 +549,11 @@
  },
  "/kontaktlinser/myday/myday-multifocal-30-pack/": {
   "lastmod": "2026-12-30",
-  "sig": "a93a73f0bc82afc631b9313a44ef34ff60526cc7"
+  "sig": "97dcb7d176d5d0fedd88beb1c7794d15af217e77"
  },
  "/kontaktlinser/myday/myday-toric-30-pack/": {
   "lastmod": "2026-12-30",
-  "sig": "3b2f6c97db037ac32e36a464f5a78f3168a222d4"
+  "sig": "717360f60ebb8042e87feb5331f0be22f69723ca"
  },
  "/kontaktlinser/precision1/precision1-30-pack/": {
   "lastmod": "2026-12-30",
@@ -969,7 +969,7 @@
  },
  "/merke/truelens/": {
   "lastmod": "2026-12-30",
-  "sig": "770dce5b47eed98a9ca690cf3a4f9d935e8e94c2"
+  "sig": "d7319ae7cc0aee45aa5e1a17930dc20bc8cce237"
  },
  "/merke/ultra/": {
   "lastmod": "2026-12-30",
@@ -1193,15 +1193,15 @@
  },
  "/private-label/easyvision-linarial-multifocal/": {
   "lastmod": "2026-12-30",
-  "sig": "1eaca193a91351cae6c3c71fd397430e7b5191e4"
+  "sig": "1b3b69ffb39d9bf4448d637ab78d4595e561592a"
  },
  "/private-label/easyvision-linarial-toric/": {
   "lastmod": "2026-12-30",
-  "sig": "eb3b222a1e52f4702dac7d474a4fcada61d5a138"
+  "sig": "0ede88b853eec9df10d017105805e4a40ccc0c29"
  },
  "/private-label/easyvision-linarial/": {
   "lastmod": "2026-12-30",
-  "sig": "19bd4a4dc5a72ff61b60c54f59a14c32c83d3134"
+  "sig": "405c0d2c38748a2ef8698d493706a0123979b7c3"
  },
  "/private-label/easyvision-natural/": {
   "lastmod": "2026-12-30",
@@ -1409,15 +1409,15 @@
  },
  "/private-label/iwear-harmony-astigmatism/": {
   "lastmod": "2026-12-30",
-  "sig": "7f718d7ddbba5caee53d5a890faead2c43706fcc"
+  "sig": "62876ad5c34e4f660cf97a3672d4a1cf52348297"
  },
  "/private-label/iwear-harmony-presbyopia/": {
   "lastmod": "2026-12-30",
-  "sig": "89a60747ba95316104f19015cdd83dcfce7ed93d"
+  "sig": "58032a3e748de0dc34c101452fe1e1f50dc7f54d"
  },
  "/private-label/iwear-harmony/": {
   "lastmod": "2026-12-30",
-  "sig": "e858e3615dc40aaf868c01bb37a76abe89a1041d"
+  "sig": "65cda360225f1ffd327c4f201a880a0cb1273a9e"
  },
  "/private-label/iwear-hydro-astigmatism/": {
   "lastmod": "2026-12-30",
@@ -1473,15 +1473,15 @@
  },
  "/private-label/truelens-platinum-daily-multifocal/": {
   "lastmod": "2026-12-30",
-  "sig": "91821c6ad68bca2f46e7681bfb2c234bbeb40065"
+  "sig": "2b1530c3f02c84091515e18afccb0f1d528dc401"
  },
  "/private-label/truelens-platinum-daily-toric/": {
   "lastmod": "2026-12-30",
-  "sig": "b622d87246974c143c9fa9202b992e7e3bcaba33"
+  "sig": "af8935f338ccf00bfbd173449e568f2340d58b2c"
  },
  "/private-label/truelens-platinum-daily/": {
   "lastmod": "2026-12-30",
-  "sig": "244d3904ec5e41122a170c63d7b1cf24292d7bd8"
+  "sig": "e3b017abc844b97cea8801193f5c10203d78d815"
  },
  "/private-label/truelens-platinum-monthly-multifocal/": {
   "lastmod": "2026-12-30",
@@ -1617,7 +1617,7 @@
  },
  "/serie/easyvision-linarial/": {
   "lastmod": "2026-12-30",
-  "sig": "19251458acd875955d5f90157dc9fd35a81e27f8"
+  "sig": "ae2337fb792aa19d53d4c06736e6f9381c316a8d"
  },
  "/serie/easyvision-opteyes/": {
   "lastmod": "2026-12-30",
@@ -1701,7 +1701,7 @@
  },
  "/serie/iwear-harmony/": {
   "lastmod": "2026-12-30",
-  "sig": "9e0b700047bd15293af16706a7efc1931de5791b"
+  "sig": "01537c70475d085e141f327c1adfc9fcfde66441"
  },
  "/serie/iwear-hydro-sphere/": {
   "lastmod": "2026-12-30",
@@ -1733,7 +1733,7 @@
  },
  "/serie/myday/": {
   "lastmod": "2026-12-30",
-  "sig": "b83cfb9d83d8755daf539989e2782af777ec6806"
+  "sig": "f0d388096cce2e50eec9d8c61412bb23e6789e00"
  },
  "/serie/precision1/": {
   "lastmod": "2026-12-30",
@@ -1777,7 +1777,7 @@
  },
  "/serie/truelens-platinum-daily/": {
   "lastmod": "2026-12-30",
-  "sig": "c76455da3148d22152bb0df6033c55ecf4f06a8a"
+  "sig": "8b4947efc4c10ee7f53f7fa00275a7375ddacf75"
  },
  "/serie/truelens-platinum-monthly/": {
   "lastmod": "2026-12-30",
