@@ -113,6 +113,16 @@ STYLE = '''
 }
 '''
 
+LANDING_STYLE = '''
+@media(max-width: 600px) {
+ .budget-filters {
+   flex-wrap: wrap;
+   overflow-x: visible;
+   padding-bottom: 0;
+ }
+}
+'''
+
 SCRIPT = '''
 (() => {
  const filters = document.querySelector('.budget-filters');
@@ -193,7 +203,7 @@ def render_budget_landing(catalog, now=None):
 <link rel="canonical" href="{t.BASE_URL}{PATH}">
 {t._og_meta(TITLE, DESCRIPTION, t.BASE_URL+PATH)}{t.FONT_LINKS}
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False).replace('</', '<\\/')}</script>
-<style>{t.SHARED_STYLE}{STYLE}</style></head><body>
+<style>{t.SHARED_STYLE}{STYLE}{LANDING_STYLE}</style></head><body>
 <a class="budget-skip" href="#main-content">Hopp til innhold</a>
 {t.TOPBAR_HTML_NO_SEARCH}
 <main id="main-content" class="wrap wrap-wide budget-main">
