@@ -1140,3 +1140,16 @@ De sju offentlige delkartene var byteidentiske med [Pages-kilden `60ffb46`](http
 Elleve offentlige stikkprøver på tvers av delkartene, inkludert forsiden, «Billige linser på nett», månedslinser, Acuvue Moist 90 og Dailies Total1 30, ga HTTP 200 på originaladressen med forventet canonical og uten `noindex` i HTML eller HTTP-hode. Forsidemetadata samsvarte med godkjent tekst. Kontrollen gjelder teknisk tilgjengelighet. Faktisk Google-indeksering og søkeeffekt krever Search Console.
 
 Kontrollen ble gjort mot main `9e73633` uten PR, ny byggjobb eller produksjonsendring. Direkte Search Console var utilgjengelig. Ved neste tiltak kreves nye norske søkedata, et dokumentert driftsavvik eller mandat for den allerede testede Lensway-koblingen. Pilotperioden 26.12.2026–22.01.2027 beholdes.
+
+## Forsideytelse og samtykke – observasjon 31.12.2026
+
+Seks kalde mobilkjøringer på [offentlig forside](https://kontaktlinser.no/) med Lighthouse 13.9.0, Chrome 151, 412 × 823 px, simulert treg 4G og 4× CPU. Tre kjøringer per variant, vekselvis, uten klikk i samtykkebanneret. Testvarianten blokkerte kun `/4pvl/*` i nettleseren. Begge gateway-skriptene svarte HTTP 200 i alle kontrollkjøringer og var fraværende fra overføringen i alle blokkerte kjøringer. Kontroll → test, median (spredning):
+
+- Ytelse 77 (77–84) → 94 (92–94).
+- Total Blocking Time 721 ms (502–826) → 232 ms (228–234).
+- Overført 503 kB → 153 kB. De to gateway-skriptene utgjorde 349 kB i kontrollen.
+- LCP 1,33 s (1,32–1,35) → 1,29 s (1,28–1,37). Intervallene overlapper. CLS var 0 i alle seks kjøringer.
+
+Separat Playwright-kontroll ved 390 og 1440 px bekreftet synlig samtykkevalg og selvrefererende canonical. Nettleseren ba om begge gateway-skriptene før første valg og ved ny lasting etter «Kun nødvendige» på begge bredder. Ved valg av kun statistikk startet forsidens ordinære GTM-kall. Kontrollen observerte ressursforespørsler i en testprofil. Målekall til analytics ble sperret i denne kontrollen. Faktisk innsamling og mottak, samt affiliate-klikk, er uverifisert.
+
+Målingen gjelder denne labprofilen og kan ikke brukes som endring i feltdata eller sammenlignes direkte med PageSpeed-rapporten 29. desember. Avstem først innlasting og samtykke i Cloudflare/GTM med [utkast #46](https://github.com/Hovedkvarter/Kontaktlinser-no/pull/46). Før eventuell aktivering må en separat forhåndsvisning verifisere samtykkevalg og tilbaketrekking, måling og affiliate. Observasjonen ble gjort mot main `e5e6d84` og dokumentert uten PR eller nytt produksjonsbygg. Dagsfeed, priser og sporing i drift ble ikke endret. Målevinduet for den organiske piloten er fortsatt 26.12.2026–22.01.2027.
