@@ -448,6 +448,9 @@ with sync_playwright() as pw:
                 assert visible.count() == initial_count
                 assert visible.locator('text=Bytte: 7 dager').count() >= 2
             if name == 'interval-comparison':
+                category_filters = page.locator('.budget-filters')
+                assert category_filters.evaluate('el => el.scrollWidth <= el.clientWidth'), width
+                category_filters.screenshot(path=str(out / f'{name}-{width}-category-filters.png'), animations='disabled')
                 selector = page.locator('#budget-replacement')
                 selector.select_option('daily')
                 results = page.locator('#budget-products .product-tile:visible')
