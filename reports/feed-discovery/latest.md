@@ -1,6 +1,6 @@
 # Feedkontroll – kontaktlinser.no
 
-Kontrollert: 2026-12-30T10:57:05.118257+00:00
+Kontrollert: 2026-12-31T11:16:32.206614+00:00
 
 Kun affiliate-feeds. Kandidater er feed-rader, ikke antall nye unike produkter. Ingen automatisk publisering eller kobling.
 
@@ -10,9 +10,9 @@ Navnelikhet er et vurderingsforslag. Pakning, variant og produktidentitet må be
 |---|---|---:|---:|---:|---:|
 | Interoptik | ok | 1174 | 109 | 107 | 2 |
 | Extra Optical | paused | — | — | — | — |
-| Lensway | ok | 1029 | 191 | 185 | 6 |
+| Lensway | ok | 1025 | 191 | 185 | 6 |
 | Lenson | ok | 192 | 192 | 185 | 7 |
-| Shopping4net | ok | 19088 | 121 | 97 | 24 |
+| Shopping4net | ok | 19135 | 121 | 97 | 24 |
 | Brilleland | ok | 907 | 77 | 75 | 2 |
 | Apotekhjem | ok | 9511 | 80 | 43 | 37 |
 
@@ -20,7 +20,7 @@ Navnelikhet er et vurderingsforslag. Pakning, variant og produktidentitet må be
 
 - Extra Optical (paused): Programmet er fortsatt inaktivt. Pauset av eier 2026-12-06; gjenopptas etter bekreftet aktivering.
 
-Nye rader: 0. Endrede rader: 1. Ikke lenger på kandidatlisten: 0.
+Nye rader: 0. Endrede rader: 0. Ikke lenger på kandidatlisten: 0.
 
 ## Kandidater
 
@@ -93,7 +93,7 @@ Nye rader: 0. Endrede rader: 1. Ikke lenger på kandidatlisten: 0.
 | Apotekhjem | Lecrolyn Sine Øyedråper 40mg/ml | Øyepleie – vurder variant | Vurder sortiment – Legemiddel-/spesialprodukt-kandidat. Produktkategori, pakning og egnethet for katalogen må vurderes separat. |  | Uendret |
 | Apotekhjem | Livostin Øyedråper 0,5mg/ml 4 ml | Øyepleie – vurder variant | Vurder sortiment – Legemiddel-/spesialprodukt-kandidat. Produktkategori, pakning og egnethet for katalogen må vurderes separat. |  | Uendret |
 | Apotekhjem | Lomudal Øyedråper 20mg/ml | Øyepleie – vurder variant | Vurder sortiment – Legemiddel-/spesialprodukt-kandidat. Produktkategori, pakning og egnethet for katalogen må vurderes separat. |  | Uendret |
-| Apotekhjem | NaCl 5% Øyedråper Sterile (20 x 0,45ml) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Endret |
+| Apotekhjem | NaCl 5% Øyedråper Sterile (20 x 0,45ml) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Uendret |
 | Apotekhjem | Oftagel øyegel 2,5mg/g - usikker leveringstid | Øyepleie – vurder variant | Vurder sortiment – Legemiddel-/spesialprodukt-kandidat. Produktkategori, pakning og egnethet for katalogen må vurderes separat. |  | Uendret |
 | Apotekhjem | Oftagel øyegel 2,5mg/g endos 30x0,5 G | Øyepleie – vurder variant | Vurder sortiment – Legemiddel-/spesialprodukt-kandidat. Produktkategori, pakning og egnethet for katalogen må vurderes separat. |  | Uendret |
 | Shopping4net | OptiGuard Dr. Källmarks Ögondroppar 10 ml | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Uendret |
