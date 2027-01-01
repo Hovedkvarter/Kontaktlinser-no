@@ -681,17 +681,19 @@ class CleanupTests(unittest.TestCase):
 
         article_path = '/nyheter/myday-toric-multifocal/'
         article = lens_news.ARTICLES[article_path]
-        for change in ({'published': None}, {'published': date(2026, 12, 25)},
-                       {'modified': date(2026, 12, 19)}, {'modified': date(2026, 12, 25)}):
-            with self.subTest(change=change), patch.dict(lens_news.ARTICLES, {article_path: replace(article, **change)}):
-                with self.assertRaisesRegex(ValueError, article_path):
-                    generate_pages.build(now=datetime(2026, 12, 24, 22, tzinfo=timezone.utc))
+        # Isolate the historical date fixture from later real editorial updates.
+        with patch.dict(lens_news.ARTICLES, {article_path: article}, clear=True):
+            for change in ({'published': None}, {'published': date(2026, 12, 25)},
+                           {'modified': date(2026, 12, 19)}, {'modified': date(2026, 12, 25)}):
+                with self.subTest(change=change), patch.dict(lens_news.ARTICLES, {article_path: replace(article, **change)}):
+                    with self.assertRaisesRegex(ValueError, article_path):
+                        generate_pages.build(now=datetime(2026, 12, 24, 22, tzinfo=timezone.utc))
 
-        # The same 25 December publication is valid just after local midnight.
-        with patch.dict(lens_news.ARTICLES, {article_path: replace(article, published=date(2026, 12, 25))}):
-            with patch.object(generate_pages.json, 'loads', side_effect=RuntimeError('catalog step')):
-                with self.assertRaisesRegex(RuntimeError, 'catalog step'):
-                    generate_pages.build(Path('site_generator/catalog_live.json'), datetime(2026, 12, 24, 23, tzinfo=timezone.utc))
+            # The same 25 December publication is valid just after local midnight.
+            with patch.dict(lens_news.ARTICLES, {article_path: replace(article, published=date(2026, 12, 25))}):
+                with patch.object(generate_pages.json, 'loads', side_effect=RuntimeError('catalog step')):
+                    with self.assertRaisesRegex(RuntimeError, 'catalog step'):
+                        generate_pages.build(Path('site_generator/catalog_live.json'), datetime(2026, 12, 24, 23, tzinfo=timezone.utc))
 
     def test_dailies_total1_model_specific_facts(self):
         meta = {p['id']: p for p in json.loads(Path('products_meta.json').read_text())['products']}
