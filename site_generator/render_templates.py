@@ -8519,7 +8519,8 @@ linser <strong>daglig</strong>, er månedslinser normalt rimeligst per bruksdag.
 </ul>
 <p style="font-size:0.95rem;line-height:1.7;">Et eksempel på en mye brukt dagslinse er
 <a href="/kontaktlinser/soflens/soflens-daily-disposable-30-pack/">SofLens Daily Disposable</a>
-– sammenlign priser og se hvor mange forhandlere som fører den akkurat nå.</p>
+– sammenlign priser og se hvor mange forhandlere som fører den akkurat nå.
+Du kan også <a href="/kontaktlinser/dagslinser/">sammenligne priser på dagslinser</a> i hele utvalget.</p>
 
 <h2 style="font-family:'Mulish',sans-serif;font-size:1.05rem;margin:28px 0 10px;">Månedslinser</h2>
 <ul style="padding-left:20px;color:var(--ink);font-size:1rem;line-height:1.7;">
@@ -11205,6 +11206,15 @@ def _fit_filter_values(products: list[dict], spec_label: str) -> tuple[list[str]
     return sorted(all_values, key=float), by_product
 
 
+# Avgrenset GSC-kategori: kjøpsintensjon, ikke medisinske produktpåstander.
+_CATEGORY_SEO_INTENT = {
+    "dagslinser": (
+        "Dagslinser (endagslinser) – Sammenlign priser",
+        "Sammenlign priser på dagslinser (endagslinser) fra norske nettbutikker. Finn din linse og pakningsstørrelse, og se tilgjengelige varepriser uten frakt.",
+    ),
+}
+
+
 def render_category_page(category_slug: str, category: dict, products: list[dict], now: datetime | None = None) -> str:
     now = now or datetime.now(timezone.utc)
 
@@ -11374,6 +11384,10 @@ def render_category_page(category_slug: str, category: dict, products: list[dict
         interval_note_html = "<p>Bruk filteret «Bytteintervall» for å avgrense utvalget.</p>"
         assortment_label = "produkter"
 
+    seo_title = f'Billige {category["label"].lower()} – Sammenlign priser | Kontaktlinser.no'
+    if category_slug in _CATEGORY_SEO_INTENT:
+        seo_title, intro_text = _CATEGORY_SEO_INTENT[category_slug]
+
     # "Hva er X?"-boks: kort, faktabasert forklaring + lenke til første guide
     # i kategoriens egen guide-liste (ingen hardkodet guide-slug her). Egen
     # tegnet linse-illustrasjon (to overlappende linser) i stedet for en
@@ -11439,10 +11453,10 @@ def render_category_page(category_slug: str, category: dict, products: list[dict
 {GTM_HEAD}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Billige {escape(category["label"].lower())} – Sammenlign priser | Kontaktlinser.no</title>
+<title>{escape(seo_title)}</title>
 <meta name="description" content="{escape(intro_text)}">
 <link rel="canonical" href="{BASE_URL}/kontaktlinser/{category_slug}/">
-{_og_meta(f'Billige {category["label"].lower()} – Sammenlign priser | Kontaktlinser.no', intro_text, f'{BASE_URL}/kontaktlinser/{category_slug}/')}
+{_og_meta(seo_title, intro_text, f'{BASE_URL}/kontaktlinser/{category_slug}/')}
 {FONT_LINKS}
 <script type="application/ld+json">{schema_json}</script>
 <style>{SHARED_STYLE}
