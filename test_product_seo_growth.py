@@ -578,6 +578,55 @@ def test_daily_category_intent_and_contextual_guide_link():
     assert article.replace("\n" + link, "") == before
 
 
+def test_solution_category_intent_links_to_existing_guide():
+    from unittest.mock import patch
+
+    slug = "linsevaeske"
+    cat = rt.SOLUTION_CATEGORIES[slug]
+    products = [p for p in CATALOG["products"] if p.get("solution_category") == slug]
+    title = "Billig linsevæske på nett – Sammenlign priser | Kontaktlinser.no"
+    description = "Sammenlign priser på linsevæsker og reisepakker fra norske nettbutikker. Se varepriser uten frakt og pris per 100 ml på produktsidene der det er relevant."
+    guide_link = '\n      <p>Les også: <a href="/guide/vedlikehold-av-kontaktlinser/">Vedlikehold av kontaktlinser</a>.</p>'
+    assert len(title) <= 70 and len(description) <= 155
+    assert cat["intro"] == cat["meta_description"] == description
+    markup = rt.render_solution_category_page(slug, products, NOW)
+    assert f"<title>{rt.escape(title)}</title>" in markup
+    assert f'<meta name="description" content="{rt.escape(description)}">' in markup
+    assert f'<meta property="og:title" content="{rt.escape(title)}">' in markup
+    assert f'<meta property="og:description" content="{rt.escape(description)}">' in markup
+    assert f'<h1>Linsevæske</h1>\n      <p>{rt.escape(description)}</p>{guide_link}' in markup
+    assert f'<link rel="canonical" href="{rt.BASE_URL}/{slug}/">' in markup
+    assert markup.count(guide_link) == 1
+    guide = rt.render_guide_page("vedlikehold-av-kontaktlinser")
+    assert '<a href="/linsevaeske/">sammenligne priser på linsevæsken du bruker</a>' in guide
+    # Priser, kort, identiteter, schema, ordinær navigasjon og øvrig HTML
+    # må være identiske bortsett fra de uttrykkelig avgrensede feltene.
+    old_fields = {
+        "label": "Linsevæske",
+        "title_label": "Billig linsevæske",
+        "meta_description": "Sammenlign priser på linsevæske og reisepakker hos norske nettbutikker. Se pris per 100 ml, med eller uten frakt.",
+        "intro": "Sammenlign priser på linsevæske og reisepakker hos norske nettbutikker. Vi viser pris per 100 ml der det er relevant, slik at store og små flasker er sammenlignbare.",
+    }
+    with patch.dict(cat, old_fields, clear=True):
+        baseline = rt.render_solution_category_page(slug, products, NOW)
+
+    def strip_intent(html):
+        head, body = html.split("</head>", 1)
+        head = re.sub(r'<title>[^<]*</title>', '', head, count=1)
+        head = re.sub(r'<meta name="description" content="[^"]*">', '', head, count=1)
+        head = re.sub(r'<meta property="og:(?:title|description)" content="[^"]*">', '', head)
+        body = re.sub(r'(<h1>Linsevæske</h1>\s*)<p>[^<]*</p>', r'\1', body, count=1)
+        return head + "</head>" + body.replace(guide_link, "")
+
+    assert strip_intent(markup) == strip_intent(baseline)
+    empty = rt.render_solution_category_page(slug, [], NOW)
+    assert f'<meta name="description" content="{rt.escape(description)}">' in empty
+    assert 'class="product-tile">' not in empty
+    assert set(k for k, val in rt.SOLUTION_CATEGORIES.items() if val.get("related_guide")) == {slug}
+    for other in ("tilbehor", "oyedraper"):
+        assert guide_link not in rt.render_solution_category_page(other, [], NOW)
+
+
 def test_gsc_pilot_metadata_no_history_or_unqualified_price():
     p = next(p for p in LENSES if (p["brand_slug"], p["slug"]) in rt._GSC_PRODUCT_SEO_PILOT)
     empty = copy.deepcopy(p)

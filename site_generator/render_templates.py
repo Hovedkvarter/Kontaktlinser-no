@@ -11800,9 +11800,10 @@ def render_category_page(category_slug: str, category: dict, products: list[dict
 SOLUTION_CATEGORIES = {
     "linsevaeske": {
         "label": "Linsevæske",
-        "title_label": "Billig linsevæske",
-        "meta_description": "Sammenlign priser på linsevæske og reisepakker hos norske nettbutikker. Se pris per 100 ml, med eller uten frakt.",
-        "intro": "Sammenlign priser på linsevæske og reisepakker hos norske nettbutikker. Vi viser pris per 100 ml der det er relevant, slik at store og små flasker er sammenlignbare.",
+        "title_label": "Billig linsevæske på nett",
+        "meta_description": "Sammenlign priser på linsevæsker og reisepakker fra norske nettbutikker. Se varepriser uten frakt og pris per 100 ml på produktsidene der det er relevant.",
+        "intro": "Sammenlign priser på linsevæsker og reisepakker fra norske nettbutikker. Se varepriser uten frakt og pris per 100 ml på produktsidene der det er relevant.",
+        "related_guide": ("/guide/vedlikehold-av-kontaktlinser/", "Vedlikehold av kontaktlinser"),
     },
     "tilbehor": {
         "label": "Tilbehør",
@@ -12200,6 +12201,11 @@ def render_solution_category_page(solution_category: str, products: list[dict], 
         )
 
     cat = SOLUTION_CATEGORIES[solution_category]
+    related_guide = cat.get("related_guide")
+    related_guide_html = (
+        f'\n      <p>Les også: <a href="{escape(related_guide[0])}">{escape(related_guide[1])}</a>.</p>'
+        if related_guide else ""
+    )
     product_rows_html = "\n".join(render_row(r) for r in rows)
 
     schema_items = ",\n      ".join(
@@ -12239,7 +12245,7 @@ def render_solution_category_page(solution_category: str, products: list[dict], 
     <div class="hero-copy">
       <div class="kicker">Tilbehør</div>
       <h1>{escape(cat["label"])}</h1>
-      <p>{escape(cat["intro"])}</p>
+      <p>{escape(cat["intro"])}</p>{related_guide_html}
     </div>
   </div>
 

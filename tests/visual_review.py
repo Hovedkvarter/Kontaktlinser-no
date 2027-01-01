@@ -242,6 +242,7 @@ pages = {
  'interval-category': 'kontaktlinser/manedslinser/',
  'daily-category-intent': 'kontaktlinser/dagslinser/',
  'daily-category-guide': 'guide/manedslinser-vs-dagslinser/',
+ 'solution-category-intent': 'linsevaeske/',
  'interval-comparison': 'billige-linser-pa-nett/',
  'commercial-price-study': 'guide/hvilken-nettbutikk-har-billigst-kontaktlinser/',
  'interval-family': 'serie/precision7/',
@@ -449,6 +450,27 @@ with sync_playwright() as pw:
                 assert link.get_attribute('href') == '/kontaktlinser/dagslinser/'
                 assert page.request.get(origin + link.get_attribute('href')).status == 200
                 link.locator('..').screenshot(path=str(out / f'{name}-{width}-link.png'), animations='disabled')
+                page.evaluate('window.scrollTo(0, 0)')
+            if name == 'solution-category-intent':
+                assert page.locator('h1').inner_text() == 'Linsevæske'
+                assert page.title() == 'Billig linsevæske på nett – Sammenlign priser | Kontaktlinser.no'
+                intro = page.locator('.hero-copy > p').first.inner_text()
+                assert intro == 'Sammenlign priser på linsevæsker og reisepakker fra norske nettbutikker. Se varepriser uten frakt og pris per 100 ml på produktsidene der det er relevant.'
+                assert page.locator('meta[name="description"]').get_attribute('content') == intro
+                assert page.locator('meta[property="og:description"]').get_attribute('content') == intro
+                assert page.locator('meta[property="og:title"]').get_attribute('content') == page.title()
+                assert page.locator('link[rel="canonical"]').get_attribute('href') == 'https://kontaktlinser.no/linsevaeske/'
+                assert page.locator('meta[name="robots"][content*="noindex" i]').count() == 0
+                link = page.locator('.hero-copy').get_by_role('link', name='Vedlikehold av kontaktlinser', exact=True)
+                assert link.count() == 1 and link.is_visible()
+                assert link.get_attribute('href') == '/guide/vedlikehold-av-kontaktlinser/'
+                assert page.request.get(origin + link.get_attribute('href')).status == 200
+                link.locator('..').screenshot(path=str(out / f'{name}-{width}-link.png'), animations='disabled')
+                cards = page.locator('#product-list .product-tile')
+                assert cards.count() > 0
+                cards.first.scroll_into_view_if_needed()
+                cards.first.locator('img').first.evaluate('(img) => img.decode()')
+                cards.first.screenshot(path=str(out / f'{name}-{width}-card.png'), animations='disabled')
                 page.evaluate('window.scrollTo(0, 0)')
             if name == 'interval-category':
                 cards = page.locator('#product-list .product-tile')
