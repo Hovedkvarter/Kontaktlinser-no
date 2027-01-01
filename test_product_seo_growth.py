@@ -527,6 +527,57 @@ def test_gsc_jan1_three_packs_metadata_only_and_safe_fallback():
             assert "Laveste pris" not in single_desc and "uten frakt" in single_desc
 
 
+def test_daily_category_intent_and_contextual_guide_link():
+    from unittest.mock import patch
+
+    category_slug = "dagslinser"
+    category = CATALOG["categories"][category_slug]
+    products = [p for p in LENSES if p["category_slug"] == category_slug
+                and p["id"] not in gp.PRODUCT_ALIASES]
+    assert set(rt._CATEGORY_SEO_INTENT) == {category_slug}
+    title, description = rt._CATEGORY_SEO_INTENT[category_slug]
+    assert title == "Dagslinser (endagslinser) – Sammenlign priser"
+    assert description == "Sammenlign priser på dagslinser (endagslinser) fra norske nettbutikker. Finn din linse og pakningsstørrelse, og se tilgjengelige varepriser uten frakt."
+    assert len(title) <= 70 and len(description) <= 155
+    html = rt.render_category_page(category_slug, category, products, NOW)
+    assert f"<title>{rt.escape(title)}</title>" in html
+    assert f'<meta name="description" content="{rt.escape(description)}">' in html
+    assert f'<meta property="og:title" content="{rt.escape(title)}">' in html
+    assert f'<meta property="og:description" content="{rt.escape(description)}">' in html
+    assert f'<h1>Dagslinser</h1>\n      <p>{rt.escape(description)}</p>' in html
+    assert f'<link rel="canonical" href="{rt.BASE_URL}/kontaktlinser/dagslinser/">' in html
+    # All øvrig kategori-HTML, inkludert produktkort, priser, lenker og schema, må være identisk.
+    def without_intent_fields(markup):
+        head, body = markup.split("</head>", 1)
+        head = re.sub(r'<title>[^<]*</title>', '', head, count=1)
+        head = re.sub(r'<meta name="description" content="[^"]*">', '', head, count=1)
+        head = re.sub(r'<meta property="og:(?:title|description)" content="[^"]*">', '', head)
+        body = re.sub(r'(<h1>Dagslinser</h1>\s*)<p>[^<]*</p>', r'\1', body, count=1)
+        return head + "</head>" + body
+
+    with patch.dict(rt._CATEGORY_SEO_INTENT, clear=True):
+        baseline = rt.render_category_page(category_slug, category, products, NOW)
+    assert without_intent_fields(html) == without_intent_fields(baseline)
+    # Ingen beløp, tall eller tilbud påstås ved tom kategori.
+    empty = rt.render_category_page(category_slug, category, [], NOW)
+    assert f'<meta name="description" content="{rt.escape(description)}">' in empty
+    assert 'class="product-tile" data-brand=' not in empty
+
+    slug = "manedslinser-vs-dagslinser"
+    guide = rt.GUIDE_CONTENT[slug]
+    link = 'Du kan også <a href="/kontaktlinser/dagslinser/">sammenligne priser på dagslinser</a> i hele utvalget.'
+    assert guide["body_html"].count(link) == 1
+    article = rt.render_guide_page(slug)
+    assert article.count(link) == 1
+    assert '<a href="/kontaktlinser/soflens/soflens-daily-disposable-30-pack/">SofLens Daily Disposable</a>' in article
+    assert f'<link rel="canonical" href="{rt.BASE_URL}/guide/{slug}/">' in article
+    # Navigasjonslenke, ingen endring av artikkelmetadata, helsefakta eller datoer.
+    assert f'"dateModified": "{guide["updated"]}"' in article
+    with patch.dict(guide, {"body_html": guide["body_html"].replace("\n" + link, "")}):
+        before = rt.render_guide_page(slug)
+    assert article.replace("\n" + link, "") == before
+
+
 def test_gsc_pilot_metadata_no_history_or_unqualified_price():
     p = next(p for p in LENSES if (p["brand_slug"], p["slug"]) in rt._GSC_PRODUCT_SEO_PILOT)
     empty = copy.deepcopy(p)
