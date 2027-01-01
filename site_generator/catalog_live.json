@@ -29852,6 +29852,26 @@
           "image_source": "affiliate_feed",
           "product_id": "posiforlid-eye-spray-15ml",
           "shipping_policy": null
+        },
+        {
+          "retailer": "Shopping4net",
+          "brand": "posiforlid",
+          "source": "affiliate_feed",
+          "network": "tradedoubler",
+          "price_nok": 159.0,
+          "shipping_nok": 39,
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-APES0-QN-15)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FApotek%2FOeyne-Oerer%2FOeyeplager%2FPOSIFORLID-Eye-Spray.htm%3FsClickID%3DTradeDoubler-10-3)",
+          "in_stock": true,
+          "checked_at": "2027-01-01T14:21:17.827776+00:00",
+          "is_stale": false,
+          "is_lowest": false,
+          "image_url": "http://www.shopping4net.com/Common/PCCs/Products/Grpx/A4Net/Img-APES0-QN-15_1.jpg",
+          "image_source": "affiliate_feed",
+          "product_id": "posiforlid-eye-spray-15ml",
+          "shipping_policy": {
+            "free_over": 350,
+            "fee_nok": 39
+          }
         }
       ]
     },

@@ -550,7 +550,7 @@ with sync_playwright() as pw:
                     page.locator('.winner-band').screenshot(path=str(out / f'{name}-{width}-single-frakt.png'))
                     toggle.click()
                     assert price.inner_text() == original_price
-            if name == 'gold-care-hylo-night-5g' and page.locator('#qty-offers-data').count():
+            if name in ('gold-care-hylo-night-5g', 'gold-care-posiforlid-eye-spray-15ml') and page.locator('#qty-offers-data').count():
                 offers = json.loads(page.locator('#qty-offers-data').text_content())
                 current = [offer for offer in offers if offer['in_stock'] and not offer['is_stale']]
                 known = [offer for offer in current if offer['shipping_policy'] is not None]
