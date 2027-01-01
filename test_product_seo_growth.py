@@ -590,6 +590,71 @@ def test_gsc_jan1_dailies_metadata_only_and_safe_fallback():
             assert "Laveste pris" not in single_desc and "uten frakt" in single_desc
 
 
+def test_gsc_jan1_cooper_metadata_only_and_safe_fallback():
+    cohort = {
+        ("biofinity", "biofinity-multifocal-6-pack"),
+        ("clariti", "clariti-1-day-90-pack"),
+    }
+    assert rt._GSC_PRODUCT_SEO_PILOT_JAN1_COOPER == cohort
+    # Nye URL-er må ikke finnes i en tidligere produktkohort.
+    earlier = set()
+    for key, value in vars(rt).items():
+        if key.startswith("_GSC_") and key != "_GSC_PRODUCT_SEO_PILOT_JAN1_COOPER":
+            if isinstance(value, frozenset):
+                earlier.update(value)
+            elif isinstance(value, tuple) and len(value) == 2:
+                earlier.add(value)
+    assert cohort.isdisjoint(earlier)
+    selected = [p for p in LENSES if (p["brand_slug"], p["slug"]) in cohort]
+    assert len(selected) == len(cohort)
+
+    def without_metadata(html):
+        head, body = html.split("</head>", 1)
+        head = re.sub(r'<title>[^<]*</title>', '', head, count=1)
+        head = re.sub(r'<meta name="description" content="[^"]*">', '', head, count=1)
+        head = re.sub(r'<meta property="og:(?:title|description)" content="[^"]*">', '', head)
+        return head + "</head>" + body
+
+    for p in selected:
+        current = rt._current_product_offers(rt.reconcile_product(p["offers"], NOW))
+        title, description = rt._gsc_product_seo_metadata(p["name"], current, describe_single_offer=True)
+        html = render(p)
+        assert f"<title>{rt.escape(title)}</title>" in html
+        assert f'<meta name="description" content="{rt.escape(description)}">' in html
+        assert f'<meta property="og:title" content="{rt.escape(title)}">' in html
+        assert f'<meta property="og:description" content="{rt.escape(description)}">' in html
+        assert f'<link rel="canonical" href="{rt.BASE_URL}/kontaktlinser/{p["brand_slug"]}/{p["slug"]}/">' in html
+        assert p["name"] in title and len(title) <= 70
+        if current:
+            assert rt._fmt_kr(current[0]["price_nok"]) + " uten frakt" in description
+        else:
+            assert "Ingen ferske priser" in description and " kr" not in description
+
+        # Alt utenom de fire head-feltene må være byteidentisk.
+        try:
+            rt._GSC_PRODUCT_SEO_PILOT_JAN1_COOPER = frozenset()
+            baseline = render(p)
+        finally:
+            rt._GSC_PRODUCT_SEO_PILOT_JAN1_COOPER = frozenset(cohort)
+        assert without_metadata(html) == without_metadata(baseline)
+
+        for offers in ([], [{**o, "in_stock": False} for o in p["offers"]],
+                       [{**o, "checked_at": "2020-01-01T00:00:00+00:00", "is_stale": True}
+                        for o in p["offers"]]):
+            fallback = render({**p, "offers": offers})
+            assert f'<title>{rt.escape(p["name"] + " – Pris og tilgjengelighet")}</title>' in fallback
+            assert f'<meta name="description" content="{rt.escape(p["name"] + ". Ingen ferske priser på lager akkurat nå.")}">' in fallback
+        if p["offers"]:
+            offer = {**p["offers"][0], "checked_at": NOW.isoformat(), "in_stock": True,
+                     "is_stale": False}
+            one = render({**p, "offers": [offer]})
+            single_title, single_desc = rt._gsc_product_seo_metadata(
+                p["name"], [offer], describe_single_offer=True)
+            assert f"<title>{rt.escape(single_title)}</title>" in one
+            assert f'<meta name="description" content="{rt.escape(single_desc)}">' in one
+            assert "Laveste pris" not in single_desc and "uten frakt" in single_desc
+
+
 def test_daily_category_intent_and_contextual_guide_link():
     from unittest.mock import patch
 

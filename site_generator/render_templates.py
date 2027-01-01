@@ -5853,6 +5853,12 @@ _GSC_PRODUCT_SEO_PILOT_JAN1_DAILIES = frozenset({
 })
 
 
+# Direkte GSC Norge 03.12–30.12.2026: to nye kanoniske CooperVision-pakninger.
+_GSC_PRODUCT_SEO_PILOT_JAN1_COOPER = frozenset({
+    ("biofinity", "biofinity-multifocal-6-pack"),
+    ("clariti", "clariti-1-day-90-pack"),
+})
+
 def _gsc_product_seo_metadata(
     name: str, current: list[dict], *, describe_single_offer: bool = False,
 ) -> tuple[str, str]:
@@ -6030,6 +6036,7 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
             or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_9
             or product_key in _GSC_PRODUCT_SEO_PILOT_JAN1
             or product_key in _GSC_PRODUCT_SEO_PILOT_JAN1_DAILIES
+            or product_key in _GSC_PRODUCT_SEO_PILOT_JAN1_COOPER
             or product_key == _GSC_MYDAY_90_PACK
             or product_key == _GSC_DAILIES_AQUACOMFORT_180_PACK
             or product_key == _GSC_EVERCLEAR_ELITE_180_PACK
@@ -6048,7 +6055,8 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
             product["name"], current,
             describe_single_offer=(product_key == _GSC_EYEXPERT_NATURAL
                                    or product_key in _GSC_PRODUCT_SEO_PILOT_JAN1
-                                   or product_key in _GSC_PRODUCT_SEO_PILOT_JAN1_DAILIES),
+                                   or product_key in _GSC_PRODUCT_SEO_PILOT_JAN1_DAILIES
+                                   or product_key in _GSC_PRODUCT_SEO_PILOT_JAN1_COOPER),
         )
 
     manufacturer_slug = BRAND_TO_MANUFACTURER.get(product["brand_slug"])
