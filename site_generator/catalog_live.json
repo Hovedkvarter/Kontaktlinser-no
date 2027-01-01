@@ -32120,6 +32120,97 @@
           }
         }
       ]
+    },
+    {
+      "id": "desosept-15g",
+      "slug": "desosept-oyelokksalve-15-g",
+      "name": "Desosept øyelokksalve 15 g",
+      "brand_slug": "desosept",
+      "brand_label": "Desosept",
+      "size_ml": 15,
+      "size_unit": "g",
+      "solution_category": "tilbehor",
+      "unit_singular": "tube",
+      "unit_plural": "tuber",
+      "description": "Salve til huden på øyelokkene, 15 g.",
+      "long_description": "Desosept er en øyelokksalve til voksne i en tube på 15 g. Den er beregnet for huden på øyelokket, ikke for å dryppes i øyet. Følg bruksanvisningen i pakningen.",
+      "care_specs": [
+        [
+          "Merkevare",
+          "Desosept (Bausch + Lomb)"
+        ],
+        [
+          "Produkttype",
+          "Øyelokksalve"
+        ],
+        [
+          "Pakningsinnhold",
+          "15 g (1 tube)"
+        ],
+        [
+          "Bruksområde",
+          "Utvortes på huden på øyelokkene"
+        ],
+        [
+          "Konserveringsmiddel",
+          "Uten konserveringsmiddel"
+        ],
+        [
+          "Målgruppe",
+          "Voksne"
+        ]
+      ],
+      "care_sources": [
+        {
+          "label": "Bausch + Lomb Norge – Desosept",
+          "url": "https://www.bausch.no/produkter/oyebetennelseroyeinfeksjoner/desosept/"
+        }
+      ],
+      "manual_image": "/static/products/desosept-15g.jpg",
+      "image_source": "affiliate_feed",
+      "image_source_url": "https://www.apotekhjem.no/images/thumbs/0042329_desosept-salve-oyelokk-15-g_400.jpg",
+      "image_retrieved_url": "https://www.apotekhjem.no/images/thumbs/0042329_desosept-salve-oyelokk-15-g_400.jpg",
+      "image_reviewed_at": "2027-01-01",
+      "image_source_page": "https://www.apotekhjem.no/desosept-salve-øyelokk-15-g",
+      "offers": [
+        {
+          "retailer": "Apotekhjem",
+          "brand": "desosept",
+          "source": "affiliate_feed",
+          "network": "adtraction",
+          "price_nok": 212.0,
+          "shipping_nok": 0.0,
+          "url": "https://pin.apotekhjem.no/t/t?a=1487386095&as=2102229792&t=2&tk=1&cupa_sku=96720&fid=2510&url=https://www.apotekhjem.no/desosept-salve-%C3%B8yelokk-15-g",
+          "in_stock": true,
+          "checked_at": "2027-01-01T12:39:00.764076+00:00",
+          "is_stale": false,
+          "is_lowest": false,
+          "image_url": "https://www.apotekhjem.no/images/thumbs/0042329_desosept-salve-oyelokk-15-g_400.jpg",
+          "image_source": "affiliate_feed",
+          "product_id": "desosept-15g",
+          "shipping_policy": null
+        },
+        {
+          "retailer": "Shopping4net",
+          "brand": "desosept",
+          "source": "affiliate_feed",
+          "network": "tradedoubler",
+          "price_nok": 219.0,
+          "shipping_nok": 39,
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-ADS02-BL-15)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FApotek%2FOeyne-Oerer%2FOeyeplager%2FDesosept-Salva.htm%3FsClickID%3DTradeDoubler-10-3)",
+          "in_stock": true,
+          "checked_at": "2027-01-01T12:39:00.764135+00:00",
+          "is_stale": false,
+          "is_lowest": false,
+          "image_url": "http://www.shopping4net.com/Common/PCCs/Products/Grpx/A4Net/Img-ADS02-BL-15_1.jpg",
+          "image_source": "affiliate_feed",
+          "product_id": "desosept-15g",
+          "shipping_policy": {
+            "free_over": 350,
+            "fee_nok": 39
+          }
+        }
+      ]
     }
   ]
 }

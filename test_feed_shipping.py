@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
-from ingest_feed import map_tradedoubler_row
+from ingest_feed import map_adtraction_row, map_tradedoubler_row
 from offer import compute_shipping_nok
 
 
@@ -29,6 +29,32 @@ class FeedShippingTests(unittest.TestCase):
         self.assertEqual(compute_shipping_nok(349, pharmacy.shipping_policy), 39)
         self.assertEqual(compute_shipping_nok(350, pharmacy.shipping_policy), 0)
         self.assertEqual(compute_shipping_nok(700, lenses.shipping_policy), 0)
+
+    def test_desosept_exact_skus_and_pharmacy_shipping(self):
+        matching = json.loads((Path(__file__).parent / 'product_matching.json').read_text())
+        apotek = self.config['apotekhjem']
+        shop = self.config['shopping4net']
+        target = 'desosept-15g'
+        self.assertEqual(matching[apotek['network']]['96720'], target)
+        self.assertEqual(matching[shop['network']]['ADS02-BL-15'], target)
+        self.assertTrue(any(';q=desosept?' in url for url in shop['feed_urls']))
+        a = {'id': '96720', 'price': '212 NOK', 'availability': 'in_stock',
+             'link': 'https://example.invalid/apotek-affiliate'}
+        s = {'categories': [{'name': 'Apotek > Øyne & Ører > Øyeplager'}],
+             'offers': [{'sourceProductId': 'ADS02-BL-15', 'availability': 'in_stock',
+                         'productUrl': 'https://example.invalid/shop-affiliate',
+                         'priceHistory': [{'price': {'value': 219}}]}]}
+        a_offer = map_adtraction_row(a, matching[apotek['network']], apotek)[0]
+        s_offer = map_tradedoubler_row(s, matching[shop['network']], shop)[0]
+        self.assertEqual((a_offer.product_id, s_offer.product_id), (target, target))
+        self.assertEqual((a_offer.url, s_offer.url), (a['link'], s['offers'][0]['productUrl']))
+        self.assertIsNone(a_offer.shipping_policy)
+        self.assertEqual(s_offer.shipping_policy, {'free_over': 350, 'fee_nok': 39})
+        self.assertEqual(s_offer.shipping_nok, 39)
+        a['id'] = 'desosept-wrong-sku'
+        s['offers'][0]['sourceProductId'] = 'desosept-wrong-sku'
+        self.assertEqual(map_adtraction_row(a, matching[apotek['network']], apotek), [])
+        self.assertEqual(map_tradedoubler_row(s, matching[shop['network']], shop), [])
 
     def test_other_retailer_keeps_its_default(self):
         offer = self.offer('lensway', 'Tilbehør')
