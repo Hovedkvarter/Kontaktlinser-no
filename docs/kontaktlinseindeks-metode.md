@@ -10,3 +10,5 @@ Kontaktlinser.no følger 117 unike pakninger, med samme produkt-ID og canonical 
 * Publiser én rapport per avsluttet måned, normalt den 1. i neste måned etter data- og QA-kontroll. Behold eksisterende URL-er, priser, affiliate, feed og dagsjobb. Oppdater nyhetsoversikt og eksisterende redaksjonelle forsidefelt, ikke forsideutkast #50. CI, 390/1440 QA og faktisk produksjonskontroll før ferdigmelding.
 
 Kilde: main 39f9beba4f1ba0a7a4e58f22c81c84745bb21287, historikkblob 3765cec2933459f9c3fe7c35f4403395bf683373. Produktidentitet avstemt mot eksisterende artikkellenker og katalog. Ingen ny feedhenting. November: 3509/3510 observasjoner; desember: 3627/3627. Ingen effektmåling fra GSC her.
+
+Redaksjonell presentasjon: start med månedens prisutvikling og hva den betyr for leseren. Vis en kort metodeforklaring; detaljer om metode, dekning og tidligere måleserier legges i åpnbare seksjoner eller intern dokumentasjon. Behold dokumenterte målinger og tabeller.
