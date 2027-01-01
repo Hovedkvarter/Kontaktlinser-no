@@ -32,9 +32,9 @@ class Article:
 ARTICLES = {
     '/nyheter/kontaktlinseindeksen-desember-2026/': Article(
         'Kontaktlinseindeksen for desember 2026',
-        'Vi sammenligner prisene på 117 linsepakninger fra august til desember. Se hele prisutviklingen og hvilke linser som falt mest i pris.',
+        'Se gjennomsnittlige linsepriser for hele desember 2026. Ny indeksbasis med 117 pakninger, prisendringer og dokumentert metode.',
         published=date(2026, 12, 20),
-        modified=date(2026, 12, 23),
+        modified=date(2027, 1, 1),
     ),
     '/nyheter/myday-toric-multifocal/': Article(
         'MyDay Toric Multifocal er presentert i USA',
