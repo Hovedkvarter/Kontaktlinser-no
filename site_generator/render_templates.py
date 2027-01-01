@@ -6852,6 +6852,10 @@ def brand_series_card(s: dict, index: int) -> str:
 </a>'''
 
 
+# Direkte GSC Norge 03.12–30.12.2026: merkesiden Eyexpert.
+_GSC_BRAND_INTENT = frozenset({"eyexpert"})
+
+
 def render_brand_page(brand_slug: str, brand_label: str, products: list[dict], categories: dict, product_families: list[dict], now: datetime | None = None, price_history: dict | None = None) -> str:
     """Merke-side (/merke/{slug}/) -- fikk 2026-09-27 samme type løft som
     serie-siden fikk tidligere samme dag, etter Kai sitt ønske ("ikke bare
@@ -6948,6 +6952,20 @@ def render_brand_page(brand_slug: str, brand_label: str, products: list[dict], c
         examples = ", ".join(top_product_names[:-1]) + " og " + top_product_names[-1]
         meta_description = f"Sammenlign priser på {brand_label}-kontaktlinser som {examples}, fra norske nettbutikker. Vi viser alltid billigste tilgjengelige tilbud."
 
+    brand_seo_title = f"{brand_label} kontaktlinser – Sammenlign priser | Kontaktlinser.no"
+    # Avgrenset GSC-merkeintensjon: ikke antyd flere tilbud for én pakning.
+    eyexpert_intent = brand_slug in _GSC_BRAND_INTENT
+    eyexpert_single = eyexpert_intent and len(products) == 1 and (
+        products[0]["id"], products[0]["brand_slug"], products[0]["slug"]
+    ) == ("eyexpert-natural-30pk", "eyexpert", "eyexpert-natural-30-pack")
+    if eyexpert_intent:
+        brand_seo_title = "Eyexpert linser – Pris og produktoversikt | Kontaktlinser.no"
+        meta_description = (
+            "Se Eyexpert Natural 30-pack med produktinformasjon, pakningsstørrelse og varepris uten frakt når tilbud er tilgjengelige."
+            if eyexpert_single else
+            "Se Eyexpert-linsene vi følger. Sjekk produktinformasjon, pakningsstørrelser og varepriser uten frakt når tilbud er tilgjengelige."
+        )
+
     manufacturer_card_line = (
         f'<a class="product-tile-manufacturer" href="/produsent/{manufacturer_slug}/">{escape(MANUFACTURERS[manufacturer_slug]["name"])}</a>'
         if manufacturer_slug else ""
@@ -7001,6 +7019,12 @@ def render_brand_page(brand_slug: str, brand_label: str, products: list[dict], c
         + (f' med {escape(brand_type_txt)}' if brand_type_txt else '')
         + f'. Vi følger prisen på {len(products)} {"produkt" if len(products) == 1 else "produkter"}{brand_series_txt}, sortert etter lavest pris.'
     )
+
+    if eyexpert_single:
+        brand_intro_sentence = (
+            'Vi følger <a href="/kontaktlinser/eyexpert/eyexpert-natural-30-pack/">Eyexpert Natural 30-pack</a>. '
+            'Sjekk tilgjengelighet og varepris uten frakt på produktsiden.'
+        )
 
     category_slugs = sorted({p["category_slug"] for p in products})
     category_chips = "".join(
@@ -7468,10 +7492,10 @@ def render_brand_page(brand_slug: str, brand_label: str, products: list[dict], c
 {GTM_HEAD}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{escape(brand_label)} kontaktlinser – Sammenlign priser | Kontaktlinser.no</title>
+<title>{escape(brand_seo_title)}</title>
 <meta name="description" content="{escape(meta_description)}">
 <link rel="canonical" href="{BASE_URL}/merke/{brand_slug}/">
-{_og_meta(f'{brand_label} kontaktlinser – Sammenlign priser | Kontaktlinser.no', meta_description, f'{BASE_URL}/merke/{brand_slug}/')}
+{_og_meta(brand_seo_title, meta_description, f'{BASE_URL}/merke/{brand_slug}/')}
 {FONT_LINKS}
 <script type="application/ld+json">{schema_json}</script>
 {brand_faq_schema}
