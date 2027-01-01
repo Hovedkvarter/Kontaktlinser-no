@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "generated_at": "2027-01-01T13:04:31Z",
+  "generated_at": "2027-01-01T14:36:26Z",
   "currency": "NOK",
   "products": [
     {
@@ -9102,6 +9102,15 @@
           "availability": "in_stock",
           "url": "https://pin.apotekhjem.no/t/t?a=1487386095&as=2102229792&t=2&tk=1&cupa_sku=103603&fid=2510&url=https://www.apotekhjem.no/posiforlid-eye-spray-t%C3%B8rre-%C3%B8yne-%C3%B8yelokkspleie",
           "checked_at": "2027-01-01T03:19:31.768696+00:00"
+        },
+        {
+          "merchant": "Shopping4net",
+          "price": 159.0,
+          "shipping": 39,
+          "total_price": 198.0,
+          "availability": "in_stock",
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-APES0-QN-15)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FApotek%2FOeyne-Oerer%2FOeyeplager%2FPOSIFORLID-Eye-Spray.htm%3FsClickID%3DTradeDoubler-10-3)",
+          "checked_at": "2027-01-01T14:21:17.827776+00:00"
         }
       ]
     },
