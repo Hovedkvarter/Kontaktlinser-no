@@ -51,6 +51,7 @@ pages = {
  'gsc-biotrue-oneday-90': 'kontaktlinser/biotrue/biotrue-oneday-90-pack/',
  'gsc-acuvue-moist-30': 'kontaktlinser/acuvue/1-day-acuvue-moist-30-pack/',
  'gsc-biofinity-6': 'kontaktlinser/biofinity/biofinity-6-pack/',
+ 'gsc-biofinity-xr-6': 'kontaktlinser/biofinity/biofinity-xr-6-pack/',
  'schema-air-optix-night-day': 'kontaktlinser/air-optix/air-optix-night-day-aqua-6-pack/',
  'lens-breadcrumb-biofinity-multifocal-toric-3-pack': 'kontaktlinser/biofinity/biofinity-multifocal-toric-3-pack/',
  'lens-breadcrumb-proclear-multifocal-toric-3-pack': 'kontaktlinser/proclear/proclear-multifocal-toric-3-pack/',
@@ -349,6 +350,9 @@ with sync_playwright() as pw:
                 'gold-focus-dailies-90pk',
                 'schema-air-optix-night-day',
                 'gsc-biofinity-6',
+                'gsc-biofinity-xr-6',
+                'gold-final-everclear-elite-5pk',
+                'bl-ultra-6pk',
                 'gsc-acuvue-moist-30',
                 'gsc-biotrue-oneday-90',
                 'interval-oasys-toric',
@@ -372,10 +376,11 @@ with sync_playwright() as pw:
                 h1 = page.locator('h1').inner_text()
                 description = page.locator('meta[name="description"]').get_attribute('content')
                 assert h1 in page.title() and description.startswith(h1)
+                assert page.locator('meta[property="og:title"]').get_attribute('content') == page.title()
                 assert page.locator('meta[property="og:description"]').get_attribute('content') == description
                 if 'Ingen ferske priser' not in description:
                     assert 'uten frakt' in description
-                    if name != 'gold-final-eyexpert-natural-30pk' or 'Pris og tilgjengelighet' not in page.title():
+                    if 'Pris og tilgjengelighet' not in page.title():
                         assert 'Laveste pris' in description
             if name in {'gsc-acuvue-oasys-1day-toric-30', 'editorial-acuvue-oasys-toric-90'}:
                 description = page.locator('.kz > h2 + p').first
