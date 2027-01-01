@@ -990,4 +990,37 @@ class CleanupTests(unittest.TestCase):
                 for source in product['spec_sources']:
                     self.assertIn(source['url'], html)
 
+
+class MonthlyLensIndexTests(unittest.TestCase):
+    def test_frozen_month_and_partial_comparison(self):
+        from monthly_lens_index import extract_month, basket_value, full_change, BASELINE
+        from datetime import date
+        from fractions import Fraction
+        data = json.loads(BASELINE.read_text())
+        ids = [row['id'] for row in data['basket']]
+        self.assertEqual(len(set(ids)), 117)
+        self.assertTrue(all(i in P for i in ids))
+        dec = data['december_baseline']
+        nov = data['november_partial']
+        self.assertEqual(basket_value(dec, ids), Fraction(90699539, 1550))
+        self.assertEqual(full_change(dec, dec, ids), 0)
+        with self.assertRaises(ValueError):
+            full_change(dec, nov, ids)
+        self.assertEqual(nov['missing'], {'myday-misight-1day-90pk': ['2026-11-17']})
+
+    def test_closed_month_and_duplicate_guards(self):
+        from monthly_lens_index import extract_month, basket_value
+        from datetime import date
+        from fractions import Fraction
+        rows = [{'date': f'2028-02-{d:02d}', 'price': 1.23, 'store': 'A'} for d in range(1,30)]
+        month = extract_month({'a': rows}, ['a'], '2028-02', date(2028,3,1))
+        self.assertEqual(basket_value(month, ['a']), Fraction(123,100))
+        with self.assertRaises(ValueError):
+            extract_month({'a': rows}, ['a'], '2028-02', date(2028,2,29))
+        with self.assertRaises(ValueError):
+            extract_month({'a': rows + rows[:1]}, ['a'], '2028-02', date(2028,3,1))
+        incomplete = extract_month({'a': rows[:-1]}, ['a'], '2028-02', date(2028,3,1))
+        with self.assertRaises(ValueError):
+            basket_value(incomplete, ['a'])
+
 if __name__=='__main__':unittest.main()
