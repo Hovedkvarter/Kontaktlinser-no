@@ -5846,6 +5846,13 @@ _GSC_PRODUCT_SEO_PILOT_JAN1 = frozenset({
 })
 
 
+# Direkte GSC Norge 03.12–30.12.2026: to nye kanoniske Dailies Total1-pakninger.
+_GSC_PRODUCT_SEO_PILOT_JAN1_DAILIES = frozenset({
+    ("dailies", "dailies-total1-multifocal-30-pack"),
+    ("dailies", "dailies-total1-for-astigmatism-90-pack"),
+})
+
+
 def _gsc_product_seo_metadata(
     name: str, current: list[dict], *, describe_single_offer: bool = False,
 ) -> tuple[str, str]:
@@ -6022,6 +6029,7 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
             or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_8
             or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_9
             or product_key in _GSC_PRODUCT_SEO_PILOT_JAN1
+            or product_key in _GSC_PRODUCT_SEO_PILOT_JAN1_DAILIES
             or product_key == _GSC_MYDAY_90_PACK
             or product_key == _GSC_DAILIES_AQUACOMFORT_180_PACK
             or product_key == _GSC_EVERCLEAR_ELITE_180_PACK
@@ -6039,7 +6047,8 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
         seo_title, meta_description = _gsc_product_seo_metadata(
             product["name"], current,
             describe_single_offer=(product_key == _GSC_EYEXPERT_NATURAL
-                                   or product_key in _GSC_PRODUCT_SEO_PILOT_JAN1),
+                                   or product_key in _GSC_PRODUCT_SEO_PILOT_JAN1
+                                   or product_key in _GSC_PRODUCT_SEO_PILOT_JAN1_DAILIES),
         )
 
     manufacturer_slug = BRAND_TO_MANUFACTURER.get(product["brand_slug"])
