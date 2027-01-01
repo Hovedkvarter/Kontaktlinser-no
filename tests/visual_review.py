@@ -228,6 +228,7 @@ pages = {
  'gold-care-blephaclean-20stk': 'tilbehor/blephaclean/blephaclean-20-stk/',
  'gold-care-blephasol-duo': 'tilbehor/blephasol/blephasol-duo-100-ml-100-pads/',
  'gold-care-blephagel-30g': 'tilbehor/blephagel/blephagel-30-g/',
+ 'gold-care-desosept-15g': 'tilbehor/desosept/desosept-oyelokksalve-15-g/',
  'gold-care-posiforlid-eye-wipes': 'tilbehor/posiforlid/posiforlid-eye-wipes-20-stk/',
  'gold-care-posiforlid-eye-mask': 'tilbehor/posiforlid/posiforlid-oyemaske-1-stk/',
  'gold-care-swati-case': 'tilbehor/swati/swati-lens-case-tweezers/',
