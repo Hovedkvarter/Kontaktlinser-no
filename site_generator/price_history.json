@@ -148215,5 +148215,12 @@
       "price": 299.0,
       "store": "Lensway"
     }
+  ],
+  "desosept-15g": [
+    {
+      "date": "2027-01-01",
+      "price": 212.0,
+      "store": "Apotekhjem"
+    }
   ]
 }
