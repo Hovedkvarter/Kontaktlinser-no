@@ -240,6 +240,8 @@ pages = {
  'gold-care-renu-240': 'linsevaeske/renu/renu-multi-purpose-240-ml/',
  'gold-care-renu-360': 'linsevaeske/renu/renu-multi-purpose-360-ml/',
  'interval-category': 'kontaktlinser/manedslinser/',
+ 'daily-category-intent': 'kontaktlinser/dagslinser/',
+ 'daily-category-guide': 'guide/manedslinser-vs-dagslinser/',
  'interval-comparison': 'billige-linser-pa-nett/',
  'commercial-price-study': 'guide/hvilken-nettbutikk-har-billigst-kontaktlinser/',
  'interval-family': 'serie/precision7/',
@@ -425,6 +427,29 @@ with sync_playwright() as pw:
                 assert href == '/billige-linser-pa-nett/'
                 assert page.request.get(origin + href).status == 200
                 comparison.locator('..').screenshot(path=str(out / f'{name}-{width}-link.png'), animations='disabled')
+            if name == 'daily-category-intent':
+                assert page.locator('h1').inner_text() == 'Dagslinser'
+                assert page.title() == 'Dagslinser (endagslinser) – Sammenlign priser'
+                intro = page.locator('.hero-copy > p').first.inner_text()
+                assert intro == 'Sammenlign priser på dagslinser (endagslinser) fra norske nettbutikker. Finn din linse og pakningsstørrelse, og se tilgjengelige varepriser uten frakt.'
+                assert page.locator('meta[name="description"]').get_attribute('content') == intro
+                assert page.locator('meta[property="og:description"]').get_attribute('content') == intro
+                assert page.locator('meta[property="og:title"]').get_attribute('content') == page.title()
+                assert page.locator('link[rel="canonical"]').get_attribute('href') == 'https://kontaktlinser.no/kontaktlinser/dagslinser/'
+                assert page.locator('meta[name="robots"][content*="noindex" i]').count() == 0
+                cards = page.locator('#product-list .product-tile')
+                assert cards.count() > 0
+                cards.first.scroll_into_view_if_needed()
+                cards.first.locator('img').first.evaluate('(img) => img.decode()')
+                cards.first.screenshot(path=str(out / f'{name}-{width}-card.png'), animations='disabled')
+                page.evaluate('window.scrollTo(0, 0)')
+            if name == 'daily-category-guide':
+                link = page.get_by_role('link', name='sammenligne priser på dagslinser', exact=True)
+                assert link.count() == 1 and link.is_visible()
+                assert link.get_attribute('href') == '/kontaktlinser/dagslinser/'
+                assert page.request.get(origin + link.get_attribute('href')).status == 200
+                link.locator('..').screenshot(path=str(out / f'{name}-{width}-link.png'), animations='disabled')
+                page.evaluate('window.scrollTo(0, 0)')
             if name == 'interval-category':
                 cards = page.locator('#product-list .product-tile')
                 initial_count = cards.count()
