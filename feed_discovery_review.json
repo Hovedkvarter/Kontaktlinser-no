@@ -412,9 +412,9 @@
   },
   "shopping4net:ADS02-BL-15": {
     "fingerprint": "1ab03d61b32947c8",
-    "status": "Ny produktkandidat",
+    "status": "Ny produktkandidat – identitet underbygget",
     "family": "Desosept 15 g",
-    "note": "Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse."
+    "note": "01.01.2027: Begge norske produktadresser oppgir Desosept salve 15 g og samme karakteristiske ingredienser, i samsvar med Bausch + Lomb Norge. Apotekhjem 96720 (212 kr), Shopping4net ADS02-BL-15 (219 kr), begge på lager i dagens feedrapport. Kandidat, ikke publisert: kontroller originalemballasje, bildegrunnlag og ordinære affiliate-tilbud før opprettelse. Se docs/seo-commercial-pilot-2026-12-25.md."
   },
   "lensway:7068": {
     "fingerprint": "2919d49991f3d6fe",
@@ -483,10 +483,10 @@
     "note": "Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse."
   },
   "apotekhjem:96720": {
-    "fingerprint": "03ac315210179fd2",
-    "status": "Ny produktkandidat",
+    "fingerprint": "3e1da14536857dfe",
+    "status": "Ny produktkandidat – identitet underbygget",
     "family": "Desosept 15 g",
-    "note": "Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse."
+    "note": "01.01.2027: Begge norske produktadresser oppgir Desosept salve 15 g og samme karakteristiske ingredienser, i samsvar med Bausch + Lomb Norge. Apotekhjem 96720 (212 kr), Shopping4net ADS02-BL-15 (219 kr), begge på lager i dagens feedrapport. Kandidat, ikke publisert: kontroller originalemballasje, bildegrunnlag og ordinære affiliate-tilbud før opprettelse. Se docs/seo-commercial-pilot-2026-12-25.md."
   },
   "shopping4net:APES0-QN-15": {
     "fingerprint": "f804e6139ff6b300",
@@ -562,15 +562,15 @@
   },
   "shopping4net:ACEBM-3E-15": {
     "fingerprint": "e534c660bf15e74d",
-    "status": "Ny produktkandidat",
+    "status": "Avklar feeddata – ikke koble",
     "family": "Clear Eyes Bright & Moist 15 ml",
-    "note": "Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse."
+    "note": "01.01.2027: Identisk navn og 15 ml er ikke tilstrekkelig. Dagens Apotekhjem-målside oppgir povidon; Shopping4nets norske side oppgir hypromellose og nafazolin. Kan være feil produkttekst eller annen formulering. Avvent entydig produsent-/pakningsdokumentasjon; ikke koble eller publiser helsefakta. Se docs/seo-commercial-pilot-2026-12-25.md."
   },
   "apotekhjem:16994": {
-    "fingerprint": "2be2d827ca2aff7a",
-    "status": "Ny produktkandidat",
+    "fingerprint": "0eebcb254f281e92",
+    "status": "Avklar feeddata – ikke koble",
     "family": "Clear Eyes Bright & Moist 15 ml",
-    "note": "Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse."
+    "note": "01.01.2027: Identisk navn og 15 ml er ikke tilstrekkelig. Dagens Apotekhjem-målside oppgir povidon; Shopping4nets norske side oppgir hypromellose og nafazolin. Kan være feil produkttekst eller annen formulering. Avvent entydig produsent-/pakningsdokumentasjon; ikke koble eller publiser helsefakta. Se docs/seo-commercial-pilot-2026-12-25.md."
   },
   "shopping4net:ADIM0-84-10": {
     "fingerprint": "fa4d8c70515eecba",
