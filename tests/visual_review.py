@@ -40,6 +40,7 @@ october_11_air_optix_prices = {
     'history-air-optix-hydraglyde-astigmatism': (575.0, 'Lensway'),
 }
 pages = {
+ 'gsc-eyexpert-brand-intent': 'merke/eyexpert/',
  'gsc-jan1-cooper-biofinity-multifocal-6': 'kontaktlinser/biofinity/biofinity-multifocal-6-pack/',
  'gsc-jan1-cooper-clariti-1day-90': 'kontaktlinser/clariti/clariti-1-day-90-pack/',
  'gsc-jan1-dailies-multifocal-30': 'kontaktlinser/dailies/dailies-total1-multifocal-30-pack/',
@@ -432,6 +433,23 @@ with sync_playwright() as pw:
                 assert href == '/billige-linser-pa-nett/'
                 assert page.request.get(origin + href).status == 200
                 comparison.locator('..').screenshot(path=str(out / f'{name}-{width}-link.png'), animations='disabled')
+            if name == 'gsc-eyexpert-brand-intent':
+                assert page.title() == "Eyexpert linser – Pris og produktoversikt | Kontaktlinser.no"
+                description = page.locator('meta[name="description"]').get_attribute('content')
+                assert description == "Se Eyexpert Natural 30-pack med produktinformasjon, pakningsstørrelse og varepris uten frakt når tilbud er tilgjengelige."
+                assert page.locator('meta[property="og:title"]').get_attribute('content') == page.title()
+                assert page.locator('meta[property="og:description"]').get_attribute('content') == description
+                assert page.locator('link[rel="canonical"]').get_attribute('href') == 'https://kontaktlinser.no/merke/eyexpert/'
+                assert page.locator('h1').inner_text() == 'Eyexpert'
+                link = page.locator('.hero-copy p a[href="/kontaktlinser/eyexpert/eyexpert-natural-30-pack/"]')
+                assert link.count() == 1 and link.is_visible()
+                assert link.inner_text() == 'Eyexpert Natural 30-pack'
+                card = page.locator('#product-list .product-tile')
+                assert card.count() == 1
+                card.scroll_into_view_if_needed()
+                assert 'Eyexpert Natural 30-pack' in card.inner_text()
+                card.screenshot(path=str(out / f'{name}-{width}-product-card.png'), animations='disabled')
+                page.evaluate('window.scrollTo(0, 0)')
             if name == 'daily-category-intent':
                 assert page.locator('h1').inner_text() == 'Dagslinser'
                 assert page.title() == 'Dagslinser (endagslinser) – Sammenlign priser'

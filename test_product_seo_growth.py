@@ -655,6 +655,58 @@ def test_gsc_jan1_cooper_metadata_only_and_safe_fallback():
             assert "Laveste pris" not in single_desc and "uten frakt" in single_desc
 
 
+def test_eyexpert_brand_intent_and_product_link():
+    from unittest.mock import patch
+
+    p = LENS_BY_ID["eyexpert-natural-30pk"]
+    assert p["brand_slug"] == "eyexpert" and p["slug"] == "eyexpert-natural-30-pack"
+    assert rt._GSC_BRAND_INTENT == {"eyexpert"}
+    title = "Eyexpert linser – Pris og produktoversikt | Kontaktlinser.no"
+    description = "Se Eyexpert Natural 30-pack med produktinformasjon, pakningsstørrelse og varepris uten frakt når tilbud er tilgjengelige."
+    intro = '<p>Vi følger <a href="/kontaktlinser/eyexpert/eyexpert-natural-30-pack/">Eyexpert Natural 30-pack</a>. Sjekk tilgjengelighet og varepris uten frakt på produktsiden.</p>'
+    href = "/kontaktlinser/eyexpert/eyexpert-natural-30-pack/"
+
+    def render_brand(products):
+        return rt.render_brand_page("eyexpert", p["brand_label"], products,
+                                    CATALOG["categories"], FAMILIES, NOW)
+
+    html = render_brand([p])
+    with patch.object(rt, "_GSC_BRAND_INTENT", frozenset()):
+        baseline = render_brand([p])
+    assert f"<title>{rt.escape(title)}</title>" in html
+    assert f'<meta name="description" content="{rt.escape(description)}">' in html
+    assert f'<meta property="og:title" content="{rt.escape(title)}">' in html
+    assert f'<meta property="og:description" content="{rt.escape(description)}">' in html
+    assert '<link rel="canonical" href="https://kontaktlinser.no/merke/eyexpert/">' in html
+    assert '<h1>Eyexpert</h1>' in html and intro in html
+    assert html.count(f'href="{href}"') == baseline.count(f'href="{href}"') + 1
+
+    # Ved identisk katalog skal bare metadata og ett introavsnitt endres.
+    def normalize(html):
+        head, body = html.split("</head>", 1)
+        head = re.sub(r'<title>[^<]*</title>', '', head, count=1)
+        head = re.sub(r'<meta name="description" content="[^"]*">', '', head, count=1)
+        head = re.sub(r'<meta property="og:(?:title|description)" content="[^"]*">', '', head)
+        body = re.sub(r'(<div class="hero-copy">.*?<h1>.*?</h1>.*?)(<p>(?:Vi følger|Eyexpert er en linseserie).*?</p>)',
+                      r'\1<INTRO>', body, count=1, flags=re.S)
+        return head + "</head>" + body
+
+    assert normalize(html) == normalize(baseline)
+    # Ingen beløp eller påstand om flere butikker når tilbud mangler.
+    no_offers = render_brand([{**p, "offers": []}])
+    assert f'<meta name="description" content="{rt.escape(description)}">' in no_offers
+    assert intro in no_offers and " kr" not in description
+    empty = render_brand([])
+    assert f'<meta name="description" content="{rt.escape("Se Eyexpert-linsene vi følger. Sjekk produktinformasjon, pakningsstørrelser og varepriser uten frakt når tilbud er tilgjengelige.")}">' in empty
+    assert intro not in empty and href not in empty
+    # En annen merkeadresse følger opprinnelig mal.
+    other = [q for q in LENSES if q["brand_slug"] == "biofinity"]
+    args = ("biofinity", other[0]["brand_label"], other, CATALOG["categories"], FAMILIES, NOW)
+    unchanged = rt.render_brand_page(*args)
+    with patch.object(rt, "_GSC_BRAND_INTENT", frozenset()):
+        assert unchanged == rt.render_brand_page(*args)
+
+
 def test_daily_category_intent_and_contextual_guide_link():
     from unittest.mock import patch
 
