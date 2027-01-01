@@ -5838,6 +5838,14 @@ _GSC_BIOFINITY_TORIC_6_PACK = ("biofinity", "biofinity-toric-6-pack")
 _GSC_EYEXPERT_NATURAL = ("eyexpert", "eyexpert-natural-30-pack")
 
 
+# Direkte GSC Norge 03.12–30.12.2026: tre kanoniske pakninger med ferske tilbud.
+_GSC_PRODUCT_SEO_PILOT_JAN1 = frozenset({
+    ("everclear", "everclear-elite-5-pack"),
+    ("biofinity", "biofinity-xr-6-pack"),
+    ("ultra", "ultra-6-pack"),
+})
+
+
 def _gsc_product_seo_metadata(
     name: str, current: list[dict], *, describe_single_offer: bool = False,
 ) -> tuple[str, str]:
@@ -6013,6 +6021,7 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
             or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_7
             or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_8
             or product_key in _GSC_PRODUCT_SEO_PILOT_ROUND_9
+            or product_key in _GSC_PRODUCT_SEO_PILOT_JAN1
             or product_key == _GSC_MYDAY_90_PACK
             or product_key == _GSC_DAILIES_AQUACOMFORT_180_PACK
             or product_key == _GSC_EVERCLEAR_ELITE_180_PACK
@@ -6028,7 +6037,9 @@ def render_product_page(product: dict, categories: dict, products_by_id: dict | 
             or product_key == _GSC_DAILIES_AQUACOMFORT_MULTIFOCAL_30_PACK
             or product_key in (_GSC_AIR_OPTIX_NIGHT_DAY_6_PACK, _GSC_EYEXPERT_NATURAL)):
         seo_title, meta_description = _gsc_product_seo_metadata(
-            product["name"], current, describe_single_offer=product_key == _GSC_EYEXPERT_NATURAL,
+            product["name"], current,
+            describe_single_offer=(product_key == _GSC_EYEXPERT_NATURAL
+                                   or product_key in _GSC_PRODUCT_SEO_PILOT_JAN1),
         )
 
     manufacturer_slug = BRAND_TO_MANUFACTURER.get(product["brand_slug"])
