@@ -40,6 +40,8 @@ october_11_air_optix_prices = {
     'history-air-optix-hydraglyde-astigmatism': (575.0, 'Lensway'),
 }
 pages = {
+ 'gsc-jan1-dailies-multifocal-30': 'kontaktlinser/dailies/dailies-total1-multifocal-30-pack/',
+ 'gsc-jan1-dailies-astigmatism-90': 'kontaktlinser/dailies/dailies-total1-for-astigmatism-90-pack/',
  'history-air-optix-hydraglyde-multifocal': 'kontaktlinser/air-optix/air-optix-plus-hydraglyde-multifocal-6-pack/',
  'history-air-optix-hydraglyde-astigmatism': 'kontaktlinser/air-optix/air-optix-hydraglyde-for-astigmatism-6-pack/',
  'history-purevision2-6pk': 'kontaktlinser/purevision/purevision2-6-pack/',
@@ -349,7 +351,7 @@ with sync_playwright() as pw:
                 image = page.locator('.hero-product-image')
                 assert image.is_visible()
                 assert image.locator('img').count() or image.inner_text() == 'BI'
-            if name.startswith(('gsc-pilot-round-5-', 'gsc-pilot-round-8-')) or name in (
+            if name.startswith(('gsc-pilot-round-5-', 'gsc-pilot-round-8-', 'gsc-jan1-dailies-')) or name in (
                 'gold-focus-dailies-90pk',
                 'schema-air-optix-night-day',
                 'gsc-biofinity-6',
