@@ -40,6 +40,7 @@ october_11_air_optix_prices = {
     'history-air-optix-hydraglyde-astigmatism': (575.0, 'Lensway'),
 }
 pages = {
+ 'gsc-easyvision-brand-intent': 'merke/easyvision/',
  'gsc-eyexpert-brand-intent': 'merke/eyexpert/',
  'gsc-jan1-cooper-biofinity-multifocal-6': 'kontaktlinser/biofinity/biofinity-multifocal-6-pack/',
  'gsc-jan1-cooper-clariti-1day-90': 'kontaktlinser/clariti/clariti-1-day-90-pack/',
@@ -433,6 +434,27 @@ with sync_playwright() as pw:
                 assert href == '/billige-linser-pa-nett/'
                 assert page.request.get(origin + href).status == 200
                 comparison.locator('..').screenshot(path=str(out / f'{name}-{width}-link.png'), animations='disabled')
+            if name == 'gsc-easyvision-brand-intent':
+                assert page.title() == "Easyvision linser – Produktoversikt og priser | Kontaktlinser.no"
+                description = page.locator('meta[name="description"]').get_attribute('content')
+                assert description == "Finn Easyvision-navnet ditt og se tilknyttede katalogprodukter. Når tilbud finnes, gjelder vareprisene disse produktene, uten frakt."
+                assert page.locator('meta[property="og:title"]').get_attribute('content') == page.title()
+                assert page.locator('meta[property="og:description"]').get_attribute('content') == description
+                assert page.locator('link[rel="canonical"]').get_attribute('href') == 'https://kontaktlinser.no/merke/easyvision/'
+                assert page.locator('h1').inner_text() == 'Easyvision kontaktlinser'
+                assert "Velg Easyvision-navnet ditt i oversikten. Vareprisene uten frakt gjelder de tilknyttede katalogproduktene, ikke direkte tilbud på Easyvision-pakninger." in page.locator('.hero-copy').inner_text()
+                card = page.locator('#product-list .product-tile').first
+                assert card.count() == 1
+                card.scroll_into_view_if_needed()
+                assert 'Easyvision' in card.inner_text()
+                assert card.locator('a[href^="/private-label/"]').count() >= 1
+                assert card.locator('a[href^="/kontaktlinser/"]').count() >= 1
+                card.screenshot(path=str(out / f'{name}-{width}-product-card.png'), animations='disabled')
+                explainer = page.locator('.private-label-explainer')
+                assert "Easyvision-navn koblet til eksisterende katalogprodukter" in explainer.inner_text()
+                explainer.scroll_into_view_if_needed()
+                explainer.screenshot(path=str(out / f'{name}-{width}-explainer.png'), animations='disabled')
+                page.evaluate('window.scrollTo(0, 0)')
             if name == 'gsc-eyexpert-brand-intent':
                 assert page.title() == "Eyexpert linser – Pris og produktoversikt | Kontaktlinser.no"
                 description = page.locator('meta[name="description"]').get_attribute('content')
