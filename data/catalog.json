@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "generated_at": "2027-01-01T03:25:36Z",
+  "generated_at": "2027-01-01T13:04:31Z",
   "currency": "NOK",
   "products": [
     {
@@ -9879,6 +9879,36 @@
           "availability": "in_stock",
           "url": "https://to.interoptik.no/t/t?a=1717731578&as=2102229792&t=2&tk=1&cupa_sku=90120614&fid=1169&url=https://www.interoptik.no/oyehelseprodukter/blephagel/blephagel-rengjoringsgel-30-gr/",
           "checked_at": "2027-01-01T03:18:18.130260+00:00"
+        }
+      ]
+    },
+    {
+      "id": "desosept-15g",
+      "name": "Desosept øyelokksalve 15 g",
+      "brand": "Desosept",
+      "category": "tilbehor",
+      "pack_size": null,
+      "attributes": {
+        "size_ml": 15
+      },
+      "offers": [
+        {
+          "merchant": "Apotekhjem",
+          "price": 212.0,
+          "shipping": 0.0,
+          "total_price": 212.0,
+          "availability": "in_stock",
+          "url": "https://pin.apotekhjem.no/t/t?a=1487386095&as=2102229792&t=2&tk=1&cupa_sku=96720&fid=2510&url=https://www.apotekhjem.no/desosept-salve-%C3%B8yelokk-15-g",
+          "checked_at": "2027-01-01T12:39:00.764076+00:00"
+        },
+        {
+          "merchant": "Shopping4net",
+          "price": 219.0,
+          "shipping": 39,
+          "total_price": 258.0,
+          "availability": "in_stock",
+          "url": "https://pdt.tradedoubler.com/click?a(3494407)p(198299)product(14910-ADS02-BL-15)ttid(19)url(https%3A%2F%2Fwww.shopping4net.com%2Fno%2FApotek%2FOeyne-Oerer%2FOeyeplager%2FDesosept-Salva.htm%3FsClickID%3DTradeDoubler-10-3)",
+          "checked_at": "2027-01-01T12:39:00.764135+00:00"
         }
       ]
     }
