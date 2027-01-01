@@ -472,6 +472,61 @@ def _assert_gsc_pilot_metadata(cohort):
             assert "Ingen ferske priser" in description and " kr" not in description
 
 
+def test_gsc_jan1_three_packs_metadata_only_and_safe_fallback():
+    cohort = {
+        ("everclear", "everclear-elite-5-pack"),
+        ("biofinity", "biofinity-xr-6-pack"),
+        ("ultra", "ultra-6-pack"),
+    }
+    assert rt._GSC_PRODUCT_SEO_PILOT_JAN1 == cohort
+    selected = [p for p in LENSES if (p["brand_slug"], p["slug"]) in cohort]
+    assert len(selected) == len(cohort)
+
+    def without_metadata(html):
+        head, body = html.split("</head>", 1)
+        head = re.sub(r'<title>[^<]*</title>', '', head, count=1)
+        head = re.sub(r'<meta name="description" content="[^"]*">', '', head, count=1)
+        head = re.sub(r'<meta property="og:(?:title|description)" content="[^"]*">', '', head)
+        return head + "</head>" + body
+
+    for p in selected:
+        current = rt._current_product_offers(rt.reconcile_product(p["offers"], NOW))
+        title, description = rt._gsc_product_seo_metadata(p["name"], current, describe_single_offer=True)
+        html = render(p)
+        assert f"<title>{rt.escape(title)}</title>" in html
+        assert f'<meta name="description" content="{rt.escape(description)}">' in html
+        assert f'<meta property="og:title" content="{rt.escape(title)}">' in html
+        assert f'<meta property="og:description" content="{rt.escape(description)}">' in html
+        assert f'<link rel="canonical" href="{rt.BASE_URL}/kontaktlinser/{p["brand_slug"]}/{p["slug"]}/">' in html
+        assert p["name"] in title and len(title) <= 70
+        if current:
+            assert rt._fmt_kr(current[0]["price_nok"]) + " uten frakt" in description
+        else:
+            assert "Ingen ferske priser" in description and " kr" not in description
+
+        # Alt utenom de fire head-feltene må være byteidentisk.
+        try:
+            rt._GSC_PRODUCT_SEO_PILOT_JAN1 = frozenset()
+            baseline = render(p)
+        finally:
+            rt._GSC_PRODUCT_SEO_PILOT_JAN1 = frozenset(cohort)
+        assert without_metadata(html) == without_metadata(baseline)
+
+        for offers in ([], [{**o, "in_stock": False} for o in p["offers"]]):
+            fallback = render({**p, "offers": offers})
+            assert f'<title>{rt.escape(p["name"] + " – Pris og tilgjengelighet")}</title>' in fallback
+            assert f'<meta name="description" content="{rt.escape(p["name"] + ". Ingen ferske priser på lager akkurat nå.")}">' in fallback
+        if p["offers"]:
+            offer = {**p["offers"][0], "checked_at": NOW.isoformat(), "in_stock": True,
+                     "is_stale": False}
+            one = render({**p, "offers": [offer]})
+            single_title, single_desc = rt._gsc_product_seo_metadata(
+                p["name"], [offer], describe_single_offer=True)
+            assert f"<title>{rt.escape(single_title)}</title>" in one
+            assert f'<meta name="description" content="{rt.escape(single_desc)}">' in one
+            assert "Laveste pris" not in single_desc and "uten frakt" in single_desc
+
+
 def test_gsc_pilot_metadata_no_history_or_unqualified_price():
     p = next(p for p in LENSES if (p["brand_slug"], p["slug"]) in rt._GSC_PRODUCT_SEO_PILOT)
     empty = copy.deepcopy(p)
