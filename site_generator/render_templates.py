@@ -12312,6 +12312,9 @@ def render_solution_category_page(solution_category: str, products: list[dict], 
 </html>"""
 
 
+_GSC_PRIVATE_LABEL_BRAND_INTENT = frozenset({"easyvision"})
+
+
 def render_private_label_brand_page(chain: str, labels: list[dict], products_by_id: dict, categories: dict, now: datetime | None = None, price_history: dict | None = None) -> str:
     """Egen 'merke'-side for en optikerkjedes private label-serie (f.eks.
     /merke/eyeq/ for Synsam sin EyeQ-serie) -- samme URL-mønster og
@@ -12429,6 +12432,15 @@ def render_private_label_brand_page(chain: str, labels: list[dict], products_by_
     brand_logo_block = f'<div class="brand-hero-logo {brand_logo_cls}">{brand_logo_content}</div>'
 
     meta_description = f"{subbrand} er et eget merkenavn for kontaktlinser. Sammenlign priser på alle {len(rows)} {subbrand}-varianter vi har identifisert – de er identiske med kjente linser fra store produsenter, bare i egen innpakning."
+    brand_seo_title = f"{subbrand} kontaktlinser – Sammenlign priser | Kontaktlinser.no"
+    easyvision_intent = slug in _GSC_PRIVATE_LABEL_BRAND_INTENT
+    if easyvision_intent:
+        brand_seo_title = "Easyvision linser – Produktoversikt og priser | Kontaktlinser.no"
+        meta_description = (
+            "Finn Easyvision-navnet ditt og se tilknyttede katalogprodukter. Når tilbud finnes, gjelder vareprisene disse produktene, uten frakt."
+            if rows else
+            "Se informasjon om Easyvision og optikerkjedenes egne merkenavn. Ingen produktkoblinger er tilgjengelige akkurat nå."
+        )
 
     # -- Tall på tvers av HELE settet, brukt av stat-stripen, "i tall" og
     # FAQ-en -- samme utregningsmønster som render_brand_page(). --
@@ -12456,6 +12468,12 @@ def render_private_label_brand_page(chain: str, labels: list[dict], products_by_
         (f'Sortimentet omfatter {escape(brand_type_txt)}. ' if brand_type_txt else '')
         + f'Vi følger prisen på {len(rows)} {"variant" if len(rows) == 1 else "varianter"}, sortert etter lavest pris.'
     )
+
+    if easyvision_intent:
+        brand_intro_sentence = (
+            "Velg Easyvision-navnet ditt i oversikten. Vareprisene uten frakt gjelder de tilknyttede katalogproduktene, ikke direkte tilbud på Easyvision-pakninger."
+            if rows else "Ingen produktkoblinger er tilgjengelige akkurat nå."
+        )
 
     store_icon = '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1-5h14l1 5"/><path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"/><path d="M4 9h16M9.5 20v-5.5h5V20"/></svg>'
     stat_pills = [("mint", BOX_ICON_SVG, str(len(rows)), "produkt" if len(rows) == 1 else "produkter", "")]
@@ -12703,6 +12721,14 @@ def render_private_label_brand_page(chain: str, labels: list[dict], products_by_
     </p>
   </div>'''
 
+    private_label_explainer = f'''<strong>Hva er {escape(subbrand)}?</strong> {escape(subbrand)} er et eget varenavn for kontaktlinser, i stedet for produsentens opprinnelige navn. Det er ikke en egen linseprodusent – hver {escape(subbrand)}-linse er identisk med en kjent linse fra en av de store produsentene, bare med egen emballasje og navn. Prisene under er hentet fra det ekte produktet, siden det er nøyaktig samme fysiske vare. Se <a href="/private-label/">oversikten over optikerkjedenes egne merker</a> for hvilken kjede som står bak.'''
+    if easyvision_intent:
+        private_label_explainer = (
+            '<strong>Hva er Easyvision?</strong> I oversikten er Easyvision-navn koblet til eksisterende katalogprodukter. Se <a href="/private-label/">oversikten over optikerkjedenes egne merker</a> for hvilken kjede som står bak.'
+            if rows else
+            '<strong>Hva er Easyvision?</strong> Se <a href="/private-label/">oversikten over optikerkjedenes egne merker</a> for hvilken kjede som står bak.'
+        )
+
     schema_items = ",\n      ".join(
         f'''{{"@type": "ListItem", "position": {i+1}, "url": "{BASE_URL}/private-label/{r["label"]["slug"]}/", "name": "{escape(r["label"]["name"])}"}}'''
         for i, r in enumerate(rows)
@@ -12724,10 +12750,10 @@ def render_private_label_brand_page(chain: str, labels: list[dict], products_by_
 {GTM_HEAD}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{escape(subbrand)} kontaktlinser – Sammenlign priser | Kontaktlinser.no</title>
+<title>{escape(brand_seo_title)}</title>
 <meta name="description" content="{escape(meta_description)}">
 <link rel="canonical" href="{BASE_URL}/merke/{slug}/">
-{_og_meta(f'{subbrand} kontaktlinser – Sammenlign priser | Kontaktlinser.no', meta_description, f'{BASE_URL}/merke/{slug}/')}
+{_og_meta(brand_seo_title, meta_description, f'{BASE_URL}/merke/{slug}/')}
 {FONT_LINKS}
 <script type="application/ld+json">{schema_json}</script>
 {brand_faq_schema}
@@ -12771,7 +12797,7 @@ def render_private_label_brand_page(chain: str, labels: list[dict], products_by_
   <div class="mobile-products-first">
   <div class="supporting-content">
   <div class="private-label-explainer">
-    <p><strong>Hva er {escape(subbrand)}?</strong> {escape(subbrand)} er et eget varenavn for kontaktlinser, i stedet for produsentens opprinnelige navn. Det er ikke en egen linseprodusent – hver {escape(subbrand)}-linse er identisk med en kjent linse fra en av de store produsentene, bare med egen emballasje og navn. Prisene under er hentet fra det ekte produktet, siden det er nøyaktig samme fysiske vare. Se <a href="/private-label/">oversikten over optikerkjedenes egne merker</a> for hvilken kjede som står bak.</p>
+    <p>{private_label_explainer}</p>
   </div>
 
   {brand_insight_row_html}
