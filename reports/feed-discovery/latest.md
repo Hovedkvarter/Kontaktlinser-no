@@ -1,6 +1,6 @@
 # Feedkontroll – kontaktlinser.no
 
-Kontrollert: 2027-01-01T11:26:15.840987+00:00
+Kontrollert: 2027-01-02T10:36:48.973198+00:00
 
 Kun affiliate-feeds. Kandidater er feed-rader, ikke antall nye unike produkter. Ingen automatisk publisering eller kobling.
 
@@ -12,15 +12,15 @@ Navnelikhet er et vurderingsforslag. Pakning, variant og produktidentitet må be
 | Extra Optical | paused | — | — | — | — |
 | Lensway | ok | 1020 | 191 | 185 | 6 |
 | Lenson | ok | 192 | 192 | 185 | 7 |
-| Shopping4net | ok | 19151 | 121 | 97 | 24 |
+| Shopping4net | ok | 19135 | 121 | 99 | 22 |
 | Brilleland | ok | 907 | 77 | 75 | 2 |
-| Apotekhjem | ok | 9512 | 80 | 43 | 37 |
+| Apotekhjem | ok | 9512 | 80 | 44 | 36 |
 
 ## Feedstatus og feilforklaringer
 
 - Extra Optical (paused): Programmet er fortsatt inaktivt. Pauset av eier 2026-12-06; gjenopptas etter bekreftet aktivering.
 
-Nye rader: 0. Endrede rader: 22. Ikke lenger på kandidatlisten: 0.
+Nye rader: 0. Endrede rader: 0. Ikke lenger på kandidatlisten: 3.
 
 ## Kandidater
 
@@ -45,14 +45,14 @@ Nye rader: 0. Endrede rader: 22. Ikke lenger på kandidatlisten: 0.
 | Shopping4net | New Nordic Blue Berry Plus Ögonvitamin 120 tabletter | Kosttilskudd – vurder relevans | Vurder sortiment – Øyerelatert kosttilskudd. Vurder om denne produktgruppen skal inngå på kontaktlinser.no. |  | Uendret |
 | Shopping4net | New Nordic Blue Berry Plus Ögonvitamin 240 tabletter | Kosttilskudd – vurder relevans | Vurder sortiment – Øyerelatert kosttilskudd. Vurder om denne produktgruppen skal inngå på kontaktlinser.no. |  | Uendret |
 | Shopping4net | New Nordic Blue Berry Plus Ögonvitamin 60 tabletter | Kosttilskudd – vurder relevans | Vurder sortiment – Øyerelatert kosttilskudd. Vurder om denne produktgruppen skal inngå på kontaktlinser.no. |  | Uendret |
-| Apotekhjem | Ocuvite Complete Kapsler (60 kapsler) | Kosttilskudd – vurder relevans | Åpen – Ny produktkandidat |  | Endret |
+| Apotekhjem | Ocuvite Complete Kapsler (60 kapsler) | Kosttilskudd – vurder relevans | Åpen – Ny produktkandidat |  | Uendret |
 | Lensway | everclear REFRESH Solution Kit | Linsevæske | Mulig ny butikkobling – Vi har everclear REFRESH 3-pack 750 ml. Feedbildets filnavn viser 3x, men ml/stk er ikke oppgitt i tittel. Kontroller at kit og 3-pack er identiske. | everclear REFRESH 250 ml | Uendret |
-| Apotekhjem | Kabirinse Øyeskyllevæske NaCl (5 x 30 ml) | Linsevæske | Åpen – Ny produktkandidat |  | Endret |
+| Apotekhjem | Kabirinse Øyeskyllevæske NaCl (5 x 30 ml) | Linsevæske | Åpen – Ny produktkandidat |  | Uendret |
 | Shopping4net | OPTI-FREE Puremoist 300 ml | Linsevæske | Mulig ny butikkobling – Produktnavn og størrelse peker på Opti-Free PureMoist 300 ml. Kontroller endelig variant før kobling. | Opti-Free PureMoist 300 ml | Uendret |
 | Shopping4net | OPTI-FREE Puremoist 90 ml | Linsevæske | Mulig ny butikkobling – Produktnavn og størrelse peker på Opti-Free PureMoist 90 ml. Kontroller endelig variant før kobling. | Opti-Free PureMoist 90 ml | Uendret |
 | Lensway | Soft Clean | Linsevæske | Avklar produkttype – Soft Clean står under Tilbehør uten nærmere produktbeskrivelse. Kontroller om det gjelder linsepleie eller briller. |  | Uendret |
 | Apotekhjem | Blepha Varmende Øyemaske (1 stk) | Tilbehør | Åpen – Avklar variant/pakning | MediPearl øyemaske 1 stk | Uendret |
-| Apotekhjem | Kompress Øye BV Eyepad 56 x 70 mm (60 stk.) | Tilbehør | Åpen – Ny produktkandidat |  | Endret |
+| Apotekhjem | Kompress Øye BV Eyepad 56 x 70 mm (60 stk.) | Tilbehør | Åpen – Ny produktkandidat |  | Uendret |
 | Lenson | Lens Case Blue | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
 | Lensway | Lens Case Blue | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
 | Lenson | Lens Case Pig | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
@@ -60,50 +60,47 @@ Nye rader: 0. Endrede rader: 22. Ikke lenger på kandidatlisten: 0.
 | Lenson | Lenson Lens Case | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
 | Lenson | Lenson Lens Case | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
 | Lenson | Lenson Lens Case | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
-| Apotekhjem | Linseetui (1 stk.) | Tilbehør | Åpen – Ny produktkandidat |  | Endret |
+| Apotekhjem | Linseetui (1 stk.) | Tilbehør | Åpen – Ny produktkandidat |  | Uendret |
 | Extra Optical | Linseetui 3pak fra eo Selection - Linsecover 3pk - Grønn, Rosa, Blå | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Ikke kontrollert – feed pauset |
 | Apotekhjem | Opticlude 2738PG Silicone Midi 2738PG Øyelapper (Bil/Fly) 50 stk | Tilbehør | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
-| Apotekhjem | Opticlude 2738PG Silicone Midi Øyelapper Frukt/Bær (50 stk.) | Tilbehør | Åpen – Ny produktkandidat |  | Endret |
-| Apotekhjem | Opticlude Øyelapp Maxi (20 stk.) | Tilbehør | Åpen – Ny produktkandidat |  | Endret |
-| Apotekhjem | Opticlude Øyelapp Mini (20 stk.) | Tilbehør | Åpen – Ny produktkandidat |  | Endret |
-| Apotekhjem | Øyedråpeflaske Steril 10 ml Enkelpakket (15 stk.) | Tilbehør | Åpen – Ny produktkandidat |  | Endret |
-| Apotekhjem | Øyelapp Sort med Strikk (1 stk.) | Tilbehør | Åpen – Ny produktkandidat |  | Endret |
-| Shopping4net | Bausch &amp; Lomb Desosept Salva 15 gram | Øyelokkspleie | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
+| Apotekhjem | Opticlude 2738PG Silicone Midi Øyelapper Frukt/Bær (50 stk.) | Tilbehør | Åpen – Ny produktkandidat |  | Uendret |
+| Apotekhjem | Opticlude Øyelapp Maxi (20 stk.) | Tilbehør | Åpen – Ny produktkandidat |  | Uendret |
+| Apotekhjem | Opticlude Øyelapp Mini (20 stk.) | Tilbehør | Åpen – Ny produktkandidat |  | Uendret |
+| Apotekhjem | Øyedråpeflaske Steril 10 ml Enkelpakket (15 stk.) | Tilbehør | Åpen – Ny produktkandidat |  | Uendret |
+| Apotekhjem | Øyelapp Sort med Strikk (1 stk.) | Tilbehør | Åpen – Ny produktkandidat |  | Uendret |
 | Apotekhjem | Blephademodex Sterile Våtservietter (30 stk) | Øyelokkspleie | Åpen – Ny produktkandidat |  | Uendret |
 | Apotekhjem | Blephaderm Lindrende Øyelokkskrem (40 ml) | Øyelokkspleie | Åpen – Ny produktkandidat |  | Uendret |
 | Apotekhjem | Blephagel Steril Gel Uten Konserveringsmidler (30 g) | Øyelokkspleie | Åpen – Ny produktkandidat |  | Uendret |
 | Apotekhjem | Blephasteam Fuktkammerbriller (1 stk) - utgått | Øyelokkspleie | Åpen – Ny produktkandidat |  | Uendret |
 | Apotekhjem | Blephasteam Ringer til Fuktbriller (100 stk) | Øyelokkspleie | Åpen – Ny produktkandidat |  | Uendret |
-| Apotekhjem | Desosept Salve Øyelokk (15 g) | Øyelokkspleie | Åpen – Ny produktkandidat |  | Endret |
-| Shopping4net | POSIFORLID® Eye Spray 15 ml | Øyelokkspleie | Mulig ny butikkobling – Produktnavn og størrelse peker på POSIFORLID Eye Spray 15 ml. Kontroller endelig variant før kobling. | POSIFORLID Eye Spray 15 ml | Uendret |
 | Shopping4net | A.Vogel Ögondroppar 10 ml | Øyepleie – vurder variant | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
-| Apotekhjem | Artelac Øyedråper Endose (60 x 0,5 ml) | Øyepleie – vurder variant | Åpen – Avklar variant/pakning | Artelac Øyedråper 10 ml | Endret |
+| Apotekhjem | Artelac Øyedråper Endose (60 x 0,5 ml) | Øyepleie – vurder variant | Åpen – Avklar variant/pakning | Artelac Øyedråper 10 ml | Uendret |
 | Shopping4net | Bausch &amp; Lomb Desodrop 10 gram | Øyepleie – vurder variant | Avklar feeddata – Vi har Desodrop 8 ml. Feeden sier 10 gram, mens SKU slutter på 8. Motstrid i mengde/enhet. |  | Uendret |
 | Shopping4net | Bausch &amp; Lomb Oxyal Care Gel 10 gram | Øyepleie – vurder variant | Mulig ny butikkobling – Produktnavn og størrelse peker på OXYAL Care Gel 10 g. Kontroller endelig variant før kobling. | OXYAL Care Gel 10 g | Uendret |
 | Shopping4net | Bausch &amp; Lomb Oxyal Trehalos Tripple Action 10 ml | Øyepleie – vurder variant | Mulig ny butikkobling – Produktnavn og størrelse peker på OXYAL Trehalos Triple Action 10 ml. Kontroller endelig variant før kobling. | OXYAL Trehalos Triple Action 10 ml, OXYAL Trehalos Duo Action 10 ml, OXYAL Triple Action 10 ml | Uendret |
 | Shopping4net | Bausch &amp; Lomb Oxyal Tripple Action 10 ml | Øyepleie – vurder variant | Mulig ny butikkobling – Produktnavn og størrelse peker på OXYAL Triple Action 10 ml. Kontroller endelig variant før kobling. | OXYAL Triple Action 10 ml, OXYAL Trehalos Triple Action 10 ml | Uendret |
-| Apotekhjem | Bevita Eye Øyesalve (5 g) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Endret |
-| Shopping4net | Clear Eyes Bright &amp; Moist 15 ml | Øyepleie – vurder variant | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
-| Apotekhjem | Cleareyes Bright &amp; Moist Øyedråper (15 ml) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Uendret |
+| Apotekhjem | Bevita Eye Øyesalve (5 g) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Uendret |
+| Shopping4net | Clear Eyes Bright &amp; Moist 15 ml | Øyepleie – vurder variant | Avklar feeddata – ikke koble – 01.01.2027: Identisk navn og 15 ml er ikke tilstrekkelig. Dagens Apotekhjem-målside oppgir povidon; Shopping4nets norske side oppgir hypromellose og nafazolin. Kan være feil produkttekst eller annen formulering. Avvent entydig produsent-/pakningsdokumentasjon; ikke koble eller publiser helsefakta. Se docs/seo-commercial-pilot-2026-12-25.md. |  | Uendret |
+| Apotekhjem | Cleareyes Bright &amp; Moist Øyedråper (15 ml) | Øyepleie – vurder variant | Avklar feeddata – ikke koble – 01.01.2027: Identisk navn og 15 ml er ikke tilstrekkelig. Dagens Apotekhjem-målside oppgir povidon; Shopping4nets norske side oppgir hypromellose og nafazolin. Kan være feil produkttekst eller annen formulering. Avvent entydig produsent-/pakningsdokumentasjon; ikke koble eller publiser helsefakta. Se docs/seo-commercial-pilot-2026-12-25.md. |  | Uendret |
 | Shopping4net | DROP-it Drop it Dry eyes 10 ml | Øyepleie – vurder variant | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
 | Shopping4net | DROP-it Drop it Red eyes 10 ml | Øyepleie – vurder variant | Ny produktkandidat – Ikke funnet som egen oppføring i publisert katalog. Pakning og variant må bekreftes før opprettelse. |  | Uendret |
-| Apotekhjem | Fluoresceinnatrium Minims Øyedråper 20 mg/ml (20 x 0,5 ml) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Endret |
+| Apotekhjem | Fluoresceinnatrium Minims Øyedråper 20 mg/ml (20 x 0,5 ml) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Uendret |
 | Shopping4net | Hylo Eye Care HYLO Dual 10 ml | Øyepleie – vurder variant | Mulig ny butikkobling – Produktnavn og størrelse peker på Hylo Dual 10 ml. Kontroller endelig variant før kobling. | Hylo-Care 10 ml, Hylo Dual 10 ml | Uendret |
-| Apotekhjem | Hyprosan Øyedråper 3,2 mg/ml (3 x 10 ml) | Øyepleie – vurder variant | Åpen – Avklar variant/pakning | Hyprosan Øyedråper 10 ml | Endret |
-| Apotekhjem | Lecrolyn Sine Øyedråper 40 mg/ml (5 ml) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Endret |
-| Apotekhjem | Livostin Øyedråper 0,5 mg/ml (4 ml) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Endret |
-| Apotekhjem | Lomudal Øyedråper 20 mg/ml (5 ml) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Endret |
+| Apotekhjem | Hyprosan Øyedråper 3,2 mg/ml (3 x 10 ml) | Øyepleie – vurder variant | Åpen – Avklar variant/pakning | Hyprosan Øyedråper 10 ml | Uendret |
+| Apotekhjem | Lecrolyn Sine Øyedråper 40 mg/ml (5 ml) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Uendret |
+| Apotekhjem | Livostin Øyedråper 0,5 mg/ml (4 ml) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Uendret |
+| Apotekhjem | Lomudal Øyedråper 20 mg/ml (5 ml) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Uendret |
 | Apotekhjem | NaCl 5% Øyedråper Sterile (20 x 0,45ml) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Uendret |
-| Apotekhjem | Oftagel Øyegel 2,5 mg/g (10 g) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Endret |
-| Apotekhjem | Oftagel Øyegel 2,5 mg/g Endose (30 x 0,5 g) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Endret |
+| Apotekhjem | Oftagel Øyegel 2,5 mg/g (10 g) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Uendret |
+| Apotekhjem | Oftagel Øyegel 2,5 mg/g Endose (30 x 0,5 g) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Uendret |
 | Shopping4net | OptiGuard Dr. Källmarks Ögondroppar 10 ml | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Uendret |
-| Apotekhjem | Oxyal Øyedråper (10 ml) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Endret |
-| Apotekhjem | Red-I Øyedråper (10 ml) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Endret |
+| Apotekhjem | Oxyal Øyedråper (10 ml) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Uendret |
+| Apotekhjem | Red-I Øyedråper (10 ml) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Uendret |
 | Apotekhjem | Simplex Øyesalve (5 ml) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Uendret |
 | Apotekhjem | Snøgg Øyebadeglass Plast (1 stk) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Uendret |
 | Shopping4net | SoloCare Aqua 360ml | Øyepleie – vurder variant | Åpen – Mulig eksisterende produkt | SoloCare Aqua 360 ml | Uendret |
 | Extra Optical | Systane Balance øyedråper 10ml | Øyepleie – vurder variant | Avklar feeddata – Systane-tittel og varenummer viser ulike produktnavn (Complete/Hylo-Gel/Gel Drops). Ikke koble automatisk. |  | Ikke kontrollert – feed pauset |
-| Apotekhjem | Systane Gel Drops Komfort Øyegel (10 ml) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Endret |
+| Apotekhjem | Systane Gel Drops Komfort Øyegel (10 ml) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Uendret |
 | Extra Optical | Systane Gel Drops øyedråper | Øyepleie – vurder variant | Avklar feeddata – Systane-tittel og varenummer viser ulike produktnavn (Complete/Hylo-Gel/Gel Drops). Ikke koble automatisk. |  | Ikke kontrollert – feed pauset |
 | Extra Optical | Systane Gel Drops øyedråper 10ml | Øyepleie – vurder variant | Avklar feeddata – Systane-tittel og varenummer viser ulike produktnavn (Complete/Hylo-Gel/Gel Drops). Ikke koble automatisk. |  | Ikke kontrollert – feed pauset |
 | Apotekhjem | Tears Naturale Øyedråper (10 ml) | Øyepleie – vurder variant | Åpen – Ny produktkandidat |  | Uendret |
