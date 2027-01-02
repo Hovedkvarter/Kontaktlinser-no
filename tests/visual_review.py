@@ -40,6 +40,7 @@ october_11_air_optix_prices = {
     'history-air-optix-hydraglyde-astigmatism': (575.0, 'Lensway'),
 }
 pages = {
+ 'gsc-everclear-elite-pack-links': 'merke/everclear/',
  'gsc-easyvision-brand-intent': 'merke/easyvision/',
  'gsc-eyexpert-brand-intent': 'merke/eyexpert/',
  'gsc-jan1-cooper-biofinity-multifocal-6': 'kontaktlinser/biofinity/biofinity-multifocal-6-pack/',
@@ -434,6 +435,37 @@ with sync_playwright() as pw:
                 assert href == '/billige-linser-pa-nett/'
                 assert page.request.get(origin + href).status == 200
                 comparison.locator('..').screenshot(path=str(out / f'{name}-{width}-link.png'), animations='disabled')
+            if name == 'gsc-everclear-elite-pack-links':
+                assert page.locator('h1').inner_text() == 'everclear'
+                assert page.locator('link[rel="canonical"]').get_attribute('href') == 'https://kontaktlinser.no/merke/everclear/'
+                assert page.locator('meta[name="robots"][content*="noindex" i]').count() == 0
+                hero = page.locator('.hero-copy')
+                assert 'Velg everclear ELITE:' in hero.inner_text()
+                for n in (5, 30, 90, 180):
+                    href = f'/kontaktlinser/everclear/everclear-elite-{n}-pack/'
+                    link = hero.locator(f'a[href="{href}"]')
+                    assert link.count() == 1 and link.is_visible()
+                    assert link.inner_text() == f'{n}-pakning'
+                    target = page.request.get(origin + href)
+                    assert target.status == 200 and f'<h1>everclear ELITE {n}-pack</h1>' in target.text()
+                card = page.locator('#product-list .product-tile').filter(has=page.locator('a[href="/kontaktlinser/everclear/everclear-elite-90-pack/"]'))
+                assert card.count() == 1
+                card.scroll_into_view_if_needed()
+                assert 'everclear ELITE 90-pack' in card.inner_text()
+                image = card.locator('.product-tile-image img')
+                assert image.count() == 1 and image.is_visible()
+                image.scroll_into_view_if_needed()
+                # Offscreen cards are lazy; require the actual image to finish loading before capture.
+                image.evaluate("(img) => { img.loading = 'eager'; }")
+                source = image.get_attribute('src')
+                assert source and source.startswith('/static/immutable/')
+                image_response = page.request.get(origin + source)
+                assert image_response.status == 200 and image_response.headers.get('content-type', '').startswith('image/')
+                page.wait_for_function("(src) => Array.from(document.images).some(i => i.getAttribute('src') === src && i.complete && i.naturalWidth > 0)", arg=source, timeout=15000)
+                assert image.evaluate('(img) => img.complete && img.naturalWidth > 0')
+                image.evaluate('(img) => img.decode()')
+                card.screenshot(path=str(out / f'{name}-{width}-product-card.png'), animations='disabled')
+                page.evaluate('window.scrollTo(0, 0)')
             if name == 'gsc-easyvision-brand-intent':
                 assert page.title() == "Easyvision linser – Produktoversikt og priser | Kontaktlinser.no"
                 description = page.locator('meta[name="description"]').get_attribute('content')

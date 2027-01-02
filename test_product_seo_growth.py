@@ -713,6 +713,53 @@ def test_easyvision_brand_intent_distinguishes_catalog_offers():
         assert unchanged == render_brand(other, chain="Synsam")
 
 
+def test_everclear_elite_brand_pack_links():
+    from unittest.mock import patch
+
+    products = [p for p in LENSES if p["brand_slug"] == "everclear"]
+    packs = (5, 30, 90, 180)
+    assert rt._GSC_ELITE_BRAND_LINK_PACKS == packs
+    links = [f'<a href="/kontaktlinser/everclear/everclear-elite-{n}-pack/">{n}-pakning</a>'
+             for n in packs]
+    sentence = " Velg everclear ELITE: " + ", ".join(links[:-1]) + " eller " + links[-1] + "."
+
+    def brand_render(items, brand="everclear"):
+        return rt.render_brand_page(brand, items[0]["brand_label"] if items else brand,
+                                    items, CATALOG["categories"], FAMILIES, NOW)
+
+    markup = brand_render(products)
+    assert markup.count(sentence) == 1
+    with patch.object(rt, "_GSC_ELITE_BRAND_LINK_PACKS", ()):
+        baseline = brand_render(products)
+    # Only the extra contextual navigation sentence; no product/card/head/schema changes.
+    assert markup.replace(sentence, "", 1) == baseline
+    for n in packs:
+        p = LENS_BY_ID[f"everclear-elite-{n}pk"]
+        assert (p["brand_slug"], p["slug"], p["name"]) == (
+            "everclear", f"everclear-elite-{n}-pack", f"everclear ELITE {n}-pack")
+        assert rt._pack_size_from_id(p["id"])[1] == n
+        href = f'/kontaktlinser/everclear/everclear-elite-{n}-pack/'
+        assert markup.count(f'href="{href}"') == baseline.count(f'href="{href}"') + 1
+    assert '<link rel="canonical" href="https://kontaktlinser.no/merke/everclear/">' in markup
+
+    # No unavailable/mismatched identity is linked. Existing generic content is the fallback.
+    missing = [p for p in products if p["id"] != "everclear-elite-180pk"]
+    wrong = [{**p, "slug": "not-the-elite-pack"} if p["id"] == "everclear-elite-180pk" else p
+             for p in products]
+    for items in (missing, wrong, []):
+        fallback = brand_render(items)
+        assert sentence not in fallback
+        with patch.object(rt, "_GSC_ELITE_BRAND_LINK_PACKS", ()):
+            assert fallback == brand_render(items)
+    # Links describe an actual listing even if the current prices are unavailable.
+    no_offers = brand_render([{**p, "offers": []} for p in products])
+    assert sentence in no_offers and " kr" not in sentence
+    other = [p for p in LENSES if p["brand_slug"] == "biofinity"]
+    unchanged = brand_render(other, "biofinity")
+    with patch.object(rt, "_GSC_ELITE_BRAND_LINK_PACKS", ()):
+        assert unchanged == brand_render(other, "biofinity")
+
+
 def test_eyexpert_brand_intent_and_product_link():
     from unittest.mock import patch
 
