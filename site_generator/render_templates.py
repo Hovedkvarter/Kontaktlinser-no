@@ -9767,6 +9767,8 @@ konkurransedyktig ved å sammenligne <a href="/">hos oss</a>.</p>
     },
     "hvordan-kjope-kontaktlinser-pa-nett": {
         "title": "Hvordan kjøpe kontaktlinser på nett",
+        "seo_title": "Bestille linser på nett – Slik går du frem | Kontaktlinser.no",
+        "seo_description": "Skal du bestille kontaktlinser på nett? Finn riktig produkt og pakning, sammenlign varepriser uten frakt og fullfør kjøpet hos nettbutikken du velger.",
         "updated": "2026-08-16",
         "description": "Stegene for å bestille kontaktlinser trygt på nett, fra resept til fullført kjøp hos forhandler.",
         "body_html": """
@@ -9777,7 +9779,7 @@ konkurransedyktig ved å sammenligne <a href="/">hos oss</a>.</p>
   – se vår <a href="/guide/forsta-kontaktlinseresepten/">guide om å lese resepten din</a>)</li>
   <li>Finn riktig produkt – søk opp navnet fra esken din på <a href="/">forsiden</a> vår,
   f.eks. <a href="/kontaktlinser/biofinity/biofinity-6-pack/">Biofinity</a></li>
-  <li>Sammenlign totalpris hos norske forhandlere</li>
+  <li><a href="/billige-linser-pa-nett/">Sammenlign varepriser uten frakt</a> for samme produkt og pakning hos norske nettbutikker. Sjekk frakt og totalbeløp før du bestiller.</li>
   <li>Velg forhandler og fullfør kjøpet hos dem</li>
 </ol>
 
@@ -10182,6 +10184,9 @@ def render_guide_page(slug: str) -> str | None:
     updated_iso = guide["updated"]
     updated_display = datetime.strptime(updated_iso, "%Y-%m-%d").strftime("%d.%m.%Y")
     guide_url = f"{BASE_URL}/guide/{slug}/"
+    # Guide-specific search intent without changing visible article identity, dates or schema.
+    seo_title = guide.get("seo_title") or _seo_title(guide["title"] + " | Kontaktlinser.no", guide["title"])
+    seo_description = guide.get("seo_description") or guide["description"]
     # Samme bilde som vises på siden (og guide-kortet), absolutt URL. Utelates
     # hvis guiden ikke har eget foto -- aldri en generisk logo som artikkelbilde.
     guide_photo_url = f"{BASE_URL}/static/guides/{GUIDE_PHOTOS[slug]}.webp" if slug in GUIDE_PHOTOS else None
@@ -10235,10 +10240,10 @@ def render_guide_page(slug: str) -> str | None:
 {GTM_HEAD}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{escape(_seo_title(guide["title"] + " | Kontaktlinser.no", guide["title"]))}</title>
-<meta name="description" content="{escape(guide["description"])}">
+<title>{escape(seo_title)}</title>
+<meta name="description" content="{escape(seo_description)}">
 <link rel="canonical" href="{BASE_URL}/guide/{slug}/">
-{_og_meta(_seo_title(guide["title"] + " | Kontaktlinser.no", guide["title"]), guide["description"], guide_url, guide_photo_url if slug in PRICE_GUIDES else None)}
+{_og_meta(seo_title, seo_description, guide_url, guide_photo_url if slug in PRICE_GUIDES else None)}
 {FONT_LINKS}
 {'<link rel="stylesheet" href="/static/price-guides.css">' if slug in PRICE_GUIDES else ''}
 {faq_schema}
