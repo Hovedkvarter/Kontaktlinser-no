@@ -44,6 +44,7 @@ pages = {
  'gsc-colored-category-intent': 'kontaktlinser/fargede-linser/',
  'gsc-iwear-brand-intent': 'merke/iwear/',
  'gsc-purchase-guide-intent': 'guide/hvordan-kjope-kontaktlinser-pa-nett/',
+ 'gsc-cost-guide-examples': 'guide/hva-koster-kontaktlinser/',
  'gsc-everclear-elite-pack-links': 'merke/everclear/',
  'gsc-easyvision-brand-intent': 'merke/easyvision/',
  'gsc-eyexpert-brand-intent': 'merke/eyexpert/',
@@ -439,6 +440,38 @@ with sync_playwright() as pw:
                 assert href == '/billige-linser-pa-nett/'
                 assert page.request.get(origin + href).status == 200
                 comparison.locator('..').screenshot(path=str(out / f'{name}-{width}-link.png'), animations='disabled')
+            if name == 'gsc-cost-guide-examples':
+                import re
+                assert page.title() == 'Hva koster kontaktlinser? | Kontaktlinser.no'
+                assert page.locator('link[rel="canonical"]').get_attribute('href') == 'https://kontaktlinser.no/guide/hva-koster-kontaktlinser/'
+                assert page.locator('meta[name="robots"][content*="noindex" i]').count() == 0
+                examples = page.locator('.guide-price-examples')
+                count = 0
+                for pid, href, product_name in (
+                    ('biofinity-6pk', '/kontaktlinser/biofinity/biofinity-6-pack/', 'Biofinity 6-pack'),
+                    ('acuvue-moist-30pk', '/kontaktlinser/acuvue/1-day-acuvue-moist-30-pack/', '1-Day Acuvue Moist 30-pack'),
+                ):
+                    target = page.request.get(origin + href)
+                    assert target.status == 200
+                    summary = re.search(r'<section class="product-ai-summary".*?</section>', target.text(), re.S)
+                    row = examples.locator(f'[data-guide-price-product="{pid}"]')
+                    if not summary:
+                        assert row.count() == 0
+                        continue
+                    price = re.search(r'<strong>([^<]+ kr uten frakt)</strong>', summary[0])
+                    assert price and row.count() == 1 and row.is_visible()
+                    assert row.get_by_role('link', name=product_name, exact=True).get_attribute('href') == href
+                    assert row.locator('.guide-example-price').inner_text() == 'Fra ' + price[1]
+                    stamp = re.search(r'<time datetime="([^"]+)">', summary[0])
+                    assert stamp and row.locator('time').get_attribute('datetime') == stamp[1]
+                    count += 1
+                assert examples.count() == (1 if count else 0)
+                if count:
+                    assert examples.locator('[data-guide-price-product]').count() == count
+                    assert 'Sammenlign alltid samme produkt og pakning.' in examples.inner_text()
+                    examples.scroll_into_view_if_needed()
+                    examples.screenshot(path=str(out / f'{name}-{width}-examples.png'), animations='disabled')
+                page.evaluate('window.scrollTo(0, 0)')
             if name == 'gsc-purchase-guide-intent':
                 assert page.title() == "Bestille linser på nett – Slik går du frem | Kontaktlinser.no"
                 description = page.locator('meta[name="description"]').get_attribute('content')

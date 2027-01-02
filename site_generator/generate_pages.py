@@ -432,7 +432,7 @@ def build(catalog_path: Path = CATALOG_PATH, now: datetime | None = None,
                 print(f"  serie    -> /serie/{primary_label['slug']}/ ({chain})")
 
     for slug in GUIDE_CONTENT:
-        html = render_guide_page(slug)
+        html = render_guide_page(slug, products_by_id=products_by_id, now=now)
         write_file(BUILD_DIR / "guide" / slug / "index.html", html)
         print(f"  guide    -> /guide/{slug}/")
 

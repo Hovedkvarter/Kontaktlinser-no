@@ -10188,7 +10188,68 @@ HOME_FAQ = [
 ]
 
 
-def render_guide_page(slug: str) -> str | None:
+# Only these already linked product/pack identities belong in the cost guide.
+_GUIDE_COST_EXAMPLES = (
+    ("biofinity-6pk", "Biofinity 6-pack", "biofinity", "biofinity-6-pack", 6),
+    ("acuvue-moist-30pk", "1-Day Acuvue Moist 30-pack", "acuvue", "1-day-acuvue-moist-30-pack", 30),
+)
+
+
+def _guide_cost_examples(products_by_id: dict, now: datetime) -> str:
+    """Use the same fresh, in-stock, positive item prices as the product summary."""
+    rows = []
+    for pid, name, brand, slug, size in _GUIDE_COST_EXAMPLES:
+        product = products_by_id.get(pid)
+        if (not product or product.get("id") != pid or product.get("name") != name
+                or product.get("brand_slug") != brand or product.get("slug") != slug
+                or _pack_size_from_id(pid) != (pid.rsplit("-", 1)[0], size)
+                or not product.get("category_slug")):
+            continue
+        # Future/malformed timestamps must not create a purported fresh quote.
+        offers = []
+        for offer in product.get("offers") or []:
+            try:
+                price = offer["price_nok"]
+                shipping = offer["shipping_nok"]
+                if (isinstance(price, (int, float)) and not isinstance(price, bool)
+                        and math.isfinite(price) and price > 0
+                        and isinstance(shipping, (int, float)) and math.isfinite(shipping)
+                        and isinstance(offer["retailer"], str) and offer["retailer"].strip()
+                        and isinstance(offer["url"], str) and offer["url"]
+                        and isinstance(offer["in_stock"], bool)
+                        and datetime.fromisoformat(offer["checked_at"]) <= now):
+                    offers.append(offer)
+            except (KeyError, TypeError, ValueError):
+                continue
+        current = _current_product_offers(reconcile_product(offers, now))
+        if not current:
+            continue
+        best = current[0]
+        stores = len({o["retailer"].strip().casefold() for o in current})
+        store_label = "butikk" if stores == 1 else "butikker"
+        price = _fmt_kr(best["price_nok"])
+        href = f"/kontaktlinser/{brand}/{slug}/"
+        rows.append(
+            f'<li data-guide-price-product="{pid}" style="margin:0 0 12px;">'
+            f'<a href="{href}"><strong>{escape(name)}</strong></a><br>'
+            f'<strong class="guide-example-price">Fra {price} uten frakt</strong><br>'
+            f'<span style="font-size:0.88rem;color:var(--muted);">{stores} {store_label} med ferske tilbud på lager. '
+            f'Laveste pris kontrollert {_verified_tag(best["checked_at"])}.</span></li>'
+        )
+    if not rows:
+        return ""
+    return (
+        '<section class="guide-price-examples" aria-label="Priseksempler" '
+        'style="margin:20px 0;padding:16px;background:white;border:1px solid var(--border);border-radius:12px;">'
+        '<h2 style="font-family:Mulish,sans-serif;font-size:1.05rem;margin:0 0 10px;">Priseksempler fra norske nettbutikker</h2>'
+        '<p>Laveste varepris for én pakning blant ferske tilbud på lager:</p>'
+        '<ul style="padding-left:20px;margin:12px 0 0;line-height:1.55;">'
+        + "".join(rows) + '</ul>'
+        '<p style="margin:8px 0 0;">Sammenlign alltid samme produkt og pakning. Eksemplene sier ikke at ulike linser kan erstatte hverandre.</p></section>'
+    )
+
+
+def render_guide_page(slug: str, products_by_id: dict | None = None, now: datetime | None = None) -> str | None:
     guide = GUIDE_CONTENT.get(slug)
     if guide is None:
         return None
@@ -10230,7 +10291,12 @@ def render_guide_page(slug: str) -> str | None:
     # Kompakt søkeboks rett etter første avsnitt (alle guider åpner med et
     # <p> som svarer på spørsmålet) -- synlig uten å skyve svaret bort; den
     # fulle boksen med snarveier ligger nederst.
-    body_with_cta = guide["body_html"].replace("</p>", "</p>\n    " + render_guide_search_card(slug, compact=True), 1)
+    # The price examples are scoped to a single existing guide and the current build input.
+    # Without eligible offers, keep the original article and its existing product links.
+    price_examples = _guide_cost_examples(products_by_id, now) if (
+        slug == "hva-koster-kontaktlinser" and products_by_id is not None and now is not None
+    ) else ""
+    body_with_cta = guide["body_html"].replace("</p>", "</p>\n    " + price_examples + render_guide_search_card(slug, compact=True), 1)
 
     # Samme bilde som guide-kortet (GUIDE_PHOTOS) på selve artikkelen også --
     # Kai sitt eksplisitte ønske 2026-09-27. Første forsøk var et fullbredde
