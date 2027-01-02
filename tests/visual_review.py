@@ -44,6 +44,7 @@ pages = {
  'gsc-biofinity-brand-intent': 'merke/biofinity/',
  'gsc-colored-category-intent': 'kontaktlinser/fargede-linser/',
  'gsc-iwear-brand-intent': 'merke/iwear/',
+ 'gsc-eyeq-brand-intent': 'merke/eyeq/',
  'gsc-purchase-guide-intent': 'guide/hvordan-kjope-kontaktlinser-pa-nett/',
  'gsc-cost-guide-examples': 'guide/hva-koster-kontaktlinser/',
  'gsc-everclear-elite-pack-links': 'merke/everclear/',
@@ -526,6 +527,59 @@ with sync_playwright() as pw:
                 card.screenshot(path=str(out / f'{name}-{width}-product-card.png'), animations='disabled')
                 page.evaluate('window.scrollTo(0, 0)')
 
+            if name == 'gsc-eyeq-brand-intent':
+                import re
+                assert page.title() == "EyeQ linser – Produktoversikt og priser | Kontaktlinser.no"
+                description = page.locator('meta[name="description"]').get_attribute('content')
+                assert description == "Finn EyeQ-navnet ditt og se tilknyttede linser. Sammenlign varepriser uten frakt for den oppgitte pakningen når tilbud finnes."
+                assert page.locator('meta[property="og:title"]').get_attribute('content') == page.title()
+                assert page.locator('meta[property="og:description"]').get_attribute('content') == description
+                assert page.locator('link[rel="canonical"]').get_attribute('href') == 'https://kontaktlinser.no/merke/eyeq/'
+                assert page.locator('meta[name="robots"][content*="noindex" i]').count() == 0
+                assert page.locator('h1').inner_text() == 'EyeQ kontaktlinser'
+                assert page.locator('.hero-copy > p:not(.brand-hero-subtitle)').first.inner_text() == "Velg EyeQ-navnet ditt i oversikten. Vareprisene uten frakt gjelder produktene og pakningene som er oppgitt, ikke direkte tilbud på EyeQ-pakninger."
+                cards = page.locator('#product-list .product-tile')
+                assert cards.count() > 0
+                for slug, product_href, product_name, suffix in (
+                    ('eyeq-24-xr', '/kontaktlinser/biofinity/biofinity-xr-3-pack/', 'Biofinity XR 3-pack', 'xr-3-card'),
+                    ('eyeq-24', '/kontaktlinser/biofinity/biofinity-6-pack/', 'Biofinity 6-pack', 'monthly-6-card'),
+                    ('eyeq-one-day-classic', '/kontaktlinser/biomedics/biomedics-1day-extra-30-pack/', 'Biomedics 1 day Extra 30-pack', 'daily-30-card'),
+                ):
+                    href = f'/private-label/{slug}/'
+                    card = cards.filter(has=page.locator(f'a.product-tile-name-link[href="{href}"]'))
+                    assert card.count() == 1
+                    mapped = card.locator(f'a.product-tile-manufacturer[href="{product_href}"]')
+                    assert mapped.count() == 1 and mapped.inner_text() == '= ' + product_name
+                    alias = page.request.get(origin + href)
+                    product = page.request.get(origin + product_href)
+                    assert alias.status == product.status == 200
+                    assert f'<link rel="canonical" href="https://kontaktlinser.no{href}">' in alias.text()
+                    assert f'<link rel="canonical" href="https://kontaktlinser.no{product_href}">' in product.text()
+                    summary = re.search(r'<section class="product-ai-summary(?: fallback)?".*?</section>', product.text(), re.S)
+                    assert summary
+                    price = re.search(r'<strong>([^<]+ kr uten frakt)</strong>', summary[0])
+                    if price:
+                        assert 'ekskl. frakt' in card.locator('.product-tile-price-label-default').text_content()
+                        assert card.locator('.product-tile-price-number').inner_text().strip() == price[1].removesuffix(' kr uten frakt').strip()
+                    else:
+                        assert 'product-ai-summary fallback' in summary[0] and 'ingen ferske priser' in summary[0]
+                        assert 'Ingen tilbud tilgjengelig' in card.inner_text()
+                        assert card.locator('.product-tile-price-number').count() == 0
+                    card.scroll_into_view_if_needed()
+                    image = card.locator('.product-tile-image img')
+                    if image.count():
+                        image.scroll_into_view_if_needed()
+                        image.evaluate("(img) => { img.loading = 'eager'; }")
+                        source = image.get_attribute('src')
+                        assert source
+                        page.wait_for_function("(src) => Array.from(document.images).some(i => i.getAttribute('src') === src && i.complete && i.naturalWidth > 0)", arg=source, timeout=15000)
+                        image.evaluate('(img) => img.decode()')
+                    card.screenshot(path=str(out / f'{name}-{width}-{suffix}.png'), animations='disabled')
+                explainer = page.locator('.private-label-explainer')
+                assert "EyeQ-navn vises her med tilknyttet produktnavn og pakningsstørrelse." in explainer.inner_text()
+                explainer.scroll_into_view_if_needed()
+                explainer.screenshot(path=str(out / f'{name}-{width}-explainer.png'), animations='disabled')
+                page.evaluate('window.scrollTo(0, 0)')
             if name == 'gsc-iwear-brand-intent':
                 assert page.title() == "iWear linser – Produktoversikt og priser | Kontaktlinser.no"
                 description = page.locator('meta[name="description"]').get_attribute('content')
