@@ -11292,6 +11292,10 @@ _CATEGORY_SEO_INTENT = {
 }
 
 
+# Behold legacy-kategorien og #78s presise bytteintervall; kun prisintensjon.
+_GSC_MONTHLY_CATEGORY_INTENT = frozenset({"manedslinser"})
+
+
 def render_category_page(category_slug: str, category: dict, products: list[dict], now: datetime | None = None) -> str:
     now = now or datetime.now(timezone.utc)
 
@@ -11464,6 +11468,15 @@ def render_category_page(category_slug: str, category: dict, products: list[dict
     seo_title = f'Billige {category["label"].lower()} – Sammenlign priser | Kontaktlinser.no'
     if category_slug in _CATEGORY_SEO_INTENT:
         seo_title, intro_text = _CATEGORY_SEO_INTENT[category_slug]
+    if category_slug in _GSC_MONTHLY_CATEGORY_INTENT:
+        if not products:
+            intro_text = "Ingen produkter i oversikten akkurat nå."
+        elif mixed_monthly_category and "monthly" in intervals_present:
+            intro_text = "Sammenlign varepriser uten frakt på månedslinser og linser med kortere bytteintervall, for samme produkt og pakning når tilbud finnes."
+        elif intervals_present == {"monthly"}:
+            intro_text = "Sammenlign varepriser uten frakt på månedslinser for samme produkt og pakning når tilbud finnes."
+        else:
+            intro_text = "Sammenlign varepriser uten frakt for samme produkt og pakning når tilbud finnes."
 
     # "Hva er X?"-boks: kort, faktabasert forklaring + lenke til første guide
     # i kategoriens egen guide-liste (ingen hardkodet guide-slug her). Egen

@@ -1145,6 +1145,66 @@ def test_colored_category_intent_uses_synonym_without_new_product_claims():
             assert rt.render_category_page(other, CATALOG["categories"][other], other_products, NOW) == other_html
 
 
+def test_monthly_category_intent_preserves_interval_and_pack_price_contract():
+    from unittest.mock import patch
+
+    slug = "manedslinser"
+    category = CATALOG["categories"][slug]
+    products = [p for p in LENSES if p["category_slug"] == slug
+                and p["id"] not in gp.PRODUCT_ALIASES]
+    assert products and rt._GSC_MONTHLY_CATEGORY_INTENT == {slug}
+    mixed = "Sammenlign varepriser uten frakt på månedslinser og linser med kortere bytteintervall, for samme produkt og pakning når tilbud finnes."
+    pure = "Sammenlign varepriser uten frakt på månedslinser for samme produkt og pakning når tilbud finnes."
+    fallback = "Sammenlign varepriser uten frakt for samme produkt og pakning når tilbud finnes."
+    empty = "Ingen produkter i oversikten akkurat nå."
+    title = "Billige månedslinser – Sammenlign priser | Kontaktlinser.no"
+
+    def render_monthly(items):
+        return rt.render_category_page(slug, category, items, NOW)
+
+    def normalize(markup):
+        head, body = markup.split("</head>", 1)
+        head = re.sub(r'<meta name="description" content="[^"]*">', '', head, count=1)
+        head = re.sub(r'<meta property="og:description" content="[^"]*">', '', head, count=1)
+        body = re.sub(r'(<h1>Månedslinser</h1>\s*)<p>[^<]*</p>', r'\1<INTRO>', body, count=1)
+        return head + "</head>" + body
+
+    pure_products = [p for p in products if spec(p, "Brukstid") == "Månedslinse"]
+    assert 0 < len(pure_products) < len(products)
+    short_only = [p for p in products if spec(p, "Brukstid") in ("14-dagerslinse", "Ukelinse (7 dager)")]
+    assert short_only
+    unknown = copy.deepcopy(pure_products[0])
+    unknown["specs"] = [[k, val] for k, val in unknown["specs"] if k != "Brukstid"]
+    no_offers = [dict(p, offers=[]) for p in products]
+    for items, desc in ((products, mixed), (no_offers, mixed), (pure_products, pure),
+                        (short_only, fallback), ([unknown], fallback), ([], empty)):
+        actual = render_monthly(items)
+        with patch.object(rt, "_GSC_MONTHLY_CATEGORY_INTENT", frozenset()):
+            baseline = render_monthly(items)
+        assert len(desc) <= 155
+        assert f"<title>{rt.escape(title)}</title>" in actual
+        assert f'<meta property="og:title" content="{rt.escape(title)}">' in actual
+        assert f'<meta name="description" content="{rt.escape(desc)}">' in actual
+        assert f'<meta property="og:description" content="{rt.escape(desc)}">' in actual
+        assert f'<h1>Månedslinser</h1>\n      <p>{rt.escape(desc)}</p>' in actual
+        assert f'<link rel="canonical" href="{rt.BASE_URL}/kontaktlinser/{slug}/">' in actual
+        assert normalize(actual) == normalize(baseline)
+        if items is products:
+            assert 'data-replacement="fortnightly"' in actual
+            assert 'data-replacement="weekly"' in actual
+            assert 'data-replacement="monthly"' in actual
+            assert "Bruk filteret «Bytteintervall» for å avgrense utvalget." in actual
+        if items is no_offers:
+            assert 'class="product-tile-price-number"' not in actual
+
+    for other in ("dagslinser", "fargede-linser"):
+        other_products = [p for p in LENSES if p["category_slug"] == other
+                          and p["id"] not in gp.PRODUCT_ALIASES]
+        actual = rt.render_category_page(other, CATALOG["categories"][other], other_products, NOW)
+        with patch.object(rt, "_GSC_MONTHLY_CATEGORY_INTENT", frozenset()):
+            assert rt.render_category_page(other, CATALOG["categories"][other], other_products, NOW) == actual
+
+
 def test_acuvue_brand_intent_precise_pack_price_and_safe_fallback():
     from unittest.mock import patch
 
