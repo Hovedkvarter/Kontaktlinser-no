@@ -12440,6 +12440,8 @@ def render_solution_category_page(solution_category: str, products: list[dict], 
 
 _GSC_PRIVATE_LABEL_BRAND_INTENT = frozenset({"easyvision"})
 _GSC_IWEAR_BRAND_INTENT = frozenset({"iwear"})
+# Direct GSC Norway, web, 04.12–31.12.2026: EyeQ brand search intent.
+_GSC_EYEQ_BRAND_INTENT = frozenset({"eyeq"})
 
 
 def render_private_label_brand_page(chain: str, labels: list[dict], products_by_id: dict, categories: dict, now: datetime | None = None, price_history: dict | None = None) -> str:
@@ -12578,6 +12580,15 @@ def render_private_label_brand_page(chain: str, labels: list[dict], products_by_
             "Se informasjon om iWear og optikerkjedenes egne merkenavn. Ingen produktkoblinger er tilgjengelige akkurat nå."
         )
 
+    eyeq_intent = slug in _GSC_EYEQ_BRAND_INTENT
+    if eyeq_intent:
+        brand_seo_title = "EyeQ linser – Produktoversikt og priser | Kontaktlinser.no"
+        meta_description = (
+            "Finn EyeQ-navnet ditt og se tilknyttede linser. Sammenlign varepriser uten frakt for den oppgitte pakningen når tilbud finnes."
+            if rows else
+            "Se informasjon om EyeQ og optikerkjedenes egne merkenavn. Ingen produktkoblinger er tilgjengelige akkurat nå."
+        )
+
     # -- Tall på tvers av HELE settet, brukt av stat-stripen, "i tall" og
     # FAQ-en -- samme utregningsmønster som render_brand_page(). --
     all_eligible = [o for r in rows for o in r["eligible"]]
@@ -12613,6 +12624,11 @@ def render_private_label_brand_page(chain: str, labels: list[dict], products_by_
     if iwear_intent:
         brand_intro_sentence = (
             "Velg iWear-navnet ditt i oversikten. Vareprisene uten frakt gjelder de tilknyttede produktene når tilbud finnes."
+            if rows else "Ingen produktkoblinger er tilgjengelige akkurat nå."
+        )
+    if eyeq_intent:
+        brand_intro_sentence = (
+            "Velg EyeQ-navnet ditt i oversikten. Vareprisene uten frakt gjelder produktene og pakningene som er oppgitt, ikke direkte tilbud på EyeQ-pakninger."
             if rows else "Ingen produktkoblinger er tilgjengelige akkurat nå."
         )
 
@@ -12874,6 +12890,13 @@ def render_private_label_brand_page(chain: str, labels: list[dict], products_by_
             '<strong>Hva er iWear?</strong> I oversikten er iWear-navn koblet til eksisterende katalogprodukter. Sjekk produktnavn og pakningsstørrelse hos nettbutikken før du bestiller. Se <a href="/private-label/">oversikten over optikerkjedenes egne merker</a> for hvilken kjede som står bak.'
             if rows else
             '<strong>Hva er iWear?</strong> Se <a href="/private-label/">oversikten over optikerkjedenes egne merker</a> for hvilken kjede som står bak.'
+        )
+
+    if eyeq_intent:
+        private_label_explainer = (
+            '<strong>Hva er EyeQ?</strong> EyeQ-navn vises her med tilknyttet produktnavn og pakningsstørrelse. Sjekk produktnavn og pakningsstørrelse hos nettbutikken før du bestiller. Se <a href="/private-label/">oversikten over optikerkjedenes egne merker</a> for hvilken kjede som står bak.'
+            if rows else
+            '<strong>Hva er EyeQ?</strong> Se <a href="/private-label/">oversikten over optikerkjedenes egne merker</a> for hvilken kjede som står bak.'
         )
 
     schema_items = ",\n      ".join(
