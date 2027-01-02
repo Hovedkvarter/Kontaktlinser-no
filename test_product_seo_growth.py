@@ -1145,6 +1145,60 @@ def test_colored_category_intent_uses_synonym_without_new_product_claims():
             assert rt.render_category_page(other, CATALOG["categories"][other], other_products, NOW) == other_html
 
 
+def test_acuvue_brand_intent_precise_pack_price_and_safe_fallback():
+    from unittest.mock import patch
+
+    slug = "acuvue"
+    products = [p for p in LENSES if p["brand_slug"] == slug and p["id"] not in gp.PRODUCT_ALIASES]
+    assert products and rt._GSC_ACUVUE_BRAND_INTENT == {slug}
+    title = "Acuvue linser – Sammenlign priser | Kontaktlinser.no"
+    description = "Finn Acuvue-linser i produktoversikten. Sammenlign varepriser uten frakt for samme produkt og pakning hos norske nettbutikker når tilbud finnes."
+    empty_description = "Ingen Acuvue-produkter er tilgjengelige i oversikten akkurat nå."
+    assert len(title) <= 70 and len(description) <= 155
+
+    def render_brand(items):
+        return rt.render_brand_page(slug, products[0]["brand_label"], items,
+                                    CATALOG["categories"], FAMILIES, NOW)
+
+    def normalize(markup):
+        head, body = markup.split("</head>", 1)
+        head = re.sub(r'<title>[^<]*</title>', '', head, count=1)
+        head = re.sub(r'<meta name="description" content="[^"]*">', '', head, count=1)
+        head = re.sub(r'<meta property="og:(?:title|description)" content="[^"]*">', '', head)
+        body = re.sub(r'(<h1>Acuvue</h1>\s*(?:<p class="brand-hero-subtitle">[^<]*</p>\s*)?)<p>[^<]*</p>',
+                      r'\1<INTRO>', body, count=1)
+        return head + "</head>" + body
+
+    no_offers = [dict(p, offers=[]) for p in products]
+    stale = [dict(p, offers=[dict(o, checked_at="2020-01-01T00:00:00+00:00", is_stale=True)
+                            for o in p["offers"]]) for p in products]
+    for subset in (products, no_offers, stale, []):
+        actual = render_brand(subset)
+        expected = description if subset else empty_description
+        with patch.object(rt, "_GSC_ACUVUE_BRAND_INTENT", frozenset()):
+            baseline = render_brand(subset)
+        assert normalize(actual) == normalize(baseline)
+        assert f"<title>{rt.escape(title)}</title>" in actual
+        assert f'<meta name="description" content="{rt.escape(expected)}">' in actual
+        assert f'<meta property="og:title" content="{rt.escape(title)}">' in actual
+        assert f'<meta property="og:description" content="{rt.escape(expected)}">' in actual
+        assert f'<link rel="canonical" href="{rt.BASE_URL}/merke/{slug}/">' in actual
+        assert '<h1>Acuvue</h1>' in actual and f'<p>{rt.escape(expected)}</p>' in actual
+        assert "alltid billigste tilgjengelige tilbud" not in expected and " kr" not in expected
+        if not subset:
+            assert 'class="product-tile" data-category=' not in actual
+        elif subset is no_offers:
+            assert 'class="product-tile-price-number"' not in actual
+
+    for other_slug in ("air-optix", "eyexpert", "everclear"):
+        other = [p for p in LENSES if p["brand_slug"] == other_slug and p["id"] not in gp.PRODUCT_ALIASES]
+        assert other
+        args = (other_slug, other[0]["brand_label"], other, CATALOG["categories"], FAMILIES, NOW)
+        unchanged = rt.render_brand_page(*args)
+        with patch.object(rt, "_GSC_ACUVUE_BRAND_INTENT", frozenset()):
+            assert unchanged == rt.render_brand_page(*args)
+
+
 def main() -> int:
     failed = 0
     for fn in [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]:
