@@ -42,6 +42,7 @@ october_11_air_optix_prices = {
 pages = {
  'gsc-acuvue-brand-intent': 'merke/acuvue/',
  'gsc-biofinity-brand-intent': 'merke/biofinity/',
+ 'gsc-proclear-brand-intent': 'merke/proclear/',
  'gsc-colored-category-intent': 'kontaktlinser/fargede-linser/',
  'gsc-iwear-brand-intent': 'merke/iwear/',
  'gsc-eyeq-brand-intent': 'merke/eyeq/',
@@ -711,6 +712,54 @@ with sync_playwright() as pw:
                     assert card.count() == 1 and expected_name in card.inner_text()
                     product = page.request.get(origin + href)
                     assert product.status == 200
+                    summary = re.search(r'<section class="product-ai-summary(?: fallback)?".*?</section>', product.text(), re.S)
+                    assert summary
+                    price = re.search(r'<strong>([^<]+ kr uten frakt)</strong>', summary[0])
+                    if price:
+                        assert 'ekskl. frakt' in card.locator('.product-tile-price-label-default').text_content()
+                        assert card.locator('.product-tile-price-number').is_visible()
+                        assert card.locator('.product-tile-price-number').inner_text().strip() == price[1].removesuffix(' kr uten frakt').strip()
+                    else:
+                        assert 'product-ai-summary fallback' in summary[0] and 'ingen ferske priser' in summary[0]
+                        assert 'Ingen tilbud tilgjengelig' in card.inner_text()
+                        assert card.locator('.product-tile-price-number').count() == 0
+                    card.scroll_into_view_if_needed()
+                    image = card.locator('.product-tile-image img')
+                    if image.count():
+                        image.scroll_into_view_if_needed()
+                        image.evaluate("(img) => { img.loading = 'eager'; }")
+                        source = image.get_attribute('src')
+                        assert source
+                        page.wait_for_function("(src) => Array.from(document.images).some(i => i.getAttribute('src') === src && i.complete && i.naturalWidth > 0)", arg=source, timeout=15000)
+                        image.evaluate('(img) => img.decode()')
+                    card.screenshot(path=str(out / f'{name}-{width}-{suffix}.png'), animations='disabled')
+                page.evaluate('window.scrollTo(0, 0)')
+            if name == 'gsc-proclear-brand-intent':
+                import re
+                assert page.title() == "Proclear linser – Sammenlign priser | Kontaktlinser.no"
+                intro = page.locator('.hero-copy > p:not(.brand-hero-subtitle)').first.inner_text()
+                assert intro == "Finn Proclear-linser i produktoversikten. Sammenlign varepriser uten frakt for samme produkt og pakning hos norske nettbutikker når tilbud finnes."
+                assert page.locator('meta[name="description"]').get_attribute('content') == intro
+                assert page.locator('meta[property="og:title"]').get_attribute('content') == page.title()
+                assert page.locator('meta[property="og:description"]').get_attribute('content') == intro
+                assert page.locator('link[rel="canonical"]').get_attribute('href') == 'https://kontaktlinser.no/merke/proclear/'
+                assert page.locator('meta[name="robots"][content*="noindex" i]').count() == 0
+                assert page.locator('h1').inner_text() == 'Proclear'
+                assert page.locator('a.brand-serie-card[href="/serie/proclear/"]').count() == 1
+                assert page.locator('a.brand-serie-card[href="/serie/proclear-1day/"]').count() == 1
+                assert page.locator('a.brand-serie-card[href="/serie/proclear-xr/"]').count() == 1
+                cards = page.locator('#product-list .product-tile')
+                assert cards.count() > 0
+                for href, expected_name, suffix in (
+                    ('/kontaktlinser/proclear/proclear-sphere-6-pack/', 'Proclear Sphere 6-pack', 'sphere-6-card'),
+                    ('/kontaktlinser/proclear/proclear-1-day-90-pack/', 'Proclear 1 day 90-pack', 'daily-90-card'),
+                    ('/kontaktlinser/proclear/proclear-multifocal-toric-3-pack/', 'Proclear Multifocal Toric 3-pack', 'toric-multifocal-3-card'),
+                ):
+                    card = cards.filter(has=page.locator(f'a.product-tile-name-link[href="{href}"]'))
+                    assert card.count() == 1 and expected_name in card.inner_text()
+                    product = page.request.get(origin + href)
+                    assert product.status == 200
+                    assert f'<link rel="canonical" href="https://kontaktlinser.no{href}">' in product.text()
                     summary = re.search(r'<section class="product-ai-summary(?: fallback)?".*?</section>', product.text(), re.S)
                     assert summary
                     price = re.search(r'<strong>([^<]+ kr uten frakt)</strong>', summary[0])
