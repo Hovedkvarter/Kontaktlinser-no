@@ -41,6 +41,7 @@ october_11_air_optix_prices = {
 }
 pages = {
  'gsc-acuvue-brand-intent': 'merke/acuvue/',
+ 'gsc-biofinity-brand-intent': 'merke/biofinity/',
  'gsc-colored-category-intent': 'kontaktlinser/fargede-linser/',
  'gsc-iwear-brand-intent': 'merke/iwear/',
  'gsc-purchase-guide-intent': 'guide/hvordan-kjope-kontaktlinser-pa-nett/',
@@ -630,6 +631,52 @@ with sync_playwright() as pw:
                         page.wait_for_function("(src) => Array.from(document.images).some(i => i.getAttribute('src') === src && i.complete && i.naturalWidth > 0)", arg=source, timeout=15000)
                         image.evaluate('(img) => img.decode()')
                     assert page.request.get(origin + href).status == 200
+                    card.screenshot(path=str(out / f'{name}-{width}-{suffix}.png'), animations='disabled')
+                page.evaluate('window.scrollTo(0, 0)')
+            if name == 'gsc-biofinity-brand-intent':
+                import re
+                assert page.title() == "Biofinity linser – Sammenlign priser | Kontaktlinser.no"
+                intro = page.locator('.hero-copy > p:not(.brand-hero-subtitle)').first.inner_text()
+                assert intro == "Finn Biofinity-linser i produktoversikten. Sammenlign varepriser uten frakt for samme produkt og pakning hos norske nettbutikker når tilbud finnes."
+                assert page.locator('meta[name="description"]').get_attribute('content') == intro
+                assert page.locator('meta[property="og:title"]').get_attribute('content') == page.title()
+                assert page.locator('meta[property="og:description"]').get_attribute('content') == intro
+                assert page.locator('link[rel="canonical"]').get_attribute('href') == 'https://kontaktlinser.no/merke/biofinity/'
+                assert page.locator('meta[name="robots"][content*="noindex" i]').count() == 0
+                assert page.locator('h1').inner_text() == 'Biofinity'
+                assert page.locator('a.brand-serie-card[href="/serie/biofinity/"]').count() == 1
+                assert page.locator('a.brand-serie-card[href="/serie/biofinity-xr/"]').count() == 1
+                cards = page.locator('#product-list .product-tile')
+                assert cards.count() > 0
+                for href, expected_name, suffix in (
+                    ('/kontaktlinser/biofinity/biofinity-6-pack/', 'Biofinity 6-pack', 'sphere-6-card'),
+                    ('/kontaktlinser/biofinity/biofinity-xr-3-pack/', 'Biofinity XR 3-pack', 'xr-3-card'),
+                    ('/kontaktlinser/biofinity/biofinity-multifocal-toric-3-pack/', 'Biofinity Toric Multifocal 3-pack', 'toric-multifocal-3-card'),
+                ):
+                    card = cards.filter(has=page.locator(f'a.product-tile-name-link[href="{href}"]'))
+                    assert card.count() == 1 and expected_name in card.inner_text()
+                    product = page.request.get(origin + href)
+                    assert product.status == 200
+                    summary = re.search(r'<section class="product-ai-summary(?: fallback)?".*?</section>', product.text(), re.S)
+                    assert summary
+                    price = re.search(r'<strong>([^<]+ kr uten frakt)</strong>', summary[0])
+                    if price:
+                        assert 'ekskl. frakt' in card.locator('.product-tile-price-label-default').text_content()
+                        assert card.locator('.product-tile-price-number').is_visible()
+                        assert card.locator('.product-tile-price-number').inner_text().strip() == price[1].removesuffix(' kr uten frakt').strip()
+                    else:
+                        assert 'product-ai-summary fallback' in summary[0] and 'ingen ferske priser' in summary[0]
+                        assert 'Ingen tilbud tilgjengelig' in card.inner_text()
+                        assert card.locator('.product-tile-price-number').count() == 0
+                    card.scroll_into_view_if_needed()
+                    image = card.locator('.product-tile-image img')
+                    if image.count():
+                        image.scroll_into_view_if_needed()
+                        image.evaluate("(img) => { img.loading = 'eager'; }")
+                        source = image.get_attribute('src')
+                        assert source
+                        page.wait_for_function("(src) => Array.from(document.images).some(i => i.getAttribute('src') === src && i.complete && i.naturalWidth > 0)", arg=source, timeout=15000)
+                        image.evaluate('(img) => img.decode()')
                     card.screenshot(path=str(out / f'{name}-{width}-{suffix}.png'), animations='disabled')
                 page.evaluate('window.scrollTo(0, 0)')
             if name == 'gsc-colored-category-intent':

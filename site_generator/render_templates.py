@@ -6858,6 +6858,9 @@ _GSC_BRAND_INTENT = frozenset({"eyexpert"})
 # Direkte GSC Norge 04.12–31.12.2026: bred Acuvue-merkeintensjon.
 _GSC_ACUVUE_BRAND_INTENT = frozenset({"acuvue"})
 
+# Direkte GSC Norge 04.12–31.12.2026: bred Biofinity-merkeintensjon.
+_GSC_BIOFINITY_BRAND_INTENT = frozenset({"biofinity"})
+
 # GSC Norge 04.12–31.12.2026: ELITE har ingen egen serieside.
 # Kun eksisterende, eksakt identifiserte pakningsadresser.
 _GSC_ELITE_BRAND_LINK_PACKS = (5, 30, 90, 180)
@@ -6981,6 +6984,14 @@ def render_brand_page(brand_slug: str, brand_label: str, products: list[dict], c
             if products else "Ingen Acuvue-produkter er tilgjengelige i oversikten akkurat nå."
         )
 
+    biofinity_intent = brand_slug in _GSC_BIOFINITY_BRAND_INTENT
+    if biofinity_intent:
+        brand_seo_title = "Biofinity linser – Sammenlign priser | Kontaktlinser.no"
+        meta_description = (
+            "Finn Biofinity-linser i produktoversikten. Sammenlign varepriser uten frakt for samme produkt og pakning hos norske nettbutikker når tilbud finnes."
+            if products else "Ingen Biofinity-produkter er tilgjengelige i oversikten akkurat nå."
+        )
+
     manufacturer_card_line = (
         f'<a class="product-tile-manufacturer" href="/produsent/{manufacturer_slug}/">{escape(MANUFACTURERS[manufacturer_slug]["name"])}</a>'
         if manufacturer_slug else ""
@@ -7041,7 +7052,7 @@ def render_brand_page(brand_slug: str, brand_label: str, products: list[dict], c
             'Sjekk tilgjengelighet og varepris uten frakt på produktsiden.'
         )
 
-    if acuvue_intent:
+    if acuvue_intent or biofinity_intent:
         brand_intro_sentence = escape(meta_description)
 
     if brand_slug == "everclear" and _GSC_ELITE_BRAND_LINK_PACKS:
