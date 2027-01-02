@@ -1742,6 +1742,84 @@ def test_hydraluxe_series_intent_preserves_pack_price_schema_and_fallback():
             assert rendered == markup(other_items, other)
 
 
+
+def test_biomedics_brand_intent_precise_pack_price_and_safe_fallback():
+    from unittest.mock import patch
+
+    slug = "biomedics"
+    products = [p for p in LENSES if p["brand_slug"] == slug and p["id"] not in gp.PRODUCT_ALIASES]
+    assert rt._GSC_BIOMEDICS_BRAND_INTENT == {slug}
+    assert len(products) == 5 and {(p["id"], p["brand_slug"], p["slug"], p["name"]) for p in products} == {
+        ("biomedics-55-evolution-6pk", "biomedics", "biomedics-55-evolution-6-pack", "Biomedics 55 Evolution 6-pack"),
+        ("biomedics-1day-xtra-30pk", "biomedics", "biomedics-1day-extra-30-pack", "Biomedics 1 day Extra 30-pack"),
+        ("biomedics-1day-xtra-90pk", "biomedics", "biomedics-1day-extra-90-pack", "Biomedics 1 day Extra 90-pack"),
+        ("biomedics-1day-xtra-toric-30pk", "biomedics", "biomedics-1day-extra-toric-30-pack", "Biomedics 1 day Extra Toric 30-pack"),
+        ("biomedics-toric-6pk", "biomedics", "biomedics-toric-6-pack", "Biomedics Toric 6-pack"),
+    }
+    title = "Biomedics linser – Sammenlign priser | Kontaktlinser.no"
+    description = "Se Biomedics 1 day Extra, 1 day Extra Toric, 55 Evolution og Toric. Sammenlign varepriser uten frakt for samme produkt og pakning når tilbud finnes."
+    fallback_description = "Se Biomedics-linser og pakningsstørrelser. Sammenlign varepriser uten frakt for samme produkt og pakning når tilbud finnes."
+    empty_description = "Ingen Biomedics-produkter er tilgjengelige i oversikten akkurat nå."
+    assert len(title) <= 70 and len(description) <= 155
+
+    def render_brand(items):
+        return rt.render_brand_page(slug, products[0]["brand_label"], items,
+                                    CATALOG["categories"], FAMILIES, NOW)
+
+    def normalize(markup):
+        head, body = markup.split("</head>", 1)
+        head = re.sub(r'<title>[^<]*</title>', '', head, count=1)
+        head = re.sub(r'<meta name="description" content="[^"]*">', '', head, count=1)
+        head = re.sub(r'<meta property="og:(?:title|description)" content="[^"]*">', '', head)
+        body = re.sub(r'(<h1>Biomedics</h1>\s*(?:<p class="brand-hero-subtitle">[^<]*</p>\s*)?)<p>[^<]*</p>',
+                      r'\1<INTRO>', body, count=1)
+        return head + "</head>" + body
+
+    no_offers = [dict(p, offers=[]) for p in products]
+    stale = [dict(p, offers=[dict(o, checked_at="2020-01-01T00:00:00+00:00", is_stale=True)
+                            for o in p["offers"]]) for p in products]
+    mixed = [dict(p, offers=[] if p["id"] == "biomedics-1day-xtra-30pk" else p["offers"]) for p in products]
+    wrong_name = [dict(products[0], name="Biomedics test fixture")] + products[1:]
+    for subset, expected in ((products, description), (no_offers, description), (stale, description),
+                             (mixed, description), (products[:-1], fallback_description),
+                             (products + [products[0]], fallback_description),
+                             (wrong_name, fallback_description), ([], empty_description)):
+        actual = render_brand(subset)
+        with patch.object(rt, "_GSC_BIOMEDICS_BRAND_INTENT", frozenset()):
+            baseline = render_brand(subset)
+        # All existing HTML, including card, series, prices, links and schema,
+        # remains byte-identical outside title/meta/OG/intro.
+        assert normalize(actual) == normalize(baseline)
+        assert f"<title>{rt.escape(title)}</title>" in actual
+        assert f'<meta name="description" content="{rt.escape(expected)}">' in actual
+        assert f'<meta property="og:title" content="{rt.escape(title)}">' in actual
+        assert f'<meta property="og:description" content="{rt.escape(expected)}">' in actual
+        assert f'<link rel="canonical" href="{rt.BASE_URL}/merke/{slug}/">' in actual
+        assert '<h1>Biomedics</h1>' in actual and f'<p>{rt.escape(expected)}</p>' in actual
+        assert "alltid billigste tilgjengelige tilbud" not in expected and " kr" not in expected
+        if subset is products:
+            assert 'class="brand-serie-card" href="/serie/biomedics-1day-xtra/"' in actual
+            assert 'class="brand-serie-card" href="/serie/biomedics/"' in actual
+            for p in products:
+                assert f'href="/kontaktlinser/biomedics/{p["slug"]}/"' in actual
+        if not subset:
+            assert 'class="product-tile" data-category=' not in actual
+        elif subset is no_offers or subset is stale:
+            assert 'class="product-tile-price-number"' not in actual
+        elif subset is mixed:
+            card = re.search(r'<a class="product-tile-name-link" href="/kontaktlinser/biomedics/biomedics-1day-extra-30-pack/".*?<a class="product-tile-cta"[^>]*>[^<]*</a>\s*</div>', actual, re.S)
+            assert card and "Ingen tilbud tilgjengelig" in card[0]
+            assert 'class="product-tile-price-number"' not in card[0]
+
+    for other_slug in ("acuvue", "biofinity", "biotrue", "air-optix", "eyexpert", "everclear", "proclear", "clearlii"):
+        other = [p for p in LENSES if p["brand_slug"] == other_slug and p["id"] not in gp.PRODUCT_ALIASES]
+        assert other
+        args = (other_slug, other[0]["brand_label"], other, CATALOG["categories"], FAMILIES, NOW)
+        unchanged = rt.render_brand_page(*args)
+        with patch.object(rt, "_GSC_BIOMEDICS_BRAND_INTENT", frozenset()):
+            assert unchanged == rt.render_brand_page(*args)
+
+
 def main() -> int:
     failed = 0
     for fn in [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]:
