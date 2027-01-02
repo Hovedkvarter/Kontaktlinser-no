@@ -1171,11 +1171,13 @@ def test_monthly_category_intent_preserves_interval_and_pack_price_contract():
 
     pure_products = [p for p in products if spec(p, "Brukstid") == "Månedslinse"]
     assert 0 < len(pure_products) < len(products)
+    short_only = [p for p in products if spec(p, "Brukstid") in ("14-dagerslinse", "Ukelinse (7 dager)")]
+    assert short_only
     unknown = copy.deepcopy(pure_products[0])
     unknown["specs"] = [[k, val] for k, val in unknown["specs"] if k != "Brukstid"]
     no_offers = [dict(p, offers=[]) for p in products]
     for items, desc in ((products, mixed), (no_offers, mixed), (pure_products, pure),
-                        ([unknown], fallback), ([], empty)):
+                        (short_only, fallback), ([unknown], fallback), ([], empty)):
         actual = render_monthly(items)
         with patch.object(rt, "_GSC_MONTHLY_CATEGORY_INTENT", frozenset()):
             baseline = render_monthly(items)
