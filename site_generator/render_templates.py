@@ -6855,6 +6855,9 @@ def brand_series_card(s: dict, index: int) -> str:
 # Direkte GSC Norge 03.12–30.12.2026: merkesiden Eyexpert.
 _GSC_BRAND_INTENT = frozenset({"eyexpert"})
 
+# Direkte GSC Norge 04.12–31.12.2026: bred Acuvue-merkeintensjon.
+_GSC_ACUVUE_BRAND_INTENT = frozenset({"acuvue"})
+
 # GSC Norge 04.12–31.12.2026: ELITE har ingen egen serieside.
 # Kun eksisterende, eksakt identifiserte pakningsadresser.
 _GSC_ELITE_BRAND_LINK_PACKS = (5, 30, 90, 180)
@@ -6970,6 +6973,14 @@ def render_brand_page(brand_slug: str, brand_label: str, products: list[dict], c
             "Se Eyexpert-linsene vi følger. Sjekk produktinformasjon, pakningsstørrelser og varepriser uten frakt når tilbud er tilgjengelige."
         )
 
+    acuvue_intent = brand_slug in _GSC_ACUVUE_BRAND_INTENT
+    if acuvue_intent:
+        brand_seo_title = "Acuvue linser – Sammenlign priser | Kontaktlinser.no"
+        meta_description = (
+            "Finn Acuvue-linser i produktoversikten. Sammenlign varepriser uten frakt for samme produkt og pakning hos norske nettbutikker når tilbud finnes."
+            if products else "Ingen Acuvue-produkter er tilgjengelige i oversikten akkurat nå."
+        )
+
     manufacturer_card_line = (
         f'<a class="product-tile-manufacturer" href="/produsent/{manufacturer_slug}/">{escape(MANUFACTURERS[manufacturer_slug]["name"])}</a>'
         if manufacturer_slug else ""
@@ -7029,6 +7040,9 @@ def render_brand_page(brand_slug: str, brand_label: str, products: list[dict], c
             'Vi følger <a href="/kontaktlinser/eyexpert/eyexpert-natural-30-pack/">Eyexpert Natural 30-pack</a>. '
             'Sjekk tilgjengelighet og varepris uten frakt på produktsiden.'
         )
+
+    if acuvue_intent:
+        brand_intro_sentence = escape(meta_description)
 
     if brand_slug == "everclear" and _GSC_ELITE_BRAND_LINK_PACKS:
         identities = {(p["id"], p["brand_slug"], p["slug"], p["name"]) for p in products}
