@@ -138,6 +138,7 @@ def review_outbound_navigation(pw, root: Path, out: Path):
                         element.tap()
                     else:
                         element.click()
+                print('OUTBOUND test mode:', mode, flush=True)
                 open_path(BRAND)
                 zero('brand-render')
                 card = page.locator(f'a.product-tile-cta[href="{PRODUCT}"]').first
@@ -148,9 +149,10 @@ def review_outbound_navigation(pw, root: Path, out: Path):
                 page.wait_for_timeout(200)
                 zero('card-hover-focus')
                 activate(card)
-                page.wait_for_load_state('domcontentloaded')
+                page.wait_for_url(ORIGIN + PRODUCT, wait_until='domcontentloaded')
                 assert urlsplit(page.url).path == PRODUCT
                 zero('card-internal-navigation')
+                print('OUTBOUND internal card PASS:', mode, flush=True)
                 for path in (PRODUCT, CARE):
                     if path != PRODUCT:
                         open_path(path)
@@ -195,6 +197,7 @@ def review_outbound_navigation(pw, root: Path, out: Path):
                         destination.close()
                         report.append({'mode': mode, 'width': width, 'surface': path,
                                        'activation': kind, 'synthetic_get': 1, 'local_event': 1})
+                    print('OUTBOUND product surface PASS:', mode, path, flush=True)
                     nav.clear()
                 open_path(GUIDE)
                 zero('guide-render')
