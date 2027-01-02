@@ -812,6 +812,47 @@ def test_eyexpert_brand_intent_and_product_link():
         assert unchanged == rt.render_brand_page(*args)
 
 
+
+
+def test_purchase_guide_search_intent_and_same_pack_price_link():
+    from unittest.mock import patch
+
+    slug = "hvordan-kjope-kontaktlinser-pa-nett"
+    guide = rt.GUIDE_CONTENT[slug]
+    title = "Bestille linser på nett – Slik går du frem | Kontaktlinser.no"
+    description = "Skal du bestille kontaktlinser på nett? Finn riktig produkt og pakning, sammenlign varepriser uten frakt og fullfør kjøpet hos nettbutikken du velger."
+    step = '  <li><a href="/billige-linser-pa-nett/">Sammenlign varepriser uten frakt</a> for samme produkt og pakning hos norske nettbutikker. Sjekk frakt og totalbeløp før du bestiller.</li>'
+    old_step = '  <li>Sammenlign totalpris hos norske forhandlere</li>'
+    assert len(title) <= 70 and len(description) <= 155
+    assert guide["seo_title"] == title and guide["seo_description"] == description
+    assert guide["body_html"].count(step) == 1
+    rendered = rt.render_guide_page(slug)
+    assert f"<title>{rt.escape(title)}</title>" in rendered
+    assert f'<meta name="description" content="{rt.escape(description)}">' in rendered
+    assert f'<meta property="og:title" content="{rt.escape(title)}">' in rendered
+    assert f'<meta property="og:description" content="{rt.escape(description)}">' in rendered
+    assert '<h1>Hvordan kjøpe kontaktlinser på nett</h1>' in rendered
+    assert f'<link rel="canonical" href="{rt.BASE_URL}/guide/{slug}/">' in rendered
+    assert '<a href="/kontaktlinser/biofinity/biofinity-6-pack/">Biofinity</a>' in rendered
+    assert rendered.count(step) == 1
+    # Preserve article/FAQ schema, byline, all existing other text and links; no price promises.
+    baseline_values = {"seo_title": None, "seo_description": None,
+                       "body_html": guide["body_html"].replace(step, old_step, 1)}
+    with patch.dict(guide, baseline_values):
+        baseline = rt.render_guide_page(slug)
+    old_title = "Hvordan kjøpe kontaktlinser på nett | Kontaktlinser.no"
+    old_description = guide["description"]
+    normalized = rendered.replace(f"<title>{rt.escape(title)}</title>", f"<title>{rt.escape(old_title)}</title>", 1)
+    normalized = normalized.replace(f'<meta name="description" content="{rt.escape(description)}">', f'<meta name="description" content="{rt.escape(old_description)}">', 1)
+    normalized = normalized.replace(f'<meta property="og:title" content="{rt.escape(title)}">', f'<meta property="og:title" content="{rt.escape(old_title)}">', 1)
+    normalized = normalized.replace(f'<meta property="og:description" content="{rt.escape(description)}">', f'<meta property="og:description" content="{rt.escape(old_description)}">', 1)
+    assert normalized.replace(step, old_step, 1) == baseline
+    other = rt.GUIDE_CONTENT["vedlikehold-av-kontaktlinser"]
+    assert "seo_title" not in other and "seo_description" not in other
+    other_html = rt.render_guide_page("vedlikehold-av-kontaktlinser")
+    assert f'<meta name="description" content="{rt.escape(other["description"])}">' in other_html
+
+
 def test_daily_category_intent_and_contextual_guide_link():
     from unittest.mock import patch
 

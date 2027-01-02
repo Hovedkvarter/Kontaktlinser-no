@@ -40,6 +40,7 @@ october_11_air_optix_prices = {
     'history-air-optix-hydraglyde-astigmatism': (575.0, 'Lensway'),
 }
 pages = {
+ 'gsc-purchase-guide-intent': 'guide/hvordan-kjope-kontaktlinser-pa-nett/',
  'gsc-everclear-elite-pack-links': 'merke/everclear/',
  'gsc-easyvision-brand-intent': 'merke/easyvision/',
  'gsc-eyexpert-brand-intent': 'merke/eyexpert/',
@@ -435,6 +436,27 @@ with sync_playwright() as pw:
                 assert href == '/billige-linser-pa-nett/'
                 assert page.request.get(origin + href).status == 200
                 comparison.locator('..').screenshot(path=str(out / f'{name}-{width}-link.png'), animations='disabled')
+            if name == 'gsc-purchase-guide-intent':
+                assert page.title() == "Bestille linser på nett – Slik går du frem | Kontaktlinser.no"
+                description = page.locator('meta[name="description"]').get_attribute('content')
+                assert description == "Skal du bestille kontaktlinser på nett? Finn riktig produkt og pakning, sammenlign varepriser uten frakt og fullfør kjøpet hos nettbutikken du velger."
+                assert page.locator('meta[property="og:title"]').get_attribute('content') == page.title()
+                assert page.locator('meta[property="og:description"]').get_attribute('content') == description
+                assert page.locator('h1').inner_text() == 'Hvordan kjøpe kontaktlinser på nett'
+                assert page.locator('link[rel="canonical"]').get_attribute('href') == 'https://kontaktlinser.no/guide/hvordan-kjope-kontaktlinser-pa-nett/'
+                assert page.locator('meta[name="robots"][content*="noindex" i]').count() == 0
+                link = page.get_by_role('link', name='Sammenlign varepriser uten frakt', exact=True)
+                assert link.count() == 1 and link.is_visible()
+                href = link.get_attribute('href')
+                assert href == '/billige-linser-pa-nett/'
+                target = page.request.get(origin + href)
+                assert target.status == 200 and '<h1>Billige linser på nett' in target.text()
+                step = link.locator('..')
+                assert 'samme produkt og pakning' in step.inner_text()
+                assert 'Sjekk frakt og totalbeløp før du bestiller.' in step.inner_text()
+                step.scroll_into_view_if_needed()
+                step.locator('..').screenshot(path=str(out / f'{name}-{width}-steps.png'), animations='disabled')
+                page.evaluate('window.scrollTo(0, 0)')
             if name == 'gsc-everclear-elite-pack-links':
                 assert page.locator('h1').inner_text() == 'everclear'
                 assert page.locator('link[rel="canonical"]').get_attribute('href') == 'https://kontaktlinser.no/merke/everclear/'
