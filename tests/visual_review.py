@@ -40,6 +40,7 @@ october_11_air_optix_prices = {
     'history-air-optix-hydraglyde-astigmatism': (575.0, 'Lensway'),
 }
 pages = {
+ 'gsc-iwear-brand-intent': 'merke/iwear/',
  'gsc-purchase-guide-intent': 'guide/hvordan-kjope-kontaktlinser-pa-nett/',
  'gsc-everclear-elite-pack-links': 'merke/everclear/',
  'gsc-easyvision-brand-intent': 'merke/easyvision/',
@@ -487,6 +488,44 @@ with sync_playwright() as pw:
                 assert image.evaluate('(img) => img.complete && img.naturalWidth > 0')
                 image.evaluate('(img) => img.decode()')
                 card.screenshot(path=str(out / f'{name}-{width}-product-card.png'), animations='disabled')
+                page.evaluate('window.scrollTo(0, 0)')
+
+            if name == 'gsc-iwear-brand-intent':
+                assert page.title() == "iWear linser – Produktoversikt og priser | Kontaktlinser.no"
+                description = page.locator('meta[name="description"]').get_attribute('content')
+                assert description == "Finn iWear-navnet ditt og se tilknyttede produkter. Når tilbud finnes, sammenlign varepriser uten frakt fra norske nettbutikker."
+                assert page.locator('meta[property="og:title"]').get_attribute('content') == page.title()
+                assert page.locator('meta[property="og:description"]').get_attribute('content') == description
+                assert page.locator('link[rel="canonical"]').get_attribute('href') == 'https://kontaktlinser.no/merke/iwear/'
+                assert page.locator('meta[name="robots"][content*="noindex" i]').count() == 0
+                assert page.locator('h1').inner_text() == 'iWear kontaktlinser'
+                assert "Velg iWear-navnet ditt i oversikten. Vareprisene uten frakt gjelder de tilknyttede produktene når tilbud finnes." in page.locator('.hero-copy').inner_text()
+                cards = page.locator('#product-list .product-tile')
+                assert cards.count() > 0
+                for slug, product_href, suffix in (
+                    ('iwear-fresh', '/kontaktlinser/proclear/proclear-1-day-30-pack/', 'fresh-card'),
+                    ('iwear-oxygen-astigmatism-xr-6-pack', '/kontaktlinser/biofinity/biofinity-xr-toric-6-pack/', 'xr-card'),
+                ):
+                    href = f'/private-label/{slug}/'
+                    card = cards.filter(has=page.locator(f'a.product-tile-name-link[href="{href}"]'))
+                    assert card.count() == 1
+                    assert card.locator(f'a.product-tile-manufacturer[href="{product_href}"]').count() == 1
+                    card.scroll_into_view_if_needed()
+                    image = card.locator('.product-tile-image img')
+                    if image.count():
+                        image.scroll_into_view_if_needed()
+                        image.evaluate("(img) => { img.loading = 'eager'; }")
+                        source = image.get_attribute('src')
+                        assert source
+                        page.wait_for_function("(src) => Array.from(document.images).some(i => i.getAttribute('src') === src && i.complete && i.naturalWidth > 0)", arg=source, timeout=15000)
+                        image.evaluate('(img) => img.decode()')
+                    assert page.request.get(origin + href).status == 200
+                    assert page.request.get(origin + product_href).status == 200
+                    card.screenshot(path=str(out / f'{name}-{width}-{suffix}.png'), animations='disabled')
+                explainer = page.locator('.private-label-explainer')
+                assert "iWear-navn koblet til eksisterende katalogprodukter" in explainer.inner_text()
+                explainer.scroll_into_view_if_needed()
+                explainer.screenshot(path=str(out / f'{name}-{width}-explainer.png'), animations='disabled')
                 page.evaluate('window.scrollTo(0, 0)')
             if name == 'gsc-easyvision-brand-intent':
                 assert page.title() == "Easyvision linser – Produktoversikt og priser | Kontaktlinser.no"
