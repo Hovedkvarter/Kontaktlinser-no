@@ -6867,6 +6867,9 @@ _GSC_PROCLEAR_BRAND_INTENT = frozenset({"proclear"})
 # Direkte GSC Norge 04.12–31.12.2026: Clearlii-merkeintensjon.
 _GSC_CLEARLII_BRAND_INTENT = frozenset({"clearlii"})
 
+# Direkte GSC Norge 04.12–31.12.2026: Biotrue-merkeintensjon (linser, ikke linsevæske).
+_GSC_BIOTRUE_BRAND_INTENT = frozenset({"biotrue"})
+
 # GSC Norge 04.12–31.12.2026: ELITE har ingen egen serieside.
 # Kun eksisterende, eksakt identifiserte pakningsadresser.
 _GSC_ELITE_BRAND_LINK_PACKS = (5, 30, 90, 180)
@@ -7014,6 +7017,16 @@ def render_brand_page(brand_slug: str, brand_label: str, products: list[dict], c
             if products else "Ingen Clearlii-produkter er tilgjengelige i oversikten akkurat nå."
         )
 
+    biotrue_intent = brand_slug in _GSC_BIOTRUE_BRAND_INTENT
+    if biotrue_intent:
+        brand_seo_title = "Biotrue linser – Sammenlign priser | Kontaktlinser.no"
+        # Navngi ONEday bare når den dekker hele den eksisterende linseoversikten.
+        if not products:
+            meta_description = "Ingen Biotrue-produkter er tilgjengelige i oversikten akkurat nå."
+        else:
+            lens_label = "Biotrue ONEday-linser" if all(p["name"].startswith("Biotrue ONEday ") for p in products) else "Biotrue-linser"
+            meta_description = f"Se {lens_label} og pakningsstørrelser. Sammenlign varepriser uten frakt for samme produkt og pakning hos norske nettbutikker når tilbud finnes."
+
     manufacturer_card_line = (
         f'<a class="product-tile-manufacturer" href="/produsent/{manufacturer_slug}/">{escape(MANUFACTURERS[manufacturer_slug]["name"])}</a>'
         if manufacturer_slug else ""
@@ -7074,7 +7087,7 @@ def render_brand_page(brand_slug: str, brand_label: str, products: list[dict], c
             'Sjekk tilgjengelighet og varepris uten frakt på produktsiden.'
         )
 
-    if acuvue_intent or biofinity_intent or proclear_intent or clearlii_intent:
+    if acuvue_intent or biofinity_intent or proclear_intent or clearlii_intent or biotrue_intent:
         brand_intro_sentence = escape(meta_description)
 
     if brand_slug == "everclear" and _GSC_ELITE_BRAND_LINK_PACKS:

@@ -1514,6 +1514,85 @@ def test_clearlii_brand_intent_precise_pack_price_and_safe_fallback():
             assert unchanged == rt.render_brand_page(*args)
 
 
+def test_biotrue_brand_intent_precise_pack_price_and_safe_fallback():
+    from unittest.mock import patch
+
+    slug = "biotrue"
+    products = [p for p in LENSES if p["brand_slug"] == slug and p["id"] not in gp.PRODUCT_ALIASES]
+    assert products and rt._GSC_BIOTRUE_BRAND_INTENT == {slug}
+    identities = {(p["id"], p["slug"], p["name"]) for p in products}
+    assert {
+        ("biotrue-oneday-30pk", "biotrue-oneday-30-pack", "Biotrue ONEday 30-pack"),
+        ("biotrue-oneday-astigmatism-30pk", "biotrue-oneday-for-astigmatism-30-pack", "Biotrue ONEday for Astigmatism 30-pack"),
+        ("biotrue-oneday-presbyopia-30pk", "biotrue-oneday-for-presbyopia-30-pack", "Biotrue ONEday for Presbyopia 30-pack"),
+        ("biotrue-oneday-90pk", "biotrue-oneday-90-pack", "Biotrue ONEday 90-pack"),
+        ("biotrue-oneday-presbyopia-90pk", "biotrue-oneday-for-presbyopia-90-pack", "Biotrue ONEday for Presbyopia 90-pack"),
+    } <= identities
+    assert all(p["brand_slug"] == "biotrue" for p in products)
+    title = "Biotrue linser – Sammenlign priser | Kontaktlinser.no"
+    description = "Se Biotrue ONEday-linser og pakningsstørrelser. Sammenlign varepriser uten frakt for samme produkt og pakning hos norske nettbutikker når tilbud finnes."
+    empty_description = "Ingen Biotrue-produkter er tilgjengelige i oversikten akkurat nå."
+    assert len(title) <= 70 and len(description) <= 155
+
+    def render_brand(items):
+        return rt.render_brand_page(slug, products[0]["brand_label"], items,
+                                    CATALOG["categories"], FAMILIES, NOW)
+
+    def normalize(markup):
+        head, body = markup.split("</head>", 1)
+        head = re.sub(r'<title>[^<]*</title>', '', head, count=1)
+        head = re.sub(r'<meta name="description" content="[^"]*">', '', head, count=1)
+        head = re.sub(r'<meta property="og:(?:title|description)" content="[^"]*">', '', head)
+        body = re.sub(r'(<h1>Biotrue</h1>\s*(?:<p class="brand-hero-subtitle">[^<]*</p>\s*)?)<p>[^<]*</p>',
+                      r'\1<INTRO>', body, count=1)
+        return head + "</head>" + body
+
+    no_offers = [dict(p, offers=[]) for p in products]
+    stale = [dict(p, offers=[dict(o, checked_at="2020-01-01T00:00:00+00:00", is_stale=True)
+                            for o in p["offers"]]) for p in products]
+    mixed = [dict(p, offers=[] if p["id"] == "biotrue-oneday-30pk" else p["offers"]) for p in products]
+    for subset in (products, no_offers, stale, mixed, []):
+        actual = render_brand(subset)
+        expected = description if subset else empty_description
+        with patch.object(rt, "_GSC_BIOTRUE_BRAND_INTENT", frozenset()):
+            baseline = render_brand(subset)
+        assert normalize(actual) == normalize(baseline)
+        assert f"<title>{rt.escape(title)}</title>" in actual
+        assert f'<meta name="description" content="{rt.escape(expected)}">' in actual
+        assert f'<meta property="og:title" content="{rt.escape(title)}">' in actual
+        assert f'<meta property="og:description" content="{rt.escape(expected)}">' in actual
+        assert f'<link rel="canonical" href="{rt.BASE_URL}/merke/{slug}/">' in actual
+        assert '<h1>Biotrue</h1>' in actual and f'<p>{rt.escape(expected)}</p>' in actual
+        assert "alltid billigste tilgjengelige tilbud" not in expected and " kr" not in expected
+        assert not re.search(r'class="product-tile-name-link" href="/linsevaeske/biotrue-solution/', actual)
+        if subset == products:
+            assert 'class="brand-serie-card" href="/serie/biotrue-oneday/"' in actual
+        if not subset:
+            assert 'class="product-tile" data-category=' not in actual
+        elif subset is no_offers or subset is stale:
+            assert 'class="product-tile-price-number"' not in actual
+        elif subset is mixed:
+            # A missing pack offer does not become a promise of price or availability.
+            card = re.search(r'<a class="product-tile-name-link" href="/kontaktlinser/biotrue/biotrue-oneday-30-pack/".*?<a class="product-tile-cta"[^>]*>[^<]*</a>\s*</div>', actual, re.S)
+            assert card and "Ingen tilbud tilgjengelig" in card[0]
+            assert 'class="product-tile-price-number"' not in card[0]
+
+    # Test the name-based fallback using a copied fixture only, never a published product.
+    non_oneday = [dict(products[0], name="Biotrue test fixture")]
+    fallback = render_brand(non_oneday)
+    assert '<meta name="description" content="Se Biotrue-linser og pakningsstørrelser. Sammenlign varepriser uten frakt for samme produkt og pakning hos norske nettbutikker når tilbud finnes.">' in fallback
+    assert '<p>Se Biotrue-linser og pakningsstørrelser. Sammenlign varepriser uten frakt for samme produkt og pakning hos norske nettbutikker når tilbud finnes.</p>' in fallback
+
+    for other_slug in ("acuvue", "biofinity", "air-optix", "eyexpert", "everclear", "proclear", "clearlii"):
+        other = [p for p in LENSES if p["brand_slug"] == other_slug and p["id"] not in gp.PRODUCT_ALIASES]
+        assert other
+        args = (other_slug, other[0]["brand_label"], other, CATALOG["categories"], FAMILIES, NOW)
+        unchanged = rt.render_brand_page(*args)
+        with patch.object(rt, "_GSC_BIOTRUE_BRAND_INTENT", frozenset()):
+            assert unchanged == rt.render_brand_page(*args)
+
+
+
 def test_eyeq_brand_intent_prices_belong_to_existing_catalog_links():
     from unittest.mock import patch
 
