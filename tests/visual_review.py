@@ -10,6 +10,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
 from urllib.parse import urlsplit
+from outbound_navigation import review_outbound_navigation
 
 root = Path('site_generator/build').resolve()
 out = Path('visual-review')
@@ -281,11 +282,13 @@ Thread(target=server.serve_forever, daemon=True).start()
 origin = f'http://127.0.0.1:{server.server_port}'
 report = []
 with sync_playwright() as pw:
+    review_outbound_navigation(pw, root, out)
     browser = pw.chromium.launch()
     for width, height in [(390, 844), (1440, 1000)]:
         for name, path in pages.items():
             page = browser.new_page(viewport={'width':width,'height':height}, device_scale_factor=1)
             # Allow existing product image CDN only; never send affiliate/analytics requests.
+            unexpected_purchase_requests = []
             def route_review(route):
                 request = route.request
                 url = urlsplit(request.url)
@@ -294,11 +297,15 @@ with sync_playwright() as pw:
                     and url.scheme == 'https' and url.netloc == 'lwg-res.cloudinary.com'
                     and '/product/' in url.path and not url.query
                 )
+                if url.path.startswith('/go/') or (request.resource_type == 'document' and not request.url.startswith(origin + '/')):
+                    unexpected_purchase_requests.append(request.resource_type)
+                    route.abort()
+                    return
                 if request.url.startswith(origin + '/') or product_image:
                     route.continue_()
                 else:
                     route.abort()
-            page.route('**/*', route_review)
+            page.context.route('**/*', route_review)
             response = page.goto(origin+'/' + path, wait_until='networkidle')
             assert response.status == 200, path
             page.evaluate('document.fonts.ready')
@@ -1238,6 +1245,7 @@ with sync_playwright() as pw:
              brokenVisibleImages: Array.from(document.images).filter(i => {let r=i.getBoundingClientRect();return r.width>0&&r.height>0&&r.top<innerHeight&&r.bottom>0&&i.complete&&i.naturalWidth===0}).map(i=>i.src)})""")
             assert stats['scrollWidth'] <= width+1, (name,width,stats)
             assert not stats['brokenVisibleImages'], (name,width,stats)
+            assert not unexpected_purchase_requests, (name, width, 'unexpected outbound navigation')
             report.append({'page':name,'viewport':width,'status':'pass','metrics':stats})
             page.close()
     browser.close()
