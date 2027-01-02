@@ -657,7 +657,7 @@ with sync_playwright() as pw:
                     assert card.count() == 1 and expected_name in card.inner_text()
                     product = page.request.get(origin + href)
                     assert product.status == 200
-                    summary = re.search(r'<section class="product-ai-summary".*?</section>', product.text(), re.S)
+                    summary = re.search(r'<section class="product-ai-summary(?: fallback)?".*?</section>', product.text(), re.S)
                     assert summary
                     price = re.search(r'<strong>([^<]+ kr uten frakt)</strong>', summary[0])
                     if price:
@@ -665,6 +665,7 @@ with sync_playwright() as pw:
                         assert card.locator('.product-tile-price-number').is_visible()
                         assert card.locator('.product-tile-price-number').inner_text().strip() == price[1].removesuffix(' kr uten frakt').strip()
                     else:
+                        assert 'product-ai-summary fallback' in summary[0] and 'ingen ferske priser' in summary[0]
                         assert 'Ingen tilbud tilgjengelig' in card.inner_text()
                         assert card.locator('.product-tile-price-number').count() == 0
                     card.scroll_into_view_if_needed()
