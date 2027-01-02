@@ -11471,7 +11471,7 @@ def render_category_page(category_slug: str, category: dict, products: list[dict
     if category_slug in _GSC_MONTHLY_CATEGORY_INTENT:
         if not products:
             intro_text = "Ingen produkter i oversikten akkurat nå."
-        elif mixed_monthly_category:
+        elif mixed_monthly_category and "monthly" in intervals_present:
             intro_text = "Sammenlign varepriser uten frakt på månedslinser og linser med kortere bytteintervall, for samme produkt og pakning når tilbud finnes."
         elif intervals_present == {"monthly"}:
             intro_text = "Sammenlign varepriser uten frakt på månedslinser for samme produkt og pakning når tilbud finnes."
