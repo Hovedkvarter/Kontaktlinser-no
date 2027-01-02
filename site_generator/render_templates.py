@@ -11267,6 +11267,10 @@ def _fit_filter_values(products: list[dict], spec_label: str) -> tuple[list[str]
 
 # Avgrenset GSC-kategori: kjøpsintensjon, ikke medisinske produktpåstander.
 _CATEGORY_SEO_INTENT = {
+    "fargede-linser": (
+        "Fargelinser – Sammenlign priser på fargede linser",
+        "Finn fargede linser (fargelinser) i oversikten. Sammenlign varepriser uten frakt hos norske nettbutikker for samme produkt og pakning når tilbud finnes.",
+    ),
     "dagslinser": (
         "Dagslinser (endagslinser) – Sammenlign priser",
         "Sammenlign priser på dagslinser (endagslinser) fra norske nettbutikker. Finn din linse og pakningsstørrelse, og se tilgjengelige varepriser uten frakt.",
