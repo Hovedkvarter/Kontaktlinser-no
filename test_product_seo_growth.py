@@ -1673,6 +1673,75 @@ def test_eyeq_brand_intent_prices_belong_to_existing_catalog_links():
             assert unchanged == render_brand(other, chain=chain)
 
 
+
+def test_hydraluxe_series_intent_preserves_pack_price_schema_and_fallback():
+    from unittest.mock import patch
+
+    family = next(f for f in FAMILIES if f["slug"] == "acuvue-oasys-1day-hydraluxe")
+    ids = family["member_ids"]
+    assert set(ids) == {
+        "acuvue-oasys-1day-hydraluxe-30pk", "acuvue-oasys-1day-hydraluxe-90pk",
+        "acuvue-oasys-1day-hydraluxe-180pk", "acuvue-oasys-1day-astigmatism-30pk",
+        "acuvue-oasys-1day-astigmatism-90pk",
+    }
+    assert rt._GSC_HYDRALUXE_SERIES_INTENT == {family["slug"]}
+    desc = "Acuvue Oasys 1-Day with HydraLuxe (30, 90, 180 linser) og for Astigmatism (30, 90). Sammenlign varepriser uten frakt for samme pakning."
+    intro = "I oversikten finner du Acuvue Oasys 1-Day with HydraLuxe i 30-, 90- og 180-pakninger og Acuvue Oasys 1-Day for Astigmatism i 30- og 90-pakninger. Sammenlign varepriser uten frakt for samme produkt og pakning når tilbud finnes."
+    fallback_desc = "Se Acuvue Oasys 1-Day with HydraLuxe i produktoversikten. Sammenlign varepriser uten frakt for samme pakning når tilbud finnes."
+    fallback_intro = "Se variantene og pakningsstørrelsene som finnes i oversikten. Sammenlign varepriser uten frakt for samme produkt og pakning når tilbud finnes."
+    assert len(desc) <= 155 and " kr" not in desc and "multifokal" not in desc
+
+    def members(f):
+        return [{"display_name": BY_ID[pid]["name"], "href": href(pid), "product": copy.deepcopy(BY_ID[pid])}
+                for pid in f["member_ids"]]
+
+    def markup(items, f=family):
+        return rt.render_family_page(f["name"], f["slug"], items, CATALOG["categories"], now=NOW)
+
+    def normalize(html):
+        html = re.sub(r'<meta name="description" content="[^"]*">', '<META>', html, count=1)
+        html = re.sub(r'<meta property="og:description" content="[^"]*">', '<OG>', html, count=1)
+        return re.sub(r'(<div class="serie-hero-content">\s*<div class="kicker">[^<]*</div>\s*<h1>[^<]*</h1>\s*)<p>[^<]*</p>',
+                      r'\1<INTRO>', html, count=1)
+
+    full = members(family)
+    no_offers = copy.deepcopy(full)
+    for m in no_offers:
+        m["product"]["offers"] = []
+    stale = copy.deepcopy(full)
+    for m in stale:
+        for offer in m["product"]["offers"]:
+            offer["checked_at"] = "2020-01-01T00:00:00+00:00"
+            offer["is_stale"] = True
+    mixed = copy.deepcopy(full)
+    mixed[0]["product"]["offers"] = []
+    extra = full + [copy.deepcopy(full[0])]
+    for items, complete in ((full, True), (no_offers, True), (stale, True), (mixed, True),
+                            (full[:-1], False), (full[:1], False), (extra, False), ([], False)):
+        actual = markup(items)
+        with patch.object(rt, "_GSC_HYDRALUXE_SERIES_INTENT", frozenset()):
+            baseline = markup(items)
+        # Only the two description fields and visible intro may differ.
+        assert normalize(actual) == normalize(baseline), "unexpected series HTML delta"
+        expected_desc = desc if complete else fallback_desc
+        expected_intro = intro if complete else fallback_intro
+        assert f'<meta name="description" content="{expected_desc}">' in actual
+        assert f'<meta property="og:description" content="{expected_desc}">' in actual
+        assert f"<p>{expected_intro}</p>" in actual
+        assert '<link rel="canonical" href="https://kontaktlinser.no/serie/acuvue-oasys-1day-hydraluxe/">' in actual
+        assert '<h1>Acuvue Oasys 1-Day with HydraLuxe-serien</h1>' in actual
+
+    actual = markup(full)
+    for pid in ids:
+        assert f'href="{href(pid)}"' in actual
+    for slug in ("acuvue-oasys-max-1day", "biotrue-oneday"):
+        other = next(f for f in FAMILIES if f["slug"] == slug)
+        other_items = members(other)
+        rendered = markup(other_items, other)
+        with patch.object(rt, "_GSC_HYDRALUXE_SERIES_INTENT", frozenset()):
+            assert rendered == markup(other_items, other)
+
+
 def main() -> int:
     failed = 0
     for fn in [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]:
