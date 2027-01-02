@@ -214,7 +214,7 @@ def review_outbound_navigation(pw, root: Path, out: Path):
                     search.press('Enter')
                 else:
                     activate(page.locator(f'.search-suggestion:visible[href="{PRODUCT}"]').first)
-                page.wait_for_load_state('domcontentloaded')
+                page.wait_for_url(ORIGIN + PRODUCT, wait_until='domcontentloaded')
                 assert urlsplit(page.url).path == PRODUCT
                 zero('search-internal-navigation')
                 report.append({'mode': mode, 'width': width, 'passive_navigation': 'pass',
