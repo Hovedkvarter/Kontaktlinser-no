@@ -656,6 +656,67 @@ def test_gsc_jan1_cooper_metadata_only_and_safe_fallback():
 
 
 
+
+def test_iwear_brand_intent_clarifies_mapped_product_prices():
+    from unittest.mock import patch
+
+    all_labels = json.loads((ROOT / "private_labels.json").read_text(encoding="utf-8"))["labels"]
+    labels = [label for label in all_labels if label["chain"] == "Brilleland"]
+    assert labels and all(label["real_product_id"] in BY_ID for label in labels)
+    assert rt._GSC_IWEAR_BRAND_INTENT == {"iwear"}
+    title = "iWear linser – Produktoversikt og priser | Kontaktlinser.no"
+    description = "Finn iWear-navnet ditt og se tilknyttede produkter. Når tilbud finnes, sammenlign varepriser uten frakt fra norske nettbutikker."
+    intro = "Velg iWear-navnet ditt i oversikten. Vareprisene uten frakt gjelder de tilknyttede produktene når tilbud finnes."
+    explainer = '<strong>Hva er iWear?</strong> I oversikten er iWear-navn koblet til eksisterende katalogprodukter. Sjekk produktnavn og pakningsstørrelse hos nettbutikken før du bestiller. Se <a href="/private-label/">oversikten over optikerkjedenes egne merker</a> for hvilken kjede som står bak.'
+
+    def render_brand(items=labels, products=BY_ID, chain="Brilleland"):
+        return rt.render_private_label_brand_page(chain, items, products, CATALOG["categories"], NOW)
+
+    markup = render_brand()
+    with patch.object(rt, "_GSC_IWEAR_BRAND_INTENT", frozenset()):
+        baseline = render_brand()
+    assert f"<title>{rt.escape(title)}</title>" in markup
+    assert f'<meta name="description" content="{rt.escape(description)}">' in markup
+    assert f'<meta property="og:title" content="{rt.escape(title)}">' in markup
+    assert f'<meta property="og:description" content="{rt.escape(description)}">' in markup
+    assert '<link rel="canonical" href="https://kontaktlinser.no/merke/iwear/">' in markup
+    assert '<h1>iWear kontaktlinser</h1>' in markup
+    assert f"<p>{intro}</p>" in markup and f"<p>{explainer}</p>" in markup
+    assert "Vær obs på dette før du bytter:" in markup
+
+    def normalize(html):
+        head, body = html.split("</head>", 1)
+        head = re.sub(r'<title>[^<]*</title>', '', head, count=1)
+        head = re.sub(r'<meta name="description" content="[^"]*">', '', head, count=1)
+        head = re.sub(r'<meta property="og:(?:title|description)" content="[^"]*">', '', head)
+        body = re.sub(r'(<div class="hero-copy">.*?<h1>.*?</h1>.*?)(<p>(?:Sortimentet omfatter|Vi følger prisen på|Velg iWear-navnet).*?</p>)',
+                      r'\1<INTRO>', body, count=1, flags=re.S)
+        body = re.sub(r'(<div class="private-label-explainer">\s*)<p>.*?</p>',
+                      r'\1<EXPLAINER>', body, count=1, flags=re.S)
+        return head + "</head>" + body
+
+    # Every other byte (cards, links, price/offer data, schema and safeguards) must match.
+    assert normalize(markup) == normalize(baseline)
+    for label in labels:
+        assert f'/private-label/{label["slug"]}/' in markup
+        p = BY_ID[label["real_product_id"]]
+        assert f'/kontaktlinser/{p["brand_slug"]}/{p["slug"]}/' in markup
+    # No fabricated availability or price; Brilleland may itself have an eligible offer.
+    no_offers = render_brand(products={pid: {**p, "offers": []} for pid, p in BY_ID.items()})
+    assert f'<meta name="description" content="{rt.escape(description)}">' in no_offers
+    assert f"<p>{intro}</p>" in no_offers and "Ingen tilbud tilgjengelig" in no_offers
+    assert " kr" not in description
+    for empty in (render_brand([]), render_brand(products={})):
+        assert f'<meta name="description" content="{rt.escape("Se informasjon om iWear og optikerkjedenes egne merkenavn. Ingen produktkoblinger er tilgjengelige akkurat nå.")}">' in empty
+        assert "<p>Ingen produktkoblinger er tilgjengelige akkurat nå.</p>" in empty and intro not in empty
+    for chain in ("Specsavers", "Synsam"):
+        other = [label for label in all_labels if label["chain"] == chain]
+        assert other
+        unchanged = render_brand(other, chain=chain)
+        with patch.object(rt, "_GSC_IWEAR_BRAND_INTENT", frozenset()):
+            assert unchanged == render_brand(other, chain=chain)
+
+
 def test_easyvision_brand_intent_distinguishes_catalog_offers():
     from unittest.mock import patch
 
