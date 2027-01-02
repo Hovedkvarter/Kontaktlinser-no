@@ -1387,6 +1387,86 @@ def test_biofinity_brand_intent_precise_pack_price_and_safe_fallback():
             assert unchanged == rt.render_brand_page(*args)
 
 
+def test_eyeq_brand_intent_prices_belong_to_existing_catalog_links():
+    from unittest.mock import patch
+
+    all_labels = json.loads((ROOT / "private_labels.json").read_text(encoding="utf-8"))["labels"]
+    labels = [label for label in all_labels if label["chain"] == "Synsam"]
+    assert labels and len({label["slug"] for label in labels}) == len(labels)
+    assert all(label["real_product_id"] in BY_ID for label in labels)
+    assert rt._GSC_EYEQ_BRAND_INTENT == {"eyeq"}
+    title = "EyeQ linser – Produktoversikt og priser | Kontaktlinser.no"
+    description = "Finn EyeQ-navnet ditt og se tilknyttede linser. Sammenlign varepriser uten frakt for den oppgitte pakningen når tilbud finnes."
+    intro = "Velg EyeQ-navnet ditt i oversikten. Vareprisene uten frakt gjelder produktene og pakningene som er oppgitt, ikke direkte tilbud på EyeQ-pakninger."
+    empty_desc = "Se informasjon om EyeQ og optikerkjedenes egne merkenavn. Ingen produktkoblinger er tilgjengelige akkurat nå."
+    empty_intro = "Ingen produktkoblinger er tilgjengelige akkurat nå."
+    explainer = '<strong>Hva er EyeQ?</strong> EyeQ-navn vises her med tilknyttet produktnavn og pakningsstørrelse. Sjekk produktnavn og pakningsstørrelse hos nettbutikken før du bestiller. Se <a href="/private-label/">oversikten over optikerkjedenes egne merker</a> for hvilken kjede som står bak.'
+    empty_explainer = '<strong>Hva er EyeQ?</strong> Se <a href="/private-label/">oversikten over optikerkjedenes egne merker</a> for hvilken kjede som står bak.'
+    assert len(title) <= 70 and len(description) <= 155 and " kr" not in description
+
+    def render_brand(items=labels, products=BY_ID, chain="Synsam"):
+        return rt.render_private_label_brand_page(chain, items, products, CATALOG["categories"], NOW)
+
+    def normalize(markup):
+        head, body = markup.split("</head>", 1)
+        head = re.sub(r'<title>[^<]*</title>', '', head, count=1)
+        head = re.sub(r'<meta name="description" content="[^"]*">', '', head, count=1)
+        head = re.sub(r'<meta property="og:(?:title|description)" content="[^"]*">', '', head)
+        body = re.sub(r'(<h1>EyeQ kontaktlinser</h1>\s*<p class="brand-hero-subtitle">[^<]*</p>\s*)<p>[^<]*</p>',
+                      r'\1<INTRO>', body, count=1)
+        body = re.sub(r'(<div class="private-label-explainer">\s*)<p>.*?</p>',
+                      r'\1<EXPLAINER>', body, count=1, flags=re.S)
+        return head + "</head>" + body
+
+    no_offers = {pid: {**p, "offers": []} for pid, p in BY_ID.items()}
+    stale = {pid: {**p, "offers": [{**o, "checked_at": "2020-01-01T00:00:00+00:00", "is_stale": True}
+                                 for o in p["offers"]]} for pid, p in BY_ID.items()}
+    missing_id = labels[0]["real_product_id"]
+    mixed = {pid: p if pid != missing_id else {**p, "offers": []} for pid, p in BY_ID.items()}
+    missing = {pid: p for pid, p in BY_ID.items() if pid != missing_id}
+
+    for items, products in ((labels, BY_ID), (labels, no_offers), (labels, stale),
+                            (labels, mixed), (labels, missing), ([], BY_ID), (labels, {})):
+        has_rows = any(label["real_product_id"] in products for label in items)
+        actual = render_brand(items, products)
+        with patch.object(rt, "_GSC_EYEQ_BRAND_INTENT", frozenset()):
+            baseline = render_brand(items, products)
+        # Only four head fields and two text paragraphs. All prior links,
+        # price/source logic, schema and product guidance must be identical.
+        assert normalize(actual) == normalize(baseline)
+        expected = description if has_rows else empty_desc
+        assert f"<title>{rt.escape(title)}</title>" in actual
+        assert f'<meta name="description" content="{rt.escape(expected)}">' in actual
+        assert f'<meta property="og:title" content="{rt.escape(title)}">' in actual
+        assert f'<meta property="og:description" content="{rt.escape(expected)}">' in actual
+        assert '<link rel="canonical" href="https://kontaktlinser.no/merke/eyeq/">' in actual
+        assert '<h1>EyeQ kontaktlinser</h1>' in actual
+        assert f"<p>{intro if has_rows else empty_intro}</p>" in actual
+        assert f"<p>{explainer if has_rows else empty_explainer}</p>" in actual
+        if not has_rows:
+            assert 'class="product-tile" data-category=' not in actual
+        else:
+            assert "Vær obs på dette før du bytter:" in actual
+        if products is no_offers:
+            assert "Ingen tilbud tilgjengelig" in actual
+            assert 'class="product-tile-price-number"' not in actual
+
+    markup = render_brand()
+    for label in labels:
+        p = BY_ID[label["real_product_id"]]
+        assert f'/private-label/{label["slug"]}/' in markup
+        assert f'/kontaktlinser/{p["brand_slug"]}/{p["slug"]}/' in markup
+    # The historically corrected XR mapping is a 3-pack, never a 6-pack.
+    xr = next(label for label in labels if label["slug"] == "eyeq-24-xr")
+    assert xr["real_product_id"] == "biofinity-xr-3pk"
+
+    for chain in sorted({label["chain"] for label in all_labels} - {"Synsam"}):
+        other = [label for label in all_labels if label["chain"] == chain]
+        unchanged = render_brand(other, chain=chain)
+        with patch.object(rt, "_GSC_EYEQ_BRAND_INTENT", frozenset()):
+            assert unchanged == render_brand(other, chain=chain)
+
+
 def main() -> int:
     failed = 0
     for fn in [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]:
