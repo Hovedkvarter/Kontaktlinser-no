@@ -921,7 +921,7 @@ def test_daily_category_intent_and_contextual_guide_link():
     category = CATALOG["categories"][category_slug]
     products = [p for p in LENSES if p["category_slug"] == category_slug
                 and p["id"] not in gp.PRODUCT_ALIASES]
-    assert set(rt._CATEGORY_SEO_INTENT) == {category_slug}
+    assert set(rt._CATEGORY_SEO_INTENT) == {category_slug, "fargede-linser"}
     title, description = rt._CATEGORY_SEO_INTENT[category_slug]
     assert title == "Dagslinser (endagslinser) – Sammenlign priser"
     assert description == "Sammenlign priser på dagslinser (endagslinser) fra norske nettbutikker. Finn din linse og pakningsstørrelse, og se tilgjengelige varepriser uten frakt."
@@ -1081,6 +1081,68 @@ def test_product_schema_keeps_literal_ampersand_in_visible_product_name():
         assert f'<h1>{rt.escape(product["name"])}</h1>' in html
         slugs.remove(product["slug"])
     assert not slugs
+
+
+
+ 
+def test_colored_category_intent_uses_synonym_without_new_product_claims():
+    from unittest.mock import patch
+
+    slug = "fargede-linser"
+    category = CATALOG["categories"][slug]
+    products = [p for p in LENSES if p["category_slug"] == slug
+                and p["id"] not in gp.PRODUCT_ALIASES]
+    title, description = rt._CATEGORY_SEO_INTENT[slug]
+    assert title == "Fargelinser – Sammenlign priser på fargede linser"
+    assert description == "Finn fargede linser (fargelinser) i oversikten. Sammenlign varepriser uten frakt hos norske nettbutikker for samme produkt og pakning når tilbud finnes."
+    assert len(title) <= 70 and len(description) <= 155
+    html = rt.render_category_page(slug, category, products, NOW)
+    assert f"<title>{rt.escape(title)}</title>" in html
+    assert f'<meta name="description" content="{rt.escape(description)}">' in html
+    assert f'<meta property="og:title" content="{rt.escape(title)}">' in html
+    assert f'<meta property="og:description" content="{rt.escape(description)}">' in html
+    assert f'<h1>Fargede linser</h1>\n      <p>{rt.escape(description)}</p>' in html
+    assert f'<link rel="canonical" href="{rt.BASE_URL}/kontaktlinser/{slug}/">' in html
+
+    # Legacy ID/URL is not the package size: preserve the exact existing 10-pack.
+    freshlook = next(p for p in products if p["id"] == "freshlook-oneday-30pk")
+    assert freshlook["name"] == "FreshLook ONE-DAY 10-pack"
+    assert freshlook["slug"] == "freshlook-oneday-30-pack"
+    assert "10 linser" in dict(freshlook["specs"])["Pakningsstørrelse"]
+    assert "/kontaktlinser/freshlook/freshlook-oneday-30-pack/" in html
+    assert "FreshLook ONE-DAY 10-pack" in html
+
+    # Only the four head fields and intro may differ, including when there
+    # are no qualifying offers. No changes to cards, price/filter/sort,
+    # canonical, existing health facts, structured data or link semantics.
+    def without_intent(markup):
+        head, body = markup.split("</head>", 1)
+        head = re.sub(r'<title>[^<]*</title>', '', head, count=1)
+        head = re.sub(r'<meta name="description" content="[^"]*">', '', head, count=1)
+        head = re.sub(r'<meta property="og:(?:title|description)" content="[^"]*">', '', head)
+        body = re.sub(r'(<h1>Fargede linser</h1>\s*)<p>[^<]*</p>', r'\1', body, count=1)
+        return head + "</head>" + body
+
+    legacy_map = {k: v for k, v in rt._CATEGORY_SEO_INTENT.items() if k != slug}
+    no_offers = [dict(p, offers=[]) for p in products]
+    for subset in (products, no_offers, []):
+        actual = rt.render_category_page(slug, category, subset, NOW)
+        with patch.dict(rt._CATEGORY_SEO_INTENT, legacy_map, clear=True):
+            baseline = rt.render_category_page(slug, category, subset, NOW)
+        assert without_intent(actual) == without_intent(baseline)
+        assert f'<meta name="description" content="{rt.escape(description)}">' in actual
+        assert "alltid billigste tilgjengelige tilbud" not in actual
+        if not subset:
+            assert 'class="product-tile" data-brand=' not in actual
+        elif subset is no_offers:
+            assert 'class="product-tile-price-number"' not in actual
+
+    for other in ("dagslinser", "manedslinser"):
+        other_products = [p for p in LENSES if p["category_slug"] == other
+                          and p["id"] not in gp.PRODUCT_ALIASES]
+        other_html = rt.render_category_page(other, CATALOG["categories"][other], other_products, NOW)
+        with patch.dict(rt._CATEGORY_SEO_INTENT, legacy_map, clear=True):
+            assert rt.render_category_page(other, CATALOG["categories"][other], other_products, NOW) == other_html
 
 
 def main() -> int:
