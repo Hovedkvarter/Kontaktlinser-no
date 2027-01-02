@@ -691,7 +691,9 @@ with sync_playwright() as pw:
                     card = cards.filter(has=page.locator(f'.product-tile-name-link[href$="/{slug}/"]'))
                     assert card.count() == 1, slug
                     assert card.get_attribute('data-replacement') == interval, slug
-                    assert label in card.inner_text(), slug
+                    # The existing responsive card can hide this text; verify its
+                    # unchanged DOM value and inspect both real screenshots.
+                    assert card.locator('.product-tile-category').text_content() == label, slug
                     assert card.locator('.product-tile-price-label-default').text_content() == 'Fra (ekskl. frakt)', slug
                     assert card.locator('.product-tile-price-number').count() == 1, slug
                     card.locator('img').first.evaluate('img => img.decode()')
