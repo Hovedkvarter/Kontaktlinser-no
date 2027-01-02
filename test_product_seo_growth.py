@@ -875,6 +875,74 @@ def test_eyexpert_brand_intent_and_product_link():
 
 
 
+def test_cost_guide_examples_match_product_summary_and_fail_closed():
+    from datetime import timedelta
+
+    slug = "hva-koster-kontaktlinser"
+    ids = ("biofinity-6pk", "acuvue-moist-30pk")
+    products = {pid: copy.deepcopy(LENS_BY_ID[pid]) for pid in ids}
+    original = rt.render_guide_page(slug)
+    markup = rt.render_guide_page(slug, products, NOW)
+    block = re.search(r'<section class="guide-price-examples".*?</section>', markup, re.S)
+    assert block and markup.replace(block[0], "", 1) == original
+    for pid, name, brand, page_slug, pack in rt._GUIDE_COST_EXAMPLES:
+        product = products[pid]
+        assert product["name"] == name and gp._pack_size_from_id(pid)[1] == pack
+        current = rt._current_product_offers(rt.reconcile_product(product["offers"], NOW))
+        assert current
+        best = current[0]
+        price = rt._fmt_kr(best["price_nok"])
+        row = re.search(rf'<li data-guide-price-product="{pid}".*?</li>', block[0], re.S)[0]
+        assert f'href="/kontaktlinser/{brand}/{page_slug}/"' in row
+        assert f'<strong>{rt.escape(name)}</strong>' in row
+        assert f'Fra {price} uten frakt' in row
+        assert rt._verified_tag(best["checked_at"]) in row
+        assert f'<strong>{price} uten frakt</strong>' in render(product)
+        stores = len({o["retailer"].strip().casefold() for o in current})
+        assert f'{stores} {"butikk" if stores == 1 else "butikker"} med ferske' in row
+    assert 'Sammenlign alltid samme produkt og pakning.' in block[0]
+    assert '<link rel="canonical" href="https://kontaktlinser.no/guide/hva-koster-kontaktlinser/">' in markup
+    assert rt.render_guide_page(slug, {}, NOW) == original
+    assert rt.render_guide_page(slug, products, NOW + timedelta(days=5)) == original
+    assert rt.render_guide_page(slug, products) == original
+    assert rt.render_guide_page("vedlikehold-av-kontaktlinser", products, NOW) == rt.render_guide_page("vedlikehold-av-kontaktlinser")
+
+    for state in ("empty", "out", "wrong_pack", "wrong_name", "future", "zero", "bad_price", "bad_timestamp"):
+        altered = copy.deepcopy(products)
+        p = altered[ids[0]]
+        if state == "empty":
+            p["offers"] = []
+        elif state == "wrong_pack":
+            p["slug"] = "biofinity-3-pack"
+        elif state == "wrong_name":
+            p["name"] = "Biofinity 3-pack"
+        else:
+            for offer in p["offers"]:
+                if state == "out":
+                    offer["in_stock"] = False
+                elif state == "future":
+                    offer["checked_at"] = (NOW + timedelta(days=1)).isoformat()
+                elif state == "zero":
+                    offer["price_nok"] = 0
+                elif state == "bad_price":
+                    offer["price_nok"] = float("nan")
+                else:
+                    offer["checked_at"] = "invalid"
+        candidate = rt.render_guide_page(slug, altered, NOW)
+        assert f'data-guide-price-product="{ids[0]}"' not in candidate, state
+        assert f'data-guide-price-product="{ids[1]}"' in candidate, state
+        assert f'data-guide-price-product="{ids[0]}"' in markup
+    # A single eligible offer has the correct singular wording and price, independent of shipping.
+    one = copy.deepcopy(products[ids[0]])
+    eligible = next(o for o in one["offers"] if o["in_stock"] and o["retailer"] != "Lensit")
+    eligible["checked_at"] = NOW.isoformat()
+    eligible["price_nok"], eligible["shipping_nok"] = 123, 999
+    one["offers"] = [eligible]
+    single = rt.render_guide_page(slug, {ids[0]: one}, NOW)
+    assert 'Fra 123 kr uten frakt' in single and '1 butikk med ferske tilbud' in single
+    assert '999 kr' not in single
+
+
 def test_purchase_guide_search_intent_and_same_pack_price_link():
     from unittest.mock import patch
 
