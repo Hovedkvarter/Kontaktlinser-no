@@ -13343,6 +13343,10 @@ def render_private_label_page(label: dict, real_product: dict, categories: dict,
 </html>"""
 
 
+# GSC-seriepilot 02.01: bare den identitetsverifiserte norske HydraLuxe-serien.
+_GSC_HYDRALUXE_SERIES_INTENT = frozenset({"acuvue-oasys-1day-hydraluxe"})
+
+
 def render_family_page(
     family_name: str,
     family_slug: str,
@@ -13393,6 +13397,17 @@ def render_family_page(
             "bc": _parse_spec_numbers(specs.get("Basiskurve")),
             "material": specs.get("Materiale"),
         })
+
+    hydraluxe_intent = not chain and family_slug in _GSC_HYDRALUXE_SERIES_INTENT
+    hydraluxe_complete = hydraluxe_intent and len(rows) == 5 and {
+        (r["product"]["id"], r["category_slug"], r["pack_size"]) for r in rows
+    } == {
+        ("acuvue-oasys-1day-hydraluxe-30pk", "dagslinser", 30),
+        ("acuvue-oasys-1day-hydraluxe-90pk", "dagslinser", 90),
+        ("acuvue-oasys-1day-hydraluxe-180pk", "dagslinser", 180),
+        ("acuvue-oasys-1day-astigmatism-30pk", "toriske-linser", 30),
+        ("acuvue-oasys-1day-astigmatism-90pk", "toriske-linser", 90),
+    }
 
     show_wc = any(r["wc"] for r in rows)
     show_bc = any(r["bc"] for r in rows)
@@ -13592,6 +13607,13 @@ def render_family_page(
         f'Grunnmaterialet og teknologien er delt på tvers av variantene; det som skiller dem er styrkeprofilen '
         f'linsen er formet for å korrigere.</p>'
     )
+
+    if hydraluxe_intent:
+        intro = (
+            '<p>I oversikten finner du Acuvue Oasys 1-Day with HydraLuxe i 30-, 90- og 180-pakninger og Acuvue Oasys 1-Day for Astigmatism i 30- og 90-pakninger. Sammenlign varepriser uten frakt for samme produkt og pakning når tilbud finnes.</p>'
+            if hydraluxe_complete else
+            '<p>Se variantene og pakningsstørrelsene som finnes i oversikten. Sammenlign varepriser uten frakt for samme produkt og pakning når tilbud finnes.</p>'
+        )
 
     # Nøkkeltall-rad i heroen -- kun det vi faktisk kan bevise fra dataen
     # (aldri en "teknologi"-påstand, siden specs ikke har et slikt felt
@@ -13961,6 +13983,13 @@ def render_family_page(
         f'Sammenlign priser på hele {family_name}-serien – sfærisk, torisk og/eller multifokal – '
         f'fra {_fmt_kr(min(prices))}. Oppdatert daglig.'
     ) if prices else f'Sammenlign priser på hele {family_name}-serien.'
+
+    if hydraluxe_intent:
+        meta_description = (
+            "Acuvue Oasys 1-Day with HydraLuxe (30, 90, 180 linser) og for Astigmatism (30, 90). Sammenlign varepriser uten frakt for samme pakning."
+            if hydraluxe_complete else
+            "Se Acuvue Oasys 1-Day with HydraLuxe i produktoversikten. Sammenlign varepriser uten frakt for samme pakning når tilbud finnes."
+        )
 
     item_list_items = []
     for i, r in enumerate(rows, start=1):
