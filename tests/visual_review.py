@@ -46,6 +46,7 @@ pages = {
  'gsc-proclear-brand-intent': 'merke/proclear/',
  'gsc-clearlii-brand-intent': 'merke/clearlii/',
  'gsc-biotrue-brand-intent': 'merke/biotrue/',
+ 'gsc-hydraluxe-series-intent': 'serie/acuvue-oasys-1day-hydraluxe/',
  'gsc-colored-category-intent': 'kontaktlinser/fargede-linser/',
  'gsc-iwear-brand-intent': 'merke/iwear/',
  'gsc-eyeq-brand-intent': 'merke/eyeq/',
@@ -884,6 +885,57 @@ with sync_playwright() as pw:
                         page.wait_for_function("(src) => Array.from(document.images).some(i => i.getAttribute('src') === src && i.complete && i.naturalWidth > 0)", arg=source, timeout=15000)
                         image.evaluate('(img) => img.decode()')
                     card.screenshot(path=str(out / f'{name}-{width}-{suffix}.png'), animations='disabled')
+                page.evaluate('window.scrollTo(0, 0)')
+
+            if name == 'gsc-hydraluxe-series-intent':
+                import re
+                assert page.title() == "Acuvue Oasys 1-Day with HydraLuxe – Sammenlign priser"
+                assert page.locator('.serie-hero-content > p').inner_text() == "I oversikten finner du Acuvue Oasys 1-Day with HydraLuxe i 30-, 90- og 180-pakninger og Acuvue Oasys 1-Day for Astigmatism i 30- og 90-pakninger. Sammenlign varepriser uten frakt for samme produkt og pakning når tilbud finnes."
+                desc = "Acuvue Oasys 1-Day with HydraLuxe (30, 90, 180 linser) og for Astigmatism (30, 90). Sammenlign varepriser uten frakt for samme pakning."
+                assert page.locator('meta[name="description"]').get_attribute('content') == desc
+                assert page.locator('meta[property="og:description"]').get_attribute('content') == desc
+                assert page.locator('meta[property="og:title"]').get_attribute('content') == page.title()
+                assert page.locator('link[rel="canonical"]').get_attribute('href') == 'https://kontaktlinser.no/serie/acuvue-oasys-1day-hydraluxe/'
+                assert page.locator('meta[name="robots"][content*="noindex" i]').count() == 0
+                assert page.locator('h1').inner_text() == 'Acuvue Oasys 1-Day with HydraLuxe-serien'
+                cards = page.locator('.product-tile')
+                assert cards.count() == 5
+                for slug, pack in (
+                    ('acuvue-oasys-1-day-with-hydraluxe-30-pack', 'sphere-30'),
+                    ('acuvue-oasys-1-day-with-hydraluxe-90-pack', 'sphere-90'),
+                    ('acuvue-oasys-1-day-with-hydraluxe-180-pack', 'sphere-180'),
+                    ('acuvue-oasys-1-day-for-astigmatism-30-pack', 'toric-30'),
+                    ('acuvue-oasys-1-day-for-astigmatism-90-pack', 'toric-90'),
+                ):
+                    href = '/kontaktlinser/acuvue/' + slug + '/'
+                    card = cards.filter(has=page.locator(f'a.product-tile-name-link[href="{href}"]'))
+                    assert card.count() == 1
+                    assert card.locator(f'a.product-tile-cta[href="{href}"]').count() == 1
+                    product = page.request.get(origin + href)
+                    assert product.status == 200
+                    assert f'<link rel="canonical" href="https://kontaktlinser.no{href}">' in product.text()
+                    summary = re.search(r'<section class="product-ai-summary(?: fallback)?".*?</section>', product.text(), re.S)
+                    assert summary
+                    price = re.search(r'<strong>([^<]+ kr uten frakt)</strong>', summary[0])
+                    if price:
+                        assert 'ekskl. frakt' in card.locator('.product-tile-price-label-default').text_content()
+                        assert card.locator('.product-tile-price-number').is_visible()
+                        assert card.locator('.product-tile-price-number').inner_text().strip() == price[1].removesuffix(' kr uten frakt').strip()
+                    else:
+                        assert 'product-ai-summary fallback' in summary[0] and 'ingen ferske priser' in summary[0]
+                        assert 'Ingen tilbud tilgjengelig' in card.inner_text()
+                        assert card.locator('.product-tile-price-number').count() == 0
+                    card.scroll_into_view_if_needed()
+                    image = card.locator('.product-tile-image img')
+                    if image.count():
+                        image.evaluate("(img) => { img.loading = 'eager'; }")
+                        image.evaluate('(img) => img.decode()')
+                        assert image.evaluate('(img) => img.naturalWidth > 0')
+                    card.screenshot(path=str(out / f'{name}-{width}-{pack}.png'), animations='disabled')
+                table = page.locator('table.spec-table').filter(has_text='Fra pris (uten frakt)')
+                assert table.is_visible() and table.locator('tbody tr').count() == 2
+                table.scroll_into_view_if_needed()
+                page.screenshot(path=str(out / f'{name}-{width}-table.png'), animations='disabled')
                 page.evaluate('window.scrollTo(0, 0)')
             if name == 'gsc-colored-category-intent':
                 assert page.title() == "Fargelinser – Sammenlign priser på fargede linser"
