@@ -46,6 +46,7 @@ pages = {
  'gsc-proclear-brand-intent': 'merke/proclear/',
  'gsc-clearlii-brand-intent': 'merke/clearlii/',
  'gsc-biotrue-brand-intent': 'merke/biotrue/',
+ 'gsc-biomedics-brand-intent': 'merke/biomedics/',
  'gsc-hydraluxe-series-intent': 'serie/acuvue-oasys-1day-hydraluxe/',
  'gsc-colored-category-intent': 'kontaktlinser/fargede-linser/',
  'gsc-iwear-brand-intent': 'merke/iwear/',
@@ -858,6 +859,56 @@ with sync_playwright() as pw:
                     ('/kontaktlinser/biotrue/biotrue-oneday-for-presbyopia-30-pack/', 'Biotrue ONEday for Presbyopia 30-pack', 'presbyopia-30pk-card'),
                     ('/kontaktlinser/biotrue/biotrue-oneday-90-pack/', 'Biotrue ONEday 90-pack', '90pk-card'),
                     ('/kontaktlinser/biotrue/biotrue-oneday-for-presbyopia-90-pack/', 'Biotrue ONEday for Presbyopia 90-pack', 'presbyopia-90pk-card'),
+                ):
+                    card = cards.filter(has=page.locator(f'a.product-tile-name-link[href="{href}"]'))
+                    assert card.count() == 1 and expected_name in card.inner_text()
+                    product = page.request.get(origin + href)
+                    assert product.status == 200
+                    assert f'<link rel="canonical" href="https://kontaktlinser.no{href}">' in product.text()
+                    summary = re.search(r'<section class="product-ai-summary(?: fallback)?".*?</section>', product.text(), re.S)
+                    assert summary
+                    price = re.search(r'<strong>([^<]+ kr uten frakt)</strong>', summary[0])
+                    if price:
+                        assert 'ekskl. frakt' in card.locator('.product-tile-price-label-default').text_content()
+                        assert card.locator('.product-tile-price-number').is_visible()
+                        assert card.locator('.product-tile-price-number').inner_text().strip() == price[1].removesuffix(' kr uten frakt').strip()
+                    else:
+                        assert 'product-ai-summary fallback' in summary[0] and 'ingen ferske priser' in summary[0]
+                        assert 'Ingen tilbud tilgjengelig' in card.inner_text()
+                        assert card.locator('.product-tile-price-number').count() == 0
+                    card.scroll_into_view_if_needed()
+                    image = card.locator('.product-tile-image img')
+                    if image.count():
+                        image.scroll_into_view_if_needed()
+                        image.evaluate("(img) => { img.loading = 'eager'; }")
+                        source = image.get_attribute('src')
+                        assert source
+                        page.wait_for_function("(src) => Array.from(document.images).some(i => i.getAttribute('src') === src && i.complete && i.naturalWidth > 0)", arg=source, timeout=15000)
+                        image.evaluate('(img) => img.decode()')
+                    card.screenshot(path=str(out / f'{name}-{width}-{suffix}.png'), animations='disabled')
+                page.evaluate('window.scrollTo(0, 0)')
+
+            if name == 'gsc-biomedics-brand-intent':
+                import re
+                assert page.title() == "Biomedics linser – Sammenlign priser | Kontaktlinser.no"
+                intro = page.locator('.hero-copy > p:not(.brand-hero-subtitle)').first.inner_text()
+                assert intro == "Se Biomedics 1 day Extra, 1 day Extra Toric, 55 Evolution og Toric. Sammenlign varepriser uten frakt for samme produkt og pakning når tilbud finnes."
+                assert page.locator('meta[name="description"]').get_attribute('content') == intro
+                assert page.locator('meta[property="og:title"]').get_attribute('content') == page.title()
+                assert page.locator('meta[property="og:description"]').get_attribute('content') == intro
+                assert page.locator('link[rel="canonical"]').get_attribute('href') == 'https://kontaktlinser.no/merke/biomedics/'
+                assert page.locator('meta[name="robots"][content*="noindex" i]').count() == 0
+                assert page.locator('h1').inner_text() == 'Biomedics'
+                cards = page.locator('#product-list .product-tile')
+                assert page.locator('a.brand-serie-card[href="/serie/biomedics-1day-xtra/"]').count() == 1
+                assert page.locator('a.brand-serie-card[href="/serie/biomedics/"]').count() == 1
+                assert cards.count() == 5
+                for href, expected_name, suffix in (
+                    ('/kontaktlinser/biomedics/biomedics-55-evolution-6-pack/', 'Biomedics 55 Evolution 6-pack', 'evolution-6-card'),
+                    ('/kontaktlinser/biomedics/biomedics-1day-extra-30-pack/', 'Biomedics 1 day Extra 30-pack', 'extra-30-card'),
+                    ('/kontaktlinser/biomedics/biomedics-1day-extra-90-pack/', 'Biomedics 1 day Extra 90-pack', 'extra-90-card'),
+                    ('/kontaktlinser/biomedics/biomedics-1day-extra-toric-30-pack/', 'Biomedics 1 day Extra Toric 30-pack', 'extra-toric-30-card'),
+                    ('/kontaktlinser/biomedics/biomedics-toric-6-pack/', 'Biomedics Toric 6-pack', 'toric-6-card'),
                 ):
                     card = cards.filter(has=page.locator(f'a.product-tile-name-link[href="{href}"]'))
                     assert card.count() == 1 and expected_name in card.inner_text()
