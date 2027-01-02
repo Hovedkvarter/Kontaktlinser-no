@@ -681,7 +681,22 @@ with sync_playwright() as pw:
                 fortnightly_count = page.locator('#product-list .product-tile[data-replacement=fortnightly]').count()
                 assert fortnightly_count >= 3
                 intro = page.locator('.hero-copy > p').first.inner_text()
-                assert 'månedslinser og linser med kortere bytteintervall' in intro
+                assert intro == 'Sammenlign varepriser uten frakt på månedslinser og linser med kortere bytteintervall, for samme produkt og pakning når tilbud finnes.'
+                assert page.title() == 'Billige månedslinser – Sammenlign priser | Kontaktlinser.no'
+                assert page.locator('meta[property="og:title"]').get_attribute('content') == page.title()
+                for slug, interval, label in (
+                    ('acuvue-oasys-6-pack', 'fortnightly', 'Bytte: 14 dager'),
+                    ('biofinity-6-pack', 'monthly', 'Bytte: månedlig'),
+                ):
+                    card = cards.filter(has=page.locator(f'.product-tile-name-link[href$="/{slug}/"]'))
+                    assert card.count() == 1, slug
+                    assert card.get_attribute('data-replacement') == interval, slug
+                    assert label in card.inner_text(), slug
+                    assert card.locator('.product-tile-price-label-default').text_content() == 'Fra (ekskl. frakt)', slug
+                    assert card.locator('.product-tile-price-number').count() == 1, slug
+                    card.locator('img').first.evaluate('img => img.decode()')
+                    card.screenshot(path=str(out / f'{name}-{width}-{slug}-card.png'), animations='disabled')
+                page.evaluate('window.scrollTo(0, 0)')
                 assert page.locator('meta[name="description"]').get_attribute('content') == intro
                 assert page.locator('meta[property="og:description"]').get_attribute('content') == intro
                 summary = page.locator('[aria-label="Om utvalget"]')
