@@ -40,6 +40,7 @@ october_11_air_optix_prices = {
     'history-air-optix-hydraglyde-astigmatism': (575.0, 'Lensway'),
 }
 pages = {
+ 'gsc-colored-category-intent': 'kontaktlinser/fargede-linser/',
  'gsc-iwear-brand-intent': 'merke/iwear/',
  'gsc-purchase-guide-intent': 'guide/hvordan-kjope-kontaktlinser-pa-nett/',
  'gsc-everclear-elite-pack-links': 'merke/everclear/',
@@ -564,6 +565,38 @@ with sync_playwright() as pw:
                 card.scroll_into_view_if_needed()
                 assert 'Eyexpert Natural 30-pack' in card.inner_text()
                 card.screenshot(path=str(out / f'{name}-{width}-product-card.png'), animations='disabled')
+                page.evaluate('window.scrollTo(0, 0)')
+            if name == 'gsc-colored-category-intent':
+                assert page.title() == "Fargelinser – Sammenlign priser på fargede linser"
+                intro = page.locator('.hero-copy > p').first.inner_text()
+                assert intro == "Finn fargede linser (fargelinser) i oversikten. Sammenlign varepriser uten frakt hos norske nettbutikker for samme produkt og pakning når tilbud finnes."
+                assert page.locator('meta[name="description"]').get_attribute('content') == intro
+                assert page.locator('meta[property="og:title"]').get_attribute('content') == page.title()
+                assert page.locator('meta[property="og:description"]').get_attribute('content') == intro
+                assert page.locator('link[rel="canonical"]').get_attribute('href') == 'https://kontaktlinser.no/kontaktlinser/fargede-linser/'
+                assert page.locator('meta[name="robots"][content*="noindex" i]').count() == 0
+                assert page.locator('h1').inner_text() == 'Fargede linser'
+                cards = page.locator('#product-list .product-tile')
+                assert cards.count() > 0
+                for href, expected_name, suffix in (
+                    ('/kontaktlinser/clearlab/clearcolor-1-day-phantom-2-pack/', 'clearcolor 1-day Phantom 2-pack', 'priced-card'),
+                    ('/kontaktlinser/freshlook/freshlook-oneday-30-pack/', 'FreshLook ONE-DAY 10-pack', 'freshlook-card'),
+                ):
+                    card = cards.filter(has=page.locator(f'a.product-tile-name-link[href="{href}"]'))
+                    assert card.count() == 1 and expected_name in card.inner_text()
+                    assert 'ekskl. frakt' in card.locator('.product-tile-price-label-default').text_content()
+                    assert card.locator('.product-tile-price-number').is_visible()
+                    card.scroll_into_view_if_needed()
+                    image = card.locator('.product-tile-image img')
+                    if image.count():
+                        image.scroll_into_view_if_needed()
+                        image.evaluate("(img) => { img.loading = 'eager'; }")
+                        source = image.get_attribute('src')
+                        assert source
+                        page.wait_for_function("(src) => Array.from(document.images).some(i => i.getAttribute('src') === src && i.complete && i.naturalWidth > 0)", arg=source, timeout=15000)
+                        image.evaluate('(img) => img.decode()')
+                    assert page.request.get(origin + href).status == 200
+                    card.screenshot(path=str(out / f'{name}-{width}-{suffix}.png'), animations='disabled')
                 page.evaluate('window.scrollTo(0, 0)')
             if name == 'daily-category-intent':
                 assert page.locator('h1').inner_text() == 'Dagslinser'
