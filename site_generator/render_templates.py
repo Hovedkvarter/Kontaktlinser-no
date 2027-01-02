@@ -6855,6 +6855,10 @@ def brand_series_card(s: dict, index: int) -> str:
 # Direkte GSC Norge 03.12–30.12.2026: merkesiden Eyexpert.
 _GSC_BRAND_INTENT = frozenset({"eyexpert"})
 
+# GSC Norge 04.12–31.12.2026: ELITE har ingen egen serieside.
+# Kun eksisterende, eksakt identifiserte pakningsadresser.
+_GSC_ELITE_BRAND_LINK_PACKS = (5, 30, 90, 180)
+
 
 def render_brand_page(brand_slug: str, brand_label: str, products: list[dict], categories: dict, product_families: list[dict], now: datetime | None = None, price_history: dict | None = None) -> str:
     """Merke-side (/merke/{slug}/) -- fikk 2026-09-27 samme type løft som
@@ -7025,6 +7029,15 @@ def render_brand_page(brand_slug: str, brand_label: str, products: list[dict], c
             'Vi følger <a href="/kontaktlinser/eyexpert/eyexpert-natural-30-pack/">Eyexpert Natural 30-pack</a>. '
             'Sjekk tilgjengelighet og varepris uten frakt på produktsiden.'
         )
+
+    if brand_slug == "everclear" and _GSC_ELITE_BRAND_LINK_PACKS:
+        identities = {(p["id"], p["brand_slug"], p["slug"], p["name"]) for p in products}
+        packs = _GSC_ELITE_BRAND_LINK_PACKS
+        if all((f"everclear-elite-{n}pk", "everclear", f"everclear-elite-{n}-pack",
+                f"everclear ELITE {n}-pack") in identities for n in packs):
+            links = [f'<a href="/kontaktlinser/everclear/everclear-elite-{n}-pack/">{n}-pakning</a>'
+                     for n in packs]
+            brand_intro_sentence += " Velg everclear ELITE: " + ", ".join(links[:-1]) + " eller " + links[-1] + "."
 
     category_slugs = sorted({p["category_slug"] for p in products})
     category_chips = "".join(
