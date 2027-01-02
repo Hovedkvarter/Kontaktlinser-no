@@ -452,7 +452,18 @@ with sync_playwright() as pw:
                 assert card.count() == 1
                 card.scroll_into_view_if_needed()
                 assert 'everclear ELITE 90-pack' in card.inner_text()
-                card.locator('img').first.evaluate('(img) => img.decode()')
+                image = card.locator('.product-tile-image img')
+                assert image.count() == 1 and image.is_visible()
+                image.scroll_into_view_if_needed()
+                # Offscreen cards are lazy; require the actual image to finish loading before capture.
+                image.evaluate("(img) => { img.loading = 'eager'; }")
+                source = image.get_attribute('src')
+                assert source and source.startswith('/static/immutable/')
+                image_response = page.request.get(origin + source)
+                assert image_response.status == 200 and image_response.headers.get('content-type', '').startswith('image/')
+                page.wait_for_function("(src) => Array.from(document.images).some(i => i.getAttribute('src') === src && i.complete && i.naturalWidth > 0)", arg=source, timeout=15000)
+                assert image.evaluate('(img) => img.complete && img.naturalWidth > 0')
+                image.evaluate('(img) => img.decode()')
                 card.screenshot(path=str(out / f'{name}-{width}-product-card.png'), animations='disabled')
                 page.evaluate('window.scrollTo(0, 0)')
             if name == 'gsc-easyvision-brand-intent':
